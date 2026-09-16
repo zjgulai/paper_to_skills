@@ -93,6 +93,16 @@ paper2skills-vault/07-NLP-VOC/presentation/**/*.{mp4,mov,png,jpg,zip}
 paper2skills-research/data/**/*.json
 paper2skills-research/data/**/*.csv
 
+# --- 例外：**被门禁当输入读**的冻结台账必须入库 ---
+# ⚠️ 上面那条通配把 data/ 下**所有** json 挡在门外，而门禁里有一批「读不到 ⇒ exit 2」
+# 的输入就住在这个目录里。后果不是「少一个文件」，是**新克隆的仓库必然 exit 2** ——
+# 这正是台账 #12 记过的 `k1_l5.json` 那一态（**同一条 .gitignore、同一个失败模式**）。
+# ⇒ 凡被门禁读的台账，在这里**显式反向声明**，让「它必须入库」可见，
+#    而不是靠某次 `git add -f` 的偶然。J7 有一条判据专门盯这件事。
+!paper2skills-research/data/harvest-query-yield.json
+!paper2skills-research/data/word-disposition.json
+!paper2skills-research/data/harvest-coverage-probe.json
+
 # --- 本地备份 ---
 _backup/
 *.tar.gz

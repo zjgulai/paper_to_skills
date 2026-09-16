@@ -1,0 +1,1660 @@
+{
+ "_what": "每条收割查询 / 每个待处置词在**池子同一窗口**下的实测产出（arXiv API）",
+ "_generator": "check_keyword_tables.py --probe-yield",
+ "_why": "「写进查询串」只说明问了，不说明有人答；一条 OR 里常见 disjunct 会把罕见 disjunct 吃干净，而总数看不出来 —— 所以词必须**自己问一次**。",
+ "_resumable": "本文件每测完一条就整份重写：被打断后重跑同一命令会**续跑**，但尺（指纹/窗口/上限）变了就从头重跑。",
+ "generated_at": "2026-09-16T14:39:47.021152+00:00",
+ "window": {
+  "start": "202606111938",
+  "end": "202609111938",
+  "pool_start": "2026-06-11",
+  "pool_end": "2026-09-11"
+ },
+ "queries_fingerprint": "95013eb605e9c314",
+ "pool_fingerprint": "fffe17b457cb5697",
+ "max_per_query": 60,
+ "queries": [
+  {
+   "domain": "00-电商Agent",
+   "query": "abs:\"e-commerce\" AND abs:\"agent\"",
+   "total": 24,
+   "returned": 24,
+   "truncated": false
+  },
+  {
+   "domain": "00-电商Agent",
+   "query": "abs:\"shopping\" AND abs:\"LLM\" AND abs:\"agent\"",
+   "total": 12,
+   "returned": 12,
+   "truncated": false
+  },
+  {
+   "domain": "00-电商Agent",
+   "query": "abs:\"cross-border\" AND abs:\"commerce\"",
+   "total": 0,
+   "returned": 0,
+   "truncated": false
+  },
+  {
+   "domain": "00-电商Agent",
+   "query": "abs:\"product selection\" OR abs:\"assortment optimization\"",
+   "total": 10,
+   "returned": 10,
+   "truncated": false
+  },
+  {
+   "domain": "00-电商Agent",
+   "query": "abs:\"agentic commerce\"",
+   "total": 6,
+   "returned": 6,
+   "truncated": false
+  },
+  {
+   "domain": "00-电商Agent",
+   "query": "abs:\"catalog enrichment\" OR abs:\"product information\"",
+   "total": 9,
+   "returned": 9,
+   "truncated": false
+  },
+  {
+   "domain": "01-因果推断",
+   "query": "abs:\"uplift modeling\" OR abs:\"heterogeneous treatment effect\"",
+   "total": 18,
+   "returned": 18,
+   "truncated": false
+  },
+  {
+   "domain": "01-因果推断",
+   "query": "abs:\"causal inference\" AND abs:\"e-commerce\"",
+   "total": 2,
+   "returned": 2,
+   "truncated": false
+  },
+  {
+   "domain": "01-因果推断",
+   "query": "abs:\"causal\" AND abs:\"marketing\" AND abs:\"incrementality\"",
+   "total": 4,
+   "returned": 4,
+   "truncated": false
+  },
+  {
+   "domain": "01-因果推断",
+   "query": "abs:\"difference-in-differences\"",
+   "total": 44,
+   "returned": 44,
+   "truncated": false
+  },
+  {
+   "domain": "01-因果推断",
+   "query": "abs:\"instrumental variables\"",
+   "total": 40,
+   "returned": 40,
+   "truncated": false
+  },
+  {
+   "domain": "01-因果推断",
+   "query": "abs:\"synthetic control\" OR abs:\"mediation analysis\"",
+   "total": 44,
+   "returned": 44,
+   "truncated": false
+  },
+  {
+   "domain": "01-因果推断",
+   "query": "abs:\"causal discovery\"",
+   "total": 68,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "02-A_B实验",
+   "query": "abs:\"A/B testing\" OR abs:\"online controlled experiment\"",
+   "total": 146,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "02-A_B实验",
+   "query": "abs:\"multi-armed bandit\" AND abs:\"recommendation\"",
+   "total": 3,
+   "returned": 3,
+   "truncated": false
+  },
+  {
+   "domain": "02-A_B实验",
+   "query": "abs:\"sequential testing\" OR abs:\"experiment assignment\"",
+   "total": 16,
+   "returned": 16,
+   "truncated": false
+  },
+  {
+   "domain": "02-A_B实验",
+   "query": "abs:\"variance reduction\"",
+   "total": 56,
+   "returned": 56,
+   "truncated": false
+  },
+  {
+   "domain": "02-A_B实验",
+   "query": "abs:\"experiment design\" OR abs:\"CUPED\" OR abs:\"switchback experiment\"",
+   "total": 18,
+   "returned": 18,
+   "truncated": false
+  },
+  {
+   "domain": "03-时间序列",
+   "query": "abs:\"demand forecasting\" AND (cat:cs.LG OR cat:stat.ML)",
+   "total": 19,
+   "returned": 19,
+   "truncated": false
+  },
+  {
+   "domain": "03-时间序列",
+   "query": "abs:\"time series\" AND abs:\"foundation model\"",
+   "total": 106,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "03-时间序列",
+   "query": "abs:\"intermittent demand\" OR abs:\"hierarchical forecasting\"",
+   "total": 6,
+   "returned": 6,
+   "truncated": false
+  },
+  {
+   "domain": "04-供应链",
+   "query": "abs:\"inventory management\" AND (abs:\"reinforcement learning\" OR abs:\"deep learning\")",
+   "total": 2,
+   "returned": 2,
+   "truncated": false
+  },
+  {
+   "domain": "04-供应链",
+   "query": "abs:\"supply chain\" AND abs:\"large language model\"",
+   "total": 20,
+   "returned": 20,
+   "truncated": false
+  },
+  {
+   "domain": "04-供应链",
+   "query": "abs:\"replenishment\" OR abs:\"newsvendor\"",
+   "total": 38,
+   "returned": 38,
+   "truncated": false
+  },
+  {
+   "domain": "04-供应链",
+   "query": "abs:\"inventory optimization\" OR abs:\"order fulfillment\"",
+   "total": 9,
+   "returned": 9,
+   "truncated": false
+  },
+  {
+   "domain": "04-供应链",
+   "query": "abs:\"safety stock\" OR abs:\"last-mile delivery\"",
+   "total": 4,
+   "returned": 4,
+   "truncated": false
+  },
+  {
+   "domain": "04-供应链",
+   "query": "abs:\"warehouse allocation\" OR abs:\"supply chain resilience\"",
+   "total": 2,
+   "returned": 2,
+   "truncated": false
+  },
+  {
+   "domain": "05-推荐系统",
+   "query": "abs:\"recommender system\" AND abs:\"large language model\"",
+   "total": 57,
+   "returned": 57,
+   "truncated": false
+  },
+  {
+   "domain": "05-推荐系统",
+   "query": "abs:\"sequential recommendation\" OR abs:\"generative recommendation\"",
+   "total": 123,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "05-推荐系统",
+   "query": "abs:\"cold-start\" AND abs:\"recommendation\"",
+   "total": 35,
+   "returned": 35,
+   "truncated": false
+  },
+  {
+   "domain": "05-推荐系统",
+   "query": "abs:\"session-based recommendation\" OR abs:\"catalog enrichment\"",
+   "total": 5,
+   "returned": 5,
+   "truncated": false
+  },
+  {
+   "domain": "06-增长模型",
+   "query": "abs:\"churn prediction\" OR abs:\"customer lifetime value\"",
+   "total": 3,
+   "returned": 3,
+   "truncated": false
+  },
+  {
+   "domain": "06-增长模型",
+   "query": "abs:\"user growth\" OR abs:\"retention\" AND abs:\"uplift\"",
+   "total": 2,
+   "returned": 2,
+   "truncated": false
+  },
+  {
+   "domain": "06-增长模型",
+   "query": "abs:\"conversion rate prediction\" AND abs:\"e-commerce\"",
+   "total": 0,
+   "returned": 0,
+   "truncated": false
+  },
+  {
+   "domain": "06-增长模型",
+   "query": "abs:\"survival analysis\" AND (abs:\"customer\" OR abs:\"churn\" OR abs:\"retention\" OR abs:\"subscription\")",
+   "total": 1,
+   "returned": 1,
+   "truncated": false
+  },
+  {
+   "domain": "06-增长模型",
+   "query": "abs:\"RFM\" OR abs:\"LTV\"",
+   "total": 19,
+   "returned": 19,
+   "truncated": false
+  },
+  {
+   "domain": "06-增长模型",
+   "query": "abs:\"repurchase\" OR abs:\"user lifecycle\" OR abs:\"early warning system\"",
+   "total": 14,
+   "returned": 14,
+   "truncated": false
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "query": "abs:\"aspect-based sentiment\" OR abs:\"opinion mining\"",
+   "total": 6,
+   "returned": 6,
+   "truncated": false
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "query": "abs:\"customer review\" AND (abs:\"LLM\" OR abs:\"large language model\")",
+   "total": 0,
+   "returned": 0,
+   "truncated": false
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "query": "abs:\"review summarization\" OR abs:\"user feedback\" AND abs:\"mining\"",
+   "total": 3,
+   "returned": 3,
+   "truncated": false
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "query": "abs:\"intent classification\" AND (abs:\"customer\" OR abs:\"e-commerce\" OR abs:\"conversational\" OR abs:\"dialogue\")",
+   "total": 6,
+   "returned": 6,
+   "truncated": false
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "query": "abs:\"aspect extraction\" OR abs:\"LLM-as-annotator\"",
+   "total": 10,
+   "returned": 10,
+   "truncated": false
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "query": "abs:\"voice of customer\"",
+   "total": 1,
+   "returned": 1,
+   "truncated": false
+  },
+  {
+   "domain": "08-知识图谱",
+   "query": "abs:\"knowledge graph\" AND abs:\"retrieval augmented\"",
+   "total": 73,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "08-知识图谱",
+   "query": "abs:\"graph neural network\" AND abs:\"e-commerce\"",
+   "total": 2,
+   "returned": 2,
+   "truncated": false
+  },
+  {
+   "domain": "08-知识图谱",
+   "query": "abs:\"entity alignment\" OR abs:\"knowledge graph completion\"",
+   "total": 19,
+   "returned": 19,
+   "truncated": false
+  },
+  {
+   "domain": "08-知识图谱",
+   "query": "abs:\"heterogeneous graph\" AND (abs:\"recommendation\" OR abs:\"e-commerce\" OR abs:\"user\")",
+   "total": 12,
+   "returned": 12,
+   "truncated": false
+  },
+  {
+   "domain": "08-知识图谱",
+   "query": "abs:\"hyperbolic embedding\"",
+   "total": 3,
+   "returned": 3,
+   "truncated": false
+  },
+  {
+   "domain": "08-知识图谱",
+   "query": "abs:\"entity linking\"",
+   "total": 15,
+   "returned": 15,
+   "truncated": false
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "query": "abs:\"data analysis agent\" OR abs:\"text-to-SQL\"",
+   "total": 71,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "query": "abs:\"autonomous data science\" OR abs:\"insight generation\"",
+   "total": 5,
+   "returned": 5,
+   "truncated": false
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "query": "abs:\"table\" AND abs:\"agent\" AND abs:\"reasoning\"",
+   "total": 30,
+   "returned": 30,
+   "truncated": false
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "query": "abs:\"dashboard generation\"",
+   "total": 1,
+   "returned": 1,
+   "truncated": false
+  },
+  {
+   "domain": "10-MAS",
+   "query": "abs:\"multi-agent\" AND abs:\"LLM\" AND abs:\"coordination\"",
+   "total": 104,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "10-MAS",
+   "query": "abs:\"agent\" AND abs:\"simulation\" AND abs:\"consumer\"",
+   "total": 18,
+   "returned": 18,
+   "truncated": false
+  },
+  {
+   "domain": "10-MAS",
+   "query": "abs:\"multi-agent reinforcement learning\" AND abs:\"pricing\"",
+   "total": 4,
+   "returned": 4,
+   "truncated": false
+  },
+  {
+   "domain": "10-MAS",
+   "query": "abs:\"role assignment\" OR abs:\"agent handoff\"",
+   "total": 11,
+   "returned": 11,
+   "truncated": false
+  },
+  {
+   "domain": "11-AI人文",
+   "query": "abs:\"continual learning\" AND abs:\"LoRA\"",
+   "total": 17,
+   "returned": 17,
+   "truncated": false
+  },
+  {
+   "domain": "11-AI人文",
+   "query": "abs:\"cross-modal\" AND abs:\"transfer\" AND abs:\"humanities\"",
+   "total": 4,
+   "returned": 4,
+   "truncated": false
+  },
+  {
+   "domain": "11-AI人文",
+   "query": "abs:\"prompt tuning\" OR abs:\"knowledge editing\"",
+   "total": 38,
+   "returned": 38,
+   "truncated": false
+  },
+  {
+   "domain": "12-ML基础",
+   "query": "abs:\"feature engineering\" AND abs:\"tabular\"",
+   "total": 10,
+   "returned": 10,
+   "truncated": false
+  },
+  {
+   "domain": "12-ML基础",
+   "query": "abs:\"tabular foundation model\" OR abs:\"tabular deep learning\"",
+   "total": 71,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "13-广告分析",
+   "query": "abs:\"advertising\" AND (abs:\"auction\" OR abs:\"bidding\")",
+   "total": 16,
+   "returned": 16,
+   "truncated": false
+  },
+  {
+   "domain": "13-广告分析",
+   "query": "abs:\"attribution\" AND abs:\"marketing\"",
+   "total": 32,
+   "returned": 32,
+   "truncated": false
+  },
+  {
+   "domain": "13-广告分析",
+   "query": "abs:\"budget allocation\" AND abs:\"ROI\"",
+   "total": 2,
+   "returned": 2,
+   "truncated": false
+  },
+  {
+   "domain": "13-广告分析",
+   "query": "abs:\"marketing mix model\" OR abs:\"geo experiment\"",
+   "total": 6,
+   "returned": 6,
+   "truncated": false
+  },
+  {
+   "domain": "14-用户分析",
+   "query": "abs:\"funnel\" AND abs:\"conversion\"",
+   "total": 8,
+   "returned": 8,
+   "truncated": false
+  },
+  {
+   "domain": "14-用户分析",
+   "query": "abs:\"cohort\" OR abs:\"survival analysis\" AND abs:\"user\"",
+   "total": 421,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "14-用户分析",
+   "query": "abs:\"user segmentation\" OR abs:\"behavioral analytics\" OR abs:\"session analysis\" OR abs:\"path analysis\"",
+   "total": 10,
+   "returned": 10,
+   "truncated": false
+  },
+  {
+   "domain": "15-营销投放分析",
+   "query": "abs:\"marketing mix model\" OR abs:\"media mix\"",
+   "total": 7,
+   "returned": 7,
+   "truncated": false
+  },
+  {
+   "domain": "15-营销投放分析",
+   "query": "abs:\"promotion\" AND abs:\"causal\" AND abs:\"retail\"",
+   "total": 3,
+   "returned": 3,
+   "truncated": false
+  },
+  {
+   "domain": "15-营销投放分析",
+   "query": "abs:\"DML\" OR abs:\"double machine learning\"",
+   "total": 21,
+   "returned": 21,
+   "truncated": false
+  },
+  {
+   "domain": "15-营销投放分析",
+   "query": "abs:\"causal machine learning\" OR abs:\"promotion effectiveness\"",
+   "total": 10,
+   "returned": 10,
+   "truncated": false
+  },
+  {
+   "domain": "16-智能体工程",
+   "query": "abs:\"agent skills\" OR abs:\"skill library\" AND abs:\"LLM\"",
+   "total": 132,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "16-智能体工程",
+   "query": "abs:\"context engineering\" OR abs:\"context compression\" AND abs:\"agent\"",
+   "total": 41,
+   "returned": 41,
+   "truncated": false
+  },
+  {
+   "domain": "16-智能体工程",
+   "query": "abs:\"model context protocol\" OR abs:\"agent2agent\" OR abs:\"tool use\" AND abs:\"benchmark\"",
+   "total": 300,
+   "returned": 60,
+   "truncated": true
+  },
+  {
+   "domain": "16-智能体工程",
+   "query": "abs:\"agent memory\" AND abs:\"long-term\"",
+   "total": 30,
+   "returned": 30,
+   "truncated": false
+  },
+  {
+   "domain": "16-智能体工程",
+   "query": "abs:\"agent observability\"",
+   "total": 39,
+   "returned": 39,
+   "truncated": false
+  },
+  {
+   "domain": "16-智能体工程",
+   "query": "abs:\"agent safety\"",
+   "total": 23,
+   "returned": 23,
+   "truncated": false
+  }
+ ],
+ "words": [
+  {
+   "domain": "00-电商Agent",
+   "word": "e-commerce agent",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "00-电商Agent",
+   "word": "shopping agent",
+   "bare_total": 5,
+   "bare_returned": 5
+  },
+  {
+   "domain": "00-电商Agent",
+   "word": "conversational recommendation",
+   "bare_total": 14,
+   "bare_returned": 14
+  },
+  {
+   "domain": "00-电商Agent",
+   "word": "catalog enrichment",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "00-电商Agent",
+   "word": "assortment optimization",
+   "bare_total": 9,
+   "bare_returned": 9
+  },
+  {
+   "domain": "00-电商Agent",
+   "word": "agentic commerce",
+   "bare_total": 6,
+   "bare_returned": 6
+  },
+  {
+   "domain": "00-电商Agent",
+   "word": "product information",
+   "bare_total": 8,
+   "bare_returned": 8
+  },
+  {
+   "domain": "00-电商Agent",
+   "word": "cross-border commerce",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "uplift modeling",
+   "bare_total": 4,
+   "bare_returned": 4
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "causal inference",
+   "bare_total": 116,
+   "bare_returned": 60
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "treatment effect estimation",
+   "bare_total": 29,
+   "bare_returned": 29
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "propensity score",
+   "bare_total": 34,
+   "bare_returned": 34
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "doubly robust",
+   "bare_total": 45,
+   "bare_returned": 45
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "heterogeneous treatment effect",
+   "bare_total": 14,
+   "bare_returned": 14
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "instrumental variables",
+   "bare_total": 40,
+   "bare_returned": 40
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "difference-in-differences",
+   "bare_total": 44,
+   "bare_returned": 44
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "synthetic control",
+   "bare_total": 22,
+   "bare_returned": 22
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "causal discovery",
+   "bare_total": 68,
+   "bare_returned": 60
+  },
+  {
+   "domain": "01-因果推断",
+   "word": "mediation analysis",
+   "bare_total": 22,
+   "bare_returned": 22
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "a/b testing",
+   "bare_total": 144,
+   "bare_returned": 60
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "multi-armed bandit",
+   "bare_total": 41,
+   "bare_returned": 41
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "experiment design",
+   "bare_total": 14,
+   "bare_returned": 14
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "statistical power",
+   "bare_total": 24,
+   "bare_returned": 24
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "sequential testing",
+   "bare_total": 16,
+   "bare_returned": 16
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "always-valid inference",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "variance reduction",
+   "bare_total": 56,
+   "bare_returned": 56
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "cuped",
+   "bare_total": 3,
+   "bare_returned": 3
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "switchback experiment",
+   "bare_total": 3,
+   "bare_returned": 3
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "interference experiment",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "contextual bandit",
+   "bare_total": 45,
+   "bare_returned": 45
+  },
+  {
+   "domain": "02-A_B实验",
+   "word": "thompson sampling",
+   "bare_total": 28,
+   "bare_returned": 28
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "time series forecasting",
+   "bare_total": 126,
+   "bare_returned": 60
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "demand forecasting",
+   "bare_total": 26,
+   "bare_returned": 26
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "sales prediction",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "hierarchical forecasting",
+   "bare_total": 4,
+   "bare_returned": 4
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "intermittent demand",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "prediction interval",
+   "bare_total": 65,
+   "bare_returned": 60
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "conformal prediction",
+   "bare_total": 128,
+   "bare_returned": 60
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "temporal fusion transformer",
+   "bare_total": 6,
+   "bare_returned": 6
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "event-driven forecasting",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "03-时间序列",
+   "word": "inventory forecasting",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "04-供应链",
+   "word": "inventory optimization",
+   "bare_total": 5,
+   "bare_returned": 5
+  },
+  {
+   "domain": "04-供应链",
+   "word": "multi-echelon inventory",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "04-供应链",
+   "word": "replenishment",
+   "bare_total": 26,
+   "bare_returned": 26
+  },
+  {
+   "domain": "04-供应链",
+   "word": "supply network design",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "04-供应链",
+   "word": "warehouse allocation",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "04-供应链",
+   "word": "order fulfillment",
+   "bare_total": 4,
+   "bare_returned": 4
+  },
+  {
+   "domain": "04-供应链",
+   "word": "lead time uncertainty",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "04-供应链",
+   "word": "safety stock",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "04-供应链",
+   "word": "perishable inventory",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "04-供应链",
+   "word": "supply chain resilience",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "04-供应链",
+   "word": "disruption",
+   "bare_total": 256,
+   "bare_returned": 60
+  },
+  {
+   "domain": "04-供应链",
+   "word": "logistics cost",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "04-供应链",
+   "word": "last-mile delivery",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "recommendation system",
+   "bare_total": 278,
+   "bare_returned": 60
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "collaborative filtering",
+   "bare_total": 35,
+   "bare_returned": 35
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "sequential recommendation",
+   "bare_total": 52,
+   "bare_returned": 52
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "generative recommendation",
+   "bare_total": 82,
+   "bare_returned": 60
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "semantic id",
+   "bare_total": 62,
+   "bare_returned": 60
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "cold-start recommendation",
+   "bare_total": 5,
+   "bare_returned": 5
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "conversational recommendation",
+   "bare_total": 14,
+   "bare_returned": 14
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "reranking",
+   "bare_total": 249,
+   "bare_returned": 60
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "session-based recommendation",
+   "bare_total": 3,
+   "bare_returned": 3
+  },
+  {
+   "domain": "05-推荐系统",
+   "word": "catalog enrichment",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "churn prediction",
+   "bare_total": 3,
+   "bare_returned": 3
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "customer lifetime value",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "ltv",
+   "bare_total": 5,
+   "bare_returned": 5
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "retention",
+   "bare_total": 325,
+   "bare_returned": 60
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "repurchase",
+   "bare_total": 3,
+   "bare_returned": 3
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "user lifecycle",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "rfm",
+   "bare_total": 14,
+   "bare_returned": 14
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "survival analysis",
+   "bare_total": 29,
+   "bare_returned": 29
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "uplift churn",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "seasonality",
+   "bare_total": 155,
+   "bare_returned": 60
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "early warning system",
+   "bare_total": 10,
+   "bare_returned": 10
+  },
+  {
+   "domain": "06-增长模型",
+   "word": "renewal prediction",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "product review summarization",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "opinion mining",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "multimodal review",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "review image understanding",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "aspect extraction",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "aspect-based sentiment",
+   "bare_total": 6,
+   "bare_returned": 6
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "voice of customer",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "customer feedback categorization",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "complaint analysis",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "llm-as-annotator",
+   "bare_total": 9,
+   "bare_returned": 9
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "label taxonomy evolution",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "self-evolving label system",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "intent classification",
+   "bare_total": 8,
+   "bare_returned": 8
+  },
+  {
+   "domain": "07-NLP-VOC",
+   "word": "nps prediction",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "knowledge graph",
+   "bare_total": 393,
+   "bare_returned": 60
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "heterogeneous graph",
+   "bare_total": 46,
+   "bare_returned": 46
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "hyperbolic embedding",
+   "bare_total": 3,
+   "bare_returned": 3
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "graph neural network",
+   "bare_total": 336,
+   "bare_returned": 60
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "entity linking",
+   "bare_total": 15,
+   "bare_returned": 15
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "relation extraction",
+   "bare_total": 37,
+   "bare_returned": 37
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "graph retrieval",
+   "bare_total": 33,
+   "bare_returned": 33
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "graphrag",
+   "bare_total": 39,
+   "bare_returned": 39
+  },
+  {
+   "domain": "08-知识图谱",
+   "word": "knowledge graph construction",
+   "bare_total": 13,
+   "bare_returned": 13
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "word": "data agent",
+   "bare_total": 13,
+   "bare_returned": 13
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "word": "text-to-sql",
+   "bare_total": 69,
+   "bare_returned": 60
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "word": "data analysis agent",
+   "bare_total": 3,
+   "bare_returned": 3
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "word": "autonomous data science",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "word": "root cause analysis agent",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "word": "dashboard generation",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "word": "table question answering",
+   "bare_total": 8,
+   "bare_returned": 8
+  },
+  {
+   "domain": "09-DataAgent-LLM",
+   "word": "data wrangling llm",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "10-MAS",
+   "word": "multi-agent system",
+   "bare_total": 287,
+   "bare_returned": 60
+  },
+  {
+   "domain": "10-MAS",
+   "word": "agent collaboration",
+   "bare_total": 65,
+   "bare_returned": 60
+  },
+  {
+   "domain": "10-MAS",
+   "word": "agent orchestration",
+   "bare_total": 52,
+   "bare_returned": 52
+  },
+  {
+   "domain": "10-MAS",
+   "word": "role assignment",
+   "bare_total": 10,
+   "bare_returned": 10
+  },
+  {
+   "domain": "10-MAS",
+   "word": "communication protocol",
+   "bare_total": 21,
+   "bare_returned": 21
+  },
+  {
+   "domain": "10-MAS",
+   "word": "a2a",
+   "bare_total": 16,
+   "bare_returned": 16
+  },
+  {
+   "domain": "10-MAS",
+   "word": "agent handoff",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "10-MAS",
+   "word": "debate",
+   "bare_total": 176,
+   "bare_returned": 60
+  },
+  {
+   "domain": "10-MAS",
+   "word": "voting",
+   "bare_total": 275,
+   "bare_returned": 60
+  },
+  {
+   "domain": "10-MAS",
+   "word": "collaboration tax",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "11-AI人文",
+   "word": "cross-modal transfer",
+   "bare_total": 8,
+   "bare_returned": 8
+  },
+  {
+   "domain": "11-AI人文",
+   "word": "lora",
+   "bare_total": 466,
+   "bare_returned": 60
+  },
+  {
+   "domain": "11-AI人文",
+   "word": "continual learning",
+   "bare_total": 178,
+   "bare_returned": 60
+  },
+  {
+   "domain": "11-AI人文",
+   "word": "prompt tuning",
+   "bare_total": 20,
+   "bare_returned": 20
+  },
+  {
+   "domain": "11-AI人文",
+   "word": "catastrophic forgetting",
+   "bare_total": 148,
+   "bare_returned": 60
+  },
+  {
+   "domain": "11-AI人文",
+   "word": "knowledge editing",
+   "bare_total": 18,
+   "bare_returned": 18
+  },
+  {
+   "domain": "11-AI人文",
+   "word": "interpretability",
+   "bare_total": 3175,
+   "bare_returned": 60
+  },
+  {
+   "domain": "12-ML基础",
+   "word": "feature engineering",
+   "bare_total": 62,
+   "bare_returned": 60
+  },
+  {
+   "domain": "12-ML基础",
+   "word": "tabular foundation model",
+   "bare_total": 67,
+   "bare_returned": 60
+  },
+  {
+   "domain": "12-ML基础",
+   "word": "feature transformation",
+   "bare_total": 17,
+   "bare_returned": 17
+  },
+  {
+   "domain": "12-ML基础",
+   "word": "model evaluation",
+   "bare_total": 134,
+   "bare_returned": 60
+  },
+  {
+   "domain": "12-ML基础",
+   "word": "calibration",
+   "bare_total": 2205,
+   "bare_returned": 60
+  },
+  {
+   "domain": "12-ML基础",
+   "word": "class imbalance",
+   "bare_total": 156,
+   "bare_returned": 60
+  },
+  {
+   "domain": "12-ML基础",
+   "word": "distribution shift",
+   "bare_total": 360,
+   "bare_returned": 60
+  },
+  {
+   "domain": "12-ML基础",
+   "word": "leakage",
+   "bare_total": 414,
+   "bare_returned": 60
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "attribution",
+   "bare_total": 1674,
+   "bare_returned": 60
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "incrementality",
+   "bare_total": 395,
+   "bare_returned": 60
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "geo experiment",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "marketing mix model",
+   "bare_total": 6,
+   "bare_returned": 6
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "mmm",
+   "bare_total": 6,
+   "bare_returned": 6
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "roas",
+   "bare_total": 5,
+   "bare_returned": 5
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "budget allocation",
+   "bare_total": 44,
+   "bare_returned": 44
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "bidding",
+   "bare_total": 63,
+   "bare_returned": 60
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "sponsored search",
+   "bare_total": 7,
+   "bare_returned": 7
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "coupon allocation",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "cannibalization",
+   "bare_total": 5,
+   "bare_returned": 5
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "uplift for advertising",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "13-广告分析",
+   "word": "ad ranking",
+   "bare_total": 5,
+   "bare_returned": 5
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "funnel analysis",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "cohort retention",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "rfm segmentation",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "user segmentation",
+   "bare_total": 6,
+   "bare_returned": 6
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "behavioral analytics",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "session analysis",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "conversion funnel",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "customer journey",
+   "bare_total": 3,
+   "bare_returned": 3
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "path analysis",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "14-用户分析",
+   "word": "survival analysis for users",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "promotion effectiveness",
+   "bare_total": 1,
+   "bare_returned": 1
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "discount elasticity",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "price optimization",
+   "bare_total": 2,
+   "bare_returned": 2
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "causal machine learning",
+   "bare_total": 9,
+   "bare_returned": 9
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "double machine learning",
+   "bare_total": 13,
+   "bare_returned": 13
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "dml",
+   "bare_total": 14,
+   "bare_returned": 14
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "sales lift",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "trade promotion",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "price promotion",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "15-营销投放分析",
+   "word": "markdown optimization",
+   "bare_total": 0,
+   "bare_returned": 0
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "agent skill",
+   "bare_total": 105,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "skill library",
+   "bare_total": 61,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "tool calling",
+   "bare_total": 287,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "function calling",
+   "bare_total": 45,
+   "bare_returned": 45
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "context engineering",
+   "bare_total": 29,
+   "bare_returned": 29
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "context compression",
+   "bare_total": 28,
+   "bare_returned": 28
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "agent memory",
+   "bare_total": 106,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "mcp",
+   "bare_total": 120,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "model context protocol",
+   "bare_total": 79,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "agent observability",
+   "bare_total": 39,
+   "bare_returned": 39
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "agent evaluation",
+   "bare_total": 84,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "llm-as-a-judge",
+   "bare_total": 185,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "rubric",
+   "bare_total": 347,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "prompt injection",
+   "bare_total": 142,
+   "bare_returned": 60
+  },
+  {
+   "domain": "16-智能体工程",
+   "word": "agent safety",
+   "bare_total": 23,
+   "bare_returned": 23
+  }
+ ],
+ "totals": {
+  "queries": 79,
+  "dead": 3,
+  "truncated": 11,
+  "words": 180,
+  "words_dead": 36
+ }
+}

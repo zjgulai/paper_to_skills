@@ -1,0 +1,449 @@
+{
+ "_what": "逐词处置台账（PHASE6 P4）。**盲词**（没为它写查询且本域池内零进池）与**裸问 0 产出**的词，必须在这里逐条说清怎么办。",
+ "_generator": "由 --probe-yield 的读数生成；判据见 check_keyword_tables.py 的 J6",
+ "_why": "「没人问它」与「问不到」在读数上长得一模一样 —— 这正是 P1 的 `if not domains: keep` 在**词级**的复现。台账把两者分开，并给每一条带上**双向**断言（登记与事实任一方向不符都判红）。",
+ "_kinds": {
+  "QUERY": "补了一条查询。断言：该词事后 asked=strict，且 query 真的在查询表里",
+  "REWORD": "词可收割但不能裸着问，由域内其他查询引入。断言：query 在表里、该词仍非 strict",
+  "ALIAS": "是某个已问过的短语的缩写。断言：of 指向的词必须 asked=strict",
+  "NOT_HARVESTABLE": "裸问实测 0 产出 ⇒ 不为它单独写查询。断言：该词仍非 strict 且证据 bare_total=0",
+  "ABSORBED": "写在查询串里、单独问却 0 产出（搭同组别的车）。断言：asked=strict 且 bare_total=0"
+ },
+ "entries": {
+  "00-电商Agent::agentic commerce": {
+   "kind": "QUERY",
+   "query": "abs:\"agentic commerce\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=6"
+  },
+  "00-电商Agent::catalog enrichment": {
+   "kind": "QUERY",
+   "query": "abs:\"catalog enrichment\" OR abs:\"product information\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=2"
+  },
+  "00-电商Agent::cross-border commerce": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"cross-border commerce\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "00-电商Agent::e-commerce agent": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"e-commerce agent\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "00-电商Agent::product information": {
+   "kind": "QUERY",
+   "query": "abs:\"catalog enrichment\" OR abs:\"product information\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=8"
+  },
+  "01-因果推断::causal discovery": {
+   "kind": "QUERY",
+   "query": "abs:\"causal discovery\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=68"
+  },
+  "01-因果推断::difference-in-differences": {
+   "kind": "QUERY",
+   "query": "abs:\"difference-in-differences\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=44"
+  },
+  "01-因果推断::instrumental variables": {
+   "kind": "QUERY",
+   "query": "abs:\"instrumental variables\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=40"
+  },
+  "01-因果推断::mediation analysis": {
+   "kind": "QUERY",
+   "query": "abs:\"synthetic control\" OR abs:\"mediation analysis\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=22"
+  },
+  "01-因果推断::synthetic control": {
+   "kind": "QUERY",
+   "query": "abs:\"synthetic control\" OR abs:\"mediation analysis\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=22"
+  },
+  "02-A_B实验::always-valid inference": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"always-valid inference\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 1 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "02-A_B实验::cuped": {
+   "kind": "QUERY",
+   "query": "abs:\"experiment design\" OR abs:\"CUPED\" OR abs:\"switchback experiment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=3"
+  },
+  "02-A_B实验::experiment design": {
+   "kind": "QUERY",
+   "query": "abs:\"experiment design\" OR abs:\"CUPED\" OR abs:\"switchback experiment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=14"
+  },
+  "02-A_B实验::interference experiment": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"interference experiment\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "02-A_B实验::switchback experiment": {
+   "kind": "QUERY",
+   "query": "abs:\"experiment design\" OR abs:\"CUPED\" OR abs:\"switchback experiment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=3"
+  },
+  "02-A_B实验::variance reduction": {
+   "kind": "QUERY",
+   "query": "abs:\"variance reduction\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=56"
+  },
+  "03-时间序列::event-driven forecasting": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"event-driven forecasting\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "03-时间序列::inventory forecasting": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"inventory forecasting\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "03-时间序列::sales prediction": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"sales prediction\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "04-供应链::inventory optimization": {
+   "kind": "QUERY",
+   "query": "abs:\"inventory optimization\" OR abs:\"order fulfillment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=5"
+  },
+  "04-供应链::last-mile delivery": {
+   "kind": "QUERY",
+   "query": "abs:\"safety stock\" OR abs:\"last-mile delivery\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=2"
+  },
+  "04-供应链::lead time uncertainty": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"lead time uncertainty\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "04-供应链::logistics cost": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"logistics cost\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "04-供应链::multi-echelon inventory": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"multi-echelon inventory\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "04-供应链::order fulfillment": {
+   "kind": "QUERY",
+   "query": "abs:\"inventory optimization\" OR abs:\"order fulfillment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=4"
+  },
+  "04-供应链::safety stock": {
+   "kind": "QUERY",
+   "query": "abs:\"safety stock\" OR abs:\"last-mile delivery\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=2"
+  },
+  "04-供应链::supply chain resilience": {
+   "kind": "QUERY",
+   "query": "abs:\"warehouse allocation\" OR abs:\"supply chain resilience\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "04-供应链::supply network design": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"supply network design\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "04-供应链::warehouse allocation": {
+   "kind": "QUERY",
+   "query": "abs:\"warehouse allocation\" OR abs:\"supply chain resilience\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "05-推荐系统::catalog enrichment": {
+   "kind": "QUERY",
+   "query": "abs:\"session-based recommendation\" OR abs:\"catalog enrichment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=2"
+  },
+  "05-推荐系统::session-based recommendation": {
+   "kind": "QUERY",
+   "query": "abs:\"session-based recommendation\" OR abs:\"catalog enrichment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=3"
+  },
+  "06-增长模型::customer lifetime value": {
+   "kind": "ABSORBED",
+   "why": "它写在查询串里（asked=strict），但裸问 `abs:\"customer lifetime value\"` 在本窗口实测 **0 产出**，且本域池内只进过 0 篇 ⇒ 它为那条 OR 贡献的是 0，产量全来自同组别的短语",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "06-增长模型::early warning system": {
+   "kind": "QUERY",
+   "query": "abs:\"repurchase\" OR abs:\"user lifecycle\" OR abs:\"early warning system\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=10"
+  },
+  "06-增长模型::ltv": {
+   "kind": "QUERY",
+   "query": "abs:\"RFM\" OR abs:\"LTV\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=5"
+  },
+  "06-增长模型::renewal prediction": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"renewal prediction\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "06-增长模型::repurchase": {
+   "kind": "QUERY",
+   "query": "abs:\"repurchase\" OR abs:\"user lifecycle\" OR abs:\"early warning system\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=3"
+  },
+  "06-增长模型::retention": {
+   "kind": "QUERY",
+   "query": "abs:\"survival analysis\" AND (abs:\"customer\" OR abs:\"churn\" OR abs:\"retention\" OR abs:\"subscription\")",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=325"
+  },
+  "06-增长模型::rfm": {
+   "kind": "QUERY",
+   "query": "abs:\"RFM\" OR abs:\"LTV\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=14"
+  },
+  "06-增长模型::survival analysis": {
+   "kind": "QUERY",
+   "query": "abs:\"survival analysis\" AND (abs:\"customer\" OR abs:\"churn\" OR abs:\"retention\" OR abs:\"subscription\")",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=29"
+  },
+  "06-增长模型::uplift churn": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"uplift churn\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "06-增长模型::user lifecycle": {
+   "kind": "QUERY",
+   "query": "abs:\"repurchase\" OR abs:\"user lifecycle\" OR abs:\"early warning system\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "07-NLP-VOC::aspect extraction": {
+   "kind": "QUERY",
+   "query": "abs:\"aspect extraction\" OR abs:\"LLM-as-annotator\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "07-NLP-VOC::complaint analysis": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"complaint analysis\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::customer feedback categorization": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"customer feedback categorization\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::intent classification": {
+   "kind": "QUERY",
+   "query": "abs:\"intent classification\" AND (abs:\"customer\" OR abs:\"e-commerce\" OR abs:\"conversational\" OR abs:\"dialogue\")",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=8"
+  },
+  "07-NLP-VOC::label taxonomy evolution": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"label taxonomy evolution\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::llm-as-annotator": {
+   "kind": "QUERY",
+   "query": "abs:\"aspect extraction\" OR abs:\"LLM-as-annotator\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=9"
+  },
+  "07-NLP-VOC::multimodal review": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"multimodal review\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::nps prediction": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"nps prediction\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::opinion mining": {
+   "kind": "ABSORBED",
+   "why": "它写在查询串里（asked=strict），但裸问 `abs:\"opinion mining\"` 在本窗口实测 **0 产出**，且本域池内只进过 0 篇 ⇒ 它为那条 OR 贡献的是 0，产量全来自同组别的短语",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::product review summarization": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"product review summarization\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::review image understanding": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"review image understanding\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::self-evolving label system": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"self-evolving label system\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "07-NLP-VOC::voice of customer": {
+   "kind": "QUERY",
+   "query": "abs:\"voice of customer\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "08-知识图谱::entity linking": {
+   "kind": "QUERY",
+   "query": "abs:\"entity linking\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=15"
+  },
+  "08-知识图谱::heterogeneous graph": {
+   "kind": "QUERY",
+   "query": "abs:\"heterogeneous graph\" AND (abs:\"recommendation\" OR abs:\"e-commerce\" OR abs:\"user\")",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=46"
+  },
+  "08-知识图谱::hyperbolic embedding": {
+   "kind": "QUERY",
+   "query": "abs:\"hyperbolic embedding\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=3"
+  },
+  "09-DataAgent-LLM::dashboard generation": {
+   "kind": "QUERY",
+   "query": "abs:\"dashboard generation\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "09-DataAgent-LLM::data wrangling llm": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"data wrangling llm\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "09-DataAgent-LLM::root cause analysis agent": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"root cause analysis agent\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "10-MAS::agent handoff": {
+   "kind": "QUERY",
+   "query": "abs:\"role assignment\" OR abs:\"agent handoff\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "10-MAS::role assignment": {
+   "kind": "QUERY",
+   "query": "abs:\"role assignment\" OR abs:\"agent handoff\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=10"
+  },
+  "11-AI人文::knowledge editing": {
+   "kind": "QUERY",
+   "query": "abs:\"prompt tuning\" OR abs:\"knowledge editing\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=18"
+  },
+  "11-AI人文::prompt tuning": {
+   "kind": "QUERY",
+   "query": "abs:\"prompt tuning\" OR abs:\"knowledge editing\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=20"
+  },
+  "13-广告分析::coupon allocation": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"coupon allocation\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 1 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "13-广告分析::geo experiment": {
+   "kind": "QUERY",
+   "query": "abs:\"marketing mix model\" OR abs:\"geo experiment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=2"
+  },
+  "13-广告分析::marketing mix model": {
+   "kind": "QUERY",
+   "query": "abs:\"marketing mix model\" OR abs:\"geo experiment\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=6"
+  },
+  "13-广告分析::uplift for advertising": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"uplift for advertising\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "14-用户分析::behavioral analytics": {
+   "kind": "QUERY",
+   "query": "abs:\"user segmentation\" OR abs:\"behavioral analytics\" OR abs:\"session analysis\" OR abs:\"path analysis\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "14-用户分析::cohort retention": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"cohort retention\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "14-用户分析::funnel analysis": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"funnel analysis\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "14-用户分析::path analysis": {
+   "kind": "QUERY",
+   "query": "abs:\"user segmentation\" OR abs:\"behavioral analytics\" OR abs:\"session analysis\" OR abs:\"path analysis\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "14-用户分析::rfm segmentation": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"rfm segmentation\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "14-用户分析::session analysis": {
+   "kind": "QUERY",
+   "query": "abs:\"user segmentation\" OR abs:\"behavioral analytics\" OR abs:\"session analysis\" OR abs:\"path analysis\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=2"
+  },
+  "14-用户分析::survival analysis for users": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"survival analysis for users\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "14-用户分析::user segmentation": {
+   "kind": "QUERY",
+   "query": "abs:\"user segmentation\" OR abs:\"behavioral analytics\" OR abs:\"session analysis\" OR abs:\"path analysis\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=6"
+  },
+  "15-营销投放分析::causal machine learning": {
+   "kind": "QUERY",
+   "query": "abs:\"causal machine learning\" OR abs:\"promotion effectiveness\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=9"
+  },
+  "15-营销投放分析::discount elasticity": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"discount elasticity\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "15-营销投放分析::dml": {
+   "kind": "QUERY",
+   "query": "abs:\"DML\" OR abs:\"double machine learning\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=14"
+  },
+  "15-营销投放分析::double machine learning": {
+   "kind": "QUERY",
+   "query": "abs:\"DML\" OR abs:\"double machine learning\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=13"
+  },
+  "15-营销投放分析::markdown optimization": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"markdown optimization\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "15-营销投放分析::price promotion": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"price promotion\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "15-营销投放分析::promotion effectiveness": {
+   "kind": "QUERY",
+   "query": "abs:\"causal machine learning\" OR abs:\"promotion effectiveness\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=1"
+  },
+  "15-营销投放分析::sales lift": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"sales lift\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 none、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "15-营销投放分析::trade promotion": {
+   "kind": "NOT_HARVESTABLE",
+   "why": "裸问 `abs:\"trade promotion\"` 在本窗口实测 **0 产出**（`--probe-yield` 的 words 段）；它当前是 loose、本域池内进过 0 篇 ⇒ 为它单独写一条查询只会让覆盖率好看，捞不到东西",
+   "expires_when": "该词在 --probe-yield 的 words 段里 bare_total > 0"
+  },
+  "16-智能体工程::agent observability": {
+   "kind": "QUERY",
+   "query": "abs:\"agent observability\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=39"
+  },
+  "16-智能体工程::agent safety": {
+   "kind": "QUERY",
+   "query": "abs:\"agent safety\"",
+   "why": "散文写了它、收割查询从没问过（P4 之前 asked=none）；裸问在本窗口实测 total=23"
+  }
+ }
+}

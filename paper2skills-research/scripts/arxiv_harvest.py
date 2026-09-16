@@ -53,11 +53,17 @@ QUERY_GROUPS: dict[str, list[str]] = {
         'abs:"uplift modeling" OR abs:"heterogeneous treatment effect"',
         'abs:"causal inference" AND abs:"e-commerce"',
         'abs:"causal" AND abs:"marketing" AND abs:"incrementality"',
+        'abs:"difference-in-differences"',
+        'abs:"instrumental variables"',
+        'abs:"synthetic control" OR abs:"mediation analysis"',
+        'abs:"causal discovery"',
     ],
     "02-A_B实验": [
         'abs:"A/B testing" OR abs:"online controlled experiment"',
         'abs:"multi-armed bandit" AND abs:"recommendation"',
         'abs:"sequential testing" OR abs:"experiment assignment"',
+        'abs:"variance reduction"',
+        'abs:"experiment design" OR abs:"CUPED" OR abs:"switchback experiment"',
     ],
     "03-时间序列": [
         'abs:"demand forecasting" AND (cat:cs.LG OR cat:stat.ML)',
@@ -68,40 +74,56 @@ QUERY_GROUPS: dict[str, list[str]] = {
         'abs:"inventory management" AND (abs:"reinforcement learning" OR abs:"deep learning")',
         'abs:"supply chain" AND abs:"large language model"',
         'abs:"replenishment" OR abs:"newsvendor"',
+        'abs:"inventory optimization" OR abs:"order fulfillment"',
+        'abs:"safety stock" OR abs:"last-mile delivery"',
+        'abs:"warehouse allocation" OR abs:"supply chain resilience"',
     ],
     "05-推荐系统": [
         'abs:"recommender system" AND abs:"large language model"',
         'abs:"sequential recommendation" OR abs:"generative recommendation"',
         'abs:"cold-start" AND abs:"recommendation"',
+        'abs:"session-based recommendation" OR abs:"catalog enrichment"',
     ],
     "06-增长模型": [
         'abs:"churn prediction" OR abs:"customer lifetime value"',
         'abs:"user growth" OR abs:"retention" AND abs:"uplift"',
         'abs:"conversion rate prediction" AND abs:"e-commerce"',
+        'abs:"survival analysis" AND (abs:"customer" OR abs:"churn" OR abs:"retention" OR abs:"subscription")',
+        'abs:"RFM" OR abs:"LTV"',
+        'abs:"repurchase" OR abs:"user lifecycle" OR abs:"early warning system"',
     ],
     "07-NLP-VOC": [
         'abs:"aspect-based sentiment" OR abs:"opinion mining"',
         'abs:"customer review" AND (abs:"LLM" OR abs:"large language model")',
         'abs:"review summarization" OR abs:"user feedback" AND abs:"mining"',
+        'abs:"intent classification" AND (abs:"customer" OR abs:"e-commerce" OR abs:"conversational" OR abs:"dialogue")',
+        'abs:"aspect extraction" OR abs:"LLM-as-annotator"',
+        'abs:"voice of customer"',
     ],
     "08-知识图谱": [
         'abs:"knowledge graph" AND abs:"retrieval augmented"',
         'abs:"graph neural network" AND abs:"e-commerce"',
         'abs:"entity alignment" OR abs:"knowledge graph completion"',
+        'abs:"heterogeneous graph" AND (abs:"recommendation" OR abs:"e-commerce" OR abs:"user")',
+        'abs:"hyperbolic embedding"',
+        'abs:"entity linking"',
     ],
     "09-DataAgent-LLM": [
         'abs:"data analysis agent" OR abs:"text-to-SQL"',
         'abs:"autonomous data science" OR abs:"insight generation"',
         'abs:"table" AND abs:"agent" AND abs:"reasoning"',
+        'abs:"dashboard generation"',
     ],
     "10-MAS": [
         'abs:"multi-agent" AND abs:"LLM" AND abs:"coordination"',
         'abs:"agent" AND abs:"simulation" AND abs:"consumer"',
         'abs:"multi-agent reinforcement learning" AND abs:"pricing"',
+        'abs:"role assignment" OR abs:"agent handoff"',
     ],
     "11-AI人文": [
         'abs:"continual learning" AND abs:"LoRA"',
         'abs:"cross-modal" AND abs:"transfer" AND abs:"humanities"',
+        'abs:"prompt tuning" OR abs:"knowledge editing"',
     ],
     "12-ML基础": [
         'abs:"feature engineering" AND abs:"tabular"',
@@ -111,20 +133,26 @@ QUERY_GROUPS: dict[str, list[str]] = {
         'abs:"advertising" AND (abs:"auction" OR abs:"bidding")',
         'abs:"attribution" AND abs:"marketing"',
         'abs:"budget allocation" AND abs:"ROI"',
+        'abs:"marketing mix model" OR abs:"geo experiment"',
     ],
     "14-用户分析": [
         'abs:"funnel" AND abs:"conversion"',
         'abs:"cohort" OR abs:"survival analysis" AND abs:"user"',
+        'abs:"user segmentation" OR abs:"behavioral analytics" OR abs:"session analysis" OR abs:"path analysis"',
     ],
     "15-营销投放分析": [
         'abs:"marketing mix model" OR abs:"media mix"',
         'abs:"promotion" AND abs:"causal" AND abs:"retail"',
+        'abs:"DML" OR abs:"double machine learning"',
+        'abs:"causal machine learning" OR abs:"promotion effectiveness"',
     ],
     "16-智能体工程": [
         'abs:"agent skills" OR abs:"skill library" AND abs:"LLM"',
         'abs:"context engineering" OR abs:"context compression" AND abs:"agent"',
         'abs:"model context protocol" OR abs:"agent2agent" OR abs:"tool use" AND abs:"benchmark"',
         'abs:"agent memory" AND abs:"long-term"',
+        'abs:"agent observability"',
+        'abs:"agent safety"',
     ],
     # 跨域高价值：电商/跨境/母婴
     "00-电商Agent": [
@@ -132,8 +160,46 @@ QUERY_GROUPS: dict[str, list[str]] = {
         'abs:"shopping" AND abs:"LLM" AND abs:"agent"',
         'abs:"cross-border" AND abs:"commerce"',
         'abs:"product selection" OR abs:"assortment optimization"',
+        'abs:"agentic commerce"',
+        'abs:"catalog enrichment" OR abs:"product information"',
     ],
 }
+
+# ---------------------------------------------------------------------------
+# PHASE6 P4（2026-09-14）补的查询 —— **表头讲「为什么这样写」，不是「写了什么」**
+# ---------------------------------------------------------------------------
+# P3 报出「§2 的 180 个正向词只有 74 个进过收割查询」。P4 把那个数拆开，发现
+# **74 本身两处都错**（推导见 `check_keyword_tables.py` 文件头）：
+#   · 38 个只是「词包含了某个查询短语」—— 那不是为它写的查询；
+#   · 106 个「未覆盖」里有 45 个的词**一直在进池子**（同域别的查询捎进来的）。
+# 于是补查询的目标不是那 106 个，而是**盲词**：
+#
+#   盲词 ＝ 没为它写查询（`asked != strict`）**且**本域池子里零进池（`reached != yes`）
+#
+# 实测 61 条，其中裸问窗口内有产出的 47 条 ⇒ 本批为它们补 30 条查询。
+# 另外 34 条裸问实测 **0 产出**（`abs:"<词>"` 在本窗口一篇都问不到）——
+# 那不是「补一条查询」能解决的，逐条登记在 `check_keyword_tables.WORD_DISPOSITION`。
+#
+# 三条写查询的规矩（都是实测逼出来的，不是风格偏好）：
+#
+# ① **不把「常见词」与「罕见词」放进同一条 OR**。一条 OR 里常见 disjunct 会把
+#    罕见 disjunct 吃干净，而**总数看不出来**：实测
+#    `abs:"churn prediction" OR abs:"customer lifetime value"` 本窗口 total=**3**、
+#    **无截断**，而 `customer lifetime value` 一篇都没进来。P3 把这条读成
+#    「写了查询却零进池」；**真相是它被同组的 OR 吸收掉了**。
+#    ⇒ 同组词的裸问产出要**同量级**（取数见 `--probe-yield` 的 `words` 段）。
+#
+# ② **单查询上限 60 条，且按 `submittedDate` 倒序**。total > 60 的查询被截掉的
+#    正是**尾部**（`--probe-yield` 会记成 `truncated`），而罕见短语恰恰住在尾部。
+#    宽词宁可拆成两条，也不要一条打满 —— 打满之后「这个词到底进没进来」就再也读不出来。
+#
+# ③ **裸问 0 产出的词一律不写进查询**。写进去只会让「覆盖率」好看：它在查询串里，
+#    却永远捞不到东西 —— 那正是本仓库反复记过的**「写了等于没写」**
+#    （`10-MAS` 的约束表就是这一态）。实测 34 条。
+#
+# ⚠️ 每条查询都必须有**产出证据**（`check_keyword_tables.py --probe-yield`）。
+# 加了查询却不重跑 ⇒ 门禁 **exit 2**，不是静默通过：这一条守的正是
+# 「查询写了但从没发出去」那类故障（台账 #113：门禁从没跑过它守的脚本）。
 
 # ---------------------------------------------------------------------------
 # 产出端守卫：**本文件产出的每一个域标签都必须是规范名**（fail loud）
