@@ -21501,3 +21501,166 @@ skills:
     evidence_refs: ["长期未复核过期”等文档债问题，直接服务"]
     adjudicated_by: "会话内裁决（3+50 Round 2）"
     adjudicated_at: "2026-12-01"
+  Skill-Cannibalization-Aware-SKU-Line-Pruning:
+    method_domain: "04-供应链"
+    lane: "bvs"
+    biz_domain: "SP"
+    biz_primary: "SP-02"
+    biz_secondary: ["SA-02", "TP-06"]
+    role_node: "C-021"
+    role_basis: "confirmed"
+    chain_gate: "J-02"
+    deliverable: "可比较的经营选项与验证建议"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["量化同一产品线内近似 SKU 之间的需求转移率（Cannibalization Rate），在下架长尾冗余款时估算向保留主力款的需求回流"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Quarterly-Rolling-Forecast-Rebalancing:
+    method_domain: "03-时间序列"
+    lane: "bvs"
+    biz_domain: "SP"
+    biz_primary: "SP-03"
+    biz_secondary: ["SP-02", "TP-05"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-001"
+    chain_gate: "J-02"
+    deliverable: "可比较的经营选项与验证建议"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["在季度执行中途（如第 4 周、第 8 周）用最新实测销量与转化率重估剩余周次预测区间（Rolling Horizon）"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Marketplace-Onboarding-Fee-Margin-Simulator:
+    method_domain: "06-增长模型"
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-01"
+    biz_secondary: ["CO-04", "TP-01"]
+    role_node: "C-030"
+    role_basis: "confirmed"
+    chain_gate: "J-04"
+    deliverable: "可追溯、带版本的渠道准入与选品方案"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["将平台佣金、履约补贴/惩罚费、退货代扣税与强制广告门槛全部纳入单位经济模型（Unit Economics）"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Distributor-Rebate-Volume-Tier-Design:
+    method_domain: "17-价格优化"
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-08"
+    biz_secondary: ["CO-04", "TP-02"]
+    role_node: "C-035"
+    role_basis: "confirmed"
+    chain_gate: "J-04"
+    deliverable: "带适用范围、经济测算与执行条件的价格和促销方案"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["在激励大经销商冲量的同时防止低价货串货冲击线上零售价盘"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Payment-Gateway-Fee-Leakage-Audit:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-01"
+    biz_secondary: ["CO-10", "OL-09"]
+    role_node: "C-036"
+    role_basis: "confirmed"
+    chain_gate: "J-06"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["自动揪出重复扣费、错误跨境费率与隐性 DCC 汇损"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Dynamic-Early-Payment-Discount-AP:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-03"
+    biz_secondary: ["TP-04", "SA-02"]
+    role_node: "C-036"
+    role_basis: "confirmed"
+    chain_gate: "J-06"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["将等效年化收益率（APR）与企业自身资金成本（WACC / 旺季备货机会成本）及三单匹配状态联合比较"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Friendly-Fraud-Pattern-Cluster-Detector:
+    method_domain: "19-风控反欺诈"
+    lane: "bvs"
+    biz_domain: "OL"
+    biz_primary: "OL-09"
+    biz_secondary: ["OL-05", "CO-09"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-040"
+    chain_gate: "J-18"
+    deliverable: "按 Dispute ID 汇总订单、沟通、授权与签收证据，批准后提交并追踪结果"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["通过设备指纹、收货地址变体与支付卡 BIN 关联图聚类识别隐蔽团伙"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Design-For-Manufacturability-Tolerance-Check:
+    method_domain: "04-供应链"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-06"
+    biz_secondary: ["SA-06", "SA-07"]
+    role_node: "C-021"
+    role_basis: "derived"
+    chain_gate: "J-04"
+    deliverable: "可比较的经营选项与验证建议"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["通过公差叠加（Tolerance Stack-Up / RSS 均方根法）与最小壁厚/拔模角/小零件防脱落间隙"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Baby-Product-Ergonomic-Usability-Eval:
+    method_domain: "11-AI人文"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-06"
+    biz_secondary: ["IO-02", "SA-07"]
+    role_node: "C-021"
+    role_basis: "derived"
+    chain_gate: "J-04"
+    deliverable: "可比较的经营选项与验证建议"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["围绕照护者真实高频场景（单手抱娃操作、夜间弱光盲操、低力气手腕负载、防误触锁止），构建母婴产品人因可用性与防误用"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
+  Skill-Cross-Currency-Liquidity-Sweep-Optimizer:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-04"
+    biz_secondary: ["TP-01", "TP-03"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-042"
+    chain_gate: "J-12"
+    deliverable: "判定税务适用、计算与核对申报、法定财务合规"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["在保留各站安全备付垫的前提下计算最优资金池归集路径（Cash Pooling Sweep）与自然对冲净额"]
+    adjudicated_by: "会话内裁决（3+50 Round 3）"
+    adjudicated_at: "2026-12-01"
