@@ -25,6 +25,37 @@ def _extract_expert_seats_from_md(vault_dir: pathlib.Path) -> Dict[str, List[str
     return seat_to_skills
 
 
+def _canvas_chain_tags(seat: str) -> List[str]:
+    """返回席位在三宝经营网络画布上的主链与共用节点标签."""
+    if seat.startswith("MGT-"):
+        return ["C-010 经营治理", "跨主链统筹"]
+    num = int(seat.split("-")[1]) if "-" in seat and seat.split("-")[1].isdigit() else 0
+    tags: List[str] = []
+    if 1 <= num <= 5:
+        tags.append("C-010 经营治理")
+        if num == 2:
+            tags.append("C-011 异常编排")
+        if num == 4:
+            tags.append("C-017 承接资格")
+    elif 6 <= num <= 13:
+        tags.extend(["新品链", "C-050 经验候选"])
+    elif 14 <= num <= 20:
+        tags.extend(["新品链", "持续链 · 履约交付"])
+    elif num in (24, 25, 28):
+        tags.extend(["新市场链", "持续链"])
+    elif 21 <= num <= 39:
+        tags.append("持续链")
+    elif 40 <= num <= 44:
+        tags.extend(["C-010 经营治理", "财务风控合规"])
+    elif 45 <= num <= 50:
+        tags.extend(["C-011 共同能力", "C-051 知识维护", "C-053 制作支持"])
+        if num == 48:
+            tags.append("C-050 经验候选")
+        if num == 50:
+            tags.append("C-016 权限边界")
+    return tags
+
+
 def render_experts_index_page(
     config_dir: pathlib.Path,
     vault_dir: pathlib.Path,
@@ -97,6 +128,10 @@ def render_experts_index_page(
             skill_pills = "<span class='muted'>待补充专属 Skill</span>"
 
         duty_tags = " · ".join(html.escape(sk.get("name", "")) for sk in ex.get("skills", []))
+        chain_pills = "".join(
+            f"<span class='bz-chip' style='background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.25);'>{html.escape(t)}</span>"
+            for t in _canvas_chain_tags(seat)
+        )
         block = (
             f"<div class='card' style='margin-bottom:14px;padding:16px;'>"
             f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;'>"
@@ -104,6 +139,7 @@ def render_experts_index_page(
             f" — <span class='muted'>{html.escape(ex.get('title', ''))}</span></div>"
             f"<div class='muted'>主/专属 Skill: <b>{len(prim)}</b> · 协同: {len(contrib)}</div>"
             f"</div>"
+            f"<div class='bz-chips' style='margin:6px 0 4px;'>{chain_pills}</div>"
             f"<p style='margin:6px 0 8px;font-size:13px;'>{html.escape(ex.get('mission', ''))}</p>"
             f"<div class='muted' style='font-size:12px;margin-bottom:8px;'>职责能力：{duty_tags}</div>"
             f"<div class='bz-chips'>{skill_pills}</div>"
