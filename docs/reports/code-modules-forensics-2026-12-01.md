@@ -81,3 +81,9 @@
 ## 收尾（2026-12-01，第五步）
 - **`vault_only` → `no_module_export`**：资产清单的 `verification_status`、技能图谱的 `code_status`、`build_fitness_snapshot.py` 及 2 处测试同步改名（全仓仅这 5 处使用）。语义不变：表示「没有 `paper2skills-code` 模块导出」，卡片 ③ 照常是代码。站点重建后 `skill-graph-runtime.json` 中有 1,279 条为新值；`mas/tests` + `playbook-generator/tests` 296 passed，校验器 PASS，内链 OK。**⚠ 对外契约变更**：若有外部 MCP / 图谱客户端读取旧值 `vault_only`，需同步。
 - **`Makefile` `make build` 汇总行**：原先的 shell 引号 bug 已改为一行 Python，现在正常输出 `>>> Build complete: 1360 Skills / 25 Domains / 10443 Edges`。
+
+## 后续治理收尾（2026-12-01，Item 3a/3b/3c）
+- **3a（带测试与动态引用模块晋升）**：12 个历史别名模块（含 9 个实测通过 pytest 的模块、2 个需 torch 的匹配模块、`time_cma_llm_2025` 动态加载模块）已 `git mv` 晋升至规范目录名（`module_name_for_skill(skill_id)`），同步更新卡片与 `CLAUDE.md` 引用。`skill_asset_inventory.json` 有模块卡 81 → **93**，有测试卡 6 → **17**。
+- **3b（卡片旧模块路径清理与残余孤立归档）**：`proxy_nps_aipl_workflow`（4,109 行，架构设计文档显式 import）保留为唯一有理孤立例外；其余 61 份文档/卡片中的旧 `paper2skills-code/...` 文本指针统一更新为指向 `本卡 ③「核心算法实现」（历史模块已归档）`，随后将 68 个不再被引用的孤立模块（122 个文件）`git mv` 至 `archive/code-orphans-2026-12-01/`（含 `MANIFEST.json` 与 `RESTORE.sh`）。验证 `Skill-TimeCMA-LLM-Forecasting.md` ③ 运行 rc=0 且打印 `[✓]`，Skill 卡片内 `paper2skills-code/...` 悬空指针为 **0**。
+- **3c（`build_playbook.py` 拆分）**：从 10,673 行拆分为编排入口（1,254 行，保留全部 re-export 与 monkeypatch 转发）+ 8 个职责清晰的 `builders/` 模块（`site_config`、`evidence_audit`、`skill_parser`、`page_shell`、`agents_pages`、`catalog_pages`、`commercial_pages`、`interactive_pages`）。固定 `SOURCE_DATE_EPOCH` 对比全站 1,667 个生成文件：除嵌入 `generator_sha256` / `graph_build_id` 的 4 个衍生字段外，其余文件 **SHA-256 逐字节一致**。
+- **全量验证**：`mas/tests` + `paper2skills-services/tests` + `playbook-generator/tests` + 9 个晋升模块测试共 **416 passed, 135 subtests passed**；`make lint`（1,360 Skills / 25 Domains / 10,443 Edges）通过；`validate_taxonomy_assets.py` PASS。
