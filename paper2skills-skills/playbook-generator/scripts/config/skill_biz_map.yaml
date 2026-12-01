@@ -21183,3 +21183,160 @@ skills:
     evidence_refs: ["iText2KG零样本自动抽取三元组将图谱边数从11643条扩展至25000+，人工构建成本降低95%"]
     adjudicated_by: "会话内裁决（阶段 2 第 4 批）"
     adjudicated_at: "2026-10-01"
+  Skill-Portfolio-Channel-Resource-Allocation:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "SP"
+    biz_primary: "SP-02"
+    biz_secondary: ["SP-03", "CO-04"]
+    role_node: "C-021"
+    role_basis: "confirmed"
+    chain_gate: "J-02"
+    deliverable: "可比较的经营选项与验证建议"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["解决多品牌、多产品线与多渠道（Amazon / 独立站 / 批发）之间的预算与资源竞争"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch A）"
+    adjudicated_at: "2026-12-01"
+  Skill-Strategic-OKR-Causal-Decomposition:
+    method_domain: "01-因果推断"
+    lane: "bvs"
+    biz_domain: "SP"
+    biz_primary: "SP-03"
+    biz_secondary: ["SP-02", "TP-05"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-001"
+    chain_gate: "J-02"
+    deliverable: "可比较的经营选项与验证建议"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["将年度/季度 GMV 与净利润目标沿因果指标树拆解，并在月度复盘时区分真实因果驱动与表面相关性波动"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch A）"
+    adjudicated_at: "2026-12-01"
+  Skill-Cross-Channel-Assortment-Localization:
+    method_domain: "06-增长模型"
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-01"
+    biz_secondary: ["CO-03", "SA-02"]
+    role_node: "C-030"
+    role_basis: "confirmed"
+    chain_gate: "J-04"
+    deliverable: "可追溯、带版本的渠道准入与选品方案"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["利用成熟源市场（如 Amazon US）的选品与价格弹性先验，结合正则化迁移学习快速生成本地化选品组合与初始价格"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch A）"
+    adjudicated_at: "2026-12-01"
+  Skill-B2B-Tiered-Contract-Quote-Optimization:
+    method_domain: "17-价格优化"
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-08"
+    biz_secondary: ["CO-04", "TP-02"]
+    role_node: "C-035"
+    role_basis: "confirmed"
+    chain_gate: "J-04"
+    deliverable: "带适用范围、经济测算与执行条件的价格和促销方案"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["将 B2B 批发分销报价、阶梯起订量（MOQ）折扣与买方账期信用风险联合建模，最大化风险调整后的预期口袋毛利"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch A）"
+    adjudicated_at: "2026-12-01"
+  Skill-Three-Way-Invoice-Settlement-Matching:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-03"
+    biz_secondary: ["TP-01", "TP-07"]
+    role_node: "C-036"
+    role_basis: "confirmed"
+    chain_gate: "J-06"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["结合级联模糊实体匹配与硬数学容差门禁（Hard Veto），自动核对采购订单（PO）、入库单（GRN）与供应商发票"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch A）"
+    adjudicated_at: "2026-12-01"
+  Skill-Chargeback-Dispute-Evidence-Scoring:
+    method_domain: "19-风控反欺诈"
+    lane: "bvs"
+    biz_domain: "OL"
+    biz_primary: "OL-09"
+    biz_secondary: ["TP-01", "OL-08"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-040"
+    chain_gate: "J-18"
+    deliverable: "按 Dispute ID 汇总订单、沟通、授权与签收证据，批准后提交并追踪结果"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["计算单笔拒付申诉期望净收益（Expected Recovery Net of Fee），自动路由“高胜率组装证据申诉 / 低 ROI 止损放弃 / 高金额人工升级”"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch B）"
+    adjudicated_at: "2026-12-01"
+  Skill-Multi-Agent-Dependency-Freeze-Recovery:
+    method_domain: "10-MAS"
+    lane: "cvs"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-002"
+    value_stream: ["CVS-03"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["为跨岗位场景编排建立有向无环图（DAG）前置依赖校验、异常传播冻结（Freeze Propagation）与可逆状态修复"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch B）"
+    adjudicated_at: "2026-12-01"
+  Skill-Risk-Based-Internal-Audit-Sampling:
+    method_domain: "21-合规决策"
+    lane: "cvs"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-005"
+    value_stream: ["CVS-04"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["显式执行“审批人与执行人/受益方”利益冲突（Conflict of Interest）图校验"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch B）"
+    adjudicated_at: "2026-12-01"
+  Skill-PreSales-Consultative-Fit-Guidance:
+    method_domain: "05-推荐系统"
+    lane: "bvs"
+    biz_domain: "OL"
+    biz_primary: "OL-04"
+    biz_secondary: ["IO-02", "AD-06"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-036"
+    chain_gate: "J-08"
+    deliverable: "检索订单与政策，执行授权服务并跟踪解决"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["先按信息增益选择最关键的澄清问题（如宝宝月龄、奶嘴流速、安全座椅接口标准），再基于实时目录约束输出精准适配推荐"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch B）"
+    adjudicated_at: "2026-12-01"
+  Skill-Agent-Runtime-Guardrail-Least-Privilege:
+    method_domain: "16-智能体工程"
+    lane: "cvs"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-050"
+    value_stream: ["CVS-04"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["为每个 Agent/Skill 声明细粒度工具权限清单（Read / Propose / Write_External）并叠加运行期熔断降级"]
+    adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch B）"
+    adjudicated_at: "2026-12-01"

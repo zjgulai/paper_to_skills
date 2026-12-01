@@ -1516,3 +1516,13 @@ Skill-Experiment-Logging-Observability: 数据工程师面临「埋点重复上�
 Skill-Out-of-Distribution-Detection: 算法工程师面临「模型对没见过的样本最自信」——实测 OOD 平均置信度 0.9959 反而高于 ID 的 0.8446，按 FPR≤5% 标定阈值后 OOD 召回 0.9583；只按边际范围判会完全漏掉「低价高口碑」这类稀有组合
 Skill-Policy-Learning-Observational: 投放运营面临「历史发券名单本身带混淆，照响应模型选 Top35% 反而选到本来就会买的人」——去混淆的策略学习把该策略的真实价值从 -3.46元/人 纠正为 +4.90元/人，按40万候选池口径年化避免约138万元负贡献
 Skill-DocRE-Document-Level-Relation-Extraction: 商品运营面临「评论里属性主张跨句出现、主语在另一句，句子级抽取既漏值又写错值」——文档级抽取+noisy-OR聚合把金标准漏检从5条降到1条、误写FP从1条降到0条，冲突值停在 CONFLICT_ESCALATED 不写库
+Skill-Portfolio-Channel-Resource-Allocation: 经营统筹负责人面临「多品牌与多渠道预算分配靠历史 GMV 占比切块、缺乏毛利底线与饱和曲线比较」——拉格朗日约束优化在保利润/平衡/拓新三套情景下按边际净贡献分配预算，输出可比较的资源方案并保留 MGT 最终拍板门控
+Skill-Strategic-OKR-Causal-Decomposition: 经营统筹负责人面临「月度净利润低于预算时只做相关性拆解、易误导错砍广告或盲目涨价」——结构因果指标树按拓扑序计算各因素反事实边际贡献，保证归因之和严格等于总利润偏差并禁止自动触发绩效惩罚
+Skill-Cross-Channel-Assortment-Localization: 新渠道拓展负责人面临「新平台/新国家站点冷启动无本地转化数据、直接搬运美国站爆品易滞销或触碰认证红线」——正则化跨市场迁移学习过滤未过强制认证 SKU 并输出本地化选品与初始价格带
+Skill-B2B-Tiered-Contract-Quote-Optimization: B2B 渠道负责人面临「批发报价只看成交额盲目给折扣和长账期、导致资金成本与坏账吞噬毛利」——联合赢单率、资金成本与信用预期损失优化风险调整口袋毛利，超授信或破底线条款强制转 L4 审批
+Skill-Three-Way-Invoice-Settlement-Matching: 结算对账负责人面临「1 张采购单分批到货或供应商合并开票导致人工核对耗时且易错付」——三单匹配以开票数量不超实收与金额容差作硬门禁，自动区分放行、容差挂账与阻断冻结
+Skill-Chargeback-Dispute-Evidence-Scoring: 独立站结算负责人面临「大额推车/安全座椅拒付申诉全靠人工拍脑袋，小额低胜率单申诉反亏通道手续费」——实例级代价敏感评分计算期望净回收，自动路由证据组装申诉、建议止损或高额 L4 复核
+Skill-Multi-Agent-Dependency-Freeze-Recovery: 场景编排负责人面临「上游库存或合规校验失败时下游调价/上架仍继续执行，导致错误级联放大」——DAG 依赖冻结传播立即阻断下游流转并生成逆拓扑序幂等补偿清单，解冻须业务 Owner 确认
+Skill-Risk-Based-Internal-Audit-Sampling: 内控审计负责人面临「拆分避审与自批自审难以靠随机抽样发现，且缺少独立上报隔离」——风险分层抽样叠加利益冲突图校验，命中自批或关联方交易强制转独立上报通道
+Skill-PreSales-Consultative-Fit-Guidance: 售前导购负责人面临「母婴商品月龄与规格错配引发高退货，咨询信息不全时直接推荐命中率低」——按信息增益发起 1–2 轮关键槽位追问后再匹配有货目录，医疗安全问题强制拒答转人工
+Skill-Agent-Runtime-Guardrail-Least-Privilege: 安全与平台负责人面临「已有 Skill 安装前静态审查，但运行期缺乏工具最小权限校验与错误预算熔断」——Fail-Closed 工具白名单校验叠加 L4 令牌门控与错误率超阈只读降级
