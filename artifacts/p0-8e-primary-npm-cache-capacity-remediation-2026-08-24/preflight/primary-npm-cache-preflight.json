@@ -1,0 +1,67 @@
+{
+  "authorization": {
+    "binding_sha256": "8efd2bd13c9b52b40e98facb0c63c7f1104e5ab0acb52c8fa43015dc841a398b",
+    "present": true,
+    "scope": "primary_npm_cache_contents_only"
+  },
+  "capacity": {
+    "baseline_free_bytes": [
+      5199228928,
+      5199355904,
+      5199323136
+    ],
+    "guard_bytes": 9320754996,
+    "minimum_free_bytes": 5199228928,
+    "theoretical_margin_after_cleanup_bytes": 1444139212
+  },
+  "decision": "allowed_exact_local_cleanup_after_freshness_replay",
+  "evidence_grade": "L2_LOCAL_READONLY_PREFLIGHT",
+  "guards": {
+    "active_npm_npx_process_count": 0,
+    "all_pass": true,
+    "device_mismatch": 0,
+    "find_dry_run_entry_count": 18377,
+    "lsof_status": "ok",
+    "open_records": 0,
+    "owner_mismatch": 0,
+    "parent_is_symlink": false,
+    "resolved_path_matches": true,
+    "stat_errors": 0,
+    "symlink_count": 0,
+    "target_is_symlink": false
+  },
+  "hypothesis": "The primary npm content-addressed cache alone can raise stable free space above the isolated-target guard.",
+  "mutation_flags": {
+    "cache_deleted": false,
+    "docker_scanned": false,
+    "git_modified": false,
+    "other_cache_modified": false,
+    "p2s_temp_modified": false,
+    "process_stopped": false,
+    "production_accessed": false,
+    "secret_read": false,
+    "target_created": false
+  },
+  "schema": "p2s_primary_npm_cache_preflight_v1",
+  "sentinels": {
+    "canonical_clean": true,
+    "canonical_head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "canonical_tree": "8e8820a8f3e5b7e1fa91b112e9cfa1035a416247",
+    "parent_sibling_count": 6,
+    "parent_sibling_metadata_sha256": "62e958ba067cb15be328a5fbcb3dca886fbeb7fce7905bd67cfd5eecca1b493d",
+    "p2s_allocated_bytes": 2725761024,
+    "p2s_directory_root_count": 27,
+    "p2s_path_set_sha256": "36d77152b766a18930f18d5478094fca2da0c3bae5d7c8f612f006eaab0113b3",
+    "proposed_target_absent": true,
+    "target_binding_sha256": "0c40a1ffa2bbe581719f8fdeba7dbe7d2fe30027c592a19ae6ee15a41e6920f6"
+  },
+  "target": {
+    "allocated_bytes": 5565665280,
+    "directories_including_root": 9296,
+    "files": 9082,
+    "logical_path": "HOME/.npm/_cacache",
+    "mode_octal": "0755",
+    "pending_child_entries": 18377,
+    "root_preserved": true
+  }
+}

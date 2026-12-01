@@ -1,0 +1,121 @@
+{
+  "gate_id": "P0-6I-B1",
+  "title": "签名身份断言与三角色目录本地候选",
+  "date": "2026-08-14",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "gate_result": "PASS",
+  "downstream_production_gate": {
+    "gate_id": "P0-6I-B",
+    "result": "NO-GO"
+  },
+  "claims": {
+    "supported": "local signed identity candidate resolves three synthetic roles and fails closed",
+    "forbidden": "production Portal identity, enterprise pilot activation, four-consumer compatibility or production replay resistance"
+  },
+  "checks": {
+    "pre_change_baseline": "48/48 PASS",
+    "targeted_identity_contract": "15/15 PASS",
+    "post_change_full_suite": "64/64 PASS",
+    "reproducible_package_builds": "2/2 byte-identical",
+    "rollback_shell_syntax": "PASS",
+    "secret_material_scan": "PASS",
+    "production_mutation": false,
+    "network_access": false
+  },
+  "source_files": [
+    {
+      "path": "paper2skills-services/portal_identity.py",
+      "sha256": "7693c81595999c49409b27a2ebafd979c5a16fcaf3c86e9b6b51abb41a5c1b4d"
+    },
+    {
+      "path": "paper2skills-services/config/role_directory.candidate.json",
+      "sha256": "1468b20d1a3eeb4867234cd31b2f08fc9ff4750c181aef6d16e3a8611d9cb185"
+    },
+    {
+      "path": "paper2skills-services/feishu_oauth.py",
+      "sha256": "2a8e6555004a4ea3b40472a9113205703978322b2204b82a586df11c68d05833"
+    },
+    {
+      "path": "paper2skills-services/app.py",
+      "sha256": "cb2cdeaa899282e8f7e413a9684ad88976afd01ab393e45742e5bfb3283086bc"
+    },
+    {
+      "path": "paper2skills-services/tests/test_portal_identity_contract.py",
+      "sha256": "83ae3012c81267dc076c68ba0f9a5f0076a13aaf58b8a311d9d4446c284c80d3"
+    },
+    {
+      "path": "paper2skills-services/tests/test_release_guard_contract.py",
+      "sha256": "98181ebb2829b265e893a4dda5ee396c99ee15f1deca5d45f66a8139606b28de"
+    },
+    {
+      "path": "paper2skills-services/deploy/build_release_candidate.py",
+      "sha256": "578daefc5b9b6e9f17a6c8a92a95704ddc31f6cd02914a9b8cee21e8c80f04ab"
+    },
+    {
+      "path": "paper2skills-services/deploy/build_service_activation_candidate.py",
+      "sha256": "02bcbaf5b85beca2a0ef62969529e6a5183d56c1bb4629fecf153fec45ca435d"
+    },
+    {
+      "path": "paper2skills-services/deploy/rollback_service.sh",
+      "sha256": "74095ea0e9d1378bc636107496a14dc93386fd2364fd9c4722db92137b4e181e"
+    },
+    {
+      "path": "paper2skills-services/deploy/p0-6c-identity.conf",
+      "sha256": "616e1c060841a900e59e97f6fdee5e7f88e34859871bed43412b8448bff7babd",
+      "expected_identity_mode": "visitor_only"
+    },
+    {
+      "path": "paper2skills-services/README.md",
+      "sha256": "a37a2ba5880a99c2827f8d35272b7d79076c210b4e23bc3953d045e9eb52f126"
+    },
+    {
+      "path": "paper2skills-services/deploy/RELEASE_GATE.md",
+      "sha256": "0a2f2bf81aa340fa73f34fb0224fb8323e80999322a59129c3f0eebf574c80f8"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/strategy/P0-6I-B1_SIGNED_IDENTITY_ASSERTION_CONTRACT.md",
+      "sha256": "635eafc368f4d2fe2810b70f53b428a58075290e4046636fbfaba9f188571c49"
+    },
+    {
+      "path": "docs/receipts/P0-6I-B1_SIGNED_IDENTITY_LOCAL_CANDIDATE_RECEIPT.md",
+      "sha256": "60527f0ac0b092dc159180ef031d1b8df7bed556c08ea6f91db0ad09adf55b20"
+    },
+    {
+      "path": "docs/ops/COMMERCIAL_SITE_EXECUTION_TODO.md",
+      "sha256": "77ab01dcd8bf43cb00e0370a77b6676b7b9ff8edb13cdcf856e5f1cbba7c2524"
+    },
+    {
+      "path": "docs/ops/PRODUCTION_RUNTIME_TOPOLOGY.md",
+      "sha256": "68215d1f39606bd08b26f57b5bcd802ff836a6b758d7f3e7dd7ee6cb5cfd1ec3"
+    },
+    {
+      "path": "docs/strategy/P0-6A_CAPABILITY_AND_COMMERCIAL_PROMISE_MATRIX.md",
+      "sha256": "1a9668edad1498b12396cc2e80c6a9937e956cc05a309185ff0bb82243f38638"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "LOCAL_TEST_REPORT.json",
+      "sha256": "0336e490452fd03917e9e5c5b0202af30d0a5a1d29f9a8ba0ba2aadfb0f128ca"
+    },
+    {
+      "path": "CHANGE_SCOPE.json",
+      "sha256": "bbdaee10f4373c06e0c404a359432dc4409ace6918d9e6ec3d9ced21a3a7170b"
+    },
+    {
+      "path": "packages/p2s-service-p0-6i-b1-local.tar.gz",
+      "sha256": "de0910471e1ac97e5052d568ed350da13a932164e747e94208a30007401d375f"
+    },
+    {
+      "path": "packages/service-release-manifest.json",
+      "sha256": "041f8abe1bbb91e6fb40df487439c124b448466719d35c2789bc30a883dc227b"
+    },
+    {
+      "path": "packages/SHA256SUMS",
+      "sha256": "9f8f31184d67d3096bdf13d727de9b64bf79456428ced728b77bd74ff6e641f5"
+    }
+  ],
+  "next_gate": "P0-6I-B2 Portal-to-Nginx-to-p2s isolated end-to-end bridge candidate"
+}

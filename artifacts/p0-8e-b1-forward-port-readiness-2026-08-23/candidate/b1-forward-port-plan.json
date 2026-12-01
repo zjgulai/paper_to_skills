@@ -1,0 +1,2327 @@
+{
+  "batch": "B1-governance-tests",
+  "content_sha256": "3512a23d54fd17a3e2fc5cbbaea4af5b8d5fad1ac308f4e76e9595d2a3b04c3c",
+  "decision_counts": {
+    "drop_current_candidate": 1,
+    "retain_current_candidate": 44,
+    "rewrite_against_canonical": 11
+  },
+  "dependency_batch_item_counts": {
+    "B2-runtime-foundation": 39,
+    "B3-skill-pipeline": 33
+  },
+  "evidence_grade": "L2-local-planning-readiness",
+  "execution_wave_order": [
+    "W1-independent-governance",
+    "W2-dependency-manifests",
+    "W3-runtime-contracts",
+    "W4-skill-pipeline-contracts",
+    "W5-release-governance"
+  ],
+  "generated_at": "2026-08-23T21:41:50+08:00",
+  "global_blocking_reason_codes": [
+    "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+    "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+    "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED"
+  ],
+  "items": [
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W1-independent-governance",
+      "owner_route": "project_owner",
+      "path": ".gitignore",
+      "plan_rank": 1,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-a1f438aa67970a8b",
+      "rollback_unit": "restore_canonical_blob:.gitignore",
+      "source_rank": 4,
+      "source_status": "different",
+      "subsystem": "root_governance",
+      "verification_commands": [
+        "git status --short --untracked-files=all"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W1-independent-governance",
+      "owner_route": "project_owner",
+      "path": ".graphifyignore",
+      "plan_rank": 2,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-a5679b9da83533c6",
+      "rollback_unit": "revert_single_path:.graphifyignore",
+      "source_rank": 5,
+      "source_status": "current_only",
+      "subsystem": "root_governance",
+      "verification_commands": [
+        "git status --short --untracked-files=all"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W2-dependency-manifests",
+      "owner_route": "project_owner",
+      "path": "paper2skills-code/requirements.txt",
+      "plan_rank": 3,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-dce53ce3d75dee32",
+      "rollback_unit": "restore_canonical_blob:paper2skills-code/requirements.txt",
+      "source_rank": 23,
+      "source_status": "different",
+      "subsystem": "code_templates",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_governance_regressions.py paper2skills-services/tests/test_release_guard_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W2-dependency-manifests",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/requirements-test.txt",
+      "plan_rank": 4,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/requirements.txt"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-95bac4e5d7a0c1bc",
+      "rollback_unit": "restore_canonical_blob:paper2skills-services/requirements-test.txt",
+      "source_rank": 26,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_governance_regressions.py paper2skills-services/tests/test_release_guard_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W2-dependency-manifests",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/requirements.txt",
+      "plan_rank": 5,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-ae0f5d1489118936",
+      "rollback_unit": "restore_canonical_blob:paper2skills-services/requirements.txt",
+      "source_rank": 27,
+      "source_status": "different",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_governance_regressions.py paper2skills-services/tests/test_release_guard_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W2-dependency-manifests",
+      "owner_route": "project_owner",
+      "path": "pyproject.toml",
+      "plan_rank": 6,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/requirements-test.txt"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-ac3cff1eebf711a5",
+      "rollback_unit": "revert_single_path:pyproject.toml",
+      "source_rank": 55,
+      "source_status": "different",
+      "subsystem": "root_governance",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_governance_regressions.py paper2skills-services/tests/test_release_guard_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED",
+        "LOCK_REGENERATION_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "retain_canonical_state_and_regenerate_only_after_manifest_approval",
+      "decision": "drop_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "omit_candidate_then_regenerate_after_authorization",
+      "execution_wave": "W2-dependency-manifests",
+      "owner_route": "project_owner",
+      "path": "uv.lock",
+      "plan_rank": 7,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported",
+        "dependency-manifests-reconciled",
+        "lock-regeneration-authorized"
+      ],
+      "primary_dependency_paths": [
+        "pyproject.toml"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-46955a73e89b4d69",
+      "rollback_unit": "restore_pre_gate_lockfile_and_remove_unapproved_regeneration",
+      "source_rank": 56,
+      "source_status": "current_only",
+      "subsystem": "root_governance",
+      "verification_commands": [
+        "uv lock --check"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_darwin_evolution.py",
+      "plan_rank": 8,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills_common/evolution.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-cd38c6c0be0bfc0f",
+      "rollback_unit": "revert_single_path:mas/tests/test_darwin_evolution.py",
+      "source_rank": 7,
+      "source_status": "different",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_darwin_evolution.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_evidence_ledger.py",
+      "plan_rank": 9,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills_common/evidence.py",
+        "paper2skills_common/extraction.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-765f5b296ad2da12",
+      "rollback_unit": "revert_single_path:mas/tests/test_evidence_ledger.py",
+      "source_rank": 8,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_evidence_ledger.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_git_provenance_manifest.py",
+      "plan_rank": 10,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills_common/git_provenance_manifest.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-0ffb0dd765f8b83d",
+      "rollback_unit": "revert_single_path:mas/tests/test_git_provenance_manifest.py",
+      "source_rank": 9,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_git_provenance_manifest.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_governance.py",
+      "plan_rank": 11,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills_common/skill_graph.py",
+        "paper2skills_common/skill_graph_governance.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-e30f449c123ec9b4",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_governance.py",
+      "source_rank": 14,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_governance.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_mcp_stdio.py",
+      "plan_rank": 12,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "mas/skills/mcp_servers/skill_graph_adapter.py",
+        "mas/skills/mcp_servers/skill_graph_mcp_stdio.py",
+        "paper2skills_common/skill_graph.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-c164f7a5c3edcabf",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_mcp_stdio.py",
+      "source_rank": 15,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_mcp_stdio.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_tool_adapter.py",
+      "plan_rank": 13,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "mas/skills/mcp_servers/skill_graph_adapter.py",
+        "paper2skills_common/skill_graph.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-bd0ef8a85941d675",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_tool_adapter.py",
+      "source_rank": 21,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_tool_adapter.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/config/role_directory.candidate.json",
+      "plan_rank": 14,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/portal_identity_v2.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-f8eca18a7a2605ca",
+      "rollback_unit": "restore_canonical_blob:paper2skills-services/config/role_directory.candidate.json",
+      "source_rank": 24,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_portal_identity_bridge_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_b4_release_candidate.py",
+      "plan_rank": 15,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/deploy/build_portal_image_candidate.py",
+        "paper2skills-services/deploy/p0_6i_b4_stage/run_stage_gate.sh"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-f63c02e7a023c0fe",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_b4_release_candidate.py",
+      "source_rank": 28,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_b4_release_candidate.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_diagnosis_contract.py",
+      "plan_rank": 16,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/app.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-eb0875a1ca3e9ad4",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_diagnosis_contract.py",
+      "source_rank": 32,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_diagnosis_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_nginx_route_contract.py",
+      "plan_rank": 17,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/deploy/build_skills_conf_candidate.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-f2d14d7cd5e10248",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_nginx_route_contract.py",
+      "source_rank": 33,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_nginx_route_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_portal_app_candidate.py",
+      "plan_rank": 18,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/deploy/build_portal_app_candidate.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-9f063c659aaeb561",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_portal_app_candidate.py",
+      "source_rank": 34,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_portal_app_candidate.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_portal_identity_bridge_contract.py",
+      "plan_rank": 19,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/app.py",
+        "paper2skills-services/deploy/build_portal_identity_bridge_candidate.py",
+        "paper2skills-services/portal_identity.py",
+        "paper2skills-services/portal_identity_issuer.py",
+        "paper2skills-services/portal_identity_v2.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-00a1830dfd91b8a9",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_portal_identity_bridge_contract.py",
+      "source_rank": 35,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_portal_identity_bridge_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_portal_identity_contract.py",
+      "plan_rank": 20,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/portal_identity.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-e759e21fb87a70c2",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_portal_identity_contract.py",
+      "source_rank": 36,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_portal_identity_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_portal_identity_http_contract.py",
+      "plan_rank": 21,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/portal_identity.py",
+        "paper2skills-services/portal_identity_http.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-625ea01861a4baa1",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_portal_identity_http_contract.py",
+      "source_rank": 37,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_portal_identity_http_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_privacy_contract.py",
+      "plan_rank": 22,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/app.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-afb75f77dace521e",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_privacy_contract.py",
+      "source_rank": 38,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_privacy_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_public_surface_candidate.py",
+      "plan_rank": 23,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/deploy/build_public_surface_candidate.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-9bc293ec81c8a511",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_public_surface_candidate.py",
+      "source_rank": 39,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_public_surface_candidate.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W3-runtime-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_release_guard_contract.py",
+      "plan_rank": 24,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        ".github/workflows/build-check.yml",
+        ".github/workflows/deploy.yml",
+        "paper2skills-services/requirements-test.txt"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-cf89b7c332b32439",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_release_guard_contract.py",
+      "source_rank": 40,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_release_guard_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_governance_regressions.py",
+      "plan_rank": 25,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/paper-skills-graph/scripts/skills_graph_analyzer.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-b0fbb2ee3abf94cb",
+      "rollback_unit": "revert_single_path:mas/tests/test_governance_regressions.py",
+      "source_rank": 10,
+      "source_status": "different",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_governance_regressions.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_incremental_workflow.py",
+      "plan_rank": 26,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills_common/extraction.py",
+        "paper2skills_common/workflow.py",
+        "paper2skills-skills/paper-skills-graph/scripts/skills_graph_analyzer.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-e72bbc7617826825",
+      "rollback_unit": "revert_single_path:mas/tests/test_incremental_workflow.py",
+      "source_rank": 11,
+      "source_status": "different",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_incremental_workflow.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_playbook_reference_integrity.py",
+      "plan_rank": 27,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/playbook-generator/scripts/builders/reference_integrity.py",
+        "paper2skills-skills/playbook-generator/scripts/check_internal_links.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-3104552abe9dff96",
+      "rollback_unit": "revert_single_path:mas/tests/test_playbook_reference_integrity.py",
+      "source_rank": 12,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_playbook_reference_integrity.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_decode_errors.py",
+      "plan_rank": 28,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/paper-skills-graph/scripts/skills_graph_analyzer.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-27db677b8de1f11f",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_decode_errors.py",
+      "source_rank": 13,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_decode_errors.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_relation_remediation.py",
+      "plan_rank": 29,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "mas/skills/skill_graph_shadow_evaluation.py",
+        "paper2skills_common/skill_graph.py",
+        "paper2skills-skills/paper-skills-graph/scripts/build_relation_review_queue.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-bed10f47cf556d4d",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_relation_remediation.py",
+      "source_rank": 16,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_relation_remediation.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_relation_review.py",
+      "plan_rank": 30,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "mas/skills/skill_graph_shadow_evaluation.py",
+        "paper2skills_common/skill_graph.py",
+        "paper2skills-skills/paper-skills-graph/scripts/build_relation_review_queue.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-307d4de638f30d92",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_relation_review.py",
+      "source_rank": 17,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_relation_review.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_release_preflight.py",
+      "plan_rank": 31,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills_common/skill_graph_release_preflight.py",
+        "paper2skills-skills/paper-skills-graph/scripts/build_local_release_preflight.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-dbbafa5b77461f82",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_release_preflight.py",
+      "source_rank": 18,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_release_preflight.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_runtime.py",
+      "plan_rank": 32,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills_common/skill_graph.py",
+        "paper2skills-skills/paper-skills-graph/scripts/skills_graph_analyzer.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-fe1939b23bbe2de0",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_runtime.py",
+      "source_rank": 19,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_runtime.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "mas/tests/test_skill_graph_shadow_evaluation.py",
+      "plan_rank": 33,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "mas/skills/skill_graph_shadow_evaluation.py",
+        "paper2skills_common/skill_graph.py",
+        "paper2skills-skills/paper-skills-graph/scripts/run_shadow_evaluation.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-baced493414fd951",
+      "rollback_unit": "revert_single_path:mas/tests/test_skill_graph_shadow_evaluation.py",
+      "source_rank": 20,
+      "source_status": "current_only",
+      "subsystem": "mas_runtime",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_shadow_evaluation.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-code/llm_agent_engineering/verifiable_diagnosis_dag/test_model.py",
+      "plan_rank": 34,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-code/llm_agent_engineering/verifiable_diagnosis_dag/model.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-64051dd1ef125d9f",
+      "rollback_unit": "revert_single_path:paper2skills-code/llm_agent_engineering/verifiable_diagnosis_dag/test_model.py",
+      "source_rank": 22,
+      "source_status": "current_only",
+      "subsystem": "code_templates",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-code/llm_agent_engineering/verifiable_diagnosis_dag/test_model.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_capability_surface_contract.py",
+      "plan_rank": 35,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/playbook-generator/scripts/build_playbook.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-f9833315a8a87206",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_capability_surface_contract.py",
+      "source_rank": 29,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_capability_surface_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_capability_truth.py",
+      "plan_rank": 36,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/app.py",
+        "paper2skills-services/feishu_oauth.py",
+        "paper2skills-skills/playbook-generator/scripts/config/agents_data.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-b464ae0c7187e7d1",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_capability_truth.py",
+      "source_rank": 30,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_capability_truth.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/tests/test_commercial_home_diagnosis_contract.py",
+      "plan_rank": 37,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/playbook-generator/scripts/preview_commercial_home.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-5a677d6aaa59b5fd",
+      "rollback_unit": "revert_single_path:paper2skills-services/tests/test_commercial_home_diagnosis_contract.py",
+      "source_rank": 31,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_commercial_home_diagnosis_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/paper-萃取/test_prompt_input.md",
+      "plan_rank": 38,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-4bcc61c480f1aea6",
+      "rollback_unit": "revert_single_path:paper2skills-skills/paper-萃取/test_prompt_input.md",
+      "source_rank": 41,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_incremental_workflow.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/scripts/config/agents_data.py",
+      "plan_rank": 39,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/playbook-generator/scripts/build_playbook.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-7ac55191c81476e5",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/scripts/config/agents_data.py",
+      "source_rank": 42,
+      "source_status": "different",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/scripts/config/commercial_claim_evidence.json",
+      "plan_rank": 40,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/playbook-generator/scripts/build_playbook.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-d34e0400edd37088",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/scripts/config/commercial_claim_evidence.json",
+      "source_rank": 43,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/scripts/config/skill_handbook_map.yaml",
+      "plan_rank": 41,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/playbook-generator/scripts/build_playbook.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-a4012b82130fef4a",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/scripts/config/skill_handbook_map.yaml",
+      "source_rank": 44,
+      "source_status": "different",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/scripts/config/skill_ps_override.yaml",
+      "plan_rank": 42,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-skills/playbook-generator/scripts/build_playbook.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-eb5562a0b0a8f710",
+      "rollback_unit": "restore_canonical_blob:paper2skills-skills/playbook-generator/scripts/config/skill_ps_override.yaml",
+      "source_rank": 45,
+      "source_status": "different",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_build_determinism.py",
+      "plan_rank": 43,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-cd1d54ac8715a1ed",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_build_determinism.py",
+      "source_rank": 46,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_build_determinism.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_commercial_evidence_admission_contract.py",
+      "plan_rank": 44,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-349159cb0fa0f1ad",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_commercial_evidence_admission_contract.py",
+      "source_rank": 47,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_commercial_evidence_admission_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_evidence_disposition_contract.py",
+      "plan_rank": 45,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-10ecdb744136eeed",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_evidence_disposition_contract.py",
+      "source_rank": 48,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_evidence_disposition_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_evidence_full_site_contract.py",
+      "plan_rank": 46,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-775976c53670478d",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_evidence_full_site_contract.py",
+      "source_rank": 49,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_evidence_full_site_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_evidence_residual_contract.py",
+      "plan_rank": 47,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-7c076066be191a68",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_evidence_residual_contract.py",
+      "source_rank": 50,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_evidence_residual_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_evidence_statement_contract.py",
+      "plan_rank": 48,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-2abe71a7209022cf",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_evidence_statement_contract.py",
+      "source_rank": 51,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_evidence_statement_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_ops_markdown_links_contract.py",
+      "plan_rank": 49,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-2aaf3cbf6008420a",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_ops_markdown_links_contract.py",
+      "source_rank": 52,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_ops_markdown_links_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_skill_graph_runtime_contract.py",
+      "plan_rank": 50,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-97c0813c11543369",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_skill_graph_runtime_contract.py",
+      "source_rank": 53,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_skill_graph_runtime_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "tests",
+      "conflict_strategy": "require_exact_current_sha_then_apply_one_path_on_isolated_target",
+      "decision": "retain_current_candidate",
+      "dependency_batches": [
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "apply_exact_sha_bound_candidate",
+      "execution_wave": "W4-skill-pipeline-contracts",
+      "owner_route": "project_owner",
+      "path": "paper2skills-skills/playbook-generator/tests/test_stockout_l4_evidence_contract.py",
+      "plan_rank": 51,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B3-skill-pipeline-reviewed-and-ported"
+      ],
+      "primary_dependency_paths": [],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-a3da7054e258af6f",
+      "rollback_unit": "revert_single_path:paper2skills-skills/playbook-generator/tests/test_stockout_l4_evidence_contract.py",
+      "source_rank": 54,
+      "source_status": "current_only",
+      "subsystem": "skill_pipeline",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-skills/playbook-generator/tests/test_stockout_l4_evidence_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W5-release-governance",
+      "owner_route": "project_owner",
+      "path": ".codex/config.toml",
+      "plan_rank": 52,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [
+        "mas/skills/mcp_servers/skill_graph_mcp_stdio.py",
+        "paper2skills_common/skill_graph.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-2f8bf34d3032bcad",
+      "rollback_unit": "restore_canonical_blob:.codex/config.toml",
+      "source_rank": 1,
+      "source_status": "current_only",
+      "subsystem": "local_host_configuration",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_skill_graph_mcp_stdio.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W5-release-governance",
+      "owner_route": "project_owner",
+      "path": ".github/workflows/build-check.yml",
+      "plan_rank": 53,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [
+        "pyproject.toml",
+        "paper2skills-services/requirements-test.txt"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-ce1a684413ebbb5b",
+      "rollback_unit": "restore_canonical_blob:.github/workflows/build-check.yml",
+      "source_rank": 2,
+      "source_status": "current_only",
+      "subsystem": "ci_governance",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_release_guard_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W5-release-governance",
+      "owner_route": "project_owner",
+      "path": ".github/workflows/deploy.yml",
+      "plan_rank": 54,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [
+        "pyproject.toml",
+        "paper2skills-services/requirements-test.txt"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-2706a66dcad05d79",
+      "rollback_unit": "restore_canonical_blob:.github/workflows/deploy.yml",
+      "source_rank": 3,
+      "source_status": "current_only",
+      "subsystem": "ci_governance",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_release_guard_contract.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED",
+        "B3_SKILL_PIPELINE_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B2-runtime-foundation",
+        "B3-skill-pipeline"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W5-release-governance",
+      "owner_route": "project_owner",
+      "path": "Makefile",
+      "plan_rank": 55,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "B3-skill-pipeline-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [
+        "pyproject.toml"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-52e50ac582cd528f",
+      "rollback_unit": "restore_canonical_blob:Makefile",
+      "source_rank": 6,
+      "source_status": "current_only",
+      "subsystem": "root_governance",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q mas/tests/test_governance_regressions.py"
+      ]
+    },
+    {
+      "blocking_reason_codes": [
+        "CURRENT_B1_B2_B3_SOURCE_UNIVERSE_DRIFT",
+        "TARGET_GIT_CONTEXT_NOT_ESTABLISHED",
+        "SELECTIVE_FORWARD_PORT_NOT_AUTHORIZED",
+        "B2_RUNTIME_FOUNDATION_NOT_AUTHORIZED"
+      ],
+      "category": "configuration",
+      "conflict_strategy": "manual_three_way_reconcile_preserving_canonical_defaults_and_contracts",
+      "decision": "rewrite_against_canonical",
+      "dependency_batches": [
+        "B2-runtime-foundation"
+      ],
+      "execution_authorized": false,
+      "execution_operation": "manual_three_way_reconcile_against_canonical",
+      "execution_wave": "W5-release-governance",
+      "owner_route": "project_owner",
+      "path": "paper2skills-services/deploy/p0_6i_b5_live/portal-compose.override.yml",
+      "plan_rank": 56,
+      "prerequisite_gates": [
+        "G0-current-source-universe-delta-reviewed",
+        "G1-isolated-git-target-established",
+        "G2-selective-forward-port-authorized",
+        "B2-runtime-foundation-reviewed-and-ported",
+        "manual-path-reconciliation-approved"
+      ],
+      "primary_dependency_paths": [
+        "paper2skills-services/portal_identity.py",
+        "paper2skills-services/portal_identity_v2.py"
+      ],
+      "readiness_state": "blocked",
+      "review_id": "p2s-git-b1-review-b9f7000b729a6eec",
+      "rollback_unit": "restore_canonical_blob:paper2skills-services/deploy/p0_6i_b5_live/portal-compose.override.yml",
+      "source_rank": 25,
+      "source_status": "current_only",
+      "subsystem": "services",
+      "verification_commands": [
+        "python -m pytest -o addopts='' -q paper2skills-services/tests/test_portal_identity_bridge_contract.py"
+      ]
+    }
+  ],
+  "mutation_policy": {
+    "branch_created": false,
+    "commit_performed": false,
+    "copy_performed": false,
+    "dependency_installed": false,
+    "drop_performed": false,
+    "external_side_effects": false,
+    "forward_port_performed": false,
+    "host_configuration_mutated": false,
+    "lockfile_regenerated": false,
+    "migration_performed": false,
+    "production_accessed": false,
+    "remote_mutated": false,
+    "rewrite_performed": false,
+    "source_files_mutated": false
+  },
+  "next_gate": {
+    "name": "B1-B2 delta provenance review and owner decisions",
+    "requires_separate_authorization": true,
+    "status": "not_executed_not_authorized"
+  },
+  "overall_status": "NO_GO_PENDING_B1_B2_DELTA_PROVENANCE_GATE",
+  "result": "PASS_L2_LOCAL_B1_FORWARD_PORT_PLAN_COMPILED",
+  "schema_version": "paper2skills.git-provenance-b1-forward-port-plan.v1",
+  "source_binding": {
+    "canonical_head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "current_tracked_batches_sha256": "de4d9d8edbf2b66171fcd0af7b8f932edeec737893c8782e4e87361ea64bba2e",
+    "decision_set_id": "p2s-git-b1-decisions-a842b2621efa5e5c",
+    "frozen_b1_pathset_sha256": "46e192f5531cc2d2627a68c1602fe59270f09d2329a5f8708a61bf3d94bc0d21",
+    "frozen_migration_queue_content_sha256": "f4cf22a489c3ea6eb6f8ca2a5d11d0834e70b31af2eaf8e3d6cc400879dc9edb",
+    "frozen_migration_queue_file_sha256": "ff57a758ec431b30fb36bcd1755b1a11b373b10fd863db70c6fb501106599df8",
+    "frozen_migration_queue_path": "artifacts/p0-8e-git-migration-manifest-2026-08-23/candidate/migration-review-queue.json",
+    "owner_decisions_content_sha256": "6d31c714e69deb191412ce92678de7be91b090e087327299fdc9b3a7f5294903",
+    "owner_decisions_file_sha256": "07db5315e78100feaeba9ca170c8d24819bdc3ee06b3bb97f5f3f79b11df67d7",
+    "owner_decisions_path": "artifacts/p0-8e-b1-governance-tests-owner-decisions-2026-08-23/candidate/b1-owner-decisions.json"
+  },
+  "source_universe": {
+    "batch_deltas": {
+      "B1-governance-tests": {
+        "added_paths": [
+          "mas/tests/test_git_provenance_b1_owner_decisions.py",
+          "mas/tests/test_git_provenance_b1_review.py"
+        ],
+        "changed_paths": [],
+        "current_count": 58,
+        "frozen_count": 56,
+        "removed_paths": []
+      },
+      "B2-runtime-foundation": {
+        "added_paths": [
+          "paper2skills_common/git_provenance_b1_owner_decisions.py",
+          "paper2skills_common/git_provenance_b1_review.py"
+        ],
+        "changed_paths": [],
+        "current_count": 73,
+        "frozen_count": 71,
+        "removed_paths": []
+      },
+      "B3-skill-pipeline": {
+        "added_paths": [],
+        "changed_paths": [],
+        "current_count": 70,
+        "frozen_count": 70,
+        "removed_paths": []
+      }
+    },
+    "delta_items": [
+      {
+        "batch": "B1-governance-tests",
+        "change_type": "added",
+        "path": "mas/tests/test_git_provenance_b1_owner_decisions.py"
+      },
+      {
+        "batch": "B1-governance-tests",
+        "change_type": "added",
+        "path": "mas/tests/test_git_provenance_b1_review.py"
+      },
+      {
+        "batch": "B2-runtime-foundation",
+        "change_type": "added",
+        "path": "paper2skills_common/git_provenance_b1_owner_decisions.py"
+      },
+      {
+        "batch": "B2-runtime-foundation",
+        "change_type": "added",
+        "path": "paper2skills_common/git_provenance_b1_review.py"
+      }
+    ],
+    "status": "drift_detected",
+    "tracked_batches": [
+      "B1-governance-tests",
+      "B2-runtime-foundation",
+      "B3-skill-pipeline"
+    ]
+  },
+  "stats": {
+    "blocked_items": 56,
+    "current_execution_ready_items": 0,
+    "planned_items": 56,
+    "source_universe_delta_items": 4
+  },
+  "wave_counts": {
+    "W1-independent-governance": 2,
+    "W2-dependency-manifests": 5,
+    "W3-runtime-contracts": 17,
+    "W4-skill-pipeline-contracts": 27,
+    "W5-release-governance": 5
+  }
+}

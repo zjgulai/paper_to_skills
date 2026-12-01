@@ -1,0 +1,30 @@
+FROM python:3.12-slim
+LABEL org.opencontainers.image.title="paper2skills-api" \
+      org.opencontainers.image.description="paper2skills FastAPI backend (visitor_only / fail-closed)"
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app/service
+
+COPY paper2skills-services/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -i https://mirrors.cloud.tencent.com/pypi/simple -r /tmp/requirements.txt && rm -f /tmp/requirements.txt
+
+COPY paper2skills-services/app.py \
+     paper2skills-services/feishu_oauth.py \
+     paper2skills-services/portal_identity.py \
+     paper2skills-services/portal_identity_v2.py \
+     paper2skills-services/portal_identity_http.py \
+     paper2skills-services/portal_identity_issuer.py \
+     paper2skills-services/capabilities.json \
+     /app/service/
+COPY paper2skills-services/config /app/service/config
+COPY playbook/assets/skill-index.json /app/static/assets/skill-index.json
+
+RUN mkdir -p /data/paper2skills
+
+EXPOSE 8765
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD python -c "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8765/healthz',timeout=4).status==200 else 1)"
+
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8765", "--workers", "1"]

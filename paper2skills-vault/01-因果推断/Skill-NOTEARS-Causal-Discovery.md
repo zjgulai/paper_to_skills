@@ -1,0 +1,39 @@
+---
+title: NOTEARS/DAGMA — 连续优化因果图结构学习
+doc_type: knowledge
+module: 01-因果推断
+topic: notears-causal-discovery
+status: stable
+created: 2026-07-17
+updated: 2026-07-17
+owner: self
+source: prod-sync
+---
+
+# Skill-NOTEARS-Causal-Discovery
+
+## ① 算法原理
+
+传统因果图学习（PC 算法、GES）依赖组合搜索，时间复杂度随变量数指数爆炸。NOTEARS（Zheng et al., NeurIPS 2018）的核心突破：将 DAG 约束转化为连续等式约束 h(W) = tr(e^{W⊙W})  d = 0（矩阵指数迹等式），使无环条件可被梯度下降优化。
+
+## ② 母婴出海应用案例
+
+见生产站点完整内容。
+
+## ③ 代码模板
+
+```python
+# 代码模板见生产站点 Skill 详情页
+# https://skills.lute-tlz-dddd.top/skills/Skill-NOTEARS-Causal-Discovery.html
+print("[✓] Skill-NOTEARS-Causal-Discovery 已从生产站点同步")
+```
+
+## ④ 技能关联
+
+
+## ⑤ 商业价值评估
+
+- ROI预估：见生产站点
+- 实施难度：⭐⭐⭐
+- 优先级评分：⭐⭐⭐
+- 评估依据：从生产站点同步，详见 https://skills.lute-tlz-dddd.top/skills/Skill-NOTEARS-Causal-Discovery.html

@@ -1,0 +1,54 @@
+{
+  "gate_id": "P0-6H",
+  "observed_at": "2026-08-14",
+  "evidence_grade": "L3-production-read-only",
+  "decision": "NO-GO",
+  "portal": {
+    "container": "lute_portal_auth",
+    "image": "lighthouse-portal_auth",
+    "health": "healthy",
+    "started_at": "2026-08-09T00:45:57.089035264Z",
+    "restart_count": 0,
+    "app_sha256": "d5ba39a919c51d0bbc92289c27cd51951f8c290ae8416e4d6b293d170e449f2c",
+    "credential_record_count": 1,
+    "credential_file_mode": "0600",
+    "credential_mount_mode": "read-only",
+    "token_claims": ["sub", "iat", "exp"],
+    "tier_claim_present": false,
+    "auth_success_response": "empty HTTP 204",
+    "identity_response_headers_present": false,
+    "role_registry_observed": false
+  },
+  "nginx_identity_bridge": {
+    "auth_request_target": "/_portal_auth -> portal_auth/portal/auth",
+    "passes_cookie_to_portal": true,
+    "auth_request_identity_variables_present": false,
+    "forwards_portal_subject_or_tier_to_p2s": false,
+    "client_original_uri_guard_status": "PASS"
+  },
+  "paper2skills_identity_consumer": {
+    "production_mode": "visitor_only",
+    "accepted_role_cookie_in_feishu_oauth_mode": "p2s_auth",
+    "portal_cookie_consumed": false,
+    "portal_identity_headers_consumed": false,
+    "current_role": "visitor",
+    "enterprise_pilot_reachable": false
+  },
+  "capability_truth_conflict": {
+    "truth_declares_visitor_public_knowledge": true,
+    "truth_declares_visitor_agent_catalog": true,
+    "portal_blocks_root_diagnosis_agents_domains_topics_graph_playbooks": true,
+    "direct_skills_and_assets_remain_public": true
+  },
+  "test_identity_evidence": {
+    "anonymous": "verified",
+    "ordinary_login": "not available as a distinct production test identity",
+    "enterprise_pilot": "not available and no tier transport exists"
+  },
+  "forbidden_claims": [
+    "Portal login maps to feishu_user",
+    "Portal login maps to enterprise_pilot",
+    "visitor can navigate the declared public product experience",
+    "one shared administrator credential is a three-role account system"
+  ]
+}

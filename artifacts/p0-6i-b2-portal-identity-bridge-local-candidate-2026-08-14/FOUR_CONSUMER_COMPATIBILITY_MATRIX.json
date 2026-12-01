@@ -1,0 +1,52 @@
+{
+  "gate_id": "P0-6I-B2",
+  "evidence_grade": "L2-fixture-or-dry-run using prior L3 source inventory",
+  "prior_inventory": {
+    "path": "artifacts/p0-s1-portal-auth-consumer-audit-2026-08-14/PRODUCTION_CONFIG_INVENTORY.json",
+    "observed_at": "2026-08-14T04:17:42Z",
+    "refreshed_in_this_gate": false,
+    "effective_consumers": 4
+  },
+  "candidate_scope": "skills.conf only",
+  "shared_auth_gate_modified": false,
+  "shared_main_nginx_modified": false,
+  "matrix": [
+    {
+      "host": "lute-tlz-dddd.top",
+      "integration": "inline auth_request",
+      "candidate_change": "none",
+      "compatibility_evidence": "source scope only",
+      "runtime_verified": false
+    },
+    {
+      "host": "mkt.lute-tlz-dddd.top",
+      "integration": "inline auth_request",
+      "candidate_change": "none",
+      "compatibility_evidence": "source scope only",
+      "runtime_verified": false
+    },
+    {
+      "host": "shopify.lute-tlz-dddd.top",
+      "integration": "inline auth_request",
+      "candidate_change": "none",
+      "compatibility_evidence": "source scope only",
+      "runtime_verified": false
+    },
+    {
+      "host": "skills.lute-tlz-dddd.top",
+      "integration": "include auth_gate.conf plus skills-only candidate",
+      "candidate_change": "optional identity subrequest only for /api/capabilities; legacy boolean gate preserved",
+      "compatibility_evidence": "static transformer and component contract",
+      "runtime_verified": false
+    }
+  ],
+  "required_runtime_matrix": [
+    "anonymous session",
+    "old valid Portal session",
+    "invalid or expired session",
+    "forged identity assertion header",
+    "Portal redirect",
+    "Portal timeout or 5xx"
+  ],
+  "production_compatibility_claimed": false
+}

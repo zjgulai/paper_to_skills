@@ -102,17 +102,32 @@ version: 0.1.0
 
 读取待审核的 Skill 卡片文件。如果未提供具体文件路径，列出可审核的 skill 卡片供用户选择。
 
-### Step 2: 对照检查
+### Step 2: 执行证据台账门禁
+
+从 bundle manifest 读取 `claim_ledger_path`，在任何通过结论或同步前运行：
+
+```bash
+python3 paper2skills-skills/paper-审核/scripts/validate_evidence_ledger.py \
+  --root . \
+  --ledger <claim_ledger_path> \
+  --expected-candidate-id <manifest.candidate_id> \
+  --target-state reviewed \
+  --json
+```
+
+必须检查七类 evidence type 与 grade 映射、各类必需 source/receipt/assumptions/blocker/authorization、candidate ID 绑定、仓库相对回执路径、带时区日期以及 `material_claims_complete`。L3→L4 还必须有 resolve 后不同的回执和 `L3 observed_at < authorized_at <= L4 observed_at` 时间序。validator 非零、未运行或台账缺失均失败关闭：审核只能标记为阻断，不得声称候选已通过。
+
+### Step 3: 对照检查
 
 根据上述审核标准逐项检查，给出1-10分评分。
 
-### Step 3: 计算总分
+### Step 4: 计算总分
 
 总分 = Σ(维度分 × 权重)
 
 检查是否满足通过标准：总分 ≥ 7分 且 各维度 ≥ 最低要求
 
-### Step 4: 标记问题
+### Step 5: 标记问题
 
 记录发现的问题：
 
@@ -122,16 +137,18 @@ version: 0.1.0
 2. [模块]: [问题描述]
 ```
 
-### Step 5: 给出修改建议
+### Step 6: 给出修改建议
 
 针对每个问题，给出具体的修改建议。
 
-### Step 6: 输出审核报告
+### Step 7: 输出审核报告
 
 ```markdown
 ## 审核报告
 
 ### 总体评分
+- **证据门禁**: pass / blocked / not_evaluated
+- **证据错误**: [validator 结构化错误列表]
 - **总分**: X.X/10
 - **算法原理**: X/10 (权重25%)
 - **应用案例**: X/10 (权重25%)
@@ -151,13 +168,15 @@ version: 0.1.0
 2. ...
 ```
 
-### Step 7: 记录问题到问题库（可选）
+### Step 8: 记录问题到问题库（可选）
 
-如果发现常见问题模式，记录到 `<REPO_ROOT>/paper2skills-vault/07-资源库/审核问题库.md`，供后续审核参考。
+如果发现常见问题模式，记录到 `paper2skills-vault/07-资源库/审核问题库.md`，供后续审核参考。
 
 ## 注意事项
 
 - 严格按照 Master Prompt 的质量要求审核
 - 重点关注业务价值是否量化
+- 商业预估没有回执时必须保持 `BUSINESS_ASSUMPTION` / `L0-unverified`，不能支撑通过结论
+- `LOCAL_REPRO` 不得写为生产证明；`PRODUCTION_OBSERVED` 不得在无授权与 live receipt 时升级
 - 检查代码是否真正可运行
 - 确保案例与母婴出海场景相关

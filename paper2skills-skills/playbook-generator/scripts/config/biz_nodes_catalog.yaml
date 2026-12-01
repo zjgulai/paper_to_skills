@@ -1,0 +1,1194 @@
+# 生成来源（provenance）
+#   node 目录 + lead/others 指派： /Users/pray/project/Sage_hub/Sanbao/SanBao_web/index.html
+#     内嵌 domains/scenarios/chains/assignments 数据块（59 节点，7 域，21 链）
+#   角色与交付原文（C-018…C-051）： /Users/pray/project/Sage_hub/Career/.codex/context-pack.md
+#   50 岗与四平面： zjgulai/AI-Native-Organization docs/05-agents/ROSTER.md,
+#     docs/04-organization/AI-ORGANIZATION-MAP.md（本地镜像 Sage_hub/AI组织变革）
+#   12 条价值流： docs/03-scenarios/END-TO-END-VALUE-STREAMS.md
+#   抽取与核对时间： 2026-10-01
+# 注意：本文件是分类轴的唯一真值源。role_node/scope_status/gap/lexicon 为
+#       paper2skills 侧判定，不是三宝已确认决定；UNMAPPED 表示三宝 20 个
+#       专业责任节点尚未覆盖该业务节点，须回到 Career 讨论，不得在此自造岗位。
+schema_version: p2s.biz_nodes.v1
+taxonomy_version: 'v1-draft'
+source:
+  site: Sanbao/SanBao_web/index.html
+  nodes: 59
+  domains: 7
+domains:
+  - {id: SP, name: '战略与经营规划', question: '在哪些国家和业务下注，资源如何分配，何时调整？', node_count: 5}
+  - {id: IO, name: '洞察到产品创新', question: '做什么产品，是否值得做，是否准备好上市？', node_count: 8}
+  - {id: SA, name: '供应到可售库存', question: '能否按承诺的成本、质量和交期备好可售库存？', node_count: 10}
+  - {id: AD, name: '认知到需求', question: '向谁表达什么价值，怎样获得可验证的有效需求？', node_count: 9}
+  - {id: CO, name: '渠道到订单', question: '在哪里卖、怎样成交，哪些订单可以接受？', node_count: 10}
+  - {id: OL, name: '订单到忠诚', question: '如何兑现交付、恢复服务，并维护客户长期价值？', node_count: 9}
+  - {id: TP, name: '交易到利润与现金', question: '究竟赚了多少，钱在哪里，增长占用多少资金？', node_count: 8}
+referenced_undefined:
+  # 21 条链 J-01…J-21 的 steps 引用了下列节点，但 59 节点目录中没有定义。
+  # 这些正是「数据与 Agent 平台 / 独立控制」岗位（AGT-045…050、AGT-005）的落点，
+  # 也是存量 105 条 RAG/KG/Agent/数据工程 Skill 无业务归属的原因。
+  - {id: G-01, inferred_meaning: '法规与规则适用性判断（J-02、J-12）', action: 待 Career 侧确认后补入目录，本方案不自造节点}
+  - {id: G-02, inferred_meaning: '规则版本与生效管理（J-12）', action: 待 Career 侧确认后补入目录，本方案不自造节点}
+  - {id: G-03, inferred_meaning: '合同·条款·授信与审批规则（J-03、J-11）', action: 待 Career 侧确认后补入目录，本方案不自造节点}
+  - {id: G-04, inferred_meaning: '全局口径与指标规则（AD-09 scope、J-09）', action: 待 Career 侧确认后补入目录，本方案不自造节点}
+  - {id: G-05, inferred_meaning: '合规审计与证据归档（J-12）', action: 待 Career 侧确认后补入目录，本方案不自造节点}
+nodes:
+- id: AD-01
+  name: 品牌定位表达与治理
+  domain: AD
+  domain_name: 认知到需求
+  owner: 品牌负责人
+  deliver: 维护定位、声明依据、表达准则与审批版本
+  question: 品牌表达是否清晰且跨市场一致？
+  scope: 管理品牌定位、核心主张、表达规范与跨市场一致性。
+  lead_agt: AGT-029
+  contrib_agt:
+  - AGT-006
+  - AGT-028
+  - AGT-030
+  role_node: C-034
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=17
+  note: ''
+- id: AD-02
+  name: 受众细分洞察与沟通策略
+  domain: AD
+  domain_name: 认知到需求
+  owner: 市场负责人
+  deliver: 构建受众、需求、障碍和触点策略
+  question: 应该向哪些人群讲什么价值？
+  scope: 细分目标受众，识别动机与障碍，制定差异化沟通策略。
+  lead_agt: AGT-006
+  contrib_agt:
+  - AGT-029
+  - AGT-034
+  - AGT-035
+  role_node: C-018
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=6
+  note: ''
+- id: AD-03
+  name: 内容创意本地化审核与发布
+  domain: AD
+  domain_name: 认知到需求
+  owner: 内容负责人
+  deliver: 生成内容、事实核查、品牌审核和渠道发布
+  question: 怎样让本地化内容更快发布且可验证？
+  scope: 生成、审核、本地化并发布内容，控制品牌、合规和渠道要求。
+  lead_agt: AGT-030
+  contrib_agt:
+  - AGT-031
+  - AGT-028
+  - AGT-029
+  - AGT-044
+  role_node: C-033
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=32
+  note: ''
+- id: AD-04
+  name: 达人、联盟、直播与 PR 商业运营
+  domain: AD
+  domain_name: 认知到需求
+  owner: 市场/联盟负责人
+  deliver: 筛选、合作授权、交付验收、归因和结算输入
+  question: 哪些创作者与联盟合作真正赚钱？
+  scope: 合作、权利取得、交付与商业效果；内容生产归 AD-03，权属争议归 AD-08。
+  lead_agt: AGT-033
+  contrib_agt:
+  - AGT-029
+  - AGT-030
+  - AGT-043
+  - AGT-040
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=23
+  note: C-037 明写不并达人/PR/CRM → 专业节点空缺；来源侧 AGT-033 结伴
+- id: AD-05
+  name: 付费媒体计划投放与优化
+  domain: AD
+  domain_name: 认知到需求
+  owner: 增长负责人
+  deliver: 比较媒体预算、出价与素材方案，受控执行
+  question: 广告如何在利润与库存边界内优化？
+  scope: 制定媒体计划，执行投放、预算控制、素材轮换与持续优化。
+  lead_agt: AGT-032
+  contrib_agt:
+  - AGT-016
+  - AGT-021
+  - AGT-026
+  - AGT-035
+  role_node: C-037
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=58
+  note: ''
+- id: AD-06
+  name: 自有渠道私域社区与生命周期沟通
+  domain: AD
+  domain_name: 认知到需求
+  owner: CRM/增长负责人
+  deliver: 配置授权范围内的邮件、社区与生命周期触达
+  question: 如何用自有触点改善激活和客户沟通？
+  scope: 运营官网、邮件、私域和社区，并按客户生命周期组织沟通。
+  lead_agt: AGT-034
+  contrib_agt:
+  - AGT-039
+  - AGT-036
+  - AGT-044
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=25
+  note: 私域/CRM/社区无已确认节点（C-037 排除）；来源侧 AGT-034 续缘
+- id: AD-07
+  name: 增长实验、归因与增量评估
+  domain: AD
+  domain_name: 认知到需求
+  owner: 增长分析负责人
+  deliver: 设计对照实验、归因窗口与增长组合学习
+  question: 增长究竟来自投放、促销还是自然变化？
+  scope: 在合格测量数据上形成因果或相关性结论；事件采集质量和回填归 AD-09。
+  lead_agt: AGT-035
+  contrib_agt:
+  - AGT-003
+  - AGT-032
+  - AGT-040
+  - AGT-045
+  role_node: C-038
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=49
+  note: 归因/增量/实验统一入口，含原 01/02 域
+- id: AD-08
+  name: 品牌资产、知识产权与反仿冒
+  domain: AD
+  domain_name: 认知到需求
+  owner: 品牌/法务负责人
+  deliver: 固定证据、核验授权链、整理平台投诉/反通知材料并追踪处理结果
+  question: 品牌和素材有哪些权利风险，仿冒或投诉如何处理？
+  scope: 管理品牌/素材权属和权利处置；素材发布归 AD-03，账号申诉运行归 CO-07。
+  lead_agt: AGT-043
+  contrib_agt:
+  - AGT-029
+  - AGT-031
+  - AGT-027
+  - AGT-005
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=11
+  note: 法务/知识产权属独立控制平面，无专业节点；来源侧 AGT-043 律衡
+- id: AD-09
+  name: 测量、事件质量与 Catalog Match
+  domain: AD
+  domain_name: 认知到需求
+  owner: 增长数据负责人
+  deliver: 核对事件源、同意状态、去重与商品 ID，隔离异常数据并修复/回填测量链
+  question: 转化变化是真的，还是事件、商品匹配或归因链路坏了？
+  scope: 测量数据产品的可靠性；增长实验结论归 AD-07。G-04 提供全局规则，不重复承接事件修复。
+  lead_agt: AGT-046
+  contrib_agt:
+  - AGT-045
+  - AGT-047
+  - AGT-032
+  - AGT-035
+  - AGT-050
+  role_node: C-040
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=29
+  note: 测量与事件质量；G-04 提供全局规则（G-04 在 59 目录中被引用未定义）
+- id: CO-01
+  name: 渠道店铺与交易模式接入
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 渠道负责人
+  deliver: 核对主体、支付、税务配置、渠道准入和交易模式
+  question: 新渠道是否具备开店和交易条件？
+  scope: 接入渠道、店铺与交易模式，配置主体、支付、税务和运营基础。
+  lead_agt: AGT-024
+  contrib_agt:
+  - AGT-021
+  - AGT-023
+  - AGT-025
+  - AGT-047
+  role_node: C-030
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: thin
+  mapping_evidence: name_hits=9
+  note: ''
+- id: CO-02
+  name: 商品刊登映射与数字货架健康
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 渠道运营负责人
+  deliver: 校验字段、类目、政策与 SKU 映射，修复刊登
+  question: 商品为何上架失败、不可见或不可售？
+  scope: 完成商品映射与刊登，并持续监测数字货架的可见性、完整性和健康度。
+  lead_agt: AGT-022
+  contrib_agt:
+  - AGT-028
+  - AGT-031
+  - AGT-045
+  - AGT-044
+  role_node: C-031
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=29
+  note: 刊登消费 C-031 资料包，可售核验归 C-030
+- id: CO-03
+  name: 品类陈列站内搜索推荐与商品发现
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 电商负责人
+  deliver: 优化分类、搜索、推荐与渠道内陈列
+  question: 消费者为何找不到适合的商品？
+  scope: 优化品类陈列、站内搜索、推荐与商品发现效率。
+  lead_agt: AGT-022
+  contrib_agt:
+  - AGT-023
+  - AGT-026
+  - AGT-030
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=71
+  note: 站内搜索/推荐/陈列是渠道能力手段，无专业节点；消费者为 C-031/C-030
+- id: CO-04
+  name: 定价价格表与渠道冲突管理
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 商业负责人
+  deliver: 形成价格表、底价和渠道冲突处置方案
+  question: 如何定价并避免跨渠道价格冲突？
+  scope: 管理定价、价格表、价格变更和跨渠道价格冲突。
+  lead_agt: AGT-026
+  contrib_agt:
+  - AGT-021
+  - AGT-023
+  - AGT-025
+  - AGT-041
+  role_node: C-035
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=30
+  note: ''
+- id: CO-05
+  name: 促销优惠组合与清货管理
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 商业/商品负责人
+  deliver: 模拟折扣、组合、费用和库存消化，审批后发布
+  question: 促销和清货怎样回收现金而不毁利润？
+  scope: 设计促销与优惠组合，并管理清货目标、边界和结果。
+  lead_agt: AGT-026
+  contrib_agt:
+  - AGT-017
+  - AGT-021
+  - AGT-023
+  - AGT-032
+  role_node: C-035
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=24
+  note: 促销/折扣/清货语料被并入定价表述，缺业务标签
+- id: CO-06
+  name: 店面商品页转化与结账体验
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 电商负责人
+  deliver: 定位转化障碍，提出并验证店面与结账实验
+  question: 商品页到结账哪里流失最多？
+  scope: 售前指导、PDP/购物旅程/Checkout 的转化实验；站点配置发布归 CO-10，真实支付授权归 CO-09。
+  lead_agt: AGT-023
+  contrib_agt:
+  - AGT-022
+  - AGT-010
+  - AGT-035
+  role_node: C-038
+  role_basis: derived
+  scope_status: in_scope
+  gap: thin
+  mapping_evidence: name_hits=20
+  note: 转化与结账体验经实验评估；可售归 C-030
+- id: CO-07
+  name: 平台市场日常经营与账户健康
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 渠道负责人
+  deliver: 关联平台警告、绩效、申诉证据与恢复措施
+  question: 账户健康恶化时怎样避免经营中断？
+  scope: 管理平台市场日常运营、绩效规则、异常处置和账户健康。
+  lead_agt: AGT-027
+  contrib_agt:
+  - AGT-021
+  - AGT-043
+  - AGT-044
+  - AGT-049
+  role_node: C-030
+  role_basis: derived
+  scope_status: in_scope
+  gap: thin
+  mapping_evidence: name_hits=10
+  note: 账号健康与渠道规则；独立控制侧为 AGT-027 守店
+- id: CO-08
+  name: 企业客户批发分销报价到订单
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 销售负责人
+  deliver: 资格判断、报价、合同、分销计划和订单转换
+  question: B2B 商机怎样变成有利润的有效订单？
+  scope: 管理企业客户与分销业务从商机、报价、合同到订单转化。
+  lead_agt: AGT-025
+  contrib_agt:
+  - AGT-043
+  - AGT-041
+  - AGT-015
+  - AGT-020
+  role_node: C-035
+  role_basis: derived
+  scope_status: in_scope
+  gap: content_gap
+  mapping_evidence: name_hits=1
+  note: B2B/批发/分销报价到订单几乎空白；来源侧 AGT-025 联商
+- id: CO-09
+  name: 结账订单捕获支付授权与风险预筛
+  domain: CO
+  domain_name: 渠道到订单
+  owner: 电商/风控负责人
+  deliver: 订单捕获、支付授权、风险筛选和有效性校验
+  question: 哪些订单可以安全接收并进入履约？
+  scope: 捕获订单，完成支付授权，并在进入履约前执行风险预筛。
+  lead_agt: AGT-023
+  contrib_agt:
+  - AGT-021
+  - AGT-024
+  - AGT-040
+  - AGT-050
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=18
+  note: 支付授权与风险预筛：C-035/C-030 明写不包办结账与结算 → 节点空缺
+- id: CO-10
+  name: DTC 独立站建设与持续运营
+  domain: CO
+  domain_name: 渠道到订单
+  owner: DTC 电商负责人
+  deliver: 治理域名、主题、应用、Markets、本地化和配置版本，实施 QA、发布与恢复
+  question: 独立站能否稳定上线，配置与应用变更是否影响关键购买旅程？
+  scope: 持续运营和配置发布；渠道首次准入归 CO-01，Listing 归 CO-02，CRO 归 CO-06，实际支付归 CO-09。
+  lead_agt: AGT-023
+  contrib_agt:
+  - AGT-047
+  - AGT-028
+  - AGT-022
+  - AGT-035
+  - AGT-050
+  - AGT-042
+  role_node: C-030
+  role_basis: derived
+  scope_status: in_scope
+  gap: thin
+  mapping_evidence: name_hits=8
+  note: DTC 独立站持续运营
+- id: IO-01
+  name: 宏观市场品类与竞争情报
+  domain: IO
+  domain_name: 洞察到产品创新
+  owner: 战略/商品负责人
+  deliver: 整理带来源、时效与置信度说明的机会／威胁信号，并标出需要人工复核的假设。
+  question: 哪些市场、品类与竞品变化值得关注？
+  scope: 界定宏观、市场、品类与竞争信号的来源、时效和适用范围，用于发现值得进一步核查的变化。
+  lead_agt: AGT-007
+  contrib_agt:
+  - AGT-003
+  - AGT-024
+  - AGT-029
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=31
+  note: 市场/品类/竞争情报暂无专业节点，作 C-021 上游输入；来源侧 AGT-007 望野
+- id: IO-02
+  name: 客户声音需求与问题发现
+  domain: IO
+  domain_name: 洞察到产品创新
+  owner: 商品/客户体验负责人
+  deliver: 形成可追溯的需求与问题假设，标明原始证据、样本偏差与待验证项。
+  question: 消费者未满足需求和抱怨根因是什么？
+  scope: 整理搜索、评论、社媒与客服中的客户声音，区分可验证需求、质量问题与使用情境。
+  lead_agt: AGT-006
+  contrib_agt:
+  - AGT-038
+  - AGT-036
+  - AGT-039
+  role_node: C-018
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=59
+  note: ''
+- id: IO-03
+  name: 商品机会评估与商业论证
+  domain: IO
+  domain_name: 洞察到产品创新
+  owner: 商品负责人
+  deliver: 形成需求、单位经济性、替代方案与最小验证设计的可审查论证。
+  question: 这个新品机会值得花钱验证吗？
+  scope: 在需求、成本、风险与回报假设明确的前提下，比较商品机会的验证优先级。
+  lead_agt: AGT-008
+  contrib_agt:
+  - AGT-007
+  - AGT-009
+  - AGT-035
+  - AGT-041
+  role_node: C-021
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=19
+  note: ''
+- id: IO-04
+  name: 产品概念规格与技术资料
+  domain: IO
+  domain_name: 洞察到产品创新
+  owner: 产品/研发负责人
+  deliver: 形成供研发、采购与供应商复核的规格、BOM、Tech Pack 与验收条件；不替代工程或合规签署。
+  question: 怎样把需求变成供应商能交付的规格？
+  scope: 将已确认的产品假设整理为概念、规格、BOM、Tech Pack 与验收要求，并标出待定技术与合规条件。
+  lead_agt: AGT-009
+  contrib_agt:
+  - AGT-010
+  - AGT-011
+  - AGT-012
+  - AGT-013
+  role_node: C-023
+  role_basis: confirmed
+  scope_status: retrieval_out_of_scope
+  gap: content_gap
+  mapping_evidence: real_hits≈3/20
+  note: 物理规格·BOM·Tech Pack 属工程侧（用户 2026-10-01 决定不投检索配额，仅作标签）
+- id: IO-05
+  name: 样品、测试与产品验证
+  domain: IO
+  domain_name: 洞察到产品创新
+  owner: 研发/质量负责人
+  deliver: 形成测试计划、缺陷关闭与验证证据清单；准入结论仍应由 IO-08 的具名责任人签署。
+  question: 样品和设计是否通过已批准的验证要求？
+  scope: 围绕已批准的验证要求组织样品、实验室与用户测试的证据结构；认证适用、宣称依据与市场放行归 IO-08。
+  lead_agt: AGT-013
+  contrib_agt:
+  - AGT-018
+  - AGT-044
+  - AGT-009
+  role_node: C-026
+  role_basis: confirmed
+  scope_status: retrieval_out_of_scope
+  gap: out_of_scope
+  mapping_evidence: name_hits=44 misrouted
+  note: 样品/实验室验证属工程侧；A/B·实验类关键词应归 AD-07
+- id: IO-06
+  name: 品类商品组合与生命周期
+  domain: IO
+  domain_name: 洞察到产品创新
+  owner: 商品负责人
+  deliver: 形成商品角色、生命周期与替代迁移的可审查建议及停止条件。
+  question: 哪些商品应引入、升级、替代或清退？
+  scope: 管理品类和商品组合的角色、生命周期假设与替代迁移边界。
+  lead_agt: AGT-008
+  contrib_agt:
+  - AGT-017
+  - AGT-026
+  - AGT-009
+  role_node: C-021
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=18
+  note: ''
+- id: IO-07
+  name: 商品主数据数字资产与渠道资料包
+  domain: IO
+  domain_name: 洞察到产品创新
+  owner: 商品数据负责人
+  deliver: 整理可复核的商品版本、资产与渠道资料包，并记录差异与待处理项。
+  question: 各渠道商品资料为何经常不一致？
+  scope: 定义商品主数据、数字资产与渠道资料包的统一版本和发布前核对范围。
+  lead_agt: AGT-045
+  contrib_agt:
+  - AGT-009
+  - AGT-022
+  - AGT-028
+  - AGT-031
+  role_node: C-031
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=29
+  note: 语料沉在 08-知识图谱 / 22-数据采集工程，缺业务标签
+- id: IO-08
+  name: 产品准入、合规与上市后安全
+  domain: IO
+  domain_name: 洞察到产品创新
+  owner: 产品合规负责人
+  deliver: 形成义务矩阵、适用性与证据有效期的审查材料，供具名产品合规负责人审查准入、决定是否批准／拒绝，并安排安全信号的后续路由。
+  question: 商品在目标市场能否合法上市，安全证据是否仍有效？
+  scope: 围绕主体×市场×产品×宣称整理准入、安全与上市后信号的证据范围；具体测试归 IO-05，批次隔离/CAPA 归 SA-07。
+  lead_agt: AGT-044
+  contrib_agt:
+  - AGT-043
+  - AGT-013
+  - AGT-018
+  - AGT-027
+  role_node: C-028
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=62
+  note: ''
+- id: OL-01
+  name: 订单编排分配保留与释放
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 履约负责人
+  deliver: 订单拆分、库存预留、释放和路由决策
+  question: 订单该由哪个仓履约且不超卖？
+  scope: 编排订单，并管理库存分配、保留、释放和履约路由。
+  lead_agt: AGT-020
+  contrib_agt:
+  - AGT-017
+  - AGT-021
+  - AGT-023
+  - AGT-047
+  role_node: C-029
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=9
+  note: ''
+- id: OL-02
+  name: 拣配发运平台仓与直发履约
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 履约负责人
+  deliver: 联动 WMS/平台仓，处理拣配和发运异常
+  question: 怎样保证正确商品按时发出？
+  scope: 通过自营仓、平台仓和直发模式完成拣配、发运与履约协同。
+  lead_agt: AGT-020
+  contrib_agt:
+  - AGT-017
+  - AGT-019
+  - AGT-027
+  role_node: C-029
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=45
+  note: 拣配/仓作语料沉在 04-供应链 / 18-物流履约
+- id: OL-03
+  name: 末端配送追踪与交付异常
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 物流/客服负责人
+  deliver: 追踪物流事件，生成改派、补发与索赔方案
+  question: 延误、丢件、拒收如何及时恢复？
+  scope: 追踪末端配送，识别并处理延误、丢失、拒收等交付异常。
+  lead_agt: AGT-019
+  contrib_agt:
+  - AGT-020
+  - AGT-037
+  - AGT-040
+  role_node: C-029
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=10
+  note: ''
+- id: OL-04
+  name: 客户咨询服务与问题解决
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 客服负责人
+  deliver: 检索订单与政策，执行授权服务并跟踪解决
+  question: 客户问题如何一次解决而非反复转接？
+  scope: 已受理订单/权益关联的咨询、客诉与分诊；售前购买指导由 CO-06 调用安心 AGT-036，不把获客转化归入订单后价值流。
+  lead_agt: AGT-037
+  contrib_agt:
+  - AGT-036
+  - AGT-039
+  - AGT-045
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=23
+  note: 服务与体验整体无已确认专业节点；来源侧 AGT-037 解忧
+- id: OL-05
+  name: 取消退款补偿与争议前处置
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 客服/风控负责人
+  deliver: 核实权益与订单状态，生成补偿和争议前方案
+  question: 退款、取消和补偿如何兼顾客户与成本？
+  scope: 处理取消、退款、补偿和争议前干预，控制客户损失与风险。
+  lead_agt: AGT-037
+  contrib_agt:
+  - AGT-040
+  - AGT-020
+  - AGT-005
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: content_gap
+  mapping_evidence: name_hits=2
+  note: 退款/取消/补偿：节点空缺 + 语料近零，最硬缺口之一
+- id: OL-06
+  name: 退货换货与逆向物流
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 售后负责人
+  deliver: RMA、逆向物流、收货质检、换货与退款联动
+  question: 退换货如何更快完成并回收库存？
+  scope: 管理退货、换货、质检、入库及逆向物流。
+  lead_agt: AGT-020
+  contrib_agt:
+  - AGT-037
+  - AGT-018
+  - AGT-040
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=16
+  note: 退货根因由 C-018/C-038 消费，逆向处置无节点
+- id: OL-07
+  name: 保修维修替换翻新与再流通
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 售后/质量负责人
+  deliver: 判断保修资格、维修或替换路径与再流通等级
+  question: 保修、维修和翻新怎样提高回收价值？
+  scope: 管理保修、维修、替换、翻新和商品再流通。
+  lead_agt: AGT-018
+  contrib_agt:
+  - AGT-013
+  - AGT-020
+  - AGT-037
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: retrieval_out_of_scope
+  gap: out_of_scope
+  mapping_evidence: name_hits=1
+  note: 保修/维修/翻新/再流通属实物服务侧，本轮不投检索配额
+- id: OL-08
+  name: 忠诚会员订阅补充购买与口碑
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 客户经营负责人
+  deliver: 管理会员权益、订阅、补充购买和下一最佳服务
+  question: 如何提高客户留存、复购与会员价值？
+  scope: 经营会员、订阅、补充购买、复购与客户口碑。
+  lead_agt: AGT-034
+  contrib_agt:
+  - AGT-039
+  - AGT-037
+  - AGT-026
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=53
+  note: 留存/忠诚/复购语料充足但无专业节点；来源侧 AGT-034 续缘
+- id: OL-09
+  name: 支付争议、拒付与资金恢复
+  domain: OL
+  domain_name: 订单到忠诚
+  owner: 支付运营/争议处理负责人
+  deliver: 按 Dispute ID 汇总订单、沟通、授权与签收证据，批准后提交并追踪结果
+  question: 收到拒付后应接受损失还是抗辩，怎样在截止日前找回资金？
+  scope: 已发生交易的争议 Case；售前风险拦截归 CO-09，资金入账与会计核对归 TP-01/07。
+  lead_agt: AGT-040
+  contrib_agt:
+  - AGT-050
+  - AGT-043
+  - AGT-020
+  - AGT-037
+  - AGT-005
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: content_gap
+  mapping_evidence: name_hits=2
+  note: 拒付/争议举证/资金恢复：节点空缺 + 语料近零，全库最硬缺口；经济影响由 C-036 消费
+- id: SA-01
+  name: 需求预测与供需计划
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 供应链负责人
+  deliver: 生成需求区间、供需约束和滚动计划
+  question: 下一周期该备多少货、何时备货？
+  scope: 将滚动需求预测转化为供需计划、约束识别与协同节奏。
+  lead_agt: AGT-016
+  contrib_agt:
+  - AGT-003
+  - AGT-021
+  - AGT-032
+  - AGT-041
+  role_node: C-044
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=59
+  note: ''
+- id: SA-02
+  name: 库存策略分配调拨与补货
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 供应链负责人
+  deliver: 比较补货、调拨、降速和清货的现金影响
+  question: 缺货和积压并存时如何调拨与补货？
+  scope: 制定库存策略，执行分配、调拨和补货，平衡服务水平与资金占用。
+  lead_agt: AGT-017
+  contrib_agt:
+  - AGT-016
+  - AGT-020
+  - AGT-026
+  - AGT-041
+  role_node: C-029
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=71
+  note: ''
+- id: SA-03
+  name: 供应商发现询价与谈判
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 采购负责人
+  deliver: 结构化 RFQ 与报价，比较 MOQ、账期、交期和质量
+  question: 哪里能找到符合成本和交期的供应商？
+  scope: 发现与评估供应商，发起 RFQ，并围绕价格、MOQ、交期和条款谈判。
+  lead_agt: AGT-014
+  contrib_agt:
+  - AGT-015
+  - AGT-019
+  - AGT-043
+  role_node: C-029
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=15
+  note: 供应商发现/询价/谈判无独立节点，在 C-029 供给准备范围内
+- id: SA-04
+  name: 供应商准入合同与绩效管理
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 采购/质量负责人
+  deliver: 完成资质与合同约束校验，持续评价供应商履约
+  question: 哪些供应商应准入、整改或退出？
+  scope: 完成供应商准入、合同管理、绩效评分、整改与退出。
+  lead_agt: AGT-014
+  contrib_agt:
+  - AGT-015
+  - AGT-018
+  - AGT-043
+  role_node: C-029
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=20
+  note: ''
+- id: SA-05
+  name: 采购订单与交付承诺协同
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 采购负责人
+  deliver: 生成 PO、确认交期、管理变更与升级
+  question: 采购承诺能否按时兑现？
+  scope: 协同采购订单、交付承诺、变更与异常升级。
+  lead_agt: AGT-015
+  contrib_agt:
+  - AGT-014
+  - AGT-016
+  - AGT-018
+  - AGT-041
+  role_node: C-029
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=29
+  note: ''
+- id: SA-06
+  name: 产能物料与生产执行协同
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 生产/供应链负责人
+  deliver: 关联 BOM、物料、产能和订单，制定排产调整方案
+  question: 产能和物料不足会影响哪些上市或订单？
+  scope: 对齐产能、物料、排产和生产里程碑，管理执行偏差。
+  lead_agt: AGT-018
+  contrib_agt:
+  - AGT-011
+  - AGT-014
+  - AGT-015
+  - AGT-016
+  role_node: C-029
+  role_basis: derived
+  scope_status: in_scope
+  gap: thin
+  mapping_evidence: real_hits≈4/12
+  note: 产能·排产·生产协同偏物理侧，保留标签、少量补检
+- id: SA-07
+  name: 质量检验追溯纠正与召回
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 质量负责人
+  deliver: 批次追溯、隔离、CAPA 与召回执行
+  question: 质量问题影响哪些批次，如何纠正和召回？
+  scope: 执行质量检验、批次追溯、纠正预防和必要的召回处置。
+  lead_agt: AGT-018
+  contrib_agt:
+  - AGT-013
+  - AGT-038
+  - AGT-037
+  - AGT-044
+  role_node: C-026
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=30
+  note: ''
+- id: SA-08
+  name: 国际运输、清关执行与入仓
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 物流/关务负责人
+  deliver: 按已批准的贸易结论准备单证、订舱、申报协作、追踪异常与入仓
+  question: 如何兑现跨境运输与清关计划并减少交付损失？
+  scope: 物流执行和事件状态；归类、原产地、估价与管制适用归 SA-10。
+  lead_agt: AGT-019
+  contrib_agt:
+  - AGT-015
+  - AGT-020
+  - AGT-042
+  - AGT-044
+  role_node: C-029
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=12
+  note: ''
+- id: SA-09
+  name: 仓储三方物流与可售库存
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 仓储负责人
+  deliver: 核对在途、冻结、预留、残次和可售库存
+  question: 账面库存为何不能实际销售？
+  scope: 管理仓储与 3PL 作业，确保库存状态准确并可分配、可销售。
+  lead_agt: AGT-020
+  contrib_agt:
+  - AGT-017
+  - AGT-019
+  - AGT-046
+  role_node: C-029
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=12
+  note: ''
+- id: SA-10
+  name: 国际贸易合规与关务决策
+  domain: SA
+  domain_name: 供应到可售库存
+  owner: 贸易合规/关务负责人
+  deliver: 形成经具名复核的归类/原产地/估价/管制适用与单证要求，交给物流执行
+  question: 这批货如何归类、定原产地和估价，能否按当前规则通关？
+  scope: 贸易事实和单次运输的合规决策；运输操作归 SA-08，税务申报归 TP-04。
+  lead_agt: AGT-019
+  contrib_agt:
+  - AGT-044
+  - AGT-043
+  - AGT-042
+  - AGT-015
+  role_node: C-028
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=34
+  note: ''
+- id: SP-01
+  name: 国家与市场进入、加码与退出
+  domain: SP
+  domain_name: 战略与经营规划
+  owner: CEO/国际业务负责人
+  deliver: 比较需求、进入条件、到岸经济性与现金情景，形成可审查的进入／退出选项与决策依据。
+  question: 应进入、加码、收缩或退出哪些国家／市场？
+  scope: 结合市场、主体、税务、支付、渠道、能力与风险条件，比较进入、加码、收缩或退出的选择。
+  lead_agt: AGT-024
+  contrib_agt:
+  - AGT-001
+  - AGT-007
+  - AGT-041
+  - AGT-042
+  - AGT-044
+  role_node: C-021
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=20
+  note: 新市场进入研判仍是未来槽位（C-161/C-166），未确认为第 21 专业身份
+- id: SP-02
+  name: 品牌、产品线与渠道组合设计
+  domain: SP
+  domain_name: 战略与经营规划
+  owner: CEO/业务总经理
+  deliver: 识别重叠客群、价格冲突与资源挤占，形成可比较的组合配置与取舍说明。
+  question: 品牌、产品线与渠道怎样组合，才能减少内耗并保留协同？
+  scope: 围绕战略目标组织品牌、产品线与渠道组合，明确各自角色、边界与协同关系。
+  lead_agt: AGT-001
+  contrib_agt:
+  - AGT-008
+  - AGT-021
+  - AGT-023
+  - AGT-024
+  - AGT-025
+  role_node: C-021
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=0
+  note: 品牌/产品线/渠道组合设计属经营取舍，非专业责任节点
+- id: SP-03
+  name: 年度季度战略与目标体系
+  domain: SP
+  domain_name: 战略与经营规划
+  owner: CEO/COO
+  deliver: 把目标、责任、资源承诺与复盘节奏关联到市场、商品和指标版本。
+  question: 战略目标如何关联为有责任、有资源边界的经营承诺？
+  scope: 将战略关联为可衡量的目标、责任、资源承诺与复盘节奏。
+  lead_agt: AGT-001
+  contrib_agt:
+  - AGT-003
+  - AGT-004
+  - AGT-041
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: content_gap
+  mapping_evidence: name_hits=15
+  note: 目标体系与承诺无已确认专业节点；来源侧为 AGT-001 衡远
+- id: SP-04
+  name: 资金、人力、库存与能力配置
+  domain: SP
+  domain_name: 战略与经营规划
+  owner: CEO/CFO
+  deliver: 在服务、现金和风险约束下，形成可比较的资源配置选项与取舍依据。
+  question: 在有限资金、人力和库存下，应优先配置到哪里？
+  scope: 在市场、品牌、商品和渠道之间比较资金、人力、库存与关键能力的配置选择。
+  lead_agt: AGT-001
+  contrib_agt:
+  - AGT-004
+  - AGT-016
+  - AGT-032
+  - AGT-041
+  role_node: C-036
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=12
+  note: ''
+- id: SP-05
+  name: 经营复盘与组合再配置
+  domain: SP
+  domain_name: 战略与经营规划
+  owner: 经营委员会
+  deliver: 复盘实际与假设，形成可审查的组合调整建议，并按约定窗口观察后续结果。
+  question: 何时加码、暂停或退出现有业务？
+  scope: 基于经营结果复盘组合表现，形成可追溯的加码、调整、暂停或退出选项。
+  lead_agt: AGT-001
+  contrib_agt:
+  - AGT-003
+  - AGT-035
+  - AGT-041
+  - AGT-005
+  role_node: C-036
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=6
+  note: 复盘同时消费 C-038 的效果评估结论
+- id: TP-01
+  name: 支付平台结算回款费用与对账
+  domain: TP
+  domain_name: 交易到利润与现金
+  owner: 财务负责人
+  deliver: 关联支付、平台费用、退款、拒付和银行入账
+  question: 钱为何没有按订单和账单足额到账？
+  scope: 对账平台结算、回款、费用和账单，识别并处理差异。
+  lead_agt: AGT-040
+  contrib_agt:
+  - AGT-021
+  - AGT-023
+  - AGT-020
+  - AGT-045
+  role_node: C-036
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=7
+  note: 结算对账事实由 C-036 口径消费；来源侧 AGT-040 清账
+- id: TP-02
+  name: 企业应收信用催收与坏账管理
+  domain: TP
+  domain_name: 交易到利润与现金
+  owner: 财务/销售负责人
+  deliver: 客户开票与应收、信用、账龄、催收及坏账管理
+  question: 企业客户何时开票、回款，信用是否过高？
+  scope: 管理企业客户信用、应收、催收和坏账风险。
+  lead_agt: AGT-040
+  contrib_agt:
+  - AGT-025
+  - AGT-041
+  - AGT-043
+  role_node: C-036
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=3
+  note: ''
+- id: TP-03
+  name: 采购应付发票匹配与付款
+  domain: TP
+  domain_name: 交易到利润与现金
+  owner: 财务/采购负责人
+  deliver: 采购订单、收货、发票三单匹配与付款申请
+  question: 采购账款该付多少，是否重复或不匹配？
+  scope: 匹配采购订单、收货与发票，并在审批后执行付款。
+  lead_agt: AGT-040
+  contrib_agt:
+  - AGT-015
+  - AGT-018
+  - AGT-041
+  role_node: C-036
+  role_basis: derived
+  scope_status: in_scope
+  gap: thin
+  mapping_evidence: name_hits=2
+  note: ''
+- id: TP-04
+  name: 间接税电子发票申报与法定合规
+  domain: TP
+  domain_name: 交易到利润与现金
+  owner: 税务负责人
+  deliver: 判定税务适用、计算与核对申报、法定财务合规
+  question: 税务申报和电子发票是否完整准确？
+  scope: 管理间接税、电子发票、申报和法定合规要求。
+  lead_agt: AGT-042
+  contrib_agt:
+  - AGT-040
+  - AGT-019
+  - AGT-043
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=9
+  note: 法定税务属独立控制平面；来源侧 AGT-042 合账
+- id: TP-05
+  name: 外汇资金流动性与现金调度
+  domain: TP
+  domain_name: 交易到利润与现金
+  owner: CFO/资金负责人
+  deliver: 预测币种头寸、现金缺口与受控调度建议
+  question: 何时会缺现金，汇率变化如何应对？
+  scope: 管理外汇风险、流动性、现金头寸与资金调度。
+  lead_agt: AGT-041
+  contrib_agt:
+  - AGT-040
+  - AGT-001
+  - AGT-042
+  role_node: C-036
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=15
+  note: ''
+- id: TP-06
+  name: 商品渠道订单级成本利润与贡献分析
+  domain: TP
+  domain_name: 交易到利润与现金
+  owner: CFO/经营分析负责人
+  deliver: 统一收入、折扣、退款、费用、物流和广告成本口径
+  question: 哪些商品、渠道和订单实际赚钱？
+  scope: 计算商品、渠道和订单级成本、利润与贡献。
+  lead_agt: AGT-003
+  contrib_agt:
+  - AGT-040
+  - AGT-041
+  - AGT-045
+  role_node: C-036
+  role_basis: confirmed
+  scope_status: in_scope
+  gap: covered
+  mapping_evidence: name_hits=126
+  note: 最大存量聚集点
+- id: TP-07
+  name: 关账合并管理报告与审计准备
+  domain: TP
+  domain_name: 交易到利润与现金
+  owner: 财务负责人
+  deliver: 执行关账检查、合并、管理报告和财务审计证据包
+  question: 关账为何慢，管理报表是否可审计？
+  scope: 执行关账、合并、管理报告和审计准备。
+  lead_agt: AGT-040
+  contrib_agt:
+  - AGT-042
+  - AGT-045
+  - AGT-005
+  role_node: UNMAPPED
+  role_basis: none
+  scope_status: in_scope
+  gap: content_gap
+  mapping_evidence: name_hits=40
+  note: 关账/合并/审计准备；6 条 audit 命中全为 AI 伦理审计，业务内控语料实质缺失
+- id: TP-08
+  name: 财务预测营运资本与经营绩效
+  domain: TP
+  domain_name: 交易到利润与现金
+  owner: CFO
+  deliver: 构建利润、现金、营运资本滚动预测与压力测试
+  question: 增长计划是否吃掉过多营运资本？
+  scope: 开展财务预测，管理营运资本并评估经营绩效。
+  lead_agt: AGT-041
+  contrib_agt:
+  - AGT-003
+  - AGT-001
+  - AGT-016
+  role_node: C-036
+  role_basis: derived
+  scope_status: in_scope
+  gap: label_only
+  mapping_evidence: name_hits=29
+  note: ''

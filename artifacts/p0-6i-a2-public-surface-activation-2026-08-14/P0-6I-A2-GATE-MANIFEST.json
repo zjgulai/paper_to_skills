@@ -1,0 +1,68 @@
+{
+  "gate_id": "P0-6I-A2",
+  "generated_at": "2026-08-14T04:03:43Z",
+  "authorization": "skills-domain anonymous public surface activation only",
+  "evidence_grade_before_execution": "L2-candidate plus L3-production-read-only",
+  "evidence_grade_after_execution": "L4-authorized-live-skills-ingress-only",
+  "production_applied": true,
+  "status": "PASS",
+  "activated_at": "2026-08-14T04:07:31Z",
+  "rollback_triggered": false,
+  "active_baseline_sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162",
+  "target_sha256": "d624fe73f4ef4e5c39e68dcf2d0fe0002ab0a00313cde5b760cab0f15192877d",
+  "stage_path": "/opt/paper2skills/staging/p0-6i-a2-20260814T120343+0800",
+  "backup_path": "/opt/paper2skills/backups/p0-6i-a2-20260814T120343+0800",
+  "scope": {
+    "active_file": "/opt/ai-video/deploy/lighthouse/skills.conf",
+    "nginx_operation": "one reload after active syntax pass; rollback reload only on failure",
+    "public_exact_routes": 10,
+    "public_prefix_routes": 7,
+    "protected_routes": ["/settings.html", "/agent-report.html", "/auth/", "fallback"]
+  },
+  "preflight": {
+    "service_contract_tests": 48,
+    "result": "PASS",
+    "smoke_contract_target_routes": 17,
+    "smoke_contract_assets": 4,
+    "smoke_contract_protected_routes": 5,
+    "active_nginx_syntax": "PASS",
+    "fresh_active_baseline_match": true,
+    "remote_candidate_match": true,
+    "first_smoke_blocked_before_mutation": true,
+    "first_smoke_issue": "baseline incorrectly expected target-only playbook-data assets to be public",
+    "first_smoke_production_mutation": false
+  },
+  "files": {
+    "skills.conf.candidate": "d624fe73f4ef4e5c39e68dcf2d0fe0002ab0a00313cde5b760cab0f15192877d",
+    "p0_6i_a2_public_smoke.py": "2cfb48088a63eadc4033342f40c5c9b95c7b908bb0069f2113230cadd5d3db64",
+    "prepare_public_surface_backup.sh": "7916f5e15ac2c4ce913a25df95832ff753001148042db7a50906dcaec2d25f4a",
+    "activate_public_surface.sh": "f0cee92b1346345b4921c009ae7439af0e4d693c2b7e27c1603d8ac9be074f72",
+    "rollback_public_surface.sh": "5b3b1c80479877bef5aaf0530a22d10eaa929e9e109b34192d8d7555d6b5368d",
+    "FIRST_PREFLIGHT_BLOCK_RECEIPT.json": "b61739a90b999969cb128a15c85fb30a4e928f53181aebdcf9b742a61384d04c",
+    "PREFLIGHT_PUBLIC_SMOKE.json": "4bab1c965b6c7a1e2953cb2588c5c5c2f6b78b3767609836b5ae0a5035817b14",
+    "ACTIVATION_PUBLIC_SMOKE.json": "f436b6f98bc0c9173a8fd120c7b4af9e7e8742bb1d480044c768347e39d558fc",
+    "PRODUCTION_BROWSER_QA.json": "bfef681f61784d1c988d29c8c944d1f044ceeb7350248f049e05edd1619c318c",
+    "STABILITY_PUBLIC_SMOKE.json": "96bb36ae3fe74ede783f4c91b475f6793626bc201babda719da44b38fe3670c2",
+    "ACTIVATION_POSTFLIGHT.json": "836c101ccda838576a65454224ad070c4465b65a4009b75ff0d1adccbf68f837"
+  },
+  "postflight": {
+    "active_host_and_container_target_match": true,
+    "active_nginx_syntax": "PASS",
+    "nginx_reload_count": 1,
+    "public_contract_checks": 34,
+    "public_contract_result": "PASS",
+    "stability_contract_checks": 34,
+    "stability_contract_result": "PASS",
+    "browser_public_pages": 10,
+    "browser_protected_pages": 3,
+    "browser_result": "PASS",
+    "runtime_and_database_zero_drift_outside_skills_conf": true,
+    "error_count_since_reload": 0
+  },
+  "forbidden_mutations": [
+    "shared auth_gate.conf or Portal mutation",
+    "p2s-service, static tree, database, account or identity mutation",
+    "Docker restart, recreate, compose, image, network or volume mutation",
+    "secret inspection or output"
+  ]
+}

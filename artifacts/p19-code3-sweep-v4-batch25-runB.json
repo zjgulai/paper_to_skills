@@ -1,0 +1,23 @@
+{
+  "total_with_code": 1358,
+  "kinds": {
+    "ok": 1356,
+    "fail": 1,
+    "lang_bash": 1
+  },
+  "ok_rate": 99.9,
+  "ruler_drift": [],
+  "failures": [
+    {
+      "card": "Skill-BGE-M3-Multilingual-Embedding",
+      "kind": "fail",
+      "detail": "RuntimeError|RuntimeError: Cannot send a request, as the client has been closed."
+    },
+    {
+      "card": "Skill-ReAct-Reasoning-Acting",
+      "kind": "lang_bash",
+      "detail": ""
+    }
+  ],
+  "note": "量尺 = build_playbook.section_map + _extract_first_code_block（与站点同一实现），ok 还要求 stdout 含 [✓]"
+}

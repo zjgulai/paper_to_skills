@@ -1,0 +1,78 @@
+{
+ "batch": "batch25-GAP1",
+ "tag": "GAP1",
+ "task": "为 10 张缺 `## ② 母婴出海应用案例` 整节的卡补写 ② 节（只插入 ②，不改 ①③④⑤）",
+ "constraints": [
+  "只依据各卡自己的 ①（方法）与 ③（代码实跑输出）来写，严禁编造数字",
+  "标题必须为二级 `## ② 母婴出海应用案例`，插入位置在第一个 `## ③` 之前",
+  "只改这 10 张卡；不动 config/、playbook/、AGENTS.md、门禁脚本；不跑 build",
+  "改前备份到 archive/batch25-GAP1/before/"
+ ],
+ "verification": {
+  "check_gap": "10/10 缺模块=[]",
+  "card_structure": "本批 10 张全部缺模块=[]；gap_cards 为全局计数、受并行批次影响：本批完成时读得 31→6，随后其他批次继续落地降到 1；任何时候 new_gap_cards=0 且门禁 PASS（本批未引入任何新缺口）",
+  "code_run": "每张卡的 ③ 都从卡片正文按站点口径（section_map + extract_first_code_block）抽出后实跑，rc=0，输出含 [✓]"
+ },
+ "cards": [
+  {
+   "file": "paper2skills-vault/04-供应链/Skill-BOM-Cost-Rollup-Tag-Engine.md",
+   "②_written": "吸奶器 OEM 场景：原材料涨价后老板不确定要不要动价。数据要求=多层级 BOM（节点/单价/人工/制造费用/父子 qty）；产出引用 ③ 实测：初始 BOM 成本 ¥38.70，铜线圈 +15%（0.08→0.092）后整机 ¥39.30 / +1.55%，pricing_review_required=False。反直觉点=单片料涨 15% 成品只动 1.55%。",
+   "③_real_outputs": ["初始BOM成本: ¥38.70", "breast_pump: ¥38.70 → ¥39.30 (+1.55%)", "最终Tags: {'bom_rolled_cost': 39.3, 'cost_change_pct': 1.55, 'pricing_review_required': False}"],
+   "notes": []
+  },
+  {
+   "file": "paper2skills-vault/24-标签工程/Skill-Black-Swan-Scenario-Simulation-Tag.md",
+   "②_written": "母婴跨境压单一工厂/航线/主站的风险背景。数据要求=情景表(概率/影响比例/持续周/恢复周/缓解成本)+经营基线(月GMV/库存天数)；产出引用 ③ 四情景实测。反直觉点=最大损失是概率最高的关税(15%,52周)而非最吓人的封号(3%)。",
+   "③_real_outputs": ["关税大幅上涨 概率15% GMV损失$1,209,302 总损失$1,259,302 库存❌ 韧性42 预案激活是", "平台封号 3% $372,093/$392,093 ✅ 韧性64 否", "主供应商断供 8% $325,581/$340,581 ✅ 韧性64", "主要港口封锁 5% $139,535/$147,535 ✅ 韧性72"],
+   "notes": []
+  },
+  {
+   "file": "paper2skills-vault/24-标签工程/Skill-CS-Supply-Chain-Feedback-Loop-Tag.md",
+   "②_written": "差评需先分类再落到供应链节点开工单。数据要求=客服反馈流水(feedback_id/sku_id/渠道/rating/文本)；产出引用 ③ 5 条反馈实测归因。反直觉点=一条差评可同时命中两类问题落 4 个节点。",
+   "③_real_outputs": ["FB-001 1星 归因['packaging_damage','quality_issue']→节点4个 两条HIGH(24h)", "FB-002 2星 ['wrong_item']→['warehouse_ops'] HIGH(4h)", "FB-003 3星 ['quality_issue']→['iqc_process','supplier_quality'] HIGH(24h)", "FB-004 2星 ['listing_mismatch']→['translation','listing_team'] MEDIUM(72h)", "FB-005 5星 无归因", "供应链归因率: 4/5 (80%)"],
+   "notes": ["卡内存在两个 `## ③` 标题（`## ③ 代码模板` 与 `## ③ 应用场景与三轨验证`），属既有结构问题；本次仅在第一个 `## ③` 前插入 ②，未改动该重复标题（按约束不改 ①③④⑤）"]
+  },
+  {
+   "file": "paper2skills-vault/24-标签工程/Skill-Climate-ESG-Supply-Chain-Tag.md",
+   "②_written": "欧洲站被采购方/平台追问碳足迹与劳工合规。数据要求=产品ESG档案(物料名称+重量kg、运输路段(方式/距离/重量)、供应商审计得分、劳工合规、可再生占比)；产出引用 ③ SKU-S12Pro 实测。反直觉点=材料排放(1.323)压过跨境运输(0.210)。",
+   "③_real_outputs": ["总碳排放: 1.533 kgCO2e", "材料排放: 1.323  运输排放: 0.210", "ESG评分: 90.8/100", "Tags: {'sku.carbon_kg_co2e': 1.533, 'sku.carbon_intensity': 3.5651, 'sku.esg_score': 90.8, 'supplier.labor_compliance': 'COMPLIANT', 'sku.csrd_disclosure_required': False}"],
+   "notes": []
+  },
+  {
+   "file": "paper2skills-vault/04-供应链/Skill-Competitor-SKU-Ontology.md",
+   "②_written": "上架前要判断自身在货架的位置。数据要求=本方 price/rating/bsr + 竞品(asin/品牌/价格/评分/评论/BSR/月销/竞争类型/质量档)；产出引用 ③ 实测。反直觉点=最大威胁按月销量取而非价格/评分；且本例 opportunities 为空(没有机会也是有效结论)。",
+   "③_real_outputs": ["价格定位: BELOW_MARKET  均价: $69.99", "评分定位: COMPETITIVE", "Tags: {'market.price_position': 'BELOW_MARKET', 'market.rating_position': 'COMPETITIVE', 'market.biggest_threat_asin': 'B002COMP2', 'market.price_gap_pct': -14.3, 'market.rating_gap': 0.03, 'competitor.price_leader_price': 49.99}", "(无 opportunities 打印)"],
+   "notes": []
+  },
+  {
+   "file": "paper2skills-vault/24-标签工程/Skill-Cross-System-Data-Reconciliation.md",
+   "②_written": "ERP/WMS/OMS/FBA 四本账对不上。数据要求=各系统同 SKU 库存快照(系统名/数量/预留/在途/时间戳)；产出引用 ③ 三 SKU 实测。反直觉点=差异按 max-min 算；OK 档也照样给根因标签，'差异小'不等于'查清了'。",
+   "③_real_outputs": ["SKU-S12Pro ERP=100 WMS=98 OMS=90 FBA=88 差异=12件(12.0%) 根因RESERVATION_SYNC_ISSUE → 触发OMS预留状态刷新", "SKU-A2Milk ERP=200 WMS=165 OMS=160 FBA=N/A 差异=40件(20.0%) 根因ERP_WMS_SYNC_DELAY → 检查入库单", "SKU-Accessory ERP=500 WMS=498 OMS=495 FBA=493 差异=7件(1.4%) 根因UNKNOWN_SYSTEM_DISCREPANCY(未打印建议)"],
+   "notes": []
+  },
+  {
+   "file": "paper2skills-vault/04-供应链/Skill-Dynamic-Payment-Terms-Tag-Engine.md",
+   "②_written": "中小品牌现金流紧/松时账期该怎么谈。数据要求=现金流上下文(现金/月GMV/月COGS/大额支出/融资利率)+供应商账期参数；产出引用 ③ 三组实测。",
+   "③_real_outputs": ["现金紧张场景 CRITICAL: Net30→Net60 延长账期 $6,312→$12,625 (+$6,312)", "现金充裕场景 实际TIGHT: Net30→Net45 适度延长 $3,945→$5,918 (+$1,973)", "正常场景 实际CRITICAL: Net30→Net60 $2,367→$4,734 (+$2,367)"],
+   "notes": ["如实记录两处不一致（未替它编圆）：①夹具标签「现金充裕场景」按 20 天覆盖实际判为 TIGHT、「正常场景」按 6 天实际判为 CRITICAL，标签须以 ③ 打印的 cash_stress 为准；②三组均未落入 ABUNDANT，故 ① 中「充裕时提前付款换折扣」分支在本例未被触发、无实跑证据。不属 ①③ 虚构矛盾，代码可跑且结论自洽，故未标 `需人工`，但已写进 ② 正文提醒。"]
+  },
+  {
+   "file": "paper2skills-vault/24-标签工程/Skill-Human-in-Loop-Approval-Gate-Tag.md",
+   "②_written": "自动化系统直接触发高风险动作前的分级审批闸门。数据要求=待执行Action(类型/标的/影响金额/风险标签)；产出引用 ③ 五动作实测。反直觉点=¥0 的合规动作走最高级法务审批；¥15,000 因不可逆+对外通知被抬到 manager。",
+   "③_real_outputs": ["APR-0001 create_replenishment_small ¥3,000 → 自动通过", "APR-0002 create_replenishment_large ¥80,000 → 需manager审批(SLA:8h)", "APR-0003 switch_supplier ¥15,000 → 需manager审批(SLA:8h)", "APR-0004 compliance_hold_listing ¥0 → 需legal审批(SLA:48h)", "APR-0005 emergency_airfreight ¥150,000 → 需vp审批(SLA:24h)", "汇总: 待审批4个  自动通过1个"],
+   "notes": []
+  },
+  {
+   "file": "paper2skills-vault/24-标签工程/Skill-Last-Mile-Cost-Per-Zone-Analytics.md",
+   "②_written": "大件母婴发偏远邮编运费倒挂。数据要求=收货邮编+包裹重量；产出引用 ③ 12 邮编实测。反直觉点=均价被少数极偏远订单拉高；高成本判定用绝对金额而非附加费率。",
+   "③_real_outputs": ["10001[URBAN]$4.86 / 90210[SUBURBAN]$7.36 / 59001[RURAL]$13.36 / 98001[REMOTE]$20.36 / 99501[EXTREME]$47.36", "分区分布{'URBAN':3,'SUBURBAN':3,'RURAL':3,'EXTREME':2,'REMOTE':1} 高成本订单3件(25.0%) 平均运费$15.98 总附加费$129.00 USPS优化节省潜力$73.80", "99501(1.5kg): EXTREME 附加费$42.00 总成本$47.45 承运商usps_priority 高成本True"],
+   "notes": []
+  },
+  {
+   "file": "paper2skills-vault/04-供应链/Skill-Multi-Factory-Capacity-Allocation.md",
+   "②_written": "旺季需求翻倍时在多家OEM工厂分摊订单，成本/质量/集中度三目标冲突。数据要求=需求件数+各厂产能/单位成本/质量合格率/OTIF/风险档/MOQ；产出引用 ③ 三档需求实测。反直觉点=需求越大成本越高、质量反而越好（被迫拉入优质高价的宁波精工兜底）。",
+   "③_real_outputs": ["需求5,000件: FAC-SZ 3,000(60%) + FAC-GZ 2,000(40%) 加权成本¥26.10 加权质量92.8% 集中度MEDIUM", "需求8,000件: FAC-NB 1,000(12%) + FAC-SZ 3,000(38%) + FAC-GZ 4,000(50%) 加权成本¥26.56 加权质量94.1% 集中度LOW", "需求12,000件: FAC-NB 5,000(42%) + FAC-SZ 3,000(25%) + FAC-GZ 4,000(33%) 加权成本¥27.04 加权质量95.6% 集中度LOW"],
+   "notes": []
+  }
+ ]
+}

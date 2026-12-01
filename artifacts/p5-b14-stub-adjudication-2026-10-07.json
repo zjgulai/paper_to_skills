@@ -1,0 +1,121 @@
+{
+ "artifact": "paper2skills.b14-unadjudicated-stub-adjudication",
+ "generated_at": "2026-10-07",
+ "premise_test": {
+  "claim": "14 张未裁存根里有 ps_override 原文",
+  "result": "FALSE",
+  "method": "YAML 解析 + 逐行 ^Skill-\\S+: 原文 grep 双口径",
+  "ps_total": 1339,
+  "stubs_with_ps": 47,
+  "stubs_without_ps": 14,
+  "note": "未裁的 14 张恰好就是没有 ps 的 14 张；此前「不裁决」的原因是 HR-4（ps 与正文都给不出可引用原文），本轮证实该原因仍成立。裁决依据改为逐张读 ①。"
+ },
+ "a1_chars": {
+  "Skill-Agentic-RAG-2025-Framework": 28,
+  "Skill-Cognitive-Architecture-Agent-Memory": 18,
+  "Skill-DocRE-Document-Level-Relation-Extraction": 52,
+  "Skill-FRAMES-RAG-Factuality-Multihop": 14,
+  "Skill-Interference-Networks-Causal": 89,
+  "Skill-KG-Incremental-Update-Pipeline": 31,
+  "Skill-Multi-KB-Federated-Reasoning": 25,
+  "Skill-Policy-Learning-Observational": 77,
+  "Skill-Privacy-GDPR-CCPA-Collection": 54,
+  "Skill-Query-Intent-Classification-Routing": 18,
+  "Skill-Review-QA-Extraction": 113,
+  "Skill-Sensitivity-Analysis-Rosenbaum": 95,
+  "Skill-Synthetic-Control-ML-Enhanced": 49,
+  "Skill-VectorDB-Production-Engineering": 15
+ },
+ "banned_duplicate": {
+  "Skill-Sensitivity-Analysis-Rosenbaum": [
+   "既有裁定",
+   "b13 重复守卫已判：与本会话 b11 新建的 Skill-Sensitivity-Analysis-Causal（ok）同题（Rosenbaum 界）"
+  ],
+  "Skill-Synthetic-Control-ML-Enhanced": [
+   "既有裁定",
+   "b13 重复守卫 + 扫描器：Skill-SCM-ML-Enhanced（b13 已建 ok）与 Skill-Augmented-Synthetic-Control-ML（ok）双重覆盖，存根双胞胎一对只建一张"
+  ],
+  "Skill-KG-Incremental-Update-Pipeline": [
+   "既有裁定",
+   "covered_by Skill-KG-Incremental-Update（ok，overlap 0.67），另有 Skill-FastKGE-Incremental-LoRA-KG-Embedding（ok）"
+  ],
+  "Skill-Review-QA-Extraction": [
+   "既有裁定",
+   "covered_by Skill-LLM-Review-Structured-Extraction（ok，overlap 1.0）"
+  ],
+  "Skill-Multi-KB-Federated-Reasoning": [
+   "既有裁定",
+   "covered_by Skill-HippoRAG-Multi-Hop-Reasoning-Retrieval（ok）；① 仅 25 字且引用了正文中不存在的「三步协同」，无可承接的原文"
+  ],
+  "Skill-VectorDB-Production-Engineering": [
+   "本批新判",
+   "Skill-HNSW-ANN-Vector-Index-Engineering（ok）已交付同一件事（向量索引生产工程）；① 仅 15 字"
+  ],
+  "Skill-Query-Intent-Classification-Routing": [
+   "本批新判",
+   "Skill-Hierarchical-Search-Intent-Classification（ok）+ Skill-Adaptive-RAG-Query-Routing（ok）覆盖意图分类与路由；① 是裸标签「Skill: 查询意图分类与动态路由」"
+  ],
+  "Skill-FRAMES-RAG-Factuality-Multihop": [
+   "本批新判",
+   "Skill-ARES-RAG-Evaluation / Skill-RAGAS-RAG-Evaluation-Framework / Skill-CRAG-Comprehensive-RAG-Benchmark（全 ok）覆盖 RAG 事实性与多跳评测；① 是裸标签"
+  ],
+  "Skill-Agentic-RAG-2025-Framework": [
+   "本批新判",
+   "Skill-Agentic-RAG-Active-Retrieval / Skill-Self-RAG-Reflective-Retrieval / Skill-Modular-RAG-Architecture（全 ok）；① 是「SkillAgenticRAG2025Framework」零内容"
+  ],
+  "Skill-Cognitive-Architecture-Agent-Memory": [
+   "本批新判",
+   "Skill-A-MEM-Agentic-Memory-System / Skill-MemoryOS-Agent-Memory-Management / Skill-Agentic-Memory-Management（全 ok）；① 是裸标签。注：该卡有 4 条既有 ④ 出边，保持存根即保留边，不删"
+  ],
+  "Skill-Privacy-GDPR-CCPA-Collection": [
+   "本批新判",
+   "存根双胞胎 Skill-Privacy-Compliant-Data-Collection-GDPR-CCPA（同为存根，一对只建一张），且 Skill-Privacy-COPPA-Compliance / Skill-Federated-Learning-Privacy / Skill-Privacy-Safe-Identity-Resolution（全 ok）已覆盖合规采集；① 止于「核心框架：」"
+  ],
+  "Skill-Interference-Networks-Causal": [
+   "本批新判",
+   "存根双胞胎 Skill-Network-Interference-Causal（同为存根，overlap 1.0），且 Skill-Interference-Spillover-Correction / Skill-Network-Effect-Experiments（全 ok）已覆盖 SUTVA 违反与溢出校正；一对最多建一张且已被覆盖，两张都不建"
+  ]
+ },
+ "approved_to_build": {
+  "Skill-Policy-Learning-Observational": {
+   "①": "Policy Learning（策略学习）解决的核心问题：给定历史观测数据（包含混淆偏差），如何学习一个最优的个体化决策策略 π(x)，使平均结果最大化？",
+   "ruling": {
+    "lane": "bvs",
+    "biz_domain": "AD",
+    "biz_primary": "AD-07",
+    "biz_secondary": [
+     "OL-08"
+    ],
+    "role_node": "C-038",
+    "role_basis": "confirmed",
+    "chain_gate": "J-05",
+    "deliverable": "适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断"
+   },
+   "why": "HR-9 按交付物：本卡交付的是「这条规则值不值得上线」的策略价值判断 + 分配规则，与 C-038 交付原文一致；受益方触达执行（OL-08）降为辅标签。先例：同族 Skill-Uplift-Modeling 亦 AD-07/C-038/J-05。IO-07/AD-07 均非灌水位。",
+   "dup_check": "扫描器无 ≥0.34 同族；关键词核未发现 ok 卡交付「观测数据下的最优处理规则 + 策略价值评估」"
+  },
+  "Skill-DocRE-Document-Level-Relation-Extraction": {
+   "①": "文档级关系抽取（DocRE）处理跨越多个句子的实体关系，需要推理能力。与句子级RE不同，DocRE需要：（原文止于冒号）",
+   "ruling": {
+    "lane": "bvs",
+    "biz_domain": "IO",
+    "biz_primary": "IO-07",
+    "biz_secondary": [
+     "CO-03"
+    ],
+    "role_node": "C-031",
+    "role_basis": "confirmed",
+    "chain_gate": "J-04",
+    "deliverable": "可追溯、带版本的商品资料包"
+   },
+   "why": "HR-9 按交付物 + 既有先例：属性图谱归 IO-07 商品主数据而非 CO-03 搜索（镜像 Skill-AutoPKG-Multimodal-Product-Attribute-KG 的 IO-07/C-031/J-04）。IO-07 是 P2 实测的薄节点（主归属仅 2 条），属真实缺口。",
+   "dup_check": "扫描器无 ≥0.34 命中；关键词核确认 Skill-KG-Relation-Completion-CBLiP 是关系补全（已有图上补边）、Skill-AutoPKG 是多模态属性填充，均不交付「跨句证据聚合」"
+  }
+ },
+ "counts": {
+  "unadjudicated": 14,
+  "banned": 12,
+  "approved": 2
+ },
+ "a1_note": "① 段字符数取 build_playbook.section_map() 的 algorithm 段（站点自己的口径）"
+}

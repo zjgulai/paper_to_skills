@@ -1,0 +1,46 @@
+{
+  "gate_id": "P0-S1",
+  "observed_at": "2026-08-14T04:17:42Z",
+  "evidence_grade": "L3-production-read-only",
+  "portal_source": {
+    "path": "/app/app.py",
+    "sha256": "d5ba39a919c51d0bbc92289c27cd51951f8c290ae8416e4d6b293d170e449f2c",
+    "mode": "0600",
+    "owner": "root:root"
+  },
+  "routes": {
+    "GET": [
+      "/health",
+      "/portal/auth"
+    ],
+    "POST": [
+      "/portal/session",
+      "/portal/logout"
+    ]
+  },
+  "session_claim_keys": [
+    "sub",
+    "iat",
+    "exp"
+  ],
+  "role_or_tier_claim_present": false,
+  "tenant_claim_present": false,
+  "auth_success_status": 204,
+  "auth_failure_status": 401,
+  "identity_response_headers": [],
+  "direct_negative_probes": {
+    "anonymous": 401,
+    "invalid_cookie": 401,
+    "forged_identity_headers": 401
+  },
+  "structural_inference": "当前解析器未观察到 token claim key 集合的严格相等校验，增加 claim 可能保持现有会话解析兼容；这只是结构推断，不是生产变更证明",
+  "missing_contracts": [
+    "role/tier/tenant 权威目录",
+    "grant/revoke 审批与审计",
+    "面向 paper2skills 的 audience-bound 签名身份断言",
+    "Nginx auth_request_set 捕获并覆盖客户端身份头",
+    "p2s-service 对签名、audience、expiry 和 tier 的验证"
+  ],
+  "secret_material_inspected": false,
+  "production_mutation": false
+}

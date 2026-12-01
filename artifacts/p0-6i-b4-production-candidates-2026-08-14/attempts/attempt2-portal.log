@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/app/app.py", line 49, in <module>
+    SESSION_SECRET = load_session_secret()
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app.py", line 36, in load_session_secret
+    metadata = path.lstat()
+               ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 847, in lstat
+    return self.stat(follow_symlinks=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/run/p2s/portal-session-secret.txt'

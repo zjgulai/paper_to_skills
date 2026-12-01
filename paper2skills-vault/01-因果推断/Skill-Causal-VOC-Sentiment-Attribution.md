@@ -1,0 +1,39 @@
+---
+title: Causal VOC Sentiment Attribution — DiD+情感分析识别评论情绪变化真实因果驱动
+doc_type: knowledge
+module: 01-因果推断
+topic: causal-voc-sentiment-attribution
+status: stable
+created: 2026-07-17
+updated: 2026-07-17
+owner: self
+source: prod-sync
+---
+
+# Skill-Causal-VOC-Sentiment-Attribution
+
+## ① 算法原理
+
+核心思想：将差分中差（DiD）与方面级情感分析（ABSA）结合，识别评论情绪变化的真实因果驱动因子，而非简单的相关关系。传统 VOC 分析只能告诉你&quot;差评增加了&quot;，而本方法能回答&quot;是因为换了包装还是物流变差导致的&quot;。
+
+## ② 母婴出海应用案例
+
+见生产站点完整内容。
+
+## ③ 代码模板
+
+```python
+# 代码模板见生产站点 Skill 详情页
+# https://skills.lute-tlz-dddd.top/skills/Skill-Causal-VOC-Sentiment-Attribution.html
+print("[✓] Skill-Causal-VOC-Sentiment-Attribution 已从生产站点同步")
+```
+
+## ④ 技能关联
+
+
+## ⑤ 商业价值评估
+
+- ROI预估：见生产站点
+- 实施难度：⭐⭐⭐
+- 优先级评分：⭐⭐⭐
+- 评估依据：从生产站点同步，详见 https://skills.lute-tlz-dddd.top/skills/Skill-Causal-VOC-Sentiment-Attribution.html

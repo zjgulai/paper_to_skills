@@ -1,0 +1,296 @@
+{
+ "artifact": "taxonomy-baseline",
+ "date": "2026-10-01",
+ "purpose": "P0 冻结存量基线，供 59 业务节点重分类前后对比",
+ "method": "脚本实测 vault / config / builders，不引用 AGENTS.md 数字",
+ "regenerate": "python3 paper2skills-skills/playbook-generator/scripts/build_taxonomy_baseline.py",
+ "vault": {
+  "skill_files_top_level": 1374,
+  "skill_files_legacy_nested": 18,
+  "unique_cards": 1374,
+  "skill_bearing_domains": 25,
+  "domains": {
+   "01-因果推断": 45,
+   "02-A_B实验": 44,
+   "03-时间序列": 47,
+   "04-供应链": 132,
+   "05-推荐系统": 46,
+   "06-增长模型": 63,
+   "07-NLP-VOC": 43,
+   "08-知识图谱": 115,
+   "09-DataAgent-LLM": 44,
+   "10-MAS": 68,
+   "11-AI人文": 42,
+   "12-ML基础": 41,
+   "13-广告分析": 57,
+   "14-用户分析": 54,
+   "15-营销投放分析": 42,
+   "16-智能体工程": 81,
+   "17-价格优化": 42,
+   "18-物流履约": 44,
+   "19-风控反欺诈": 45,
+   "20-AI视频生成": 42,
+   "21-合规决策": 41,
+   "22-数据采集工程": 42,
+   "23-运营财务": 42,
+   "24-标签工程": 67,
+   "25-搜索流量工程": 45
+  },
+  "legacy_nested_by_domain": {
+   "07-NLP-VOC": 6,
+   "10-MAS": 12
+  }
+ },
+ "indices": {
+  "ps_override_entries": 1341,
+  "ps_override_unique": 1341,
+  "handbook_map_skills": 620,
+  "risk_events": 21,
+  "risk_mappings": 219,
+  "risk_distinct_skills": 192,
+  "risk_dangling_skill_ids": [
+   "Skill-Amazon-Category-Trend-Forecasting",
+   "Skill-Forecast-To-PL-Bridge",
+   "Skill-Search-Traffic-Ad-Organic-Synergy",
+   "Skill-Willingness-To-Pay-Estimation"
+  ],
+  "agent_catalog": 26,
+  "agent_linked_skill_refs": 520,
+  "agent_linked_skills_distinct": 380,
+  "agent_linked_skills_unresolved": [],
+  "playbooks_defined": 37,
+  "workflow_defs": 32,
+  "solutions_catalog": 19
+ },
+ "graph": {
+  "nodes": 1373,
+  "edges": 15337,
+  "build_report_generated_at": "2026-08-14T10:53:36",
+  "build_report": {
+   "skill_pages": 1373,
+   "domains": 25,
+   "edges": 15337,
+   "generated_at": "2026-08-14T10:53:36",
+   "static_reference_contract": {
+    "playbook_targets": 37,
+    "handbook_references": 1112,
+    "solution_skill_references": 194
+   }
+  },
+  "cards_not_in_graph": [
+   "Skill-Verifiable-Diagnosis-DAG"
+  ],
+  "graph_nodes_without_card": []
+ },
+ "taxonomy_p1": {
+  "schema": "config/skill_biz_map.schema.yaml",
+  "node_catalog": "config/biz_nodes_catalog.yaml",
+  "lexicon": "config/biz_node_lexicon.yaml",
+  "gold_labels": "config/taxonomy_gold_labels.yaml",
+  "gate": "scripts/validate_taxonomy_assets.py"
+ },
+ "legacy_dupes": [
+  {
+   "dir": "07-NLP-VOC",
+   "count": 6,
+   "ids": [
+    "Skill-BERT-SRL-Event-Frame-Extraction",
+    "Skill-InstructUIE-Unified-Information-Extraction",
+    "Skill-NLP-Text-Classification",
+    "Skill-Semantic-Blueprint-Compiler",
+    "Skill-VOC-Aspect-Sentiment-Extraction",
+    "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎"
+   ]
+  },
+  {
+   "dir": "10-MAS",
+   "count": 12,
+   "ids": [
+    "Skill-Agent-Memory-Learning",
+    "Skill-AutoGen-Multi-Agent-Conversation",
+    "Skill-CAMEL-Role-Playing-Agents",
+    "Skill-MAS-Orchestrator",
+    "Skill-MetaGPT-SOP-Driven-Collaboration",
+    "Skill-Multi-Agent-Debate",
+    "Skill-ReAct-Reasoning-Acting",
+    "Skill-Reflexion-Self-Improvement",
+    "Skill-Self-Improving-Agent-Feedback-Loop",
+    "Skill-Skill-Registry-Dynamic-Loading",
+    "Skill-Subagent-Decomposition",
+    "Skill-Tree-of-Thoughts-Planning"
+   ]
+  }
+ ],
+ "domains_detail": [
+  {
+   "dir": "01-因果推断",
+   "skills_top": 45,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "02-A_B实验",
+   "skills_top": 44,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "03-时间序列",
+   "skills_top": 47,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "04-供应链",
+   "skills_top": 132,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "05-推荐系统",
+   "skills_top": 46,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "06-增长模型",
+   "skills_top": 63,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "07-NLP-VOC",
+   "skills_top": 43,
+   "skills_legacy_nested": 6,
+   "ids_nested": [
+    "Skill-BERT-SRL-Event-Frame-Extraction",
+    "Skill-InstructUIE-Unified-Information-Extraction",
+    "Skill-NLP-Text-Classification",
+    "Skill-Semantic-Blueprint-Compiler",
+    "Skill-VOC-Aspect-Sentiment-Extraction",
+    "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎"
+   ]
+  },
+  {
+   "dir": "08-知识图谱",
+   "skills_top": 115,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "09-DataAgent-LLM",
+   "skills_top": 44,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "10-MAS",
+   "skills_top": 68,
+   "skills_legacy_nested": 12,
+   "ids_nested": [
+    "Skill-Agent-Memory-Learning",
+    "Skill-AutoGen-Multi-Agent-Conversation",
+    "Skill-CAMEL-Role-Playing-Agents",
+    "Skill-MAS-Orchestrator",
+    "Skill-MetaGPT-SOP-Driven-Collaboration",
+    "Skill-Multi-Agent-Debate",
+    "Skill-ReAct-Reasoning-Acting",
+    "Skill-Reflexion-Self-Improvement",
+    "Skill-Self-Improving-Agent-Feedback-Loop",
+    "Skill-Skill-Registry-Dynamic-Loading",
+    "Skill-Subagent-Decomposition",
+    "Skill-Tree-of-Thoughts-Planning"
+   ]
+  },
+  {
+   "dir": "11-AI人文",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "12-ML基础",
+   "skills_top": 41,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "13-广告分析",
+   "skills_top": 57,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "14-用户分析",
+   "skills_top": 54,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "15-营销投放分析",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "16-智能体工程",
+   "skills_top": 81,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "17-价格优化",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "18-物流履约",
+   "skills_top": 44,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "19-风控反欺诈",
+   "skills_top": 45,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "20-AI视频生成",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "21-合规决策",
+   "skills_top": 41,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "22-数据采集工程",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "23-运营财务",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "24-标签工程",
+   "skills_top": 67,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "25-搜索流量工程",
+   "skills_top": 45,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  }
+ ]
+}

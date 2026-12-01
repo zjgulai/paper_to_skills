@@ -1,0 +1,661 @@
+{
+ "artifact": "p0-version-fork-adjudication",
+ "date": "2026-10-01",
+ "mode": "READ-ONLY 证据，未改动任何 vault 文件",
+ "scope": "paper2skills-vault 中 18 张同 ID 版本分叉卡片（07-NLP-VOC 6 / 10-MAS 12），位于 00-知识库-Skill卡片/ 子目录",
+ "method": "逐对比较：行数、五模块合规、python 代码块、[✓] 测试通过标记、[[wikilink]] 数、frontmatter updated、>40 字符独有行集合差、四套索引引用",
+ "summary": {
+  "total": 18,
+  "SAFE_ARCHIVE": 14,
+  "HARVEST_THEN_ARCHIVE": 3,
+  "MUST_ADJUDICATE": 1,
+  "archived_now": 16,
+  "still_in_vault": 2,
+  "pending": [
+   "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+   "Skill-ReAct-Reasoning-Acting"
+  ]
+ },
+ "side_findings": [
+  "Skill-InstructUIE-Unified-Information-Extraction 已发布版 frontmatter updated=2024-01-15（论文年份漏入元数据，非本次改动）",
+  "3 张已发布卡片的 updated 带引号（'2026-07-15'），其余不带 → 存在两条不同的 frontmatter 写入路径",
+  "18 个 ID 全部被 ps_override + handbook_map 引用，其中 5 个还被 agents_data 引用 → 归档子目录副本不影响引用（顶层卡片保留）"
+ ],
+ "cards": [
+  {
+   "id": "Skill-BERT-SRL-Event-Frame-Extraction",
+   "method_domain": "07-NLP-VOC",
+   "nested_path": "paper2skills-vault/07-NLP-VOC/00-知识库-Skill卡片/Skill-BERT-SRL-Event-Frame-Extraction.md",
+   "published_path": "paper2skills-vault/07-NLP-VOC/Skill-BERT-SRL-Event-Frame-Extraction.md",
+   "evidence": {
+    "nested": {
+     "lines": 268,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 43
+    },
+    "published": {
+     "lines": 618,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 10,
+     "updated": "'2026-07-15'",
+     "only_unique_lines": 129
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "HARVEST_THEN_ARCHIVE",
+   "rationale": "嵌套独有 43 行含事件框架数学式 $$F_j=(p_j,{(r_k,a_k)})$$ 与共指消解说明；已发布版更长(618>268)且含可运行代码+测试标记 → 摘公式进 ①，再归档",
+   "decision": "已执行：摘入 4 条关系链接 + 整个「参考论文」段（arXiv 1904.05255 / 2104.09570），副本已归档",
+   "decided_by": "用户 2026-10-01（方案 1 + 三张 harvest 决定）",
+   "decided_at": "2026-10-01",
+   "evidence_note": "取证纠正：原建议摘的 4 条 $$ 公式，已发布版全都已有且更完整（F_j 多 (s_k,e_k)、G_event 多 Δt）；副本真正的独有物是论文来源与 1 个 ASCII 流程图（后者站点不渲染，留在归档副本可取回）"
+  },
+  {
+   "id": "Skill-InstructUIE-Unified-Information-Extraction",
+   "method_domain": "07-NLP-VOC",
+   "nested_path": "paper2skills-vault/07-NLP-VOC/00-知识库-Skill卡片/Skill-InstructUIE-Unified-Information-Extraction.md",
+   "published_path": "paper2skills-vault/07-NLP-VOC/Skill-InstructUIE-Unified-Information-Extraction.md",
+   "evidence": {
+    "nested": {
+     "lines": 317,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "",
+     "only_unique_lines": 12
+    },
+    "published": {
+     "lines": 463,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 6,
+     "updated": "2024-01-15",
+     "only_unique_lines": 50
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 12 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-NLP-Text-Classification",
+   "method_domain": "07-NLP-VOC",
+   "nested_path": "paper2skills-vault/07-NLP-VOC/00-知识库-Skill卡片/Skill-NLP-Text-Classification.md",
+   "published_path": "paper2skills-vault/07-NLP-VOC/Skill-NLP-Text-Classification.md",
+   "evidence": {
+    "nested": {
+     "lines": 378,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 6,
+     "updated": "2026-06-11",
+     "only_unique_lines": 0
+    },
+    "published": {
+     "lines": 389,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 7,
+     "updated": "2026-06-11",
+     "only_unique_lines": 7
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": true
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 True/True；嵌套独有行仅 0 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-Semantic-Blueprint-Compiler",
+   "method_domain": "07-NLP-VOC",
+   "nested_path": "paper2skills-vault/07-NLP-VOC/00-知识库-Skill卡片/Skill-Semantic-Blueprint-Compiler.md",
+   "published_path": "paper2skills-vault/07-NLP-VOC/Skill-Semantic-Blueprint-Compiler.md",
+   "evidence": {
+    "nested": {
+     "lines": 259,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 13
+    },
+    "published": {
+     "lines": 428,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 60
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "HARVEST_THEN_ARCHIVE",
+   "rationale": "嵌套独有 5 条 [[wikilink]] 关联（HGT/InstructUIE/LLM-Negotiation 等）；已发布版合规且有代码 → 摘关联进 ④，再归档",
+   "decision": "已执行：摘入 5 条关系链接，副本已归档",
+   "decided_by": "用户 2026-10-01（方案 1 + 三张 harvest 决定）",
+   "decided_at": "2026-10-01",
+   "evidence_note": "按原建议执行；5 个目标卡片实测均存在"
+  },
+  {
+   "id": "Skill-VOC-Aspect-Sentiment-Extraction",
+   "method_domain": "07-NLP-VOC",
+   "nested_path": "paper2skills-vault/07-NLP-VOC/00-知识库-Skill卡片/Skill-VOC-Aspect-Sentiment-Extraction.md",
+   "published_path": "paper2skills-vault/07-NLP-VOC/Skill-VOC-Aspect-Sentiment-Extraction.md",
+   "evidence": {
+    "nested": {
+     "lines": 342,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 6,
+     "updated": "2026-06-11",
+     "only_unique_lines": 0
+    },
+    "published": {
+     "lines": 349,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 7,
+     "updated": "2026-06-11",
+     "only_unique_lines": 4
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": true,
+     "agent": true
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 True/True；嵌套独有行仅 0 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+   "method_domain": "07-NLP-VOC",
+   "nested_path": "paper2skills-vault/07-NLP-VOC/00-知识库-Skill卡片/Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎.md",
+   "published_path": "paper2skills-vault/07-NLP-VOC/Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎.md",
+   "evidence": {
+    "nested": {
+     "lines": 724,
+     "python": true,
+     "test_marker": false,
+     "wikilinks": 3,
+     "updated": "",
+     "only_unique_lines": 197
+    },
+    "published": {
+     "lines": 548,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 10,
+     "updated": "'2026-07-15'",
+     "only_unique_lines": 125
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": true
+    }
+   },
+   "recommended_action": "MUST_ADJUDICATE",
+   "rationale": "嵌套含 55 原子画像标签 / conflict 人工复核规则 / 否定词检测 / Spectra·Medela·Elvie 竞品清单，已发布版对应计数为 0/0/1/0；但嵌套用旧 1.-6. 标题体系、无 ①-⑤、无论文来源、无测试标记，不可直接顶替",
+   "decision": "待用户裁定",
+   "decided_by": "用户 2026-10-01（方案 1 + 三张 harvest 决定）",
+   "decided_at": "2026-10-01",
+   "evidence_note": "副本独有 55 原子画像标签 / conflict 复核分支 / 竞品清单 / 否定词检测；但副本无 ⑤、无来源、无测试标记，不能顶替"
+  },
+  {
+   "id": "Skill-Agent-Memory-Learning",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-Agent-Memory-Learning.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-Agent-Memory-Learning.md",
+   "evidence": {
+    "nested": {
+     "lines": 287,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 11
+    },
+    "published": {
+     "lines": 481,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-10",
+     "only_unique_lines": 75
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 11 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-AutoGen-Multi-Agent-Conversation",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-AutoGen-Multi-Agent-Conversation.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-AutoGen-Multi-Agent-Conversation.md",
+   "evidence": {
+    "nested": {
+     "lines": 255,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 5
+    },
+    "published": {
+     "lines": 528,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-10",
+     "only_unique_lines": 71
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 5 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-CAMEL-Role-Playing-Agents",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-CAMEL-Role-Playing-Agents.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-CAMEL-Role-Playing-Agents.md",
+   "evidence": {
+    "nested": {
+     "lines": 266,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 8
+    },
+    "published": {
+     "lines": 397,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-10",
+     "only_unique_lines": 45
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 8 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-MAS-Orchestrator",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-MAS-Orchestrator.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-MAS-Orchestrator.md",
+   "evidence": {
+    "nested": {
+     "lines": 300,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 5
+    },
+    "published": {
+     "lines": 386,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 36
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": true
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 5 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-MetaGPT-SOP-Driven-Collaboration",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-MetaGPT-SOP-Driven-Collaboration.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-MetaGPT-SOP-Driven-Collaboration.md",
+   "evidence": {
+    "nested": {
+     "lines": 267,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 4
+    },
+    "published": {
+     "lines": 570,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-10",
+     "only_unique_lines": 63
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 4 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-Multi-Agent-Debate",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-Multi-Agent-Debate.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-Multi-Agent-Debate.md",
+   "evidence": {
+    "nested": {
+     "lines": 278,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 4
+    },
+    "published": {
+     "lines": 431,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 50
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 4 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-ReAct-Reasoning-Acting",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-ReAct-Reasoning-Acting.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-ReAct-Reasoning-Acting.md",
+   "evidence": {
+    "nested": {
+     "lines": 263,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 25
+    },
+    "published": {
+     "lines": 395,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "'2026-07-15'",
+     "only_unique_lines": 67
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "HARVEST_THEN_ARCHIVE",
+   "rationale": "嵌套独有 5 步具体竞品调用链样例（Spectra S1/Medela PIS/Elvie，按\"静音\"属性对比）；已发布版 395 行含代码 → 摘样例进 ②，再归档",
+   "decision": "不摘，副本保留",
+   "decided_by": "用户 2026-10-01（方案 1 + 三张 harvest 决定）",
+   "decided_at": "2026-10-01",
+   "evidence_note": "副本 ④ 的 5 条链接对应的边在 graph-data 中已全部存在（摘了是重复）；其 ② 调用链样例若追加会落在 ② 前 8 bullet / 前 3 段散文的发布窗口之外，属 vault-only，不值得为它改动已发布内容"
+  },
+  {
+   "id": "Skill-Reflexion-Self-Improvement",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-Reflexion-Self-Improvement.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-Reflexion-Self-Improvement.md",
+   "evidence": {
+    "nested": {
+     "lines": 280,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 2
+    },
+    "published": {
+     "lines": 337,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-10",
+     "only_unique_lines": 16
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 2 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-Self-Improving-Agent-Feedback-Loop",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-Self-Improving-Agent-Feedback-Loop.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-Self-Improving-Agent-Feedback-Loop.md",
+   "evidence": {
+    "nested": {
+     "lines": 265,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 4
+    },
+    "published": {
+     "lines": 630,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-10",
+     "only_unique_lines": 99
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 4 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-Skill-Registry-Dynamic-Loading",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-Skill-Registry-Dynamic-Loading.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-Skill-Registry-Dynamic-Loading.md",
+   "evidence": {
+    "nested": {
+     "lines": 264,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 5
+    },
+    "published": {
+     "lines": 367,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-10",
+     "only_unique_lines": 46
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 5 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-Subagent-Decomposition",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-Subagent-Decomposition.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-Subagent-Decomposition.md",
+   "evidence": {
+    "nested": {
+     "lines": 298,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 5
+    },
+    "published": {
+     "lines": 495,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-15",
+     "only_unique_lines": 57
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 5 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  },
+  {
+   "id": "Skill-Tree-of-Thoughts-Planning",
+   "method_domain": "10-MAS",
+   "nested_path": "paper2skills-vault/10-MAS/00-知识库-Skill卡片/Skill-Tree-of-Thoughts-Planning.md",
+   "published_path": "paper2skills-vault/10-MAS/Skill-Tree-of-Thoughts-Planning.md",
+   "evidence": {
+    "nested": {
+     "lines": 264,
+     "python": false,
+     "test_marker": false,
+     "wikilinks": 6,
+     "updated": "2026-05-10",
+     "only_unique_lines": 4
+    },
+    "published": {
+     "lines": 377,
+     "python": true,
+     "test_marker": true,
+     "wikilinks": 5,
+     "updated": "2026-05-10",
+     "only_unique_lines": 35
+    },
+    "referenced_by_indices": {
+     "ps": true,
+     "handbook": true,
+     "risk": false,
+     "agent": false
+    }
+   },
+   "recommended_action": "SAFE_ARCHIVE",
+   "rationale": "已发布版更新且五模块合规：含 python 代码块=True、测试标记=True，嵌套两者均为 False/False；嵌套独有行仅 4 行",
+   "decision": "SAFE_ARCHIVE → 已归档副本，顶层卡片未改动",
+   "decided_by": "用户选择方案 1（2026-10-01）",
+   "decided_at": "2026-10-01"
+  }
+ ],
+ "correction_of_earlier_probe": "我先前报的「1073/1374 (78.1%) 含论文引用 → 301 张无」用的是 regex (参考论文|References|arXiv|\\d{4}\\.\\d{4,5})，其中 References 会匹配 coreference 里的 reference，属测量污染。严格口径重测：有「## 参考论文」段 79 张(5.7%)、含 arXiv ID 1015 张(73.9%)、任一口径 1063 张(77.4%) → 完全无来源 311 张。"
+}

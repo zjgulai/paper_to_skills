@@ -1,0 +1,141 @@
+{
+  "artifact": "p2s.hr7_declared_step_gaps",
+  "date": "2026-10-08",
+  "revision": 2,
+  "meaning": "playbook 链路明写需要、但 step 指向的 Skill ID 在 vault 里不存在的缺口。棘轮：清单内=已登记（不判缺陷）；清单外新出现的坏引用=构建门变红",
+  "how_created": "2026-10-08 #43 ③后半（修订 2）。原 16 条：① 8 处（7 个 ID）按 step 的 why 与候选卡 ① 逐条读判为重指向（③前半）；② 剩余 8 条曾被记为「真缺」，本批逐张读全库候选后**全部推翻**——每条都有既存 ok 卡承接同一交付物，其中 5 张卡的 ①/③ 需先补齐缺的那一环才成立。故本清单现为空集，FAIL→0。（修订 2 补记：本文件重写时曾漏掉 ③前半 的 3 条记录——Brand-Search-Volume-Tracker / Account-Risk-Profile-Scoring / Multi-Account-Association-Detection，已按 archive/p44-gap-collapse-2026-10-08/gaps.pre.json 原样补回并加 batch 标注。教训：读到的 print 被截断就当全文用了。）",
+  "correction_of_previous_claim": "上一版（同日 00:01）写「剩余 8 条为真缺」是错的。错因：③前半的守卫只在「名字/token 相似」的候选里挑，没有按 step 的**问题句**在全库检索既存卡。本批改用「这一步的问句由哪张卡的 ① 回答」来查，立刻命中 25-搜索流量工程 里的 Skill-Index-Health-Monitoring（索引/收录）与 Skill-Search-Rank-Recovery-Auto-Action（排名跌出检测+恢复），二者与缺口 ID 名字重合度都 < 0.6，token 相似度口径永远找不到。这是本项目第三次在同一处栽（b13/b14/b15 均因 ① 短而使名字/相似度指标失效）。",
+  "gaps": [],
+  "retargeted": [
+    {
+      "from": "Skill-Amazon-Traffic-Funnel-Attribution",
+      "to": "Skill-Search-Funnel-Attribution",
+      "occurrences": 2,
+      "why": "五层漏斗（搜索→展示→点击→加购→购买）+ 分层转化 + 流失归因，正是 step 要的断层定位",
+      "batch": "③前半"
+    },
+    {
+      "from": "Skill-Amazon-A9-Algorithm-Traffic-Prediction",
+      "to": "Skill-A9-Algorithm-Sales-Velocity-Optimization",
+      "occurrences": 1,
+      "why": "A9 表现信号 + 销量速度 EWMA 累积，即「销量速度下降→排名被惩罚」的机制本体（名字相近的 A10 卡讲的是意图匹配，不是这个）",
+      "batch": "③前半"
+    },
+    {
+      "from": "Skill-Search-Traffic-Funnel-Attribution",
+      "to": "Skill-Sponsored-Organic-Rank-Synergy",
+      "occurrences": 1,
+      "why": "step 要的是「保住排名支撑型词、再优化纯 ROI 词」的预算角色划分，属广告-自然位协同；同名的漏斗卡交的是归因不是预算分配",
+      "batch": "③前半"
+    },
+    {
+      "from": "Skill-Amazon-Category-Trend-Forecasting",
+      "to": "Skill-Category-Trend-Forecasting",
+      "occurrences": 1,
+      "why": "前缀漂移，P0 已按同一判断重指向过 risk_events 的同对",
+      "batch": "③前半"
+    },
+    {
+      "from": "Skill-Brand-Search-Volume-Tracker",
+      "to": "Skill-Cross-Platform-Brand-Search-Volume",
+      "occurrences": 1,
+      "why": "品牌词搜索量趋势追踪（BSV 24-48h 响应），同一交付物",
+      "batch": "③前半"
+    },
+    {
+      "from": "Skill-Account-Risk-Profile-Scoring",
+      "to": "Skill-Account-Fingerprint-Risk-Scorer",
+      "occurrences": 1,
+      "why": "五类指纹特征 + SimilarityScore 就是「每账号风险评分」；GNN 供应商评分与合规 ML 评分都不是这个对象",
+      "batch": "③前半"
+    },
+    {
+      "from": "Skill-Multi-Account-Association-Detection",
+      "to": "Skill-Account-Association-Risk-Detection",
+      "occurrences": 1,
+      "why": "账号关联检测（含设备/IP/银行卡硬关联）；跨平台部分另有 Skill-Cross-Platform-Account-Linkage-Risk",
+      "batch": "③前半"
+    },
+    {
+      "from": "Skill-Search-Keyword-Rank-Tracking",
+      "to": "Skill-Search-Rank-Recovery-Auto-Action",
+      "occurrences": 1,
+      "why": "该卡 ① 第 1 步就是「每日拉取核心关键词自然排名并与前日对比，识别跌出 Page1 的事件」并按轻度/中度/重度分级——step 问的「哪些词跌了、跌了多少位」是它的输入本体",
+      "batch": "③后半"
+    },
+    {
+      "from": "Skill-Search-Index-Health-Keyword-Recovery",
+      "to": "Skill-Search-Rank-Recovery-Auto-Action",
+      "occurrences": 1,
+      "why": "同一张卡的「三步行动 + 7 天回访」即恢复策略。step 原文带的「销量速度（促销）」这一档杠杆该卡没有，已在其 ① 登记为口径边界并指向 A9 销量速度卡",
+      "batch": "③后半"
+    },
+    {
+      "from": "Skill-Amazon-Index-Health-Monitor",
+      "to": "Skill-Index-Health-Monitoring",
+      "occurrences": 1,
+      "why": "既存 ok 卡，① 的第三指标就是关键词索引状态（KIS）。但它只交覆盖率，不交 step 问的「是否被降权 / 变体是否被强制合并」——本批给它补了第四类信号（抑制状态轨，独立于健康分 H），③ 实跑新增 7 条断言",
+      "card_edit": "Skill-Index-Health-Monitoring：① 新增抑制状态段 + ② 场景B 改双轨队列 + ③ 新增 check_penalty_state() 与 7 条断言 + ④ 新增 1 条出链",
+      "batch": "③后半"
+    },
+    {
+      "from": "Skill-Device-Fingerprint-Isolation",
+      "to": "Skill-Account-Fingerprint-Risk-Scorer",
+      "occurrences": 1,
+      "why": "该卡的五类指纹特征即「Amazon 可检测什么」。本批把 ① 与 ③ 对齐（原来 ① 写 MAC/ISP/信用卡BIN，③ 里根本没有；③ 有的 timezone ① 没写），并把 Canvas 指纹/字体列表/音频指纹/WebGL 登记为**未覆盖的泄漏面**",
+      "card_edit": "Skill-Account-Fingerprint-Risk-Scorer：① 对齐 ③ 实测字段 + ③ 追加 6 条口径断言（device 只能证伪不能证真）",
+      "batch": "③后半"
+    },
+    {
+      "from": "Skill-Network-Topology-Risk-Mapping",
+      "to": "Skill-Account-Association-Risk-Detection",
+      "occurrences": 1,
+      "why": "该卡交「哪些账号共享哪条基础设施 + 关联路径」。本批在 ① 写清 IP 类型梯度与**实现边界**：③ 按字面相同 IP 聚合（权重 0.10），实测同 /24 不同字面 IP 的两个账号风险分 0.0、完全不报；住宅 vs 数据中心 IP 的梯度需外部 IP→ASN 查询，本卡未接入，登记为未验证项",
+      "card_edit": "Skill-Account-Association-Risk-Detection：① 新增 IP 类型梯度与未建模信号清单 + ③ 追加 6 条断言",
+      "batch": "③后半"
+    },
+    {
+      "from": "Skill-Behavioral-Pattern-Divergence",
+      "to": "Skill-Multi-Account-Operational-Isolation",
+      "occurrences": 1,
+      "why": "合法交付物是「运营人员未隔离 ⇒ 定价/促销/客服/投放节奏天然同构」，即该卡的 operations_staff 建议隔离项。原 step 措辞「让不同账号产生**可信**差异」是要把行为伪装得不像关联，属规避平台检测，不按原样建卡；③ 已把 behavior_independence 列为**声明但不进风险加权**，并要求人工核对",
+      "declined_subneed": "manufacture credible behavioral divergence（伪装以躲过关联检测）——不建 Skill",
+      "batch": "③后半"
+    },
+    {
+      "from": "Skill-Multi-Account-Financial-Firewall",
+      "to": "Skill-Multi-Account-Operational-Isolation",
+      "occurrences": 1,
+      "why": "该卡的 bank_account 是强制隔离项（权重 0.15，未隔离即 🔴 24 小时内整改），封号资金损失测算已由同 step 的 Skill-FX-Exposure-Measurement 承接",
+      "declined_subneed": "资金提现节奏去相关（让提款时间看起来不相关）——属规避检测，不建 Skill；真实的现金流风险敞口请用 FX-Exposure + Skill-Cash-Conversion-Cycle-Optimization",
+      "batch": "③后半"
+    },
+    {
+      "from": "Skill-CPSC-HTS-Code-Risk-Classifier",
+      "to": "Skill-Multi-Account-Operational-Isolation",
+      "occurrences": 1,
+      "why": "缺口 ID 名与 step 需求本就不符（HTS 是关税归类，step 要的是合规文件独立性）。按 step 的 why 判：本批把 compliance_documents（认证/测试报告跨账号共用=用文件内容绑定账号）列入该卡建议隔离维度，并在 ③ 的规则表里同步声明为不参与打分项",
+      "contradiction_found": "同库的 Skill-AI-Product-Safety-Certification 的 Layer 3 卖的正是「找可共享测试报告的认证组合，省 $800-1500 重复测试费」，与本 step 要的「合规文件必须跨账号独立」方向相反。两者不是同一层——前者是**认证成本优化**，后者是**账号关联防护**——但 playbook 若在同一条链上先后给出「共享测试报告省钱」和「测试报告必须独立」两个动作，运营会拿到互斥指令。待裁定：是否在该卡 ①/② 补一句「跨账号共享的前提是同一主体，多主体场景禁用」。",
+      "batch": "③后半"
+    }
+  ],
+  "card_edits_summary": {
+    "cards_touched": 5,
+    "cards_with_new_assertions": 4,
+    "assertions_added": {
+      "Skill-Index-Health-Monitoring": 7,
+      "Skill-Account-Fingerprint-Risk-Scorer": 6,
+      "Skill-Account-Association-Risk-Detection": 6,
+      "Skill-Multi-Account-Operational-Isolation": 5
+    },
+    "assertions_before": "这 4 张卡原先 ③ 都是 0 条真断言（只 print），即「测试通过」标记从未被任何断言托着",
+    "guard": "每张卡用与门禁同源的尺子验：站点抽取器取 ③ 首块 + 3 个 PYTHONHASHSEED 逐字节一致 + rc0 + [✓] 在执行块内 + 无内建 hash() + 五模块齐全 + 链接目标唯一且 >3000 字节 + **既有 stdout 必须是新输出的前缀**（改卡不得改动已上线的结论）"
+  },
+  "new_findings_registered_not_fixed": {
+    "index_health_anomaly_never_fires": "Skill-Index-Health-Monitoring 的夹具在最后一天把 B001BABY02 的 KIS 压到 0.15，但 detect_anomaly 给出 deviation=-0.87σ < 2σ → anomaly=False、action=OK。即该卡「时序异常检测」在其自带夹具上从未触发过一次告警。不能靠调低 sigma 让它变绿（那是要什么结论就改什么参数），需按真实基线方差重做夹具，另批处理。",
+    "isolation_weight_strings_stale": "同一张卡 ISOLATION_RULES 里 operations_staff/logistics_account 的注释权重写 0.15/0.10，而 rule_checks 实际用 0.10/0.05——本批已把注释串对齐实现（不影响任何计算输出，已用前缀判据验证）。",
+    "fp_scorer_dilution": "指纹卡实测：device=1.0 且 time_pattern=1.0（两个硬维度完全同构）时综合分只有 0.3950，判级 LOW。五维加权会把满分维度稀释成「低风险」，这是该卡对外口径的真实边界，已写进 ①。"
+  },
+  "retargeted_total_ids": 15,
+  "retargeted_total_rows": 16
+}

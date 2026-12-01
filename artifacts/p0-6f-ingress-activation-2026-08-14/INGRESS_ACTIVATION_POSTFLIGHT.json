@@ -1,0 +1,86 @@
+{
+  "gate_id": "P0-6F",
+  "activated_at": "2026-08-14T02:35:55Z",
+  "verified_at": "2026-08-14T02:36:17Z",
+  "status": "PASS",
+  "rollback_triggered": false,
+  "active_skills_conf": {
+    "host_sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162",
+    "container_sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162",
+    "host_inode": 479549,
+    "container_inode": 479549,
+    "mode": "0644",
+    "owner": "ubuntu:ubuntu",
+    "bytes": 6772,
+    "nginx_syntax": "PASS",
+    "client_original_uri_guard_occurrences": 1,
+    "direct_deepseek_occurrences": 0,
+    "capabilities_exact_locations": 1,
+    "chat_exact_locations": 1,
+    "agent_exact_locations": 1,
+    "truth_routes_forward_authorization": false
+  },
+  "rollback_backup": {
+    "directory": "/opt/paper2skills/backups/p0-6f-20260814T102808+0800",
+    "sha256": "bd91937c8aaf8e814d6f27405d0c5d4753d289e979a7a1664bee0582159c5a62",
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "verified_after_activation": true
+  },
+  "nginx_container": {
+    "name": "ai_video_nginx",
+    "started_at": "2026-08-11T02:06:49.371229405Z",
+    "health": "healthy",
+    "restart_count": 0,
+    "master_pid": 1,
+    "operation": "reload only"
+  },
+  "service_boundary": {
+    "main_pid": 1734095,
+    "nrestarts": 0,
+    "active_state": "active",
+    "sub_state": "running",
+    "app_sha256": "1663c6f921a7df9234be27ff8a5256ec542da0b63d498d6aa20ea171af22915d",
+    "feishu_oauth_sha256": "cab7dc89ffe40420bf2aab00cfedc73a2ee7dcc70f8bc1bf7950f1c039173790",
+    "capabilities_sha256": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068",
+    "identity_dropin_sha256": "616e1c060841a900e59e97f6fdee5e7f88e34859871bed43412b8448bff7babd"
+  },
+  "database_row_counts": {
+    "agent_reports": 4,
+    "session_usage": 2,
+    "diagnosis_runs": 0,
+    "users": 0
+  },
+  "public_http": {
+    "anonymous_root": 302,
+    "capabilities": 200,
+    "chat": 503,
+    "agent": 503,
+    "client_x_original_uri_spoof": 400,
+    "current_role": "visitor",
+    "identity_mode": "visitor_only"
+  },
+  "static_boundary": {
+    "build_sha256": "0724df27cd0bc7c29790394f6d4d375befced09d966a500fbaae5bc9e22e56a1",
+    "changed": false,
+    "capabilities_page_published": false
+  },
+  "browser_boundary": {
+    "anonymous_root_redirected_to_portal_login": true,
+    "signed_in_role_mapping_verified": false,
+    "reason": "No signed-in browser session was available; credentials and browser storage were not inspected."
+  },
+  "stability_check": {
+    "checked_at": "2026-08-14T02:40:34Z",
+    "public_smoke_sha256": "7e7a3de8f36b6b5de58de0fd832b07816d45b4f6412c6cbece0ee7ab06bf08de",
+    "nginx_error_lines_since_reload": 0,
+    "service_error_lines_since_reload": 0,
+    "nginx_restart_count": 0,
+    "service_nrestarts": 0
+  },
+  "tests": {
+    "service_contract_tests": 42,
+    "result": "PASS",
+    "warning": "Starlette TestClient reports the expected httpx deprecation warning."
+  }
+}

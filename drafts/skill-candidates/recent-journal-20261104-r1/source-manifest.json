@@ -1,0 +1,301 @@
+{
+  "artifact": "paper2skills.source-freeze-record",
+  "format_version": 1,
+  "candidate_id": "recent-journal-20261104-r1",
+  "topic_id": "recent-journal-20261104-r1",
+  "intended_skill_id": "Skill-Returnless-Partial-Refund-Policy",
+  "domain_key": "operations_finance",
+  "business_node_proposed": "OL-05",
+  "created_at": "2026-11-04T16:35:06+00:00",
+  "freeze_status": "partial_frozen",
+  "g0_status": "blocked",
+  "workflow_status": "selected",
+  "extraction_status": "not_started",
+  "evidence_gate_status": "not_evaluated",
+  "supports_candidate_verification": false,
+  "scope": "R1 source/resource acquisition and immutable-by-checksum snapshot only",
+  "plan_reference": {
+    "path": "drafts/analysis/paper-selection-extraction-plan-draft-20261105.md",
+    "sha256": "8b8cb29746dc0753c7152397fef7062ce2a96644807cd220a21082d69f097876"
+  },
+  "publication": {
+    "doi": "10.1287/mksc.2025.0618",
+    "title": "Returnless Partial Refunds: A Large-Scale Field Experiment in E-Commerce",
+    "authors": [
+      "Lu Fang",
+      "Chunhua Wu",
+      "Zhe Yuan",
+      "Kaifu Zhang"
+    ],
+    "journal": "Marketing Science",
+    "first_online": "2026-09-23",
+    "article_type_deposited": "journal-article",
+    "version_label_reported": "Articles in Advance, pp. 1–16",
+    "window": {
+      "start": "2026-08-04",
+      "end": "2026-11-04"
+    },
+    "withdrawal_check": "No update/relation recorded in the acquired DOI response; not a complete retraction search."
+  },
+  "resources": [
+    {
+      "id": "journal-main-pdf",
+      "kind": "primary_pdf",
+      "status": "not_acquired_http_403",
+      "required_for_g0": true,
+      "requested_url": "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0618",
+      "local_path": null,
+      "sha256": null,
+      "blocker": "Direct request was forbidden; no access-control workaround attempted."
+    },
+    {
+      "id": "cached-main-text",
+      "kind": "derived_text",
+      "status": "frozen_with_fidelity_limits",
+      "required_for_g0": false,
+      "local_path": "sources/main-text/paper-extracted.txt",
+      "sha256": "85ff7659c1f30b72dd9ea92d6981422665e0a2d6af106eefc391af27b63c5bca",
+      "characters": 78837,
+      "replacement_characters": 86,
+      "scope": "Apparent complete main article through page 16 / references / bios, not the Online Appendices, not original bytes."
+    },
+    {
+      "id": "appendices-a-d",
+      "kind": "online_appendix",
+      "status": "advertised_not_acquired",
+      "required_for_g0": true,
+      "landing_url": "https://doi.org/10.1287/mksc.2025.0618",
+      "direct_file_url": null,
+      "expected_sections": [
+        "A: AI workflow and fixed mapping",
+        "B: IV / response-function calibration",
+        "C: longer-horizon results including C1–C4",
+        "D: entry/randomization balance, D1"
+      ],
+      "blocker": "No public direct file link confirmed in inspected author pages, metadata or bounded searches."
+    },
+    {
+      "id": "study-data",
+      "kind": "dataset",
+      "status": "advertised_not_inspected",
+      "required_for_g0": false,
+      "license": "unknown",
+      "public_access": "unknown",
+      "locally_available": false,
+      "requirement": "Required for original-study replication, not replaced by synthetic data. De-identification does not grant access or reuse rights."
+    },
+    {
+      "id": "author-code",
+      "kind": "implementation",
+      "status": "not_located_in_inspected_sources",
+      "required_for_g0": false,
+      "license": "unknown",
+      "locally_available": false,
+      "requirement": "Do not claim code absent or paper reproduced. Independent implementation requires complete methods and separate authorization."
+    }
+  ],
+  "license_observation": {
+    "article_text_statement": "CC BY 4.0",
+    "source_anchor": "article-license",
+    "status": "observed_in_cached_publisher_pdf_text_not_original_pdf_verified",
+    "crossref_license_field_present": false,
+    "openalex_access_metadata": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "interpretation": "Secondary OA metadata conflicts with the cached article rights block; neither authorizes dataset/code use. Preserve both and verify primary PDF."
+  },
+  "freeze_semantics": "Hashes pin the acquired bytes. This is not filesystem immutability, publisher signature verification, a claim ledger, or the extraction bundle manifest.",
+  "blocked_on": [
+    "primary_pdf_bytes_unavailable",
+    "online_appendices_a_d_unavailable",
+    "equation_signs_and_table_layout_not_verified_on_original"
+  ],
+  "next_evidence": [
+    "Legitimately obtained original article PDF for the exact DOI",
+    "Online Appendices A–D and any publisher-listed data/readme/license files",
+    "Record data/code licenses separately; if unavailable keep replication blocked"
+  ],
+  "not_authorized_or_performed": [
+    "Skill creation",
+    "model implementation or author-code execution",
+    "customer/platform data ingestion",
+    "author outreach",
+    "Mem writes",
+    "MCP activation",
+    "GitHub/Feishu/production publication"
+  ],
+  "artifacts": [
+    {
+      "path": "sources/main-text/exa-main-result.json",
+      "sha256": "ffcc61760a71dda8391a401e6da686743a755fb157a1758b00bb960307eebcd6",
+      "bytes": 80891,
+      "role": "cached_main_text_with_provider_provenance",
+      "provenance": {
+        "source_url": "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0618",
+        "source_kind": "third_party_cached_pdf_text",
+        "retrieved_at": "2026-11-04T15:48:41.006122+00:00",
+        "batch_repository_path": "tmp/outputs/paper-selection-20261104/exa-fulltext-check/fulltext-batch-1.json",
+        "batch_sha256": "bb08fd5d56375b541398c95401fd6dbb7f3324c079c4bcab37d93168734cc8e5",
+        "result_selector": {
+          "url": "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0618"
+        },
+        "status": {
+          "id": "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0618",
+          "status": "success",
+          "source": "cached"
+        },
+        "original_pdf_bytes_available": false
+      }
+    },
+    {
+      "path": "sources/main-text/paper-extracted.txt",
+      "sha256": "85ff7659c1f30b72dd9ea92d6981422665e0a2d6af106eefc391af27b63c5bca",
+      "bytes": 79400,
+      "role": "exact_extracted_text_not_original_pdf",
+      "provenance": {
+        "source_url": "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0618",
+        "source_kind": "third_party_cached_pdf_text",
+        "retrieved_at": "2026-11-04T15:48:41.006122+00:00",
+        "batch_repository_path": "tmp/outputs/paper-selection-20261104/exa-fulltext-check/fulltext-batch-1.json",
+        "batch_sha256": "bb08fd5d56375b541398c95401fd6dbb7f3324c079c4bcab37d93168734cc8e5",
+        "result_selector": {
+          "url": "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0618"
+        },
+        "status": {
+          "id": "https://pubsonline.informs.org/doi/pdf/10.1287/mksc.2025.0618",
+          "status": "success",
+          "source": "cached"
+        },
+        "original_pdf_bytes_available": false
+      }
+    },
+    {
+      "path": "sources/crossref/crossref-record.json",
+      "sha256": "ac907a40cb6f98db46359792a925f010e70c7cca6ceada2b8adf8457d867a2e1",
+      "bytes": 3162,
+      "role": "current_doi_metadata",
+      "provenance": {
+        "source_url": "https://api.crossref.org/works/10.1287/mksc.2025.0618",
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/crossref-current/crossref-record.json",
+        "retrieval_receipts": "receipts/"
+      }
+    },
+    {
+      "path": "sources/author-wu/page.html",
+      "sha256": "265ca37d06132f5d1da050531de43d9bfacb5b8355f5ea83ae6374529f63a5d7",
+      "bytes": 6100,
+      "role": "official_author_page",
+      "provenance": {
+        "source_url": "https://chunhuawu.com/research/ai-refunds/",
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/official-resource-records/author-wu/author-wu.html",
+        "retrieval_receipts": "receipts/"
+      }
+    },
+    {
+      "path": "sources/author-yuan/page.html",
+      "sha256": "c400f32edc897d53a475ee126c8bebcef6551289fbaeca0741659594131b0e31",
+      "bytes": 46286,
+      "role": "official_author_page",
+      "provenance": {
+        "source_url": "https://zheyuan.weebly.com/research.html",
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/official-resource-records/author-yuan/author-yuan.html",
+        "retrieval_receipts": "receipts/"
+      }
+    },
+    {
+      "path": "sources/openalex/openalex-record.json",
+      "sha256": "98260fe3a735ac26ddea81396107c21fcfa9c48124b25f47bab51070722083b7",
+      "bytes": 13099,
+      "role": "secondary_access_metadata",
+      "provenance": {
+        "source_url": "https://api.openalex.org/works/doi:10.1287/mksc.2025.0618",
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/official-resource-records/openalex/openalex.json",
+        "retrieval_receipts": "receipts/"
+      }
+    },
+    {
+      "path": "sources/publisher-page/exa-publisher-record.json",
+      "sha256": "5feb9b152b4febc812b2d3e5a9bc11230c70d97e46418d145912c186b7400ee5",
+      "bytes": 7127,
+      "role": "cached_publisher_landing_page",
+      "provenance": {
+        "source_url": "https://pubsonline.informs.org/doi/10.1287/mksc.2025.0618",
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/exa-resource-links/cached-publisher-page.json",
+        "retrieval_receipts": "receipts/"
+      }
+    },
+    {
+      "path": "sources/search-supplements/exa-search.json",
+      "sha256": "143b8b731292880488ea38f1fbdaa0c58f561141d69406842381f4a79ef25ec8",
+      "bytes": 19762,
+      "role": "bounded_resource_search_not_absence_proof",
+      "provenance": {
+        "source_url": "https://api.exa.ai/search",
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/exa-resource-links/supplement-search.json",
+        "retrieval_receipts": "receipts/"
+      }
+    },
+    {
+      "path": "sources/search-appendix/exa-search.json",
+      "sha256": "0491d0d8dfd9f15107d639c2cc0a2909d1c5a778e4663db105a73201dc4591a1",
+      "bytes": 11909,
+      "role": "bounded_resource_search_not_absence_proof",
+      "provenance": {
+        "source_url": "https://api.exa.ai/search",
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/exa-resource-links/appendix-title-search.json",
+        "retrieval_receipts": "receipts/"
+      }
+    },
+    {
+      "path": "receipts/direct-acquisition.json",
+      "sha256": "5c27d1eca64bba397e295dc5a3a29055c2687d3797b899872412cfe1514da884",
+      "bytes": 908,
+      "role": "unchanged_acquisition_receipt",
+      "provenance": {
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/acquisition-receipts.json",
+        "paths_in_receipt_relative_to": "original acquisition workspace; see artifact paths in source-manifest.json"
+      }
+    },
+    {
+      "path": "receipts/official-resources.json",
+      "sha256": "b39ffd411a7fbc29b49d5996a92299705f80fd648a13a9554a1ecd867fffba33",
+      "bytes": 2211,
+      "role": "unchanged_acquisition_receipt",
+      "provenance": {
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/official-resource-records/resource-receipts.json",
+        "paths_in_receipt_relative_to": "original acquisition workspace; see artifact paths in source-manifest.json"
+      }
+    },
+    {
+      "path": "receipts/exa-resource-search.json",
+      "sha256": "abcf535a1706f2247dd1698bac68ec4f767145d6921d5b5dd20b7dbb577757ff",
+      "bytes": 1326,
+      "role": "unchanged_acquisition_receipt",
+      "provenance": {
+        "acquired_from": "tmp/outputs/r1-source-acquisition-20261105/exa-resource-search-receipts.json",
+        "paths_in_receipt_relative_to": "original acquisition workspace; see artifact paths in source-manifest.json"
+      }
+    },
+    {
+      "path": "source-observations.json",
+      "sha256": "c9295ea6b2dd4374d56785cb54afe5af1d96d386d5b8ac7bdbdae2d2ae9c2f06",
+      "bytes": 21393,
+      "role": "source_anchor_index_not_candidate_validation",
+      "provenance": {
+        "basis": "sources/main-text/paper-extracted.txt"
+      }
+    },
+    {
+      "path": "metric-scope-review.json",
+      "sha256": "d063d5898e625ff14905e99a5156f2f22356fcf043271c5bd1537abeaae533f7",
+      "bytes": 1501,
+      "role": "metric_interpretation_with_explicit_ceiling",
+      "provenance": {
+        "basis": "source-observations.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "gate_id": "P0-S1",
+  "title": "共享 Portal 鉴权消费者只读影响审计",
+  "date": "2026-08-14",
+  "evidence_grade": "L3-production-read-only",
+  "gate_result": "PASS",
+  "downstream_production_gate": {
+    "gate_id": "P0-6I-B",
+    "result": "NO-GO"
+  },
+  "checks": {
+    "effective_portal_consumers": 4,
+    "direct_auth_gate_include_consumers": 1,
+    "skills_locations": 35,
+    "skills_explicit_auth_off": 20,
+    "skills_inherited_portal_auth": 15,
+    "public_negative_matrix": "29/29 PASS",
+    "production_mutation": false,
+    "secret_material_inspected": false
+  },
+  "artifacts": [
+    {
+      "path": "FINAL_PUBLIC_POSTFLIGHT.json",
+      "sha256": "6b38c328d469d42ef987d773bbde1525f52d36e9d353f0434b13e23d4ec70768"
+    },
+    {
+      "path": "FIRST_PROBE_EXPECTATION_CORRECTION.json",
+      "sha256": "34a9435e01bc2eeb5fa21d78f3e132e221964bcb9ea2513243c89f2dfd7cb908"
+    },
+    {
+      "path": "PORTAL_CONTRACT_AUDIT.json",
+      "sha256": "6aca20fab33e5a079a119310e7d2e9fd0e01c9dec731cfb6767d47262bf7632f"
+    },
+    {
+      "path": "PRODUCTION_CONFIG_INVENTORY.json",
+      "sha256": "15926ff0fe997bac6e17096c844dab7d1fd3f5d74764ef107bae1ae60d57f281"
+    },
+    {
+      "path": "PUBLIC_CONSUMER_PROBE.json",
+      "sha256": "631c6b31d5f023c675547583adc42555f7d8f01418c06f69dc42db02b8a4c0a3"
+    },
+    {
+      "path": "SKILLS_AUTH_SURFACE.json",
+      "sha256": "5737ba3beeac616f5c455f5c05490a256a355412919e4dc42587b79ffa6a5d9f"
+    },
+    {
+      "path": "audit_skills_auth_surface.py",
+      "sha256": "3b3545aa2660192536749e63f28273fcdd56d4f019e5421ec44c319ce84dbe60"
+    },
+    {
+      "path": "p0_s1_consumer_probe.py",
+      "sha256": "eb22c7efcae474c4decc283085dfefda00447d7f33528f65e700b08406f318f7"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/strategy/P0-S1_PORTAL_AUTH_CONSUMER_IMPACT_MATRIX.md",
+      "sha256": "4499d257ca761d70856b757aacb0ff6b719937aa3faea21f7db0008046e7b5b1"
+    },
+    {
+      "path": "docs/receipts/P0-S1_SHARED_PORTAL_AUTH_CONSUMER_READONLY_AUDIT_RECEIPT.md",
+      "sha256": "492cf6d8744bb3ec1cdf185ab128c65cc57b0a1ae4cd3c385b7bde17649e2229"
+    }
+  ],
+  "known_limitation": "收尾时工作区内 DDD.pem 不存在，SSH 在远端会话建立前失败；未取得第二个生产后置快照，证据上限保持 L3"
+}

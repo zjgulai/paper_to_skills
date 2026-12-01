@@ -1,0 +1,148 @@
+{
+ "artifact": "paper2skills.p4-manual-review",
+ "round": "p4-round-5",
+ "reviewed": 20,
+ "sampling": "全部 20 条 candidate 逐条判定（非抽样）",
+ "reviewer": "Qoder agent 本人 —— 按 C-054 属制作自检，不等于独立复核",
+ "verdicts": [
+  {
+   "i": 1,
+   "node": "CO-01",
+   "verdict": "irrelevant",
+   "why": "直播广告推荐，属 AD-05/CO-03，不是渠道店铺接入"
+  },
+  {
+   "i": 2,
+   "node": "CO-01",
+   "verdict": "irrelevant",
+   "why": "电商搜索相关性 → 搜索域，非接入/税务/支付配置"
+  },
+  {
+   "i": 3,
+   "node": "CO-01",
+   "verdict": "irrelevant",
+   "why": "推荐系统记忆蒸馏"
+  },
+  {
+   "i": 4,
+   "node": "CO-01",
+   "verdict": "irrelevant",
+   "why": "金融机构反洗钱协作，边缘相关但不服务\"店铺与交易模式接入\""
+  },
+  {
+   "i": 5,
+   "node": "CO-01",
+   "verdict": "irrelevant",
+   "why": "电商搜索数据集"
+  },
+  {
+   "i": 6,
+   "node": "CO-01",
+   "verdict": "irrelevant",
+   "why": "平台拍卖与自然结果联合排序变现"
+  },
+  {
+   "i": 7,
+   "node": "CO-01",
+   "verdict": "irrelevant",
+   "why": "跨域欺诈检测"
+  },
+  {
+   "i": 8,
+   "node": "SP-02",
+   "verdict": "irrelevant",
+   "why": "多模态因果推荐"
+  },
+  {
+   "i": 9,
+   "node": "SP-02",
+   "verdict": "relevant",
+   "why": "产品线扩展的 What-If 决策支持：正是\"识别重叠客群/价格冲突/资源挤占，形成可比较的组合配置与取舍\""
+  },
+  {
+   "i": 10,
+   "node": "SP-02",
+   "verdict": "irrelevant",
+   "why": "LLM 投资推荐中的产品偏差"
+  },
+  {
+   "i": 11,
+   "node": "SP-02",
+   "verdict": "irrelevant",
+   "why": "企业 AI 项目选择"
+  },
+  {
+   "i": 12,
+   "node": "SP-02",
+   "verdict": "relevant",
+   "why": "品牌资产与特许经营垂直整合：品牌×渠道组合的取舍证据（弱相关，可作 SP-02 支撑）"
+  },
+  {
+   "i": 13,
+   "node": "SP-02",
+   "verdict": "irrelevant",
+   "why": "语义记忆系统遗忘机制"
+  },
+  {
+   "i": 14,
+   "node": "SP-02",
+   "verdict": "irrelevant",
+   "why": "动态图推荐"
+  },
+  {
+   "i": 15,
+   "node": "SP-03",
+   "verdict": "irrelevant",
+   "why": "平台信誉治理"
+  },
+  {
+   "i": 16,
+   "node": "SP-03",
+   "verdict": "irrelevant",
+   "why": "发展中国家建筑业系统动力学"
+  },
+  {
+   "i": 17,
+   "node": "SP-03",
+   "verdict": "misplaced",
+   "why": "不确定性下的随机化选择：方法可迁移（目标-资源分配），但论文场景是同行评审/招聘，非企业目标体系"
+  },
+  {
+   "i": 18,
+   "node": "SP-03",
+   "verdict": "irrelevant",
+   "why": "储能聚合商日前市场策略"
+  },
+  {
+   "i": 19,
+   "node": "SP-03",
+   "verdict": "irrelevant",
+   "why": "STEM 非正式学习组合"
+  },
+  {
+   "i": 20,
+   "node": "SP-03",
+   "verdict": "misplaced",
+   "why": "非遍历增长的风险规避：可作战略取舍的数学参考，非目标体系交付"
+  }
+ ],
+ "counts": {
+  "relevant": 2,
+  "misplaced": 2,
+  "irrelevant": 16
+ },
+ "precision": "2/20 = 10%（含 misplaced 则 4/20 = 20%）",
+ "usable_output": [
+  "2511.11646 What-If Decision Support for Product Line Extension → SP-02",
+  "2508.06824 Brand equity → vertical integration in franchise systems → SP-02（弱）"
+ ],
+ "cross_round": {
+  "R1": "91 候选 / 未测精度",
+  "R2": "40 候选 / 词表口径 47%",
+  "R3": "27 候选 / 人工 1/10",
+  "R4": "4 候选 / 人工 0/4（放宽被无条件降级，误杀对口论文）",
+  "R5": "20 候选 / 人工 2/20"
+ },
+ "conclusion": "五轮 ~130 条查询只产出 2 条可用论文。精度不随规则松紧变化（R3 10%、R5 10%），说明瓶颈是**信息源与节点类型的匹配度**：CO-01/CO-08/SP-03 属「领域应用型」，arXiv 上对口文献几乎不存在，关键词命中的都是同名不同义的电信/能源/推荐系统论文。另外本轮暴露我自己选的 cs.IR 分类对 CO-01 是**有害的**（把搜索/推荐论文成批拉进来）。",
+ "next_experiment": "测 B 池（16 条手册点名缺口）——它们是多账号关联检测、设备指纹、流量漏斗归因这类方法型需求，arXiv 正好高产。若 B 池精度显著高于 A 池，P4 配额应向 B 池倾斜。"
+}

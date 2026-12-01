@@ -1,0 +1,2183 @@
+                                                  Assortment Optimization Given Basket Shopping Behavior
+                                                                                 Using the Ising Model
+                                                                                 a,b,1                        c,1,∗                      a,d
+                                                          Andrey Vasilyev                , Sebastian Maier        , Ralf W. Seifert
+                                              a
+                                                  College of Management of Technology, École Polytechnique Fédérale de Lausanne (EPFL), Switzerland
+                                                                b
+                                                                  Imperial College Business School, Imperial College London, United Kingdom
+                                                         c
+
+
+
+
+arXiv:2502.16260v3 [math.OC] 20 Oct 2026
+                                                           Department of Statistical Science, University College London (UCL), United Kingdom
+                                                           d
+                                                             International Institute for Management Development (IMD), Lausanne, Switzerland
+
+
+
+
+                                                                                               Abstract
+
+                                                       In markets where customers tend to purchase baskets of products rather than single
+                                                   products, assortment optimization is a major challenge for retailers. Removing a product
+                                                   from a retailer’s assortment can result in a severe drop in aggregate demand if this product
+                                                   is a complement to other products. Therefore, accounting for the complementarity effect
+                                                   is essential when making assortment decisions. In this paper, we develop an analytical
+                                                   framework designed to address this problem. We model customers’ choices using the binary
+                                                   Ising model, which is a special case of a Markov random field. This model captures pairwise
+                                                   demand dependencies as well as the individual attractiveness of each product, with binary
+                                                   variables indicating whether products are included in the purchased basket. For estimation,
+                                                   we utilize existing methods developed for the spin formulation of the Ising model and then
+                                                   apply a parameter transformation to express the fitted model in the binary form used for
+                                                   assortment optimization. We show that the assortment optimization problem under the
+                                                   Ising model is NP-hard. We also provide multiple theoretical insights into the structure
+                                                   of the optimal assortments based on the graphical representation of the Ising model, and
+                                                   propose several heuristic algorithms that can be used to obtain high-quality solutions to the
+                                                   assortment optimization problem. Our numerical analysis demonstrates that the developed
+                                                   simulated annealing procedure leads to an expected profit gain of 15% compared to offering
+                                                   an unoptimized assortment (where all products are included) and around 5% compared to
+                                                   using a revenue-ordered heuristic algorithm.
+                                                   Keywords: assortment optimization; retailing; Ising model; multi-purchase choice
+
+
+                                           1 Introduction
+                                           Optimizing product assortments plays a crucial role in increasing a retailer’s profitability by both
+                                           reducing operational costs and redirecting the demand to more profitable products. A critical
+                                           aspect of this process is deciding which products to eliminate from an existing assortment, as
+                                           removing a single product can have a substantial impact on demand allocation for the remaining
+                                           products. For example, if a retailer decides to discard a low-demand or low-margin product,
+                                             ∗
+                                                Corresponding author at: Department of Statistical Science, University College London, 1-19 Torrington
+                                           Place, London WC1E 7HB, United Kingdom. Email address: s.maier@ucl.ac.uk
+                                              1
+                                                These authors contributed equally to this work.
+
+
+
+                                                                                                   1
+it may accidentally eliminate an item that attracts customers to shop at this retailer and also
+buy other products (Timonina-Farkas et al. 2020). The importance of this phenomenon cannot
+be understated. In 2009, Walmart cut 15% of its inventory, with dire consequences: “Sales
+declined for seven consecutive quarters as shoppers took their entire shopping lists elsewhere.
+By April 2011, Walmart added 8,500 SKUs back to its mix, an average of 11% of its products”
+(Pearson 2015). This example clearly shows how ignoring basket shopping behavior can result
+in suboptimal assortment decisions and lead to adverse economic outcomes.
+   The majority of assortment optimization models assume that each customer purchases at
+most one product. Such an approach generally allows researchers to account only for the product
+substitution effect, but not for the complementarity effect. In other words, excluding a product
+from the assortment can only increase the probability of customers purchasing other products
+instead. Discrete choice models satisfying this property are often referred to as regular choice
+models (see, e.g., Berbeglia and Joret 2020). However, in many industries where customers tend
+to buy baskets of products, the complementarity effect cannot be ignored: Eliminating a product
+from the assortment can reduce the probability of customers purchasing other products. There
+is an evident need for suitable methodologies designed to support assortment decision-making
+in such complex environments. This is clearly reflected in recent interviews with practitioners,
+which indicate that most retailers are willing to adopt more advanced analytics in the area of
+assortment planning (Rooderkerk et al. 2022).
+   In this paper, we utilize Markov random fields (MRFs) to model basket shopping behavior.
+In particular, we provide a new perspective on the Ising model – which is a special case of an
+MRF – by showing that it can be viewed as a multi-purchase choice model, i.e., a choice model
+under which each customer can select a set of products instead of just one product. We consider
+the Ising model such that each node represents a random variable indicating whether a product
+belongs to the basket, and an edge between two nodes represents the dependency between the
+two random variables. The joint probability distribution of such random variables determines
+the choice probabilities for all possible baskets from a given assortment. Note that we assume
+that each basket consists of unique products, which is a standard assumption for multi-purchase
+choice models (see Subsection 3.2 for more details). Under this assumption, the term “basket”
+is sometimes replaced with other terms such as “bundle” (see, e.g., Tulabandhula et al. 2023)
+or “subset” (see, e.g., Benson et al. 2018). However, in this paper we refer to customer choices
+as baskets since this is intuitive terminology that improves the clarity of exposition.
+   One of the contributions of this paper is that it highlights the connection between the Ising
+model and the multivariate logit model (MVL), which is one of the most prominent techniques
+used for modeling basket shopping behavior. In the classic formulation of the Ising model,
+the random variables take spin values, i.e., −1 or 1. However, in the customer-choice model
+used for assortment optimization in this paper, these random variables are binary, with xi = 1
+indicating that product i belongs to the purchased basket and xi = 0 otherwise. As shown in
+Subsection 3.2, for a given offered set of products, these two assumptions on the domain of the
+random variables result in the same choice probabilities up to a parameter transformation. At
+the same time, the binary values assumption turns the Ising model formulation into the MVL
+formulation (see Subsection 3.2 for more details). The purpose of this paper is thus not to intro-
+
+
+                                                2
+duce a novel multi-purchase choice model, but rather to establish the link between MRFs and
+multi-purchase choice models. This link ultimately allows us to leverage methodology devel-
+oped for the spin formulation of the Ising model while formulating the assortment optimization
+problem under the binary Ising model.
+   By building upon the general Ising model, we start with a model that is “inherently multi-
+purchase” and are able to make contributions in several areas of importance to multi-purchase
+settings. Bai et al. (2024) concluded their work with a discussion of six challenging directions
+for future work: model estimation, hardness results, choice probabilities, complementary multi-
+purchase events, revenue-ordered assortments, and extensions to additional choice models. The
+theoretical groundwork discussed above provides us with the means to directly tackle the first
+four of these and touch on the last two challenges. For example, an effective estimation pro-
+cedure is needed to obtain a choice probability distribution over all possible shopping baskets.
+Computing the normalization coefficient (also known as the partition function), which ensures
+that all probabilities sum up to one, is computationally demanding even for relatively small
+problems. This makes the task of estimating the parameters of such models extremely chal-
+lenging. In the case of the spin Ising model, however, we can utilize existing methods – such
+as approximate maximum likelihood and Density Consistency (DC) estimation – that alleviate
+the computational complexity issue associated with the partition function and make it possible
+to obtain parameter estimates from historical sales data. Moreover, the DC approach allows for
+the estimation of the spin Ising model’s parameters using solely closed-form expressions, which
+makes it particularly attractive for large-scale environments.
+   Further developing this modeling framework, we address the assortment optimization prob-
+lem under the binary Ising model. Using the NP-hardness of computing the partition function
+of the Ising model (Istrail 2000), we show that the assortment optimization problem under
+the binary Ising model is NP-hard by proving NP-hardness of its decision version. We also
+establish several theoretical results on the structure of the optimal assortments based on the
+graphical representation of the Ising model which can be used to reduce the dimensionality of
+the assortment optimization problem. In assortment optimization, being able to estimate the
+expected revenue for a given assortment is essential, but directly computing such revenues might
+not be computationally feasible if the customer choice probabilities are defined over all possible
+baskets. However, these values can be approximated by simulating a large number of customer
+choices, and the methodology developed for the Ising model proves beneficial for this task as
+well. In this paper, we employ Gibbs sampling to efficiently generate such samples. Lastly,
+we develop a customized simulated annealing algorithm to solve the assortment optimization
+problem, where each candidate solution is evaluated using the aforementioned simulation pro-
+cedure. We compare this method against several benchmark heuristics, showing that it not only
+achieves higher expected profits but also results in smaller assortment sizes.
+   The remainder of this paper is organized as follows: In Section 2, we review the relevant
+literature with a primary focus on modeling techniques related to multi-purchase shopping
+behavior. In Section 3, we provide the background behind our modeling framework and highlight
+the connection between the Ising model and the MVL. In Section 4, we describe two methods
+for estimating the model parameters, followed by an illustrative example. Section 5 is devoted
+
+
+                                                3
+to assortment optimization under the Ising model: We show that this optimization problem is
+NP-hard, provide theoretical insights into the structure of optimal assortments, and investigate
+the effect of removing edges on the number of isolated nodes. We then develop several heuristic
+algorithms to solve the assortment optimization problem and carry out an extensive numerical
+study. Lastly, in Section 7, we summarize our findings and discuss future research directions.
+
+2 Literature Review
+Discrete choice modeling is a vast research area that aims to predict customer choices given
+different sets of alternatives. A common approach to discrete choice modeling suggests that
+each customer selects at most one alternative. This applies to the multinomial logit model
+(MNL) introduced by Luce (1959), which is arguably the most prominent discrete choice model.
+Despite being widely adopted in practice, choice models that assume a single-item customer
+shopping behavior are less suitable for industries where customers purchase products primarily
+in baskets. As a result, a number of models of customers’ basket shopping behavior have
+been developed. These models can be divided into three categories: Multi-purchase choice
+models (sometimes referred to as menu or subset selection choice models), multiple-discrete
+choice models, and multiple discrete-continuous choice models. In multi-purchase choice models,
+several alternatives can be chosen at the same time, but at most one unit of each alternative
+can be selected. Multiple-discrete choice models allow an integer number of units of each of
+the selected alternatives to be chosen. Finally, in multiple discrete-continuous choice models,
+noninteger amounts of several alternatives can be selected simultaneously. Our focus is on the
+setting in which customers purchase products in sets, i.e., where each shopping basket consists of
+unique products. This assumption is fairly justified for many retail industries such as consumer
+electronics, fashion, toys, etc. It also applies if the goal is to study product categories rather than
+products themselves. Therefore, theory on multiple-discrete and multiple discrete-continuous
+choice models is less relevant to our research. We refer the reader to the notable works of Hendel
+(1999), Dubé (2004), Kim et al. (2002), Bhat (2005) and Bhat (2008) in those fields.
+   With regard to multi-purchase choice modeling, one of the most prevalent models is the
+multivariate logit model (MVL). Hruschka et al. (1999) used the MVL to analyze how cross-
+category sales promotion effects influence purchase probabilities. The theoretical justification for
+the MVL was developed by Russell and Petersen (2000), who derived basket choice probabilities
+from conditional probabilities of purchasing each product given the purchase decisions related to
+all other products. The authors showed that the only joint distribution that is consistent with
+the specified conditional choice probabilities is the multivariate logistic distribution (Cox 1972).
+Russell and Petersen (2000) applied the MVL to analyze basket purchases in a fairly small
+setting with four product categories. Subsequently, Boztuğ and Reutterer (2008) proposed a
+way of applying the MVL in settings of a larger scale. In their paper, the authors first determine
+prototypical baskets that are used for segmentation of the customer base and then estimate a
+separate MVL for each customer segment. This approach also makes it possible to account for
+customer heterogeneity by considering a mixture of MVL models.
+   Song and Chintagunta (2006) presented the idea of leveraging the MVL framework to model
+customer choices across different product categories assuming that customers choose at most
+
+
+                                                  4
+one product within each category (i.e., products in one category are considered to be strong
+substitutes). Such an extension of the MVL is often referred to as the multivariate MNL, or
+MVMNL (see, e.g., Chen et al. 2022 and Jasin et al. 2024). The MVL can thus be viewed as
+a special case of the MVMNL where each product category contains a single product. It can,
+however, model an arbitrarily strong substitution effect between any two products by assigning
+a sufficiently large negative value to the parameter representing the pairwise demand depen-
+dency between these products (see Section 3 for parameter definition). Two other noteworthy
+extensions of the classic MNL model are the multi-purchase MNL (MP-MNL) recently proposed
+by Bai et al. (2024), and the closely related model of Abdallah et al. (2026).
+   An interesting model similar to the MVL was proposed by Benson et al. (2018). In their
+work, the utility of each basket equals the sum of utilities of individual products in that basket
+plus an optional correction term. The authors proved that the problem of determining the
+optimal set of baskets receiving corrective utilities is NP-hard and developed several heuristic
+algorithms for finding such sets. Overall, the MVL and MVMNL models have been applied in
+various contexts such as recommendation systems (Moon and Russell 2008) and pricing under
+competition (Richards et al. 2018) (see Jasin et al. (2024) for a brief overview of different
+application areas of these models).
+   Another classic approach to multi-purchase choice modeling is based on the multivariate
+probit model (MVP) introduced by Manchanda et al. (1999). In the MVP framework, vectors of
+unobserved parts of product utilities are assumed to follow the multivariate normal distribution.
+The MVP makes it possible to capture the correlation of customer product preferences across
+different baskets. However, this modeling approach does not consider the complementarity and
+substitution effects occurring within one purchased basket. In other words, unlike the MVL,
+the MVP does not account for the fact that purchasing one product may change the marginal
+value of adding other products to the same basket (Kamakura and Kwak 2020).
+   To the best of our knowledge, there are only three papers that address assortment opti-
+mization under the MVL model and its variations. Tulabandhula et al. (2023) studied the
+assortment optimization problem under the BundleMVL-K model – a version of the MVL in
+which the size of each basket is restricted by an exogenously given constant K. The authors
+focused on a setting in which each basket consists of at most two products, i.e., K = 2. They
+showed that the decision version of the assortment problem under this model is NP-complete.
+This powerful result might seem somewhat counterintuitive. Indeed, the BundleMVL-2 spec-
+ified for n products can be viewed as the MNL defined over the set of n2 basket alternatives,
+meaning that the optimal set of baskets (which is generally not translated into the optimal set
+of products) can be found in polynomial time. The authors proposed a binary search-based
+heuristic algorithm to solve the assortment problem and compared it against a mixed-integer
+programming benchmark, as well as two other heuristic algorithms: a greedy approach and the
+revenue-ordered heuristic (see, e.g., Rusmevichientong et al. 2014).
+   Chen et al. (2022) studied the assortment optimization problem under the MVMNL with
+two product categories, i.e., where the size of each basket is at most two. However, in con-
+trast to the work of Tulabandhula et al. (2023), Chen et al. (2022) explicitly separated the
+product portfolio into two disjoint product categories. The authors proved that the assort-
+
+
+                                                5
+ment optimization problem in this setting is strongly NP-hard. They proposed the concept of
+adjusted-revenue-ordered assortments and showed that the assortment with the highest revenue
+provides a 0.5-approximation. They also developed a 0.74-approximation algorithm based on a
+linear programming relaxation of the assortment optimization problem. Lastly, they considered
+three extensions of the original setting: with capacity constraints, with generally defined bas-
+ket prices, and with three product categories. They proved that the assortment optimization
+problems in all these settings do not admit constant-factor approximation algorithms assuming
+the Exponential Time Hypothesis.
+   More recently, Jasin et al. (2024) addressed the assortment optimization problem under the
+MVMNL assuming that the parameters representing cross-category demand dependencies are
+the same for all products in one category. The authors showed that the decision version of the
+assortment optimization problem is NP-hard even if each category comprises no more than two
+products and there are no cross-category interaction terms (i.e., the utility of each basket is the
+sum of utilities of the corresponding product categories). They developed a fully polynomial-
+time approximation scheme (FPTAS) that can be used to solve this optimization problem. The
+authors also proposed the generalization of the FPTAS for the case with nonzero cross-category
+interactions assuming that the maximum number of interacting categories is two. Finally, they
+considered a setting with capacity constraints and developed an FPTAS for the capacitated
+assortment problem by building on the ideas presented for the uncapacitated case.
+   Unlike existing works in the multi-purchase literature, which have made important contribu-
+tions under specific modeling assumptions, our Ising-based formulation allows shopping baskets
+to contain any possible combination of the n available products (i.e., any of the 2n possible
+baskets) without imposing artificial restrictions on customer choices. We further illustrate the
+value of this generality and the potential cost of model misspecification by comparing Ising-
+based assortments with assortments derived from MNL and BundleMVL-2 benchmarks. As
+detailed in Section 1, leveraging the powerful framework of the Ising model has also enabled
+us to advance existing research on assortment optimization under basket shopping behavior
+by adopting methodologies and theoretical results developed for the inherently multi-purchase
+Ising model. The necessary theoretical background related to the Ising model is provided in the
+following section.
+
+3 Model Formulation
+In this section, we recall the definition of a Markov random field (MRF) and show that the
+Ising model can be viewed as a multi-purchase choice model.
+
+3.1 Background on Markov Random Fields
+The Ising model was introduced by Lenz (1920) and studied in a one-dimensional case in the
+work of Ising (1925). It marked the beginning of the development of graphical models, including
+MRFs. For clarity, we start by providing a formal definition of an MRF.
+
+Definition 1. Let ξ = {ξi }i∈{1,...,n} be a random field represented by an undirected graph G =
+(V, E), where V = {vi }i∈{1,...,n} is the set of nodes such that each node vi is associated with
+a random variable ξi , and E is the set of edges. Then, the random field ξ is called a Markov
+
+                                                6
+random field if the joint probability distribution p(ξ) is positive and satisfies the conditional
+independence property, i.e., each random variable ξi is independent of all other variables given
+its neighbors.
+
+   The MRF model received major attention in the 1970s when the equivalence relation between
+this model and the Gibbs distribution was established. To define the Gibbs distribution, recall
+that a subset of nodes of a graph is called a clique if the corresponding subgraph is complete.
+Let L be the set of all cliques of graph G. Suppose that for each clique l ∈ L, there exists a
+strictly positive function ψl referred to as the potential function of this clique. Then, the Gibbs
+distribution can be defined in the following way (see, e.g., Murphy 2012):
+
+Definition 2. A joint probability distribution p defined over the nodes of graph G is called a
+Gibbs distribution if it can be expressed in terms of potential functions of cliques of graph G in
+the following way:
+
+                                                    1 Y
+                                           p(x) =       ψl (x),
+                                                    Z
+                                                      l∈L
+            P Q
+where Z =        x   l∈L ψl (x) is the normalization coefficient (also known as the partition function).
+
+   The connection between MRFs and the Gibbs distribution was first studied in the works
+of Dobruschin (1968) and Spitzer (1971). Subsequently, the equivalence relation between these
+two concepts was proved in an unpublished paper by Hammersley and Clifford (1971). This
+important result was later revisited in the work of Besag (1974), where the author restated
+the Hammersley-Clifford theorem and gave an alternative proof of it. This theorem can be
+formulated as follows (Hristopulos 2020):
+
+Theorem (Hammersley-Clifford). A random field ξ is a Markov random field if and only if the
+joint probability distribution p(ξ) is a Gibbs distribution.
+
+Note that the Hammersley-Clifford theorem establishes the equivalence between local properties
+of a random field (the conditional independence properties) and its global property (being
+defined by the Gibbs distribution).
+   The Ising model is a prototypical example of an MRF. It originates from statistical mechanics
+and is often defined on a lattice rather than a general graph. In our case, however, we do not
+assume any lattice structure in the graph representation to allow for modeling pairwise demand
+dependencies for any pair of products. The Ising model can be defined by the joint distribution
+of random variables ξ = {ξi }i∈{1,...,n} . Let us now specify the probability mass function of this
+distribution.
+   Let N denote the set of indices {1, . . . , n}. Suppose that each ξi , i ∈ N is a binary random
+variable. For the Ising model, the probability mass function is defined in the following way:
+                                      X                 X                            
+                       pθ (x|N ) = exp   θii xi +                  xi θij xj − Aθ (N ) ,            (1)
+                                         i∈N         i̸=j, i,j∈N
+
+
+where x ∈ X (N ) = {0, 1}|N | is a realization of the random vector ξ, θ ∈ Sn is a symmetric
+
+
+                                                     7
+matrix of parameters, and Aθ (N ) is the logarithm of the partition function given by
+
+                                       X              X                   X                      !
+                    Aθ (N ) = log               exp          θii xi +                 xi θij xj        .           (2)
+                                     x∈X (N )          i∈N              i̸=j, i,j∈N
+
+
+Clearly, distribution (1) is a special case of the Gibbs distribution.                             Therefore, from the
+Hammersley-Clifford theorem, it follows that the Ising model is an MRF. The conditional inde-
+pendence property can also be verified directly, thereby confirming that the Ising model is an
+MRF. Importantly, the Ising model can define very complex probability distributions. In fact,
+any pairwise MRF – i.e., a graphical model defined by expressions similar to (1) and (2) but with
+          P            P                          P               P
+the sums i θii xi and i̸=j xi θij xj replaced by i Ei (xi ) and i̸=j Eij (xi , xj ), respectively,
+where Ei and Eij are arbitrary real-valued functions – is equivalent to the Ising model with
+one extra node (see Globerson and Jaakkola 2006 and Schraudolph and Kamenetsky 2008). We
+leave the question of utilizing more general MRFs or the Ising model with an additional node
+in the context of revenue management for future research.
+   Now, having provided all the necessary theoretical background, we can offer a novel per-
+spective on the Ising model as a multi-purchase choice model.
+
+3.2 Ising Model as a Multi-Purchase Choice Model
+As mentioned in Section 2, we consider the setting in which each basket consists of unique
+products, i.e., it is assumed that customers do not purchase more than one unit of each product.
+Then, basket {i1 , . . . , ik } ⊆ N can be represented by vector x = {x1 , . . . , xn } such that
+                                          
+                                          1      if i ∈ {i1 , . . . , ik },
+                                     xi =
+                                          0      otherwise.
+
+We can thus consider the Ising model such that each node represents a binary random variable
+corresponding to a certain product, and an edge between two nodes represents the dependency
+between the corresponding random variables. The binary value of each random variable in-
+dicates whether the corresponding product belongs to the basket. Then, each parameter θij ,
+i ̸= j represents the pairwise demand dependency between products i and j, and parameter
+θii determines the individual attractiveness of product i. Consequently, the joint probability
+distribution of these random variables defines the probability of a random customer selecting
+any basket, i.e., any subset of products from N . Finally, formulas (1) and (2) can be straightfor-
+wardly adjusted for the case when only a subset S ⊆ N of products is offered, thereby defining
+a multi-purchase choice model:
+                                     X                   X                            
+                    pθ (x|S) = exp          θii xi +                 xi θij xj − Aθ (S) ,                         (3a)
+                                      i∈S              i̸=j, i,j∈S
+                                       X              X                   X                    !
+                      Aθ (S) = log              exp          θii xi +                 xi θij xj   ,               (3b)
+                                      x∈X (S)          i∈S              i̸=j, i,j∈S
+
+
+where x represents a basket, and X (S) is the set of all possible baskets of products from S.
+
+
+                                                         8
+   Importantly, in the classic formulation of the Ising model, random variables are assumed to
+be spin variables rather than binary variables, i.e., they are assumed to take values −1 or 1.
+However, for a given offered set, these two assumptions on the domain of the random variables
+result in models that are equivalent to each other up to a parameter transformation. In other
+words, one can construct a parameter transformation that maps the choice probabilities given
+by one model onto the choice probabilities given by another model, and vice versa.
+
+Proposition 1. Suppose that M1 is the Ising model with parameters θ defined over binary
+variables, and M2 is the Ising model with parameters θ̃ defined over spin variables. Let M1
+and M2 define the choice probabilities of customers selecting baskets from a fixed assortment N .
+If θ and θ̃ satisfy the following conditions:
+                                           X
+                         θii = 2θ̃ii − 4         : j ̸= iθ̃ij             ∀i ∈ N ,
+                                           j∈N                                                (4)
+                         θij = 4θ̃ij                            ∀i, j ∈ N : i ̸= j,
+
+then the choice probabilities yielded by models M1 and M2 are identical.
+
+The formal proof of this proposition can be found in Appendix A. If the variables in the Ising
+model take binary values instead of spin values, then for a given choice set the Ising model takes
+exactly the same functional form as the MVL. Proposition 1 allows us to extend this equivalence
+relation to the Ising model defined over spin variables. Formally, we can state the following
+corollary of Proposition 1:
+
+Corollary 1. The following relation between the Ising model and the MVL holds:
+
+   • For a given offered set, the binary Ising model is equivalent to the MVL;
+   • For a given offered set, the spin Ising model is equivalent to the MVL up to a parameter
+      transformation.
+
+   It should be emphasized that Proposition 1 establishes the equivalence between the spin
+and binary formulations for a fixed offered set. In the framework developed below, this result
+is used only for the full product set N observed in the historical sales data: after estimating
+spin parameters under N , we transform them into the corresponding binary parameters. The
+fitted choice model used for assortment optimization is then the binary Ising model in (3). Once
+this transformation has been applied, choice probabilities for candidate assortments S ⊆ N are
+defined directly by this binary model.
+   The binary formulation is natural for the choice model considered in this paper: it uses
+the standard 0/1 representation of basket membership in choice modeling and assortment opti-
+mization and it makes the connection with the MVL model transparent. At the same time, the
+spin formulation is standard in much of the Ising-model literature, and the estimation methods
+described in Section 4 are stated in terms of spin variables. Proposition 1 allows us to use these
+existing estimation methods directly, rather than rederiving them in binary notation, which
+would add unnecessary technical complexity without changing the substance of the framework.
+   As previously stated, the purpose of this paper is not to introduce a novel multi-purchase
+choice model, but to underline the connection (in a certain sense, the equivalence relation)
+
+                                                       9
+between the Ising model and the MVL. In Section 2, we emphasized that the MVL model
+is one of the most prominent multi-purchase choice models. This model can be theoretically
+justified in two different ways based on the random utility theory. First, one can specify the
+conditional utility of purchasing each product given the purchase decisions related to all other
+products in the assortment and derive the corresponding conditional choice probabilities. Then,
+the factorization theorem of Besag (1974) can be used to obtain the unique joint distribution
+consistent with this conditional probability distribution. We refer the reader to Russell and
+Petersen (2000), who developed this theoretical justification for the MVL model, and to Tula-
+bandhula et al. (2023), who adapted this approach to the BundleMVL-K model and provided a
+detailed description of it. Alternatively, one can assume that the utility of a basket represented
+by vector x is given by the following expression:
+                                         X                   X
+                            Uθ (x|S) =         θii xi +                 xi θij xj + ϵx ,
+                                         i∈S              i̸=j, i,j∈S
+
+
+where ϵx is a random variable representing the unobserved part of the utility. If variables ϵx are
+independent and identically distributed (i.i.d.) for all possible baskets and normalized so that
+their mean is zero and the variance is π 2 /6, then the MVL can be viewed as an extended version
+of the MNL, where the set of alternatives is given by the set of all possible baskets and the
+resulting choice probabilities are given by expressions (3). This theoretical justification approach
+was pursued by, for example, Jasin et al. (2024) for the MVMNL model. The independence
+assumption might be criticized as being too restrictive since it must hold even for baskets that
+share some of the products (see, e.g., Tulabandhula et al. 2023). However, this assumption is
+milder than it might appear. Note that the independence assumption applies to the MNL model,
+despite the fact that some alternatives (i.e., individual products) can share similar attributes.
+In fact, as Train (2002) pointed out with respect to the MNL model, this assumption can be
+viewed as a natural consequence of a well-specified model. It implies that for each basket, the
+constant part of utility is specified sufficiently so that the unobserved part of the utility does not
+provide any information about the unobserved parts of utilities of other alternatives. Therefore,
+this is an assumption on, above all, the quality of the model specification. To summarize, each
+of the two described theoretical justifications is well grounded and can be viewed as the utility
+theory foundation underlying the considered model.
+   Since the Ising model was introduced long before the MVL, we will primarily use the former
+term when referring to customer choice probabilities. Using such terminology also highlights
+the fact that most of the methodology utilized in this paper was originally developed for the
+Ising model, which includes parameter estimation.
+
+4 Parameter Estimation and Illustrative Example
+In this section, we describe two methods for estimating the Ising model parameters. We begin
+with a more classical approach that employs approximate sparse maximum likelihood estimation.
+
+
+
+
+                                                     10
+4.1 Approximate Sparse Maximum Likelihood Estimation
+Since we utilize the methodology developed for the classic version of the Ising model – with
+variables taking spin values – we first describe how to obtain estimates of parameters θ̃. The
+estimates of parameters θ for the binary Ising model can then be obtained by applying transfor-
+mation (4) to θ̃. The use of spin variables in this section is therefore limited to the estimation
+step; after the transformation, the fitted model is expressed in the binary form used for as-
+sortment optimization. We assume that the only sales history information that is available
+is the list of purchased baskets assuming that all products are offered, i.e., S = N . Such an
+assumption makes the parameter estimation method described in this section readily applicable
+in a range of practical situations and is fairly standard in the literature (see, e.g., Tulabandhula
+et al. (2023), Jasin et al. (2024)). Note that the assortment optimization problem studied later
+in this paper can thus be viewed as one of finding a subset of the current product portfolio (i.e.
+S ⊆ N ) that maximizes the expected profit. Finally, since the assortment is fixed throughout
+this section, we will slightly abuse notation by omitting the argument N of the log-partition
+function Ãθ̃ := Ãθ̃ (N ), which is defined as:
+                                           X              X                          X                         
+                  Ãθ̃ (N ) = log                       exp   θ̃ii x̃i +                          x̃i θ̃ij x̃j        .
+                                        x̃∈{−1,1}|N |         i∈N                   i̸=j, i,j∈N
+
+
+Importantly, unlike the log-partition function in (2), the expression above for Ãθ̃ uses parame-
+ters θ̃ for the spin Ising model but also a vector x̃ of spin random variables, i.e. x̃ ∈ {−1, 1}|N | .
+   Suppose that the available historical data sample comprises a list of purchased baskets
+B = {bki }i=1,...,n                      k                                      k
+          k=1,...,m , where each basket b is represented as a spin vector with bi = 1 if product
+i ∈ N belongs to basket bk , otherwise bki = −1. Then, under the Ising model with parameters θ̃,
+the negative mean log-likelihood of selecting baskets from the given sample is as follows:
+                                                         X                          X                  
+                        −LLmean (θ̃) = Ãθ̃ −                     θ̃ii µi +                   θ̃ij sij ,                             (5)
+                                                           i∈N                  i̸=j, i,j∈N
+
+          1    Pm      k                                   1 Pm    k k T                                                    1 T
+where µ = m       k=1 b is the sample mean vector, and s = m  k=1 b (b )                                                  = m B B is the
+sample second-order moment matrix. The model parameters can be learned by minimizing
+the right-hand side of (5) over θ̃ ∈ Sn . Moreover, the matrix of off-diagonal entries of θ̃ can be
+sparsified by using ℓ1 -regularization, i.e., by adding a ℓ1 -norm penalty term to the corresponding
+optimization problem. This allows us to focus on the most important pairwise dependencies
+while removing nonmeaningful interactions from consideration. Formally, sparse estimates of
+parameters θ̃ can be obtained by solving the following problem:
+                                 X                       X                     
+                    min Ãθ̃ −             θ̃ii µi +                 θ̃ij sij       + ρ||θ̃ − diag(θ̃)||1 ,                          (6)
+                    θ̃∈Sn
+                                    i∈N                i̸=j, i,j∈N
+
+
+where ρ ≥ 0 is the weight of the penalty term. The greater the value of ρ, the fewer nonzero
+off-diagonal entries in matrix θ̃ and the fewer edges in the corresponding network. Note, we
+penalize only the off-diagonal entries of θ̃ because including diagonal ones would lead to a further
+reduction in the quality of fit but not provide any additional benefits in terms of model sparsity.
+
+
+                                                             11
+   The log-partition function Ãθ̃ contains an exponential number of terms, which makes op-
+timization problem (6) extremely computationally challenging. In fact, even the problem of
+computing the partition function for a given θ̃ is NP-hard in general, as proven by Barahona
+(1982). Istrail (2000) extended the work of Barahona (1982) and showed that the computa-
+tional complexity of this problem arises from the topology of the underlying graphical model:
+If the corresponding graph is nonplanar, then the problem is NP-hard. Since we do not make
+any restrictive assumptions on the topological structure of the Ising model, the presence of the
+(log-) partition function poses a challenging problem. It can be overcome by a notable result ob-
+tained for the Ising model, as illustrated below. Wainwright and Jordan (2006) showed that the
+log-partition function can be upper bounded by the solution to a certain convex optimization
+problem, and Banerjee et al. (2008) proved that this upper bound can be rewritten as follows:
+                                                                                 
+              n     eπ  1             1           T
+                                                                                
+         Aθ̃ = log
+         b̃               − (n + 1) −       max v q + log det −Q(θ̃) − diag(v) ,           (7)
+              2       2      2          2 v∈Rn+1
+
+where q = (1, 4/3, . . . , 4/3)T ∈ Rn+1 and
+                                                                                        
+                                           0  θ̃11           θ̃22      ...        θ̃nn
+                                                                                       
+                                        θ̃11   0            2θ̃12     ...        2θ̃1n 
+                                                                                       
+                               Q(θ̃) =  22 2θ̃21
+                                        θ̃                     0      ...        2θ̃2n 
+                                                                                        .
+                                        .      ..              ..     ..           .. 
+                                        ..      .               .        .          . 
+                                                                                       
+                                          θ̃nn 2θ̃n1 2θ̃n2 . . .                    0
+
+Thus, the model parameters can be estimated by solving the following optimization problem:
+                              X                     X                     
+                       b̃ −
+                   min A              θ̃ii µi +                 θ̃ij sij       + ρ||θ̃ − diag(θ̃)||1 .   (8)
+                         θ̃
+                   θ̃∈Sn
+                                i∈N               i̸=j, i,j∈N
+
+
+Optimization problem (8) is convex and can be solved using one of the standard commercial
+or open-source solvers. We used SDPT3 v4.0 – a MATLAB package for semidefinite-quadratic-
+linear programming (see Toh et al. 1999 and Tütüncü et al. 2003). Once optimal values of
+parameters θ̃ are identified, we can obtain the values of parameters θ for the binary Ising model
+by applying transformation (4) to θ̃.
+   To illustrate the practical relevance of this estimation method, we apply it to an open-
+source dataset. In particular, we choose the Bakery dataset – utilized by Benson et al. (2018)
+to evaluate the performance of their model – on account of its moderate size, which makes it
+very well suited to visualizing results. The dataset comprises a list of selected baskets obtained
+from the receipts of purchases by customers of a bakery. It was preprocessed so that it contains
+baskets with less than 6 products and only those products that were selected at least 25 times,
+resulting in 67,488 baskets and n = 50 products in total.
+   We randomly split this dataset into training and test samples at a ratio of 80:20. Using
+the training sample, we estimate parameters θ̃ by solving problem (8) for several values of the
+penalty weight, ρ ∈ {0, 0.0025, 0.005, 0.01, 0.015, 0.02, 0.03}. The value used for likelihood-based
+evaluation is selected by five-fold cross-validation on the training sample, with mean validation
+log-likelihood per basket as the selection criterion. This procedure selects ρ = 0.
+
+
+                                                        12
+   The unregularized estimate, however, yields an almost complete graph, which is difficult
+to interpret visually. To visualize the main dependency structure in the product network, we
+therefore also estimate a sparse model with ρ = 0.015, chosen from the cross-validation grid
+as a representative value that substantially simplifies the graph structure while retaining a
+reasonable validation likelihood. After refitting on the full training sample, this value reduces
+the number of nonzero off-diagonal entries of θ from 1225 to 137, where an edge is counted as
+nonzero if |θij | > 10−5 . Thus, the sparse estimate keeps only a small subset of the pairwise
+interactions and yields a compact graph of the strongest dependencies, making the fitted model
+more attractive for interpretation, storage, implementation, and downstream optimization. The
+corresponding loss in test likelihood is reported below. Lastly, we convert θ̃ to θ by applying
+transformation (4) and construct a graph based on the values of θ. We visualize this sparse
+graph in the following way (see Figure 1):
+
+
+
+
+    Figure 1: Sparse graphical representation of the Ising model for the Bakery dataset.
+
+   • The greater the value of θii , the larger the size of node i;
+   • The greater the absolute value of θij , the thicker the edge (i, j);
+   • If θij < 0, then the corresponding edge is blue (meaning a negative direct dependency
+     between i and j), and if θij > 0, then the corresponding edge is orange (meaning a positive
+     direct dependency between i and j).
+Such an illustration provides valuable insights into the structure of the product portfolio. For
+example, one can easily identify “established” baskets of products (represented by groups of
+nodes mutually connected by edges with positive weights), or independent-demand products
+(represented by isolated nodes).
+
+4.2 Density Consistency Estimation
+Another powerful method for estimating the parameters of the spin Ising model is the Density
+Consistency (DC) approach proposed by Braunstein et al. (2021). It allows for the estimation of
+the Ising model’s parameters using solely closed-form expressions that are functions of the first
+and second empirical moments, which makes it especially attractive in large-scale environments.
+
+                                                13
+  (a) Approximate maximum likelihood estimation.                (b) Density Consistency estimation.
+
+   Figure 2: Ising model parameters estimated using (a) approximate maximum likelihood
+        estimation and (b) Density Consistency estimation for the Bakery dataset.
+
+This approach is closely related to the expectation propagation algorithm and employs a refined
+Gaussian approximation with a modified consistency condition (Braunstein et al. 2019). The
+DC estimates of parameters θ̃ are as follows:
+                                               X Σjj µi − Σij µj
+                  DC
+                θ̃ii     IP
+                     = θ̃ii + (n − 2) arctanh µi −                   + (Σ−1 µ)i ,
+                                                      Σii Σjj − Σ2ij
+                                                j̸=i
+                                                   
+                  DC   1 IP     −1        Σij
+                θ̃ij =    θ̃ − Σij −                 ,
+                       2 ij          Σii Σjj − Σ2ij
+
+where
+
+      IP                             1X     ((1 + µi )(1 + µj ) + Cij )((1 + µi )(1 − µj ) − Cij )
+    θ̃ii = −(n − 2) arctanh µi +        log                                                        ,
+                                     4      ((1 − µi )(1 + µj ) − Cij )((1 − µi )(1 − µj ) + Cij )
+                                        j̸=i
+
+      IP  1     ((1 + µi )(1 + µj ) + Cij )((1 − µi )(1 − µj ) + Cij )
+    θ̃ij =  log                                                           ,
+          4     ((1 + µi )(1 − µj ) − Cij )((1 − µi )(1 + µj ) − Cij )
+              m
+          1 X k                                1
+     µ=          h , C = s − µµT , s = B T B,
+          m                                    m
+             k=1
+                                    s
+              µi                      Σii Σjj
+    Σii =            , Σij = Cij                    ∀i, j = 1, . . . , n.
+          arctanh µi                  Cii Cjj
+
+                               IP and θ̃ IP are the so-called independent-pair estimates of the
+   In the above expressions, θ̃ii       ij
+Ising model parameters, which rely on a simple approximation technique that assumes that each
+pair of nodes is independent of the others (see Roudi et al. 2009 for more detail). As before, B
+is the matrix containing samples, µ is the sample mean vector (empirical first moments), and
+s is the sample second-order moment matrix (empirical second moments). Finally, C is the
+empirical covariance matrix.
+   The DC approach to estimating the Ising model parameters performs surprisingly well.
+Braunstein et al. (2021) compared this method with several state-of-the-art inference tech-
+niques across a wide range of generated instances. The comparison showed that while none
+of the considered methods is universally better than the others, DC consistently ranks among
+the most accurate and reliable methods. When applied to the Bakery dataset, DC infers a
+graph structure that is perfectly aligned with the one yielded by the approximate maximum
+
+
+
+                                                     14
+likelihood estimation described in the previous subsection. Figure 2(a) visualizes the Ising
+model parameters estimated using the approximate maximum likelihood estimation with the
+sparsity-controlling parameter ρ set to zero, while Figure 2(b) visualizes the parameters esti-
+mated using the DC approach. It can be observed that DC assigns slightly higher weights to
+negative dependencies and individual product parameters θ̃ii , yet the overall graph structures
+are very similar.
+
+4.3 Empirical Performance of Ising Model
+To evaluate the performance of the Ising model as a multi-purchase choice model on the Bakery
+dataset, we consider different parameter estimation methods and use a benchmark for compar-
+ison. Following Benson et al. (2018), we adopt the separable model for this purpose. In the
+separable model, each product has a certain utility, and a basket’s utility is equal to the sum
+of the utilities of its elements assuming a fixed basket size. The key feature of this model is
+that demands for different products are independent of each other. The probability of choosing
+basket {i1 , i2 , . . . , ik } from the given choice set N under the separable model is given by:
+                                                                              Qi k
+                                                                                 i=i1 p̂i
+                     p̂sep ({i1 , i2 , . . . , ik }) = p̂size (k) P                         Q jk         ,
+                                                                      {j1 ,j2 ,...,jk }⊆N     j=j1 p̂j
+
+
+where p̂size (k) denotes the empirical probability of a customer selecting a basket of size k, and
+p̂i is the empirical probability of a customer selecting item i ∈ N . Note that while procedures
+based on exact MLE have been successfully used for parameter estimation in rather restrictive
+multi-purchase settings, utilizing standard MLE is intractable (even for small problem instances)
+when studying such general multi-purchase settings as we do in our work.
+   Let LLBM be the mean log-likelihood value for the benchmark model on the test sample.
+Furthermore, let LLDC , LLSM L , and LLM L represent the mean log-likelihood values for the
+Ising model with parameters estimated using (1) the DC approach, (2) approximate sparse
+maximum likelihood estimation with ρ = 0.015, and (3) approximate maximum likelihood esti-
+mation (where ρ = 0), respectively. The value ρ = 0 is selected by the cross-validation procedure
+described above, while the sparse estimate with ρ = 0.015 is included to quantify the loss in
+fit associated with the sparse network visualization. We calculate the relative improvements
+of the Ising model with different parameter estimates over the benchmark model as follows:
+∆DC = eLLDC −LLBM = 1.93, ∆SM L = eLLSM L −LLBM = 2.09, and ∆M L = eLLM L −LLBM = 2.64.
+As expected, creating sparse parameter estimates through l1 -regularization leads to less accurate
+estimates and consequently a reduction in relative improvement. The DC approach results in
+a slightly worse quality of fit compared to both types of approximate likelihood estimation, yet
+it is still comparably effective. Importantly, all parameter estimation approaches demonstrate
+a noticeably better performance of the Ising model as a multi-purchase choice model compared
+to the benchmark model.
+   The example studied above serves as a clear illustration of the potential and practical rele-
+vance of our modeling framework. However, evaluating the performance of the Ising model as
+a multi-purchase choice model on large datasets in terms of likelihood is challenging due to the
+computational intractability of the partition function. For smaller datasets, the performance of
+
+
+                                                          15
+the MVL model, which is essentially equivalent to the binary Ising model, has been explored in
+multiple studies (see Section 2). Overall, the MVL is a well-established multi-purchase choice
+model that has proven useful in various practical situations. As for the parameter estimation
+problem for the Ising model (also known as the inverse Ising problem), it represents a significant
+research area with numerous publications (see, e.g., Nguyen et al. 2017, Braunstein et al. 2021,
+Sano 2022). One of the contributions of our paper is to highlight that this vast methodology
+developed for the Ising model can be effectively utilized for assortment optimization purposes.
+Although there is no material disadvantage to deploying estimation methods based on spin vari-
+ables given the straightforward linear transformation in Proposition 1, developing extensions of
+the two methods described here to the binary case could be explored in future research.
+
+5 Assortment Optimization
+5.1 Problem Definition and Theoretical Insights
+Suppose that customers’ choices follow the binary Ising model in (3). This binary model is
+the choice model used throughout the assortment optimization problem. Its parameters can be
+obtained by applying one of the two estimation methods described in Section 4 – Approximate
+Sparse MLE and DC – to fit the spin Ising model to sales data observed under the full assortment
+N , and then transforming the obtained parameter estimates using Proposition 1. Let rj denote
+the gross profit (alternatively, the revenue) per unit of product j ∈ N . Then, the expected
+profit generated by a random customer given assortment S ⊆ N is as follows:
+                                          X                  X          
+                                R(S) =             pθ (x|S)         rj xj .
+                                         x∈X (S)              j∈S
+
+
+The assortment optimization problem under the Ising model can be formulated as the problem
+of maximizing R(S) over all possible assortments S ⊆ N , i.e.,
+
+                                            max R(S).                                          (9)
+                                            S⊆N
+
+
+Note that this formulation does not depend on the expected number of customers since the op-
+timal solution to an optimization problem does not change if the objective function is multiplied
+by a positive constant.
+   Solving optimization problem (9) is computationally difficult. In fact, the problem is NP-
+hard, as demonstrated by the following theorem:
+
+Theorem 1. The assortment optimization problem under the Ising model is NP-hard.
+
+Remark 1. While we study an unconstrained setting in our work, if a capacity constraint is
+introduced in (9) (e.g. as considered by Tulabandhula et al. (2023), Jasin et al. (2024)), then the
+capacitated assortment optimization problem remains NP-hard since the uncapacitated problem
+is a special case of the capacitated one (in the case of infinite capacity).
+
+The proof (see Appendix B) proceeds by showing that the decision version of problem (9) is
+NP-hard. Consequently, computing the exact optimal value of problem (9) is NP-hard as well.
+Hence, unless P = N P , there is no polynomial-time algorithm for solving problem (9) exactly.
+
+                                                   16
+   Despite the computational complexity of the considered assortment optimization problem,
+we can derive several theoretical insights into the structure of its optimal solution by leveraging
+the graphical representation of the Ising model.
+
+Proposition 2. If a node in the graphical representation of the Ising model is isolated, then
+the corresponding product belongs to the optimal assortment.
+
+The proof of this proposition is provided in Appendix C. This is an intuitively clear result – the
+fact that θkj = 0 ∀j ∈ N \{k} means that the probability of any product j ∈ N \{k} belonging
+to a random basket is not affected by the presence of product k in the assortment. However, if
+a node in the graphical representation of the Ising model is such that there are no edges with
+negative weights incident on it, then the corresponding product does not necessarily belong to
+the optimal assortment. Consider the following example:
+
+Example 1. Let N = {1, 2, 3}, r1 = 10, r2 = 10, and r3 = 100. Suppose that the customer
+choices follow the Ising model with the following parameters (see Figure 3 for the graphical
+representation of this model):
+                                                          
+                                            1     5    2
+                                       θ = 5     5    −5 .
+                                                        
+
+                                              2 −5     5
+
+Then, it can be checked that P ({1, 2, 3}) ≈ 47 and P ({2, 3}) ≈ 55, meaning that it is more
+profitable to offer products {2, 3} than products {1, 2, 3} despite the fact that all edges connected
+to node 1 have positive weights.
+
+                                                               2
+                                                  5
+                                       1                   -5
+                                                 2
+                                                               3
+
+  Figure 3: Example of when it is profitable to exclude a product from the assortment even
+                   though there are only positive edges connected to it.
+
+   The above example demonstrates the complexity of the structure of the optimal assortment
+under the Ising model. A product added to a basket can have only positive direct impacts
+on the probabilities of other products belonging to this basket. However, when all effects are
+taken into account jointly, it may happen that having such a product in the assortment reduces
+the marginal probabilities of customers buying some other products, meaning that this product
+does not necessarily belong to the optimal assortment after all.
+   Next, we can further exploit the fact that the Ising model is an MRF and formulate the
+following proposition:
+
+Proposition 3. Suppose that N = H ⊔ K. If θij = 0 ∀i ∈ H, j ∈ K, then the assortment
+optimization problem (9) can be separated into assortment optimization problems for product
+sets H and K.
+
+                                                 17
+This proposition, the proof of which is provided in Appendix D, means that the properties
+of optimal assortments can be formulated on the level of isolated subgraphs of the graphical
+representation of the Ising model rather than on the level of the whole graph.
+   In Theorem 2, we provide a sufficient condition under which all products in an isolated
+subgraph belong to the optimal assortment. We are able to do so by showing that removing a
+product from such a subgraph can only reduce the marginal probabilities of customers choosing
+other products. When it comes to marginal probabilities, one can think of removing product k
+from the assortment as considering conditional marginal probabilities under condition xk = 0.
+Formally,
+                                 pθ (xl = 1|xk = 0, S) = pθ (xl = 1|S\{k}).
+
+Indeed, one can easily see that
+
+                                 pθ (xl = 1, xk = 0|S)
+    pθ (xl = 1|xk = 0, S) =
+                                      pθ (xk = 0|S)
+                        P                P            P                                
+                                     exp      θii xi +                      xi θij xj
+                x∈X (S): xl =1,xk =0         i∈S              i̸=j, i,j∈S
+            =           P             P                      P                    
+                                   exp   θii xi +                      xi θij xj
+                  x∈X (S): xk =0           i∈S           i̸=j, i,j∈S
+                       P                    P                           P                         
+                                     exp              θii xi +                         xi θij xj
+                x∈X (S\{k}): xl =1          i∈S\{k}                i̸=j, i,j∈S\{k}
+            =          P             P                              P                                = pθ (xl = 1|S\{k}).
+                                 exp               θii xi +                     xi θij xj
+                   x∈X (S\{k})         i∈S\{k}                i̸=j, i,j∈S\{k}
+
+
+This observation plays an important role in the proof of Theorem 2.
+
+Theorem 2. If an isolated subgraph in the graphical representation of the Ising model does not
+contain edges with negative weights, then all products from this subgraph belong to the optimal
+assortment.
+
+Although the theorem statement is intuitively clear, its formal proof is rather involved and
+requires a combination of different techniques and supporting statements. The full proof can
+be found in Appendix E. Besides explicit theoretical insights, Theorem 2 also provides intuition
+on the sizes of optimal assortments in certain cases. In particular, if there are few pairwise
+negative dependencies, or if the absolute values of negative parameters θij are small compared
+to the rest of the Ising model parameters, then one can expect that it is optimal to offer almost
+all products.
+   We can also identify a specific condition for the parameters associated with a product under
+which this product has to belong to the optimal assortment. Consider the following proposition
+(see Appendix F for the proof):
+
+Proposition 4. Let H ⊆ N induce an isolated subgraph in the graphical representation of the
+Ising model. If product k ∈ H is such that θki = αri ∀i ∈ H\{k}, where α is an arbitrary
+positive constant, then product k belongs to the optimal assortment.
+
+The condition in Proposition 4 has an intuitive interpretation. It describes a product whose
+positive demand dependencies with the other products in the same isolated subgraph are aligned
+
+                                                              18
+with their margins. Such an alignment may arise when the complements that are most strongly
+tied to this product are also the ones with higher margins. This can occur, for example, when
+the strongest complements are product-specific or differentiated, while weaker complements are
+more generic. For instance, a printer may be more strongly tied to proprietary ink cartridges
+than to standard paper. The exact proportionality condition is stylized, but it provides a clean
+sufficient condition under which a product must be retained in the optimal assortment. This is
+illustrated by the following example:
+Example 2. Let N = {1, 2, 3}, r1 = 10, r2 = 4, and r3 = 16, and suppose that the customer
+choices follow the Ising model with the following parameters:
+                                                         
+                                             1    2   8
+                                        θ = 2    5   −5 .
+                                                       
+
+                                             8 −5     5
+
+Then, from Proposition 4 it follows that product 1 belongs to the optimal assortment. Indeed,
+by setting α = 0.5 one has θ12 = αr2 and θ13 = αr3 , which satisfies the required condition.
+   The theoretical results obtained can be used towards assortment optimization, in particular,
+to reduce the dimensionality of problem (9). After producing the graphical representation of
+the Ising model as discussed in Section 4, the following preprocessing procedure can be applied:
+  1. Add isolated nodes to the optimal assortment, thereby removing them from consideration;
+  2. Separate the graph into connected components (maximal connected subgraphs);
+  3. If some connected components do not contain edges with negative weights, add all nodes
+     from these components to the optimal assortment;
+  4. For each remaining connected component, formulate the assortment optimization problem
+     considering nodes from this component as a separate product portfolio.
+Given that problem (9) grows exponentially with the size of the product portfolio n, the pre-
+processing procedure presented above can lead to a significant reduction in the size of the
+assortment optimization problem when the graphical representation of the corresponding Ising
+model has a sparse structure. It is important to note that removing edges from the graph has
+a twofold effect on the graph structure: it may lead to the creation of both isolated nodes and
+isolated subgraphs. The significance of the former effect will be discussed in the next subsection.
+
+5.2 Impact of Edge Removal on Isolated Nodes
+Although the positive impact of edge removal on optimization performance is not necessarily
+directly attributable to the creation of either isolated edges or isolated subgraphs individually,
+in this subsection we investigate the effect of removing edges on the number of isolated nodes.
+The number of isolated nodes created can be seen as an indirect metric for measuring problem
+size reduction. To evaluate the practical relevance of creating isolated nodes, we examine the
+graph structures of the Ising models that correspond to six real-world datasets from Benson
+et al. (2018) that contain basket choices: Bakery (comprising 50 options), WalmartDepts
+(66), WalmartItems (183), Kosarak (2605), LastfmGenres (413), and Instacart (9544).
+Please refer to Benson et al. (2018) for a description of these datasets.
+
+                                                 19
+                  400
+                                                                        Positive Weights                                                                  Positive Weights                         7000                                         Positive Weights
+                  350                                                   Negative Weights                        600                                       Negative Weights                                                                      Negative Weights
+                  300                                                                                                                                                                              6000
+                                                                                                                500
+
+
+
+Number of Edges                                                                               Number of Edges                                                                    Number of Edges
+                  250                                                                                                                                                                              5000
+                                                                                                                400
+                  200                                                                                                                                                                              4000
+                                                                                                                300                                                                                3000
+                  150
+                  100                                                                                           200                                                                                2000
+                   50                                                                                           100                                                                                1000
+                    0 0.0        0.2    0.4       0.6       0.8   1.0      1.2    1.4                             0 0.0     0.5       1.0       1.5       2.0       2.5                               0 0        10    20      30    40    50       60     70
+                                              Absolute Weight                                                                         Absolute Weight                                                                       Absolute Weight
+
+                                       (a) Bakery.                                                                        (b) WalmartDepts.                                                                     (c) WalmartItems.
+                           1e6
+                                                                                                             40000                                                                                    2.5 1e7
+                                                                      Positive Weights                                                                    Positive Weights                                                                    Positive Weights
+                     1.2                                              Negative Weights                       35000                                        Negative Weights                                                                    Negative Weights
+                                                                                                                                                                                                      2.0
+                     1.0                                                                                     30000
+
+
+
+   Number of Edges                                                                         Number of Edges                                                                          Number of Edges
+                     0.8                                                                                     25000                                                                                    1.5
+                                                                                                             20000
+                     0.6                                                                                                                                                                              1.0
+                                                                                                             15000
+                     0.4
+                                                                                                             10000                                                                                    0.5
+                     0.2                                                                                      5000
+                     0.0 0         2          4         6         8        10      12                            0 0        1     2         3   4     5         6    7       8                        0.0 0       20          40      60          80        100
+                                              Absolute Weight                                                                         Absolute Weight                                                                       Absolute Weight
+
+                                       (d) Kosarak.                                                                       (e) LastfmGenres.                                                                       (f) Instacart.
+
+                       Figure 4: Distribution of edge weights (Ising model couplings) for real-world datasets.
+
+                      We estimate the parameters of the corresponding Ising models using the DC approach (see
+Section 4). The choice of the DC approach is driven by the computational tractability of the
+estimation process. Although the approximate sparse MLE method may be more effective in
+reducing problem dimensionality by directly generating sparse graphs, its application to the
+larger datasets – Kosarak and Instacart – is computationally demanding and much less em-
+pirically tractable compared with the DC approach, which represents a good trade off between
+model simplicity (i.e. sparsity) and computational tractability of estimation. The distributions
+of edge weights (Ising model couplings) are displayed in Figure 4. Overall, the graph structures
+vary significantly across the datasets. For example, Bakery, WalmartDepts, and Walmar-
+tItems predominantly have edges with negative weights, whereas Kosarak, LastfmGenres,
+and Instacart predominantly feature edges with positive weights. The ranges of the absolute
+values of edge weights also vary considerably across the datasets. Nevertheless, the majority
+of edges in all six histograms typically fall into the bins that correspond to the lowest weights.
+The only exception is the Bakery dataset, where the third bin contains the most entries.
+                      Figure 5 illustrates the relationships between the numbers of isolated nodes and the percent-
+ages of edges with the lowest absolute weights that have been removed across all six datasets.
+It shows that approximately 45% of edges should be removed for isolated nodes to appear
+in Bakery, 90% in WalmartDepts, 95% in WalmartItems, 60% in Kosarak, 90% in
+LastfmGenres, and 55% in Instacart. Taking the distributions of edge weights into ac-
+count (Figure 4), this indicates that in some cases, removing only the edges that belong to
+the lowest-weight bins is sufficient for isolated nodes to emerge, whereas in others, removing
+edges with more substantial weights is required. For example, removing edges from the first
+bin would be sufficient for isolated nodes to appear in the case of Instacart. In contrast,
+for LastfmGenres, removing edges from the first five bins would be necessary, which could
+negatively affect the Ising model’s ability to accurately represent the basket shopping behavior
+
+
+
+                                                                                                                                        20
+                                                                                                                        60                                                                                     175
+
+
+
+
+                                                                                             Number of Isolated Nodes                                                               Number of Isolated Nodes
+                           40                                                                                                                                                                                  150
+
+
+
+
+Number of Isolated Nodes
+                                                                                                                        50
+                                                                                                                                                                                                               125
+                           30                                                                                           40
+                                                                                                                                                                                                               100
+                                                                                                                        30
+                           20                                                                                                                                                                                   75
+                                                                                                                        20                                                                                      50
+                           10
+                                                                                                                        10                                                                                      25
+                               0                                                                                            0                                                                                    0
+                                      0.0         0.2         0.4     0.6     0.8     1.0                                          0.0        0.2     0.4      0.6     0.8    1.0                                      0.0      0.2     0.4     0.6      0.8    1.0
+                                                  Proportion of Edges Removed                                                                 Proportion of Edges Removed                                                       Proportion of Edges Removed
+
+                                                    (a) Bakery.                                                                          (b) WalmartDepts.                                                                    (c) WalmartItems.
+                                    1750                                                                                                                                                                        8000
+                                                                                                                                 350
+                                                                                                                                                                                                                7000
+
+
+
+
+         Number of Isolated Nodes                                                                     Number of Isolated Nodes                                                       Number of Isolated Nodes
+                                    1500                                                                                         300
+                                                                                                                                                                                                                6000
+                                    1250                                                                                         250                                                                            5000
+                                    1000                                                                                         200                                                                            4000
+                                     750                                                                                         150                                                                            3000
+                                     500                                                                                         100                                                                            2000
+                                     250                                                                                          50                                                                            1000
+                                       0                                                                                           0                                                                               0
+                                            0.0         0.2     0.4     0.6     0.8    1.0                                             0.0      0.2     0.4     0.6     0.8   1.0                                       0.0     0.2     0.4     0.6     0.8    1.0
+                                                        Proportion of Edges Removed                                                             Proportion of Edges Removed                                                     Proportion of Edges Removed
+
+                                                    (d) Kosarak.                                                                             (e) LastfmGenres.                                                                 (f) Instacart.
+
+                                      Figure 5: Number of isolated nodes as a function of the proportion of edges removed.
+
+
+of customers.
+                                     To conclude, the actual improvement in problem scale reduction due to edge removal is highly
+problem-specific, and in practice, an in-depth investigation of the structure of the graphical
+representation of the Ising model would be required for each individual dataset. While this
+subsection demonstrates that the creation of isolated nodes can play an important role in
+considerably reducing the size of the assortment optimization problem for some of the real-
+world datasets studied (e.g., Bakery or Instacart), it would be promising to investigate
+whether the creation of smaller, isolated subgraphs can reduce the problem size more effectively
+and more consistently. In fact, since isolated components tend to appear earlier as edges are
+gradually removed, it can reasonably be expected that both the number of isolated subgraphs
+and their maximum size are practically more important metrics for measuring problem size
+reduction, making the effect on isolated subgraphs an interesting avenue for future research.
+
+5.3 Heuristic Algorithms
+Next, we need a computationally tractable method that will allow us to solve the assortment
+optimization problem after completing the preprocessing stage. As mentioned earlier, prob-
+lem (9) is NP-hard. Thus, we developed a metaheuristic algorithm that can be used to obtain
+high-quality solutions to the assortment optimization problem. Before providing a detailed
+description, let us first discuss the integral part of this algorithm, namely, how to evaluate
+potential solutions to the considered problem.
+                                     Finding the exact value of the expected profit R(S) might not be computationally feasible
+even for moderately sized assortments S. This is because of the need to compute the normalizing
+coefficient of pθ (x|S), which contains an exponential number of terms. We thus need an efficient
+way of approximating the expected profit. This can be done by drawing a large number of
+samples from the Ising model, i.e., by generating a large number of purchased baskets. We
+
+
+
+                                                                                                                                                        21
+employ Gibbs sampling for this purpose, which is a special variant of the Metropolis-Hastings
+algorithm. There are two well-known variations of Gibbs sampling: systematic scan Gibbs
+sampling and random scan Gibbs sampling (see, e.g., He et al. 2016). In the former method,
+each new sample x(l) is obtained by initializing x(l) = x(l−1) and iteratively sampling vector
+                           (l)                (l)
+components xk from pθ (·|x−k ) for k = 1, . . . , n, whereas in the latter method, each new sample
+                                                                                                   (l)                (l)
+is obtained by randomly selecting index k and sampling xk from pθ (·|x−k ). Algorithms 1 and 2
+describe these procedures adapted to sampling from the Ising model.
+
+           Algorithm 1 Systematic scan Gibbs generator                            Algorithm 2 Random scan Gibbs generator
+            1: Input                                                               1: Input
+            2:    x(l−1) : previous sample                                         2:    x(l−1) : previous sample
+            3: Output                                                              3: Output
+            4:    x(l) : new sample                                                4:    x(l) : new sample
+            5: Initialization                                                      5: Initialization
+            6:    n ← length(x(l−1) )                                              6:    n ← length(x(l−1) )
+            7:    x(l) ← x(l−1)                                                    7:    x(l) ← x(l−1)
+            8: for k in [1, . . . , n] do:                                         8: Draw a random index k from [1, . . . , n]
+            9:    Draw a random number r ∼ U (0, 1)                                9: Draw a random number r ∼ U (0, 1)
+                                    (l)       (l)          (l) 
+           10:     if r ≤ g(1, x−k )/ g(0, x−k ) + g(1, x−k ) where               10: if r ≤ g(1, x(l)
+                                                                                                   −k )/ g(0,
+                                                                                                               (l)          (l) 
+                                                                                                              x ) + g(1, x−k ) where
+                                           P          P                                                  P −k
+           11:
+                                                                                                                       P          
+                     g(xk , x−k ) = exp      θii xi +   xi θij xj then:           11: g(xk , x−k ) = exp      θii xi +   xi θij xj then:
+                                         i          i̸=j                                                          i         i̸=j
+           12:        a←1                                                         12:     a←1
+           13:    else:                                                           13: else:
+           14:        a←0                                                         14:     a←0
+                   (l)
+           15:    xk ← a                                                          15: x(l)
+                                                                                       k ← a
+           16: return x(l)                                                        16: return x(l)
+
+
+
+                                                    moving average                                                                 moving average
+               2.0                                                                       2.0
+
+
+
+
+ expected profit                                                           expected profit
+               1.5                                                                       1.5
+
+               1.0                                                                       1.0
+
+               0.5                                                                       0.5
+
+               0.0                                                                       0.0
+                     0    2000    4000       6000   8000      10000                            0     50000 100000 150000 200000 250000 300000
+                                 number of draws                                                             number of draws
+                     (a) Systematic scan Gibbs sampling.                                           (b) Random scan Gibbs sampling.
+
+            Figure 6: Example of expected profit estimation using Gibbs sampling for Ising model.
+
+           There is no universal answer as to whether systematic scan Gibbs sampling or random scan
+Gibbs sampling is more efficient in terms of convergence to the target distribution – the choice
+is problem-specific, and either method can significantly outperform the other (Roberts and
+Rosenthal 2015). In practical applications, systematic scan Gibbs sampling is commonly used;
+however, most theoretical insights into convergence rates focus on the random update scheme
+(Guo et al. 2018). To select the sampling procedure, we conducted a preliminary numerical
+analysis using the approximate maximum likelihood estimates of the Ising model parameters
+obtained in Section 4 together with randomly generated profit margins rj ∼ U (0, 1). Based on
+this preliminary analysis, we decided to use systematic scan Gibbs sampling as it appeared to
+converge faster than random scan Gibbs sampling for a similar amount of time (see Figure 6
+
+
+                                                                      22
+Algorithm 3 Simulated Annealing procedure to solve problem (9)
+ 1: Input
+ 2:    N : whole product set
+ 3:    Sstart : assortment representing the starting point of the algorithm
+ 4:    dobj : typical increase of the objective function
+ 5:    ktemps : number of temperatures
+ 6:    pmin , pmax : minimum and maximum target acceptance probabilities
+ 7: Output
+ 8:    Sheur : optimized assortment
+ 9: Initialization
+10:    Scur ← Sstart , Rcur ← estimateProfit(Scur )                  ▷ Initialize the current solution and its value
+11:    Sheur ← Scur , Rheur ← Rcur                                  ▷ Initialize the heuristic solution and its value
+12:    T ← −dobj / log(pmax )                                                           ▷ Initialize the temperature
+13: for i in [1, . . . , ktemps ] do:                                                                    ▷ Main loop
+14:    Draw a random product j ∈ N
+15:    if j ∈ Scur then:                                                          ▷ Generate the candidate solution
+16:        Scan ← Scur \{j}
+17:    else:
+18:        Scan ← Scur ∪ {j}
+19:    Rcan ← estimateProfit(Scan )                                ▷ Estimate the value of the candidate solution
+20:    if Rcan > Rcur then:                                                           ▷ Update the current solution
+21:        Scur ← Scan , Rcur ← Rcan
+22:    else:
+23:        Draw a random number r ∼U (0, 1)
+24:        if r < exp (Rcan − Rcur )/T then:
+25:             Scur ← Scan , Rcur ← Rcan
+26:    if Rcur > Rheur then:                                                        ▷ Update the heuristic solution
+27:        Sheur ← Scur , Rheur ← Rcur
+28:    T ← −dobj / log(pmax + (pmin − pmax )i/ktemps )                                   ▷ Update the temperature
+29: return Sheur , Rheur
+
+
+
+for an illustration).
+    Being able to approximate the expected profit for any assortment allows us to implement
+a metaheuristic algorithm for finding promising solutions to problem (9). One of the most
+prominent metaheuristic algorithms is Simulated Annealing. There are numerous variations of
+this procedure. In this work, we adopt the Simulated Annealing design described by Bierlaire
+(2015). We set the number of algorithm iterations per temperature to one. At each iteration,
+a candidate solution is generated and evaluated using simulations. Each candidate solution
+is selected randomly from the neighborhood of the current solution. We chose a fairly basic
+neighborhood structure: The neighborhood of an assortment comprises all possible assortments
+that can be obtained from the assortment in question by either removing or adding a product.
+If the candidate solution is better than the current solution, then the candidate solution is
+accepted and becomes the current solution. Otherwise, the candidate solution is accepted with
+a certain probability depending on the annealing temperature at this iteration. The temperature
+decreases with each new iteration. The maximum and minimum annealing temperatures are
+calculated based on the target maximum and minimum acceptance probabilities, respectively.
+It is done using parameter dobj representing the typical increase of the objective function in the
+given neighborhood structure, which can be estimated empirically. In this algorithm variation,
+the acceptance probability decreases linearly with respect to the iteration counter. Algorithm 3
+provides a detailed description of this procedure.
+    To evaluate the performance of the developed Simulated Annealing algorithm, we will com-
+
+                                                         23
+pare it with several benchmark algorithms. These algorithms follow a similar structure: First,
+a weight wj is assigned to each product j ∈ N . Next, the products are ranked by weight in
+decreasing order, resulting in the sequence j1 , j2 , j3 , . . . , jn . We then examine all possible as-
+sortments of the form j1 , j2 , . . . , jk , and select k that results in an assortment with the highest
+expected profit. We consider three methods to compute the weights:
+
+   • Revenue Weights: wj = rj , where rj is the gross profit margin (alternatively, the
+      revenue) associated with product j. This approach results in the well-known revenue-
+     ordered heuristic algorithm (see, e.g., Berbeglia and Joret 2020).
+   • Parameter Weights: wj = rj exp θjj + i̸=j θij . The idea behind this approach is
+                                                  P       
+
+      to account for each product’s role in the product portfolio by incorporating Ising model
+      parameters.
+   • Katz Weights: wj = rj CKatz (j), where CKatz (j) is the Katz centrality measure associ-
+      ated with node j in the graphical representation of the Ising model. The idea is similar to
+      the previous point, but here we employ a more advanced approach specifically designed to
+      exploit the graphical representation of the Ising model and network analytics techniques.
+      The Katz centrality score for product j satisfies:
+                                                    X
+                                    CKatz (j) = α          θij CKatz (i) + β,
+                                                    i̸=j
+
+
+      where parameter α > 0 controls the influence of distant neighbors, and parameter β > 0
+      ensures that all nodes have a nonzero centrality (thus contributing to centrality calcula-
+      tion for other nodes). The value of α is typically set to be less than 1/λmax – where λmax
+      is the largest eigenvalue of the weighted graph’s adjacency matrix – for the Katz centrality
+      calculation to converge (see Newman 2010).
+      Katz centrality inherently accounts for both direct and indirect relationships, amplifying
+      the centrality of nodes (products) that are well-connected, especially to other “central”
+      nodes. While Katz centrality typically assumes positive edge weights, it can be adapted to
+      accommodate negative weights, provided that the Katz centrality calculation converges.
+      Negative weights will result in lower centrality scores of products that have many nega-
+      tive dependencies. However, the centrality scores become challenging to interpret in this
+      context and must be treated with caution.
+
+Importantly, it should be emphasized that since the underlying multi-purchase models in the
+literature prescribe vastly different choice behavior (e.g., shoppers purchasing bundles containing
+two products at most), which typically leads to completely different assortment optimization
+problems, there is no benchmark that would allow for a meaningful comparison. We test the
+comparative performance of the proposed heuristic algorithms in the following subsection.
+
+6 Numerical Analysis
+In this section we perform two sets of numerical experiments. In the first set we evaluate the
+performance of the heuristic algorithms for the assortment optimization problem under the Ising
+model in terms of their solution quality and computing times. The aim of the second set is to
+
+                                                  24
+                                    Profit Ratios                                                                     Assortment Sizes
+                                                                      median          50         median
+                                                                      mean                       mean
+1.4                                                                                   45
+1.3                                                                                   40
+
+1.2                                                                                   35
+
+                                                                                      30
+1.1
+                                                                                      25
+1.0
+      Simulated Annealing Revenue Weights     Katz Weights   Parameter Weights             Simulated Annealing Revenue Weights   Katz Weights   Parameter Weights
+
+(a) Profit gains from optimized assortments compared                                                          (b) Assortment sizes.
+ to unoptimized assortments (all products included).
+
+                                            Figure 7: Comparison of heuristic algorithms.
+
+show the merit of the assortment optimization approach based on the Ising model compared
+with benchmark assortment models from the existing literature.
+
+6.1 Performance of Heuristic Algorithms for the Ising Model
+We conduct numerical experiments using simulated data to gain insights into the performance
+of the heuristic algorithms described in the previous subsection. The use of simulated data
+as opposed to real data enables us to obtain detailed and robust numerical evidence of the
+comparative performance of the heuristics across a large number of (choice behavior) instances,
+rather than just for a single dataset. We start by describing the parameter generation procedure.
+To evaluate the quality of solutions, we set the product portfolio size to n = 50 and generate
+100 problem instances. The generation process for parameters θ is more clearly described in
+terms of the corresponding graphs G. Consider the following graph generation procedure:
+
+      1. Create nodes with weights θii ∀i ∈ N sampled randomly from the interval [2, 4];
+      2. For all unordered pairs i, j ∈ N , create an edge between nodes i and j with probabil-
+           ity pedge = 0.2;
+      3. For each edge, sample its absolute weight θij from the interval [1, 2] and multiply the
+           obtained value by −1 with probability pneg = 0.8.
+
+       The chosen values of pedge and pneg imply that product substitution effects between pairs of
+adjacent products (i.e., products connected via an edge) are somewhat prevalent compared to
+complementarity effects. Nevertheless, direct product substitution effects exist with probability
+pedge ·pneg = 0.16, which is a reasonable value for illustrative purposes. Finally, for each graph G,
+we randomly sample the gross profit values rj , j ∈ N from the interval [0.01, 1].
+       Figure 7 contains the performance statistics across the generated instances for all four heuris-
+tic algorithms. For the Simulated Annealing algorithm, we used the following input parameters:
+pmin = 0.001, pmax = 0.999, ktemps = 10, 000, dobj = 0.25, and Sstart = N . For the Katz Weights
+algorithm, we set β = 1 and α = 1/λmax − 0.01, where λmax is the largest eigenvalue of the
+corresponding weighted graph’s adjacency matrix. The number of samples used to estimate
+the profits yielded by candidate assortments was set to 10, 000 for all four algorithms. Fig-
+ure 7(a) illustrates the profit gains yielded by optimized assortments compared to unoptimized
+assortments (where all products are included), and Figure 7(b) shows the sizes of the optimized
+assortments. The Simulated Annealing algorithm significantly outperforms the benchmark al-
+
+                                                                                 25
+                                                                     Comparison of Profit Ratios
+                                                       equal performance
+                                           1.4
+
+
+
+
+                     Simulated Annealing
+                                           1.3
+
+                                           1.2
+
+                                           1.1
+
+                                           1.0
+                                                 1.0           1.1           1.2        1.3        1.4
+                                                                           Revenue Weights
+
+Figure 8: Comparison of profit ratios for Simulated Annealing and revenue-ordered heuristics.
+
+gorithms, achieving an average profit gain of 14.9%, followed by the Revenue Weights algorithm
+at 9.5%, the Katz Weights algorithm at 9.1%, and the Parameter Weights algorithm at 2.8%.
+The revenue-ordered heuristic algorithm shows a surprisingly strong performance. It outper-
+forms the Katz Weights and Parameter Weights algorithms, highlighting the complexity of the
+demand structure in the considered problem setting. Moreover, the better-performing algo-
+rithms achieve higher expected profits while leading to smaller average assortment sizes: 31.8
+units for Simulated Annealing, 38.8 units for Revenue Weights, 39.5 units for Katz Weights, and
+40.5 units for Parameter Weights. Furthermore, despite similar average performance in terms of
+expected profits, Revenue Weights and Katz Weights often result in noticeably different assort-
+ment sizes for the same generated problem instances. Finally, a case-by-case comparison of the
+profit gains yielded by the two leading methods – Simulated Annealing and Revenue Weights
+– is provided in Figure 8. We can observe that Simulated Annealing demonstrates superior
+performance in 99 of the 100 generated instances.
+   Next, for small problem instances, we can effectively evaluate the optimality gaps between
+the values of our proposed heuristic algorithms and the optimal objective values obtained
+through brute-force search. We set the product portfolio size at n = 10 and generate 100
+problem instances using the procedure described at the beginning of this subsection, with the
+exception that we use pedge = 1 (i.e., we generate complete graphs). This adjustment ensures
+that the generated problem instances represent complex shopping behaviors, which might be
+difficult to achieve with sparse graphs in small-scale settings. We then solve the corresponding
+assortment optimization problems using the described heuristic algorithms. Importantly, for
+the considered small problem instances, the expected profit for each candidate assortment can
+be calculated exactly without resorting to Gibbs sampling. Furthermore, Simulated Anneal-
+ing’s performance hinges on the number of temperatures (which, in the case of Algorithm 3,
+is equivalent to the number of iterations). If the number of temperatures is sufficiently high,
+the algorithm will eventually explore the entire solution space and find the optimal solution,
+making the performance analysis redundant. Therefore, we report results for three variants of
+Algorithm 3: with ktemps = 250, ktemps = 150, and ktemps = 50. The values of the optimality
+gaps are provided in Figure 9. The results indicate that with ktemps = 250, Simulated Annealing
+almost always finds the optimal solution, leading to an average optimality gap of 0.02%. Simi-
+
+
+                                                                              26
+                                                               Optimality Gaps
+                         0.35           median
+                                        mean
+                         0.30
+                         0.25
+                         0.20
+                         0.15
+                         0.10
+                         0.05
+                         0.00
+
+                                 Simulated      Simulated     Simulated     Revenue     Katz
+                                                               Annealing               Weights   Parameter
+                                  Annealing     Annealing                    Weights               Weights
+                                (250 temps.)   (150 temps.)   (50 temps.)
+
+
+          Figure 9: Optimality gaps for heuristic algorithms for small-size problems.
+
+
+larly, when ktemps = 150, the average optimality gap remains very low at 0.3%. At ktemps = 50,
+Simulated Annealing’s performance is similar to that of the revenue-ordered heuristic, resulting
+in optimality gaps of 1.4% and 1.5%, respectively. The Katz Weights algorithm demonstrates
+somewhat worse performance, with an average optimality gap of 3%. Finally, the Parameter
+Weights algorithm leads to a relatively high optimality gap of 7.8%. These results are consistent
+with our comparative analysis on larger problems, demonstrating that the developed Simulated
+Annealing procedure outperforms other considered algorithms, although the Revenue Weights
+algorithm is remarkably effective despite its simplicity.
+   The primary challenge associated with the described Simulated Annealing algorithm is the
+required computing time, which depends on three factors: the size of the product portfolio,
+the number of temperatures, and the number of samples used to estimate the profit yielded
+by a candidate assortment. We analyze the impact of these parameters on computing time in
+Figure 10. The parameters were generated following the procedure described previously in this
+subsection. We first set n = 10, ktemps = 100, and varied the number of samples ksamples from
+100 to 100, 000 as shown in Figure 10(a). We then set n = 10, ksamples = 100, and varied ktemps
+from 10 to 100, 000 as shown in Figure 10(b). Finally, we set ktemps = 100, ksamples = 100,
+and varied n from 10 to 10, 000 as shown in Figure 10(c). All numerical experiments were
+carried out on a MacBook Pro with an Apple M2 Pro chip and 16 GB RAM. The algorithm
+was implemented using Python version 3.10.9.
+   We observe that the computing time increases linearly in the number of samples and tem-
+peratures, as illustrated in Figures 10(a) and (b). Additionally, it increases exponentially in
+the number of products, as shown in Figure 10(c). It is important to note that as the size
+of the product portfolio grows, the number of temperatures and samples must also increase
+to maintain the efficacy of the Simulated Annealing procedure. For this reason, the developed
+algorithm becomes less attractive for large-scale environments – typically starting from a couple
+of hundred products, depending on available computing resources. Therefore, for such cases, the
+option of separating the product portfolio into independent segments should be explored, as it
+would allow for solving the assortment optimization problem for these segments individually. If
+
+
+                                                                      27
+                            5
+                                                                                                     2.5
+                                                                                                                                                                                       2500
+                            4
+
+
+
+
+ Computing Time (seconds)                                                 Computing Time (seconds)                                                          Computing Time (seconds)
+                                                                                                     2.0                                                                               2000
+                            3                                                                        1.5                                                                               1500
+                            2                                                                        1.0                                                                               1000
+                            1                                                                        0.5                                                                                500
+
+                            0                                                                        0.0                                                                                  0
+                                0   20000    40000 60000 80000   100000                                    0      20000      40000 60000 80000     100000                                     0     2000    4000      6000      8000   10000
+                                            Number of Samples                                                             Number of Temperatures                                                           Number of Products
+
+      (a) Computing time depending on (b) Computing time depending on                                                                                                        (c) Computing time depending on
+                                    number of samples.                                                         number of temperatures.                                                            number of products.
+
+                                        Figure 10: Computing time statistics for Simulated Annealing algorithm.
+
+this is not feasible, adopting the revenue-ordered heuristic algorithm is a reasonable alternative,
+given its surprisingly good performance under the Ising model.
+
+6.2 Ising Model versus Other Single/Multi-purchase Models
+To further demonstrate the benefit of using the Ising model, which allows for basket choices of
+any size, we compare our approach with two benchmark models – namely, the classic single-
+choice MNL and the multi-purchase BundleMVL-2 considered by Tulabandhula et al. (2023).
+We use the same small-instance setting as in the previous subsection, setting n = 10 and
+generating 100 problem instances using the same parameter generation procedure. For each
+generated matrix θ, we take the full product portfolio N as the offered set, enumerate all
+possible baskets, compute the exact Ising choice probabilities, and draw a sample of baskets
+from this exact distribution. The resulting sample is then treated as the sales history available
+to the benchmark models.
+                                The two benchmark models require different treatment of the sampled baskets. For the
+BundleMVL-2 model, we follow the preprocessing procedure proposed in Appendix A.3 of Tu-
+labandhula et al. (2023). Baskets containing at most two products are used directly, whereas
+larger baskets are transformed into weighted observations corresponding to all possible partitions
+into subsets of size at most two, with equal weights assigned to the partitions. The resulting
+weighted sample is then used in the maximum likelihood estimation problem for BundleMVL-2.
+For the MNL benchmark, each sampled basket is converted into singleton purchases, so that
+a basket containing k products contributes k single-item observations, after which the model
+parameters are estimated by maximum likelihood. In both cases, the no-purchase probability
+is calibrated separately for each benchmark model using a simple grid search such that the sub-
+sequent optimization performance (in terms of expected profit) of each benchmark assortment
+problem is maximized individually.
+                                Once the benchmark models are estimated, we solve the corresponding assortment opti-
+mization problems exactly over all subsets of N and then evaluate the resulting assortments
+under the true Ising model. Since the considered instances are small, all expected profits can
+be computed exactly, without resorting to Gibbs sampling and approximation techniques. We
+then compare the optimal benchmark assortments with the optimal assortment under the Ising
+model and compute the corresponding optimality gaps. The results shown in Figure 11 indicate
+that the optimal assortments under the Ising model lead to considerably higher expected prof-
+
+                                                                                                                                28
+                                           Optimality Gaps
+                                                                           median
+                                                                           mean
+                      0.4
+
+                      0.3
+
+                      0.2
+
+                      0.1
+
+                      0.0
+                                BundleMVL-2                     MNL
+                                 (estimated)                 (estimated)
+
+Figure 11: Optimality gap of BundleMVL-2 and MNL with Ising model as the ground truth.
+
+
+its than those obtained under the two considered benchmark models. In fact, approximating
+multi-purchase choice behavior through the BundleMVL-2 and the MNL model leads to average
+optimality gaps of 4.7% and 12.1%, respectively. At the same time, BundleMVL-2 provides a
+substantially better approximation than the single-choice MNL, with a difference in average
+optimality gaps of almost 7.5%.
+   It is important to note that the magnitude of these optimality gaps depends on the basket-
+size distribution. Under the baseline parameter generation procedure used in this subsection, the
+distribution of basket sizes across all generated problem instances and all sampled baskets has
+a mean of 4.07 and a standard deviation of 0.86. If the parameters are generated in such a way
+that most baskets contain at most two products, then the benchmark based on BundleMVL-2
+becomes nearly optimal. This is not surprising, since BundleMVL-2 naturally accommodates
+this type of purchase behavior and has a formulation that is conceptually close to the Ising
+model. By contrast, when the generated baskets are larger on average, the performance of both
+BundleMVL-2 and MNL deteriorates substantially. Additional numerical results illustrating
+this sensitivity can be found in Appendix G. Overall, these findings provide further evidence
+that allowing for baskets of arbitrary size plays a crucial role in assortment optimization when
+customers tend to purchase products in large baskets.
+
+7 Conclusions and Future Work
+In this paper, we addressed the important question of assortment optimization and its impact
+on firm profitability in the context of customer basket shopping behavior. To tackle this prob-
+lem, we developed a comprehensive methodology at the interface of operations research and
+computer science. We brought into the spotlight the equivalence relation between the Ising
+model and the multivariate logit model. This allowed us to leverage powerful theoretical results
+devised for the Ising model for various purposes, including parameter estimation and deriv-
+ing complexity results for the assortment optimization problem. Furthermore, we introduced
+a preprocessing procedure that can be used to reduce the dimensionality of the assortment
+optimization problem based on the graphical representation of the Ising model. To solve the
+
+
+                                               29
+assortment optimization problem after completing the preprocessing stage, we proposed sev-
+eral heuristic algorithms. We then carried out an extensive numerical analysis to compare the
+performance of these algorithms. In our experiments, the developed Simulated Annealing pro-
+cedure significantly outperformed the other heuristic algorithms, leading to an expected profit
+gain of 15%. Nevertheless, the revenue-ordered heuristics showed surprisingly good performance
+as well – with a 10% expected profit gain – proving to be an efficient alternative if applying
+Simulated Annealing is not computationally feasible.
+      Our work motivates a number of interesting research questions. We believe that the graphical
+representation of the Ising model can be further exploited to boost assortment optimization
+capabilities through network analytics techniques. For example, one can identify “important”
+products using different centrality measures, or “established” baskets using community detection
+algorithms. This information can be incorporated into the developed Simulated Annealing
+procedure, for example, in such a way that at each iteration, high centrality products are added
+to the assortment with a higher probability and removed from the assortment with a lower
+probability. Another interesting avenue is to explore different weighting schemes in the weight-
+ordered heuristics, potentially incorporating centrality measures other than Katz centrality.
+Last but not least, more general MRFs with other joint distribution functions could be used for
+more accurate modeling of basket shopping behavior (e.g., by enabling our model to account
+for product quantities in each basket). Ultimately, our work advances the development of a
+comprehensive framework for assortment optimization that takes into account basket shopping
+behavior, providing a base for future studies on assortment decision-making.
+
+Acknowledgments
+The work of the first and the last author was supported by the Swiss National Science Founda-
+tion (SNSF) under Grant 192545. Maier’s work was supported by the Engineering and Physical
+Sciences Research Council [grant number UKRI3639].
+
+Appendix A Proof of Proposition 1
+Let x be a binary vector representing a basket of products from N . Furthermore, let x̃ be the
+corresponding spin vector, i.e. the vector such that its entries satisfy
+                                                            
+                                                            1            if xi = 1,
+                                                      x̃i =
+                                                            −1           otherwise.
+
+Note that x = (x̃ + 1)/2. Since θ and θ̃ satisfy conditions (4), we obtain that
+X                   X                         X                      X                 x̃ + 1
+                                                                                          i
+                                                                                                           X           x̃i + 1       x˜j + 1
+      θii xi +                  xi θij xj =          2θ̃ii − 4                  θ̃ij               +                           4θ̃ij         ,
+                                                                                              2                            2             2
+i∈N              i,j∈N : i̸=j                 i∈N                  j∈N : j̸=i                           i,j∈N : i̸=j
+                                              X                    X                                     X
+                                        =            θ̃ii − 2                 θ̃ij (x̃i + 1) +                         θ̃ij (x̃i x˜j + x̃i + x˜j + 1)
+                                              i∈N                j∈N : j̸=i                             i,j∈N : i̸=j
+                                              X                     X                             X                X              
+                                        =           θ̃ii x̃i +                  x̃i θ̃ij x˜j +           θ̃ii −                θ̃ij .
+                                              i∈N                i,j∈N : i̸=j                     i∈N             j∈N : j̸=i
+
+
+
+
+                                                                        30
+Therefore,
+              X                  X                               X                           X                          
+        exp         θii xi +                  xi θij xj       = exp   θ̃ii x̃i +                            x̃i θ̃ij x˜j       · const,
+              i∈N              i,j∈N : i̸=j                              i∈N                 i,j∈N : i̸=j
+
+
+from which it follows that pθ (x|N ) = pθ̃ (x̃|N ), which concludes the proof.
+
+Appendix B Proof of Theorem 1
+The decision version of the assortment optimization problem under the Ising model is as follows:
+
+                 For any given K, is there assortment S such that R(S) ≥ K?                                                               (D-AO)
+
+Recall that R(S) is defined by the following expression:
+                                     P               P                     P                      P
+                                               exp            θii xi +                 xi θij xj            rj xj
+                                   x∈X (S)            i∈S                i̸=j, i,j∈S                 j∈S
+                      R(S) =                  P            P                     P                                .
+                                                     exp            θii xi +                  xi θij xj
+                                           x∈X (S)            i∈S              i̸=j, i,j∈S
+
+
+Therefore, the inequality in the decision problem (D-AO) can be rewritten in the following way:
+
+                    X             X                       X                      X                         
+                            exp            θii xi +                   xi θij xj              rj xj − K            ≥ K.
+                                                                                                                                            (10)
+                 x∈X (S),            i∈S              i̸=j, i,j∈S                      j∈S
+                   x̸=0
+
+
+Let r1 = K + 1, θ11 = 0, and rj = 0 ∀j ∈ N \{1}. Since product 1 is the only product with a
+nonzero profit margin, it has to belong to S in order for inequality (10) to be satisfied assuming
+that K > 0. Then, inequality (10) takes the following form:
+                        X            X                                           X                   
+                                 exp    (θii + 2θ1i )xi +                                    xi θij xj ≥ K.
+                      x∈X (S),          i∈S\{1}                                   i̸=j,
+                       x1 =1                                                   i,j∈S\{1}
+
+             ′ = θ + 2θ ∀i ∈ N \{1} and θ ′ = θ ∀i, j ∈ N \{1}. We can see that solving
+Lastly, let θii   ii   1i                ij    ij
+problem (D-AO) requires answering the question of whether the partition function of the Ising
+model with parameters θ′ defined over nodes N \{1} is greater than or equal to a given constant.
+Such a problem is NP-hard as shown by Istrail (2000) for nonplanar graphs, meaning that
+problem (D-AO) is NP-hard as well.
+
+Appendix C Proof of Proposition 2
+Let product k be such that θkj = 0 ∀j ∈ N \{k}. Then, our goal is to show that R(S ∪ {k}) ≥
+R(S) for any assortment S ⊆ N such that k ∈
+                                          / S. This can be verified directly:
+                       P                 P                               P                                P
+                                  exp                 θii xi +                         xi θij xj                    rj xj
+                 x∈X (S∪{k})               i∈S∪{k}                  i̸=j, i,j∈S∪{k}                    j∈S∪{k}
+ R(S ∪ {k}) =                    P                 P                              P                          
+                                            exp                  θii xi +                        xi θij xj
+                         x∈X (S∪{k})               i∈S∪{k}                  i̸=j, i,j∈S∪{k}
+
+
+
+
+                                                                    31
+                           P                  P                               P                          P
+                                       exp              θii xi +                              xi θij xj            rj xj
+                       x∈X (S∪{k})            i∈S∪{k}                i̸=j, i,j∈S∪{k}                         j∈S
+                   ≥              P                 P                                P                           
+                                             exp                θii xi +                              xi θij xj
+                            x∈X (S∪{k})              i∈S∪{k}                  i̸=j, i,j∈S∪{k}
+                          P                              P                 P                                     P                      P
+                                  1 + exp(θkk + 2              xi θki ) exp   i∈S θii xi +                                    xi θij xj           rj xj
+                       x∈X (S)                          i∈S                                                   i̸=j, i,j∈S                   j∈S
+                   =           P                                 P                P                                     P                     
+                                        1 + exp(θkk + 2                xi θki ) exp   i∈S θii xi +                                  xi θij xj
+                            x∈X (S)                              i∈S                                                  i̸=j, i,j∈S
+                          P                        P                                       P                     P
+                                  1 + exp(θkk ) exp   i∈S θii xi +                                     xi θij xj            rj xj
+                       x∈X (S)                                                        i̸=j, i,j∈S                     j∈S
+                   =           P                        P                                           P                   
+                                        1 + exp(θkk ) exp  i∈S θii xi +                                       xi θij xj
+                            x∈X (S)                                                           i̸=j, i,j∈S
+                          P            P                        P                       P
+                                 exp       i∈S θii xi +                     xi θij xj              rj xj
+                       x∈X (S)                              i̸=j, i,j∈S                      j∈S
+                   =           P          P                            P                                   = R(S).
+                                       exp  i∈S θii xi +                           xi θij xj
+                            x∈X (S)                               i̸=j, i,j∈S
+
+
+Appendix D Proof of Proposition 3
+Let SH = S ∩ H and SK = S ∩ K, and let us fix product l ∈ SH . To prove the proposition, it
+is sufficient to show that the marginal probability of a customer choosing product l ∈ SH does
+not depend on SK . This is a direct implication of the fact that the Ising model satisfies global
+Markov properties. This can also be verified directly:
+                              P               P                       P                      
+                                        exp          θii xi +                     xi θij xj
+                       x∈X (S): xl =1          i∈S               i̸=j, i,j∈S
+pθ (xl = 1|S) =               P        P                        P                       
+                                    exp   θii xi +                           xi θij xj
+                          x∈X (S)           i∈S             i̸=j, i,j∈S
+                       P                                                                       P                                                    
+                                                                                                             θii x′i +                    x′i θij x′j
+        P                                         P                             P                                              P
+                   exp     θii xi +                         xi θij xj                     exp
+     x∈X (SH ):           i∈SH               i̸=j, i,j∈SH                   x′ ∈X (SK )               i∈SK               i̸=j, i,j∈SK
+       xl =1
+ =                  P                                                                          P                                                    
+                                                                                                             θii x′i +                    x′i θij x′j
+        P                                         P                            P                                               P
+                exp     θii xi +                            xi θij xj                     exp
+     x∈X (SH )            i∈SH              i̸=j, i,j∈SH                    x′ ∈X (SK )               i∈SK               i̸=j, i,j∈SK
+           P                   P                      P                      
+                        exp            θii xi +                  xi θij xj
+     x∈X (SH ): xl =1         i∈SH                i̸=j, i,j∈SH
+ =         P               P                      P                              = pθ (xl = 1|SH ).
+                    exp           θii xi +                   xi θij xj
+        x∈X (SH )         i∈SH               i̸=j, i,j∈SH
+
+
+Appendix E Proof of Theorem 2
+Let us first formulate the following auxiliary lemma:
+
+Lemma 1.
+
+     pθ (xl = 1|S) ≥ pθ (xl = 1|xk = 0, S) ⇐⇒ pθ (xl = 1|xk = 1, S) ≥ pθ (xl = 1|xk = 0, S).
+
+Proof of Lemma 1. Suppose that
+
+                                          pθ (xl = 1|S) ≥ pθ (xl = 1|xk = 0, S).                                                                        (11)
+
+                                                                     32
+Using the law of total probability, we obtain that:
+
+pθ (xl = 1|xk = 0, S)pθ (xk = 0|S) + pθ (xl = 1|xk = 1, S)pθ (xk = 1|S) ≥ pθ (xl = 1|xk = 0, S),
+
+or
+             pθ (xl = 1|xk = 1, S)pθ (xk = 1|S) ≥ pθ (xl = 1|xk = 0, S)(1 − pθ (xk = 0|S)).
+
+Since pθ (xk = 1|S) = 1 − pθ (xk = 0|S) and pθ (xk = 1|S) > 0, we can divide both sides of
+the inequality by pθ (xk = 1|S) while preserving the inequality sign, thus obtaining the desired
+inequality:
+                                  pθ (xl = j|xk = 1, S) ≥ pθ (xl = 1|xk = 0, S).                                         (12)
+
+Finally, one can prove that inequality (11) follows from inequality (12) by repeating the above
+steps from the bottom up.
+Proof of Theorem 2. From Proposition 3 it follows that we can consider products in an isolated
+subgraph as a separate product portfolio N . Suppose that θij ≥ 0 ∀i, j ∈ N , i ̸= j. To prove
+the theorem, it is sufficient to show that removing any product from the assortment can only
+reduce the marginal probabilities of customers choosing other products, i.e., for any k, l ∈ N :
+
+                                      pθ (xl = 1|S) ≥ pθ (xl = 1|xk = 0, S).
+
+Without loss of generality, suppose that S = {1, . . . , m}, l = 1, and k = 2. As shown in
+Lemma 1, the above inequality is equivalent to the following one:
+
+                                  pθ (x1 = 1|x2 = 1, S) ≥ pθ (x1 = 1|x2 = 0, S).                                         (13)
+                                 P                  P                   P                   
+     Let f (a, b) =                           exp          θii xi +                 xi θij xj . Then, inequality (13) can
+                      x∈X (S): x1 =a,x2 =b          i∈S               i̸=j, i,j∈S
+be rewritten as
+                                            f (1, 1)              f (1, 0)
+                                                          ≥                     ,
+                                      f (0, 1) + f (1, 1)   f (0, 0) + f (1, 0)
+or
+                                f (0, 0)f (1, 1) ≥ f (1, 0)f (0, 1).                              (14)
+                     P                              
+                                                                    − = {3, . . . , m}. Then, inequal-
+                                     P
+     Let g(x|S) = exp   θii xi +            xi θij xj , and let Sm
+                               i∈S           i̸=j, i,j∈S
+ity (14) takes the following form:
+     X                         X                                X                         X                     
+             g (0, 0, x)|S                 g (1, 1, x)|S ≥                  g (1, 0, x)|S                 g (0, 1, x)|S . (15)
+       −                             −                               −                              −
+ x∈X (Sm )                     x∈X (Sm )                       x∈X (Sm )                      x∈X (Sm )
+
+
+     We prove inequality (15) by induction over m.
+Induction base. If m = 2, then inequality (15) can be written as:
+
+                                 1 · exp(θ11 + θ22 + 2θ12 ) ≥ exp(θ11 ) exp(θ22 ),
+
+which holds true since θ12 ≥ 0. We also check that inequality (15) holds if m = 3. In this case,
+
+
+
+                                                               33
+this inequality becomes:
+                                                                                        
+        1 + exp(θ33 ) exp(θ11 + θ22 + 2θ12 ) + exp(θ11 + θ22 + θ33 + 2θ12 + 2θ13 + 2θ23 ) ≥
+                                                                                  
+              exp(θ11 ) + exp(θ11 + θ33 + 2θ13 ) exp(θ22 ) + exp(θ22 + θ33 + 2θ23 ) .
+
+It is easy to see that the above inequality holds if:
+
+                       exp(2θ12 ) + exp(2θ12 + 2θ13 + 2θ23 ) ≥ exp(2θ23 ) + exp(2θ13 ).                                  (16)
+
+Note that it is sufficient to show that the latter inequality holds for θ12 = 0, in which case this
+inequality is equivalent to the following one:
+
+                                         (exp(2θ13 ) − 1)(exp(2θ23 ) − 1) ≥ 0.
+
+The above inequality is true for any θ13 , θ23 > 0, meaning that inequality (15) holds for m = 3.
+Induction step. Assuming that inequality (15) holds for dimension m − 1, our goal is to show
+that it also holds for dimension m. This inequality can be rewritten in the following way:
+              X                                                     X
+                         g (0, 0, x)|S · g (1, 1, x′ )|S ≥
+                                                                                                      
+                                                                                g (1, 0, x)|S · g (1, 0, x)|S ,
+                   −                                                      −
+         x,x′ ∈X (Sm )                                          x,x′ ∈X (Sm )
+
+
+which is equivalent to:
+                  X                                                                X
+                                 −
+                            g(x|Sm )g(x′ |Sm
+                                           −
+                                             ) exp(θ11 + θ22 + 2θ12 + 2                  (θ1i + θ2i )x′i ) ≥
+                      −                                                              −
+            x,x′ ∈X (Sm )                                                         i∈Sm
+                          X                                                       X                  X
+                                          −
+                                     g(x|Sm )g(x′ |Sm
+                                                    −
+                                                      ) exp(θ11 + θ22 + 2               θ1i xi + 2          θ2i x′i ).
+                               −                                                    −                   −
+                     x,x′ ∈X (Sm )                                               i∈Sm                i∈Sm
+
+
+Since θ12 > 0 and exp(θ12 ) is a multiplier that is only present on the left-hand side of the above
+inequality, it is sufficient to show that this inequality holds for θ12 = 0. Therefore, we want to
+prove the following inequality:
+      X                                        X                    X                   X         
+                       −
+                  g(x|Sm )g(x′ |Sm
+                                 −
+                                   ) exp(2           θ2i x′i ) exp(2   θ1i x′i ) − exp(2   θ1i xi ) ≥ 0.                 (17)
+            −                                    −                      −                          −
+  x,x′ ∈X (Sm )                               i∈Sm                   i∈Sm                       i∈Sm
+
+                                        − , then inequality (17) is satisfied as it turns into an
+It is easy to see that if θ2i = 0 ∀i ∈ Sm
+equality. Therefore, one can prove inequality (17) by showing that its left-hand side is increasing
+                    − . Without loss of generality, let us fix i = m and show that the left-hand
+in θ2i for any i ∈ Sm
+side of inequality (17) is increasing in θ2m . We do this by taking a derivative of this function
+with respect to θ2m and checking that it is always nonnegative under the given assumptions. In
+other words, we prove the following inequality:
+         X                                       X                    X                   X         
+                         −
+                    g(x|Sm )g(x′ |Sm
+                                   −
+                                     ) exp(2           θ2i x′i ) exp(2   θ1i x′i ) − exp(2   θ1i xi ) ≥ 0.
+              −                                    −                       −                            −
+    x,x′ ∈X (Sm )                               i∈Sm                    i∈Sm                         i∈Sm
+       x′m =1
+
+
+Clearly, the above inequality holds if the following inequalities are true:
+
+                                                           34
+      X                                          X                    X                   X         
+                       −
+                  g(x|Sm )g(x′ |Sm
+                                 −
+                                   ) exp(2             θ2i x′i ) exp(2   θ1i x′i ) − exp(2   θ1i xi ) ≥ 0, (18)
+            −                                      −                        −                         −
+  x,x′ ∈X (Sm )                                 i∈Sm                     i∈Sm                      i∈Sm
+  xm =0, x′m =1
+
+      X                                          X                    X                   X         
+                       −
+                  g(x|Sm )g(x′ |Sm
+                                 −
+                                   ) exp(2             θ2i x′i ) exp(2   θ1i x′i ) − exp(2   θ1i xi ) ≥ 0. (19)
+            −                                      −                        −                         −
+  x,x′ ∈X (Sm )                                 i∈Sm                     i∈Sm                      i∈Sm
+  xm =1, x′m =1
+
+     −
+Let Sm−1 = {3, . . . , m − 1}. Then, inequality (18) can be rewritten as:
+       X                                                    X
+                        −             −
+                   g(x|Sm−1 )g(x′ , |Sm−1 ) exp(2                    θmi x′i + θmm )·
+            −                                               −
+  x,x′ ∈X (Sm−1 )                                        i∈Sm−1
+                             X                                  X                                     X               
+                    exp(2            θ2i x′i + θ2m ) exp(2               θ1i x′i + θ1m ) − exp(2               θ1i xi ) ≥ 0.
+                               −                                   −                                     −
+                            i∈Sm−1                              i∈Sm−1                                i∈Sm−1
+
+
+It is sufficient to show that the above inequality holds for θ1m = 0, in which case it takes the
+following form:
+                             X                                                   X
+                                            −           −
+                                       g(x|Sm−1 )g(x′ |Sm−1 ) exp(2                     (θmi + θ2i )x′i )·
+                                 −                                                −
+                       x,x′ ∈X (Sm−1 )                                         i∈Sm−1
+                                                   X                             X                                      (20)
+                                           exp(2            θ1i x′i ) − exp(2            θ1i xi ) ≥ 0.
+                                                      −                            −
+                                                   i∈Sm−1                       i∈Sm−1
+
+                                                                   − is replaced with assort-
+Inequality (20) is equivalent to inequality (17) where assortment Sm
+      −                                                                   −
+ment Sm−1 and parameters θ2i are replaced with parameters θ2i + θmi ∀i ∈ Sm−1 . Therefore,
+inequality (20) holds by induction hypothesis.
+   Similarly, inequality (19) is equivalent to the following one:
+                  X                                                   X
+                                 −             −
+                            g(x|Sm−1 )g(x′ , |Sm−1 ) exp(2                    θmi (xi + x′i ))·
+                    −                                                   −
+          x,x′ ∈X (Sm−1 )                                            i∈Sm−1
+                                      X                         X                             X                         (21)
+                            exp(2             θ2i x′i ) exp(2            θ1i x′i ) − exp(2            θ1i xi ) ≥ 0.
+                                        −                          −                            −
+                                     i∈Sm−1                     i∈Sm−1                       i∈Sm−1
+
+                                                                                       − is replaced
+Inequality (21) holds true since it is equivalent to inequality (17) where assortment Sm
+                 −                                                                   −
+with assortment Sm−1 and parameters θii are replaced with parameters θii + θmi ∀i ∈ Sm−1 .
+Thus, inequality (17) holds for dimension m, which concludes our proof by induction.
+
+Appendix F Proof of Proposition 4
+First, from Proposition 3 it follows that we can consider products from the isolated subgraph
+as a separate product portfolio, i.e., we can assume that H = N . Then, our goal is to show
+
+
+
+
+                                                                35
+that R(S ∪ {k}) ≥ R(S) for any assortment S ⊆ N such that k ∈
+                                                            / S. Note that
+                      P                  P                               P                            P
+                                  exp                θii xi +                       xi θij xj                   rj xj
+                  x∈X (S∪{k})            i∈S∪{k}                 i̸=j, i,j∈S∪{k}                     j∈S∪{k}
+ R(S ∪ {k}) =                   P                 P                              P                         
+                                          exp                  θii xi +                         xi θij xj
+                          x∈X (S∪{k})               i∈S∪{k}                i̸=j, i,j∈S∪{k}
+                      P                  P                               P                      P
+                                  exp                θii xi +                       xi θij xj              rj xj
+                  x∈X (S∪{k})            i∈S∪{k}                 i̸=j, i,j∈S∪{k}                     j∈S
+              ≥               P                 P                             P                        
+                                         exp                θii xi +                        xi θij xj
+                       x∈X (S∪{k})              i∈S∪{k}                i̸=j, i,j∈S∪{k}
+                     P                                P                P                                 P                    P
+                              1 + exp(θkk + 2              xi θki ) exp   i∈S θii xi +                              xi θij xj         rj xj
+                  x∈X (S)                            i∈S                                             i̸=j, i,j∈S                j∈S
+              =           P                                  P               P                                P                     
+                                     1 + exp(θkk + 2              xi θki ) exp   i∈S θii xi +                             xi θij xj
+                       x∈X (S)                              i∈S                                             i̸=j, i,j∈S
+
+
+and                                  P              P                        P                     P
+                                              exp        i∈S θii xi +                   xi θij xj           rj xj
+                                x∈X (S)                                   i̸=j, i,j∈S                j∈S
+                     R(S) =               P               P                       P                               .
+                                                    exp      i∈S θii xi +                      xi θij xj
+                                        x∈X (S)                                i̸=j, i,j∈S
+                     P                P                          
+                                                                  P
+Let us denote exp     i∈S θii xi +             xi θij xj by a(x),     rj xj by b(x), and 1 + exp(θkk +
+                                   i̸=j, i,j∈S                    j∈S
+  P          
+2    xi θki ) by c(x). For readability, let us slightly abuse the notation and write just the
+ i∈S
+summation over x instead of the summation over x ∈ X (S). Then, our goal is to prove that the
+following inequality holds for any assortment S ⊆ N :
+                                         P                P
+                                          x a(x)b(x)c(x)   x a(x)b(x)
+                                          P              ≥ P          ,
+                                            x a(x)c(x)       x a(x)
+
+or
+                         X                          X                 X                   X
+                               a(x)b(x)c(x)               a(x) ≥           a(x)b(x)             a(x)c(x).
+                          x                          x                x                    x
+
+The above inequality can be rewritten as:
+                              X                                    X
+                                     a(x)b(x)c(x)a(x′ ) ≥                  a(x)b(x)a(x′ )c(x′ ),
+                              x,x′                                 x,x′
+
+
+which is equivalent to
+                                       X
+                                              a(x)b(x)a(x′ )(c(x) − c(x′ )) ≥ 0.
+                                       x,x′
+
+Let us multiply the latter inequality by 2 and split the sum on the left-hand side into pairs in
+the following way:
+              X                                                                    
+                     a(x)b(x)a(x′ )(c(x) − c(x′ )) + a(x′ )b(x′ )a(x)(c(x′ ) − c(x)) ≥ 0,
+              x,x′
+
+
+
+
+                                                                 36
+which can be rewritten as
+                          X
+                                     a(x)a(x′ )(b(x) − b(x′ ))(c(x) − c(x′ )) ≥ 0.              (22)
+                              x,x′
+
+
+Finally, suppose that b(x) > b(x′ ), i.e.,                 rj x′j . Then, exp(θkk + 2
+                                           P            P                              P
+                                               rj xj >                                     αrj xj ) >
+                                           j∈S         j∈S                             j∈S
+               αrj x′j ), meaning that c(x) > c(x′ ). Similarly, if b(x) < b(x′ ), then c(x) < c(x′ )
+            P
+exp(θkk + 2
+            j∈S
+as well. Therefore, inequality (22) holds true, which concludes the proof.
+
+Appendix G Sensitivity of Benchmark Performance to Basket Size
+In this appendix, we illustrate how the performance of the considered alternative choice models
+– MNL and BundleMVL-2 – depends on the basket-size distribution induced by the parameter
+generation procedure (and which reflects different customer purchasing behavior observed in the
+real world). First, suppose that we modify the procedure from Section 6 by sampling the values
+of θii from the interval [1, 2] and setting pneg = 0.99. Under this specification, the vast majority
+of generated baskets contain at most two products. In particular, the distribution of basket
+sizes across all sampled baskets and all generated instances has a mean of 1.73 and a standard
+deviation of 0.58. In this case, the approach based on estimating BundleMVL-2 and optimizing
+the assortment under this model yields near-optimal solutions, with an average optimality gap
+of only 0.28% (see Figure 12). The MNL-based approach also shows good performance, with
+an average optimality gap of 2.53%.
+   Next, suppose that we again sample θii from the interval [1, 2], but set pneg = 0.5. This
+leads to considerably larger baskets, with the distribution of basket sizes across all sampled
+baskets and all generated instances having a mean of 6.93 and a standard deviation of 1.17. In
+this case, the optimality gaps become substantially larger: the average optimality gap equals
+8.05% for BundleMVL-2 and 22.79% for MNL, as shown by Figure 13. These additional exper-
+iments confirm that benchmark models tailored to small baskets can be highly effective when
+the underlying choice behavior leads predominantly to small baskets, but their performance
+
+                                                    Optimality Gaps
+                                                                                    median
+                       0.35                                                         mean
+                       0.30
+                       0.25
+                       0.20
+                       0.15
+                       0.10
+                       0.05
+                       0.00
+                                         BundleMVL-2                     MNL
+                                          (estimated)                 (estimated)
+
+Figure 12: Optimality gap of BundleMVL-2 and MNL with Ising model as the ground truth in
+                                 small basket size setting.
+
+
+                                                        37
+                                               Optimality Gaps
+                        0.5                                                    median
+                                                                               mean
+                        0.4
+
+                        0.3
+
+                        0.2
+
+                        0.1
+
+                        0.0
+                                   BundleMVL-2                      MNL
+                                    (estimated)                  (estimated)
+
+Figure 13: Optimality gap of BundleMVL-2 and MNL with Ising model as the ground truth in
+                                 large basket size setting.
+
+
+deteriorates considerably when customers tend to purchase larger baskets.
+
+References
+Abdallah, T., Braverman, A., and Gu, W. (2026). Multipurchase assortment optimization under a
+    general random utility model. Operations Research, 74(5):2772–2796.
+Bai, Y., Feldman, J., Segev, D., Topaloglu, H., and Wagner, L. (2024). Assortment optimization under
+     the multi-purchase multinomial logit choice model. Operations Research, 72(6):2631–2664.
+Banerjee, O., Ghaoui, L. E., and d’Aspremont, A. (2008). Model selection through sparse maximum like-
+    lihood estimation for multivariate Gaussian or binary data. Journal of Machine Learning Research,
+    9:485–516.
+Barahona, F. (1982). On the computational complexity of Ising spin glass models. Journal of Physics
+     A: Mathematical and General, 15(10):3241.
+Benson, A., Kumar, R., and Tomkins, A. (2018). A discrete choice model for subset selection. In
+     Proceedings of the Eleventh ACM International Conference on Web Search and Data Mining, pages
+     37–45. ACM Press.
+Berbeglia, G. and Joret, G. (2020). Assortment optimisation under a general discrete choice model: A
+     tight analysis of revenue-ordered assortments. Algorithmica, 82(4):681–720.
+Besag, J. (1974). Spatial interaction and the statistical analysis of lattice systems. Journal of the Royal
+     Statistical Society. Series B (Methodological), 36(2):192–236.
+Bhat, C. R. (2005). A multiple discrete–continuous extreme value model: Formulation and application to
+     discretionary time-use decisions. Transportation Research Part B: Methodological, 39(8):679–707.
+Bhat, C. R. (2008). The multiple discrete-continuous extreme value (MDCEV) model: Role of utility
+     function parameters, identification considerations, and model extensions. Transportation Research
+     Part B: Methodological, 42(3):274–303.
+Bierlaire, M. (2015). Optimization: Principles and Algorithms. EPFL Press, Lausanne.
+Boztuğ, Y. and Reutterer, T. (2008). A combined approach for segment-specific market basket analysis.
+     European Journal of Operational Research, 187(1):294–312.
+Braunstein, A., Catania, G., and Dall’Asta, L. (2019). Loop corrections in spin models through density
+    consistency. Physical Review Letters, 123:020604.
+Braunstein, A., Catania, G., Dall’Asta, L., and Muntoni, A. P. (2021). A density consistency ap-
+    proach to the inverse Ising problem. Journal of Statistical Mechanics: Theory and Experiment,
+    2021(3):033416.
+Chen, X., Li, J., Li, M., Zhao, T., and Zhou, Y. (2022). Assortment optimization under the multivariate
+    MNL model. Available at SSRN: https://ssrn.com/abstract=4233712.
+
+
+                                                    38
+Cox, D. R. (1972). The analysis of multivariate binary data. J. R. Stat. Soc. Ser. C, 21(2):113–120.
+Dobruschin, P. (1968). The description of a random field by means of conditional probabilities and
+    conditions of its regularity. Theory of Probability and Its Applications, 13(2):197–224.
+Dubé, J.-P. (2004). Multiple discreteness and product differentiation: Demand for carbonated soft drinks.
+     Marketing Science, 23(1):66–81.
+Globerson, A. and Jaakkola, T. (2006). Approximate inference using planar graph decomposition. In
+     Schölkopf, B., Platt, J., and Hoffman, T., editors, Advances in Neural Information Processing
+     Systems, volume 19.
+Guo, H., Kara, K., and Zhang, C. (2018). Layerwise systematic scan: Deep Boltzmann machines and
+     beyond. In Storkey, A. and Perez-Cruz, F., editors, Proceedings of the Twenty-First International
+     Conference on Artificial Intelligence and Statistics, pages 178–187. PMLR.
+Hammersley, J. M. and Clifford, P. E. (1971). Markov random fields on finite graphs and lattices.
+   University of Oxford. Working paper.
+He, B., De Sa, C., Mitliagkas, I., and Ré, C. (2016). Scan order in Gibbs sampling: Models in which it
+     matters and bounds on how much. In Lee, D., Sugiyama, M., Luxburg, U., Guyon, I., and Garnett,
+     R., editors, Advances in Neural Information Processing Systems, volume 29.
+Hendel, I. (1999). Estimating multiple-discrete choice models: An application to computerization returns.
+    The Review of Economic Studies, 66(2):423–446.
+Hristopulos, D. T. (2020). Random Fields for Spatial Data Modeling. Springer Dordrecht.
+Hruschka, H., Lukanowicz, M., and Buchta, C. (1999). Cross-category sales promotion effects. Journal
+     of Retailing and Consumer Services, 6:99–105.
+Ising, E. (1925). Beitrag zur theorie des ferromagnetismus. Zeitschrift fur Physik, 31:253–258.
+Istrail, S. (2000). Statistical mechanics, three-dimensionality and NP-completeness: I. Universality of
+      intractability for the partition function of the Ising model across non-planar lattices. In Proceedings
+      of the 32nd Annual ACM Symposium on Theory of Computing, page 87–96, New York, NY, USA.
+Jasin, S., Lyu, C., Najafi, S., and Zhang, H. (2024). Assortment optimization with multi-item bas-
+      ket purchase under multivariate MNL model. Manufacturing & Service Operations Management,
+      26(1):215–232.
+Kamakura, W. A. and Kwak, K. (2020). Menu-choice modeling with interactions and heterogeneous
+    correlated preferences. Journal of Choice Modelling, 37:100214.
+Kim, J., Allenby, G. M., and Rossi, P. E. (2002). Modeling consumer demand for variety. Marketing
+     Science, 21(3):229–250.
+Lenz, W. (1920). Beiträge zum verständnis der magnetischen eigenschaften in festen körpern. Physikalis-
+     che Zeitschrift, 21:613–615.
+Luce, R. D. (1959). Individual Choice Behavior: A Theoretical Analysis. Wiley New York.
+Manchanda, P., Ansari, A., and Gupta, S. (1999). The “shopping basket”: A model for multicategory
+    purchase incidence decisions. Marketing Science, 18(2):95–114.
+Moon, S. and Russell, G. J. (2008). Predicting product purchase from inferred customer similarity: An
+    autologistic model approach. Management Science, 54(1):71–82.
+Murphy, K. P. (2012). Machine Learning: a Probabilistic Perspective. MIT press.
+Newman, M. (2010). Networks: An Introduction. Oxford University Press, Inc., USA.
+Nguyen, H. C., Zecchina, R., and Berg, J. (2017). Inverse statistical problems: from the inverse Ising
+    problem to data science. Advances in Physics, 66(3):197–261.
+Pearson, B. (2015). Walmart inventory cuts: 5 ways to make room for the best shoppers. Forbes.
+     Accessed on 05/05/2024.
+Richards, T. J., Hamilton, S. F., and Yonezawa, K. (2018). Retail market power in a shopping basket
+     model of supermarket competition. Journal of Retailing, 94(3):328–342.
+Roberts, G. O. and Rosenthal, J. S. (2015). Surprising convergence properties of some simple gibbs
+    samplers under various scans. International Journal of Statistics and Probability, 5:51.
+Rooderkerk, R. P., DeHoratius, N., and Musalem, A. (2022). The past, present, and future of retail
+    analytics: Insights from a survey of academic research and interviews with practitioners. Production
+    and Operations Management, 31(10):3727–3748.
+
+
+                                                     39
+Roudi, Y., Tyrcha, J., and Hertz, J. (2009). Ising model for neural data: Model quality and approximate
+    methods for extracting functional connectivity. Physical Review E, 79:051915.
+Rusmevichientong, P., Shmoys, D., Tong, C., and Topaloglu, H. (2014). Assortment optimization under
+    the multinomial logit model with random choice parameters. Production and Operations Manage-
+    ment, 23(11):2023–2039.
+Russell, G. J. and Petersen, A. (2000). Analysis of cross category dependence in market basket selection.
+     Journal of Retailing, 76(3):367–392.
+Sano, T. (2022). A noniterative solution to the inverse Ising problem using a convex upper bound on
+     the partition function. Journal of Statistical Mechanics: Theory and Experiment, 2022(2):023406.
+Schraudolph, N. and Kamenetsky, D. (2008). Efficient exact inference in planar Ising models. In Koller,
+     D., Schuurmans, D., Bengio, Y., and Bottou, L., editors, Advances in Neural Information Processing
+     Systems, volume 21. Curran Associates, Inc.
+Song, I. and Chintagunta, P. K. (2006). Measuring cross-category price effects with aggregate store data.
+     Management Science, 52(10):1594–1609.
+Spitzer, F. (1971). Markov random fields and Gibbs ensembles. The American Mathematical Monthly,
+     78(2):142–154.
+Timonina-Farkas, A., Katsifou, A., and Seifert, R. W. (2020). Product assortment and space allocation
+    strategies to attract loyal and non-loyal customers. European Journal of Operational Research,
+    285(3):1058–1076.
+Toh, K. C., Todd, M. J., and Tütüncü, R. H. (1999). SDPT3 — a Matlab software package for semidefinite
+     programming, version 1.3. Optimization Methods and Software, 11(1-4):545–581.
+Train, K. (2002). Discrete Choice Methods with Simulation. Cambridge University Press.
+Tulabandhula, T., Sinha, D., Karra, S. R., and Patidar, P. (2023). Multi-purchase behavior: Modeling,
+     estimation, and optimization. Manufacturing & Service Operations Management, 25(6):2298–2313.
+Tütüncü, R., Toh, K., and Todd, M. (2003). Solving semidefinite-quadratic-linear programs using
+      SDPT3. Mathematical Programming Series B, 95:189–217.
+Wainwright, M. J. and Jordan, M. I. (2006). Log-determinant relaxation for approximate inference in
+    discrete Markov random fields. IEEE Transactions on Signal Processing, 54(6):2099–2109.
+
+
+
+
+                                                   40
+

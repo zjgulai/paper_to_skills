@@ -1,0 +1,49 @@
+name: paper2skills-workbench
+
+services:
+  p2s-api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    image: paper2skills-api:${P2S_TAG:-latest}
+    container_name: p2s-api
+    restart: unless-stopped
+    environment:
+      P2S_IDENTITY_MODE: visitor_only
+      P2S_RETENTION_MUTATION_ENABLED: "0"
+      P2S_DB_PATH: /data/paper2skills/reports.db
+      P2S_SKILL_INDEX: /app/static/assets/skill-index.json
+      SITE_URL: https://skill.sagegogo.com
+    volumes:
+      - ../data:/data/paper2skills
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - p2s-net
+
+  p2s-web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    image: paper2skills-web:${P2S_TAG:-latest}
+    container_name: p2s-web
+    restart: unless-stopped
+    depends_on:
+      p2s-api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${P2S_WEB_PORT:-8092}:8080"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:uid=101,gid=101,mode=0755
+      - /var/run:uid=101,gid=101,mode=0755
+      - /tmp:uid=101,gid=101,mode=0755
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - p2s-net
+
+networks:
+  p2s-net:
+    name: paper2skills-workbench-net
+    driver: bridge

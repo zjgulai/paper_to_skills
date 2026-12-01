@@ -1,0 +1,60 @@
+{
+ "map": {
+  "Skill-时间序列预测": "Skill-Time-Series-Forecasting",
+  "Skill-对比学习框架": "Skill-Contrastive-Learning-Ecommerce",
+  "Skill-Inverted-Index-BM25": "Skill-Hybrid-Search-BM25-Vector",
+  "Skill-机器学习因果森林": "Skill-Causal-Forest-HTE-Experiments"
+ },
+ "rewrites": [
+  {
+   "file": "08-知识图谱/Skill-BGE-M3-Multilingual-Embedding.md",
+   "line": 200,
+   "self": "Skill-BGE-M3-Multilingual-Embedding",
+   "old": "Skill-对比学习框架",
+   "new": "Skill-Contrastive-Learning-Ecommerce",
+   "before": "- **上游依赖**：[[Skill-Transformer-Encoder]]、[[Skill-对比学习框架]]、[[Skill-知识蒸馏]]",
+   "after": "- **上游依赖**：[[Skill-Transformer-Encoder]]、[[Skill-Contrastive-Learning-Ecommerce]]、[[Skill-知识蒸馏]]"
+  },
+  {
+   "file": "08-知识图谱/Skill-SPLADE-Learned-Sparse-Retrieval.md",
+   "line": 417,
+   "self": "Skill-SPLADE-Learned-Sparse-Retrieval",
+   "old": "Skill-Inverted-Index-BM25",
+   "new": "Skill-Hybrid-Search-BM25-Vector",
+   "before": "- [[Skill-Inverted-Index-BM25]] — SPLADE 复用的倒排索引基础设施",
+   "after": "- [[Skill-Hybrid-Search-BM25-Vector]] — SPLADE 复用的倒排索引基础设施"
+  },
+  {
+   "file": "01-因果推断/Skill-DiD-Difference-in-Differences.md",
+   "line": 424,
+   "self": "Skill-DiD-Difference-in-Differences",
+   "old": "Skill-机器学习因果森林",
+   "new": "Skill-Causal-Forest-HTE-Experiments",
+   "before": "- [[Skill-DiD]] + [[Skill-机器学习因果森林]] → **异质性处理效应分析**：不仅估计平均效应，还能识别哪类消费者/商品对干预最敏感（如：高价位婴儿车对关税更敏感，低价位产品不敏感）",
+   "after": "- [[Skill-DiD]] + [[Skill-Causal-Forest-HTE-Experiments]] → **异质性处理效应分析**：不仅估计平均效应，还能识别哪类消费者/商品对干预最敏感（如：高价位婴儿车对关税更敏感，低价位产品不敏感）"
+  },
+  {
+   "file": "01-因果推断/Skill-DiD-Difference-in-Differences.md",
+   "line": 425,
+   "self": "Skill-DiD-Difference-in-Differences",
+   "old": "Skill-时间序列预测",
+   "new": "Skill-Time-Series-Forecasting",
+   "before": "- [[Skill-DiD]] + [[Skill-时间序列预测]] → **反事实预测**：用干预前的时间序列模型预测处理组的\"如果没有干预\"的销量路径，与实际值对比得到效应",
+   "after": "- [[Skill-DiD]] + [[Skill-Time-Series-Forecasting]] → **反事实预测**：用干预前的时间序列模型预测处理组的\"如果没有干预\"的销量路径，与实际值对比得到效应"
+  }
+ ],
+ "skipped": [
+  {
+   "file": "03-时间序列/Skill-Time-Series-Forecasting.md",
+   "line": 415,
+   "reason": "self-ref or target already on same line",
+   "text": "- **[[Skill-时间序列预测]] + [[Skill-促销效果评估]]**：预测基础销量，叠加促销倍数，评估促销 ROI；场景：双11 前预测各品类销量，制定促销力度"
+  },
+  {
+   "file": "03-时间序列/Skill-Time-Series-Forecasting.md",
+   "line": 416,
+   "reason": "self-ref or target already on same line",
+   "text": "- **[[Skill-时间序列预测]] + [[Skill-供应链风险预警]]**：预测销量波动，识别缺货/滞销风险，触发预警；场景：新品上市 4 周内销量低于预测 30%，启动清货策略"
+  }
+ ]
+}

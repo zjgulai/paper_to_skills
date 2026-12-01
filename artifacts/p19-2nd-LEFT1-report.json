@@ -1,0 +1,45 @@
+{
+  "tag": "LEFT1",
+  "brief": "artifacts/p19-agent-brief-2026-10-03.md",
+  "backup_dir": "archive/p19-2nd-LEFT1/before",
+  "ruler": "python3 -u /tmp/verify_v2.py archive/p19-2nd-LEFT1/before LEFT1",
+  "verify_stdout_raw": "[LEFT1] 共 2 张：通过且结构完整 2 / 未真正改动 0 []",
+  "cards": [
+    {
+      "card": "Skill-Multilevel_FLP",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/04-供应链/Skill-Multilevel_FLP.md",
+      "cause": "引用不存在模块 + 实现错（模块侧方向读反与可行性未进接受准则）",
+      "what_changed": "③ 整段换成自包含 BVND 求解器（只用标准库 copy/math/random+dataclasses）：修正 wd/pw 键值方向、三段运输成本分别记账（tier[dc_market/wh_dc/plant_wh]）、加 audit_plan 独立复算、vnd_solve 返回「可行解里最便宜的」而非罚后最优、超容量按 OVERFLOW_PENALTY=50.0 计入目标、候选总容量 < 总需求时如实打 INFEASIBLE_CAPACITY。实测：贪心 3094.55 -> VND 2916.36 万（省 178.20 万 / 5.76%，4 步收敛，关掉 1 个 DC）；10 种子容量盲 3/10 超容量、可行方案平均多付 503.11 万；1/10 实例需求 12262 > DC 容量 11976 判无解；需求 +20% 后 3226.51 万、拓扑未翻。① 新增「实测锚点」5 条，② 与 ⑤ 的 10-25% 论文口径改标为本机只测到 5.76%。④ 未动。",
+      "final_last_line": "[✓] Multilevel_FLP 测试通过",
+      "second_run_last_line": "[✓] Multilevel_FLP 测试通过",
+      "exit_code": 0,
+      "has_check_marker": true,
+      "runs_identical": true,
+      "five_modules_outside_fences": true,
+      "modules_found": "①②③④⑤",
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Generative-Bidding-MoE",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/13-广告分析/Skill-Generative-Bidding-MoE.md",
+      "cause": "断言前提不成立（评估器 ROI 与出价无关）+ 实现错（基线取自被测输出、缺 ROI 约束支柱）",
+      "what_changed": "③ 评估器重写为二价拍卖口径（clear_price / value_per_mille / keyword_roas / auction），保留 MoE 主体类；基线出价改为固定 BASE_BID=1.0 不再取 bids[0]；补上 ① 声明却缺失的 ROI 约束支柱 TARGET_ROAS=18.0 准入闸门；断言换成四条实测成立且有业务意义的命题（原口径与出价无关 6.36e-07 / 出价退化 9/10 顶到 CLIP_HI 只剩 2 档 / P1 顶价 GMV +88.86% 而 ROAS -0.43% / P2 准入 ROAS 25.7333 > P0 17.0370 且与 P3 只差 0.04%）。① 新增「实测锚点」6 条并明写论文 GMV+2.18%/ROI+10.68% 未被本机复现；② 的 +15-25% 与 ACoS 28%->20% 改标为业务预估未复现；⑤ 优先级由 4 星下调为 3 星并撤销「MoE 专门化降低方差」的未证实声称。④ 未动。",
+      "final_last_line": "[✓] 生成式竞价MoE测试通过",
+      "second_run_last_line": "[✓] 生成式竞价MoE测试通过",
+      "exit_code": 0,
+      "has_check_marker": true,
+      "runs_identical": true,
+      "five_modules_outside_fences": true,
+      "modules_found": "①②③④⑤",
+      "verdict": "通过"
+    }
+  ],
+  "notes": [
+    "任务给的 MoE 路径 08-知识图谱/ 不存在，卡片实际在 13-广告分析/Skill-Generative-Bidding-MoE.md（module/topic frontmatter 也写 13-广告分析），按该路径处置。",
+    "FLP 卡片原 ③ 走 sys.path.insert(0, \"paper2skills-code/04-供应链/multilevel_flp_2024\") + from model import ...；该目录实际是英文 supply_chain，故量尺报 ModuleNotFoundError。按 brief 第 ④ 类把求解器内联。",
+    "FLP 前置证据（本机实测，跑的是被引用的那个 supply_chain/multilevel_flp_2024/model.py）：同一套解它报 2412.15 万，按正确键值方向核算实为 3094.55 万，少计 682.40 万（22.1%）；10 个种子里 7 个返回 is_feasible=False。故「VND 返回超容量网络」属第①类（实现/可行性检查错），不是第③类。",
+    "MoE 前置证据：常数出价 0.5/1/2/5/20 美元下原评估器 ROI 恒为 0.978409（极差 6.36e-07），断言在该口径下不可判定；换二价口径后 MoE 顶价 GMV +88.86% 而 ROAS -0.43%，即「MoE ROI 高于基线」不成立 -> 第③类，按实测改写 ①/②/⑤。"
+  ],
+  "duplicate_pair_suspected": [],
+  "duplicate_check": "改名重复登记表 artifacts/p5-name-swap-duplicates-2026-10-02.json 内两张卡均无条目；vault 全库文件名含 facility/site-selection 的卡为 0 张，广告竞价同族为 Auction-Theory / HMMCB / RTB / Keyword-Bid-Auto-Adjuster，均是一方法一卡，不同名。"
+}

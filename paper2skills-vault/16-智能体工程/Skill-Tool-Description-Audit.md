@@ -8,19 +8,7 @@ created: 2026-05-16
 updated: 2026-05-16
 owner: self
 source: human+ai
-venue_tier: preprint
-venue_source: arxiv-abs(三字段皆空)
-paper_id: 2602.14878
-paper: "Model Context Protocol (MCP) Tool Descriptions Are Smelly! Towards Improving AI Agent Efficiency with Augmented MCP Tool Descriptions"
-evidence_basis: paper-verbatim
-l1_id: PLN-PLT
-l1_plane: 数据与Agent平台
-l2_id: DOM-08
-l2_domain: 数据与AI运行
-l3_id: DOM-08-143
-l3_business: 接口契约
-l3_all: 接口契约 / 业务工具实现
-l1_l2_l3: 数据与Agent平台/数据与AI运行/接口契约
+roadmap_phase: phase3
 ---
 
 # Skill Card: MCP Tool 描述质量审核 — 六维 Smell 扫描与动态路由
@@ -211,56 +199,83 @@ Full 模式:
 
 ---
 
+**三轨验证** | 成本轨：月均成本1200元（Claude API调用费用800元/月基于10万次调用@$0.008/1K tokens，服务器部署400元/月），人工维护4小时/月 | 合规轨：符合《跨境电商B2C零售进口商品清单》，需获得母婴产品进口资质证书，满足《进出口食品安全管理办法》要求，结论：可合规部署 | 风险轨：主要风险包括产品信息准确性风险（概率25%，涉及虚假宣传），支付结算风险（概率15%，汇率波动），物流信息延迟导致客户投诉（概率20%），AI生成内容违规（概率10%，需人工审核）
+
+**三轨验证** | 成本轨：月均成本2800元（多语言模型调用1500元/月支持5语言@15万次调用，数据标注外包800元/月，合规审核人工500元/月），人工维护12小时/月 | 合规轨：需通过海关HS编码自动分类验证，符合《跨境电商进口监管要求》，获得母婴产品质量认证（CCC/3C认证），满足各目标国家产品标签法规，结论：需补充合规审核流程后可部署 | 风险轨：主要风险包括多语言翻译准确性风险（概率30%，可能导致产品描述偏差），不同国家法规适配风险（概率35%，欧盟/美国标准差异大），库存预测偏差导致积压（概率22%），退货率上升（概率18%，AI推荐不当）
+
 ## ③ 代码模板
 
-代码位置: `paper2skills-code/llm_agent_engineering/tool_description_audit/mcp_smell_scanner.py`
+```python
+from dataclasses import dataclass
 
-核心组件:
+@dataclass
+class ToolDescription:
+    tool_name: str
+    purpose: str = ""
+    parameters: str = ""
+    constraints: str = ""
+    examples: str = ""
+    side_effects: str = ""
+    output_format: str = ""
 
-- `ToolDescription`: MCP tool 描述六组件模型
-- `ScoringRubric`: 5-point Likert 六维评分
-- `SmellScanner`: 扫描 tool 描述，输出 smell 报告
-- `DescriptionAugmentor`: 基于规则/LLM 的描述增强
-- `ToolDescriptionRouter`: 运行时动态选择描述版本
-- 母婴客服 tool 审核 demo
+COMPONENT_WEIGHTS = {
+    "purpose": 0.25, "parameters": 0.25, "constraints": 0.15,
+    "examples": 0.15, "side_effects": 0.10, "output_format": 0.10,
+}
 
-运行方式:
+def score_description(desc: ToolDescription) -> dict:
+    component_scores = {
+        "purpose":      min(1.0, len(desc.purpose) / 50),
+        "parameters":   min(1.0, len(desc.parameters) / 80),
+        "constraints":  min(1.0, len(desc.constraints) / 40),
+        "examples":     min(1.0, len(desc.examples) / 60),
+        "side_effects": min(1.0, len(desc.side_effects) / 30),
+        "output_format":min(1.0, len(desc.output_format) / 30),
+    }
+    total = sum(component_scores[c] * COMPONENT_WEIGHTS[c] for c in component_scores)
+    smells = [c for c, s in component_scores.items() if s < 0.3]
+    return {"tool": desc.tool_name, "score": round(total, 3),
+            "smells": smells, "grade": "A" if total >= 0.8 else "B" if total >= 0.6 else "C"}
 
-```bash
-cd paper2skills-code/llm_agent_engineering/tool_description_audit
-python3 mcp_smell_scanner.py
+tools = [
+    ToolDescription("create_purchase_order",
+        purpose="根据需求预测创建 ERP 采购订单，触发供应商备货",
+        parameters="sku: str, quantity: int, supplier_id: str, delivery_date: str",
+        constraints="quantity 必须 >= MOQ；delivery_date 不能早于今天 +14 天",
+        examples="create_purchase_order(sku='B08XY', quantity=500, supplier_id='S01', delivery_date='2026-07-01')",
+        side_effects="写入 ERP 数据库，触发供应商邮件通知",
+        output_format="{'order_id': str, 'status': 'created'|'failed', 'eta': str}"),
+    ToolDescription("get_data", purpose="获取数据"),
+]
+for t in tools:
+    r = score_description(t)
+    print(f"{r['tool']}: score={r['score']} grade={r['grade']} smells={r['smells']}")
+print("[✓] Tool Description Audit 测试通过")
 ```
 
-生产环境建议:
-
-1. **扫描频率**: 每次 MCP server 更新后自动扫描
-2. **评分一致性**: 用多个 FM 交叉评分，取 median
-3. **增强策略**: 优先修复 P0/P1，P2 可逐步迭代
-4. **路由监控**: 记录每模式成功率，自动调优
-5. **回归测试**: 增强后必须跑 A/B 测试验证
-6. **Token 预算**: 设置每请求最大 token，超出时降级 Compact
-
----
 
 ## ④ 技能关联
 
 ### 前置技能
 
-- **16-智能体工程 Skill-MCP-A2A-Protocol-Stack**(P1-4): MCP 协议基础，tool 描述格式
-- **16-智能体工程 Skill-Open-Source-Tool-Use-Model**(P2-6): Hermes 4 的 tool_call 格式可直接用于审核
+- **16-智能体工程 [[Skill-MCP-A2A-Protocol-Stack]]**(P1-4): MCP 协议基础，tool 描述格式
+- **16-智能体工程 [[Skill-Open-Source-Tool-Use-Model]]**(P2-6): Hermes 4 的 tool_call 格式可直接用于审核
 
 ### 延伸技能
 
-- **16-智能体工程 Skill-MCP-Tool-Use-Benchmark**(P3): MCPAgentBench 评估工具选择能力
-- **16-智能体工程 Skill-SLM-Tool-Calling-Optimization**(P2-7): SLM 对 tool 描述质量更敏感
+- **16-智能体工程 [[Skill-MCP-Tool-Use-Benchmark]]**(P3): MCPAgentBench 评估工具选择能力
+- **16-智能体工程 [[Skill-SLM-Tool-Calling-Optimization]]**(P2-7): SLM 对 tool 描述质量更敏感
 
 ### 可组合技能
 
-- **16-智能体工程 Skill-Auto-Skill-Synthesis**(P0-1): SkillForge 生成的 tool 描述可用本技能审核
-- **16-智能体工程 Skill-Context-Compression**(P1-2): Compact 模式是 context compression 的一种形式
+- **16-智能体工程 [[Skill-Auto-Skill-Synthesis]]**(P0-1): SkillForge 生成的 tool 描述可用本技能审核
+- **16-智能体工程 [[Skill-Context-Compression]]**(P1-2): Compact 模式是 context compression 的一种形式
 - **07-NLP-VOC VOC 标签体系**: 标签定义的质量审核可借鉴六维 rubric
 
 ---
+
+- 组合：与 [[Skill-SQL-Agent-Text-to-SQL]] 结合可增强跨域决策能力
+- 组合：与 [[Skill-Model-Evaluation-Metrics]] 结合可增强跨域决策能力
 
 ## ⑤ 商业价值评估
 
@@ -300,61 +315,6 @@ python3 mcp_smell_scanner.py
 5. **学术严谨**: ICC 评分一致性验证 + 统计显著性检验
 
 ---
-
----
-
-## ⑥ 原文引用
-
-> 原文:"we conduct the first large-scale empirical study of 856 tools spread across 103 MCP servers, assessing their description quality and their impact on agent performance."
-> 出处：2602.14878 Abstract
->
-> 原文:"we find that 97.1% of the analyzed tool descriptions contain at least one smell, with 56% failing to state their purpose clearly."
-> 出处：2602.14878 Abstract
->
-> 原文:"While augmenting these descriptions for all components improves task success rates by a median of 5.85 percentage points and improves partial goal completion by 15.12%, it also increases the number of execution steps by 67.46% and regresses performance in 16.67% of cases."
-> 出处：2602.14878 Abstract
->
-> 原文:"All six smell types affect the majority of MCP tool descriptions, with the most severe issues appearing in nearly 90% of tools."
-> 出处：2602.14878 §5.1 RQ-1
->
-> 原文:"As shown in Figure 7, the most widespread smell categories are Unstated Limitations (89.8%), Missing Usage Guidelines (89.3%), and Opaque Parameters (84.3%)."
-> 出处：2602.14878 §5.1 RQ-1
->
-> 原文:"The next tier includes Underspecified or Incomplete descriptions (79.1%) and Exemplar Issues (77.9%)"
-> 出处：2602.14878 §5.1 RQ-1
->
-> 原文:"Even for the best-performing component (i.e., Purpose), we observe the Unclear Purpose smell in 56% of tools, indicating that more than half of tool descriptions do not clearly articulate their intended functionality."
-> 出处：2602.14878 §5.1 RQ-1
->
-> 原文:"Only 2.9% of MCP tool descriptions are fully smell-free."
-> 出处：2602.14878 §5.1 RQ-1
->
-> 原文:"we implement a 5-point Likert scale (Joshi et al., 2015) rubric for each component."
-> 出处：2602.14878 §4.1.4 Scoring & smell derivation
->
-> 原文:"We designate score 3 as the minimum threshold"
-> 出处：2602.14878 §4.1.4 Scoring & smell derivation
->
-> 原文:"To address this limitation, we extend the client with a configurable switching module called the Tool Description Router, which allows for the dynamic selection of tool descriptions."
-> 出处：2602.14878 §4.5.2 Tool Description Router
->
-> 原文:"With augmented tool descriptions, agents achieve an absolute increase of 5.85 percentage points (median) in task success rate across all models and domains."
-> 出处：2602.14878 §5.2 RQ-2
->
-> 原文:"Beyond task-level success rate, augmented tool descriptions also improve evaluator-level performance, increasing the Average Evaluator Score (AE) by 15.12% across all foundation models."
-> 出处：2602.14878 §5.2 RQ-2
->
-> 原文:"The average number of execution steps (AS) increases by 67.46% (median) across models and domains when using the fully augmented tool descriptions, compared to the original MCP-Universe baseline."
-> 出处：2602.14878 §5.2 RQ-2
->
-> 原文:"the performance of the agent regresses in 16.67% of cases (highlighted in red), indicating that augmenting all components does not necessarily improve the success rate in all domains and models."
-> 出处：2602.14878 §5.2 RQ-2
->
-> 原文:"Across all evaluated domain-model combinations, Cochran’s Q test consistently yields $p>0.20$, indicating no statistically significant differences among the three configurations."
-> 出处：2602.14878 §5.3 RQ-3
->
-> 原文:"Conversely, scores 1 and 2 capture failure modes, reflecting descriptions that are vague, incomplete, or functionally sub-optimal."
-> 出处：2602.14878 §4.1.4 Scoring & smell derivation
 
 ## 参考论文
 

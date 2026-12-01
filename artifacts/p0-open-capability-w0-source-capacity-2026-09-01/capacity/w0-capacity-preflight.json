@@ -1,0 +1,124 @@
+{
+  "boundaries": {
+    "archive_performed": false,
+    "branch_created": false,
+    "cleanup_performed": false,
+    "database_accessed": false,
+    "deployment_performed": false,
+    "feishu_called": false,
+    "host_accessed": false,
+    "provider_called": false,
+    "source_copied": false,
+    "worktree_created": false
+  },
+  "capacity_guard_bytes": 9320754996,
+  "content_sha256": "3f8d5d96647554401e47b1b3b6c84df076006262509f394399dfb455f143f006",
+  "evidence_grade": "L2-local-read-only-metadata",
+  "external_volume_discovery": {
+    "diskutil_status": "pass",
+    "eligible_2026_07_archive_volume_count": 0,
+    "eligible_worktree_volume_count": 0,
+    "entries": [
+      {
+        "archive_2026_07_policy_pass": false,
+        "device_id_sha256": "5b3feea8a5e2106a56f1f2041c9da362adafb3224ac54c8c1790bbd24cc31b65",
+        "entry_type": "symlink",
+        "free_bytes": 7399616512,
+        "independent_device": false,
+        "real_mount": true,
+        "realpath_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+        "stat_error": null,
+        "symlink": true,
+        "total_bytes": 494384795648,
+        "volume_id_sha256": "a9fdbf3a8898eef12ecb1ebbb8421239b9f3fbcdd18135a8fb0b7c9c2f2cc5c5",
+        "worktree_capacity_guard_pass": false,
+        "writable_capability_without_sentinel": false
+      }
+    ],
+    "external_physical_disk_count": 0,
+    "limitation": "writable capability is os.access metadata only and is not an actual write proof",
+    "volume_entry_count": 1,
+    "writable_sentinel_created": false
+  },
+  "facts": [
+    "five consecutive local free-space samples were taken from one device",
+    "external volume discovery used metadata only and created no sentinel",
+    "capacity readings are current observations and not causal attribution"
+  ],
+  "generated_at": "2026-09-02T18:02:10+08:00",
+  "identity_reconciliation": {
+    "canonical_head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "canonical_status_rows": 0,
+    "canonical_tree": "8e8820a8f3e5b7e1fa91b112e9cfa1035a416247",
+    "canonical_worktree_count": 1,
+    "functional_root_is_git": false,
+    "implementation_target_selected": false,
+    "owner_review_queue_file_sha256": "62da8af44a962ee257537d0acb53a42172e707da26c6c45f7d5bc5b012ca49a9",
+    "source_manifest_file_sha256": "225c68969ade42905cf063a194bbbacec23b5865dc7728d63095ad39117c5098"
+  },
+  "inferences": [
+    "a passing external metadata route would still require owner location choice and a separate write-capable preflight"
+  ],
+  "local_volume": {
+    "five_sample_pass_count": 0,
+    "maximum_free_bytes": 7399948288,
+    "minimum_free_bytes": 7399641088,
+    "same_device_all_samples": true,
+    "samples": [
+      {
+        "device_id_sha256": "5b3feea8a5e2106a56f1f2041c9da362adafb3224ac54c8c1790bbd24cc31b65",
+        "fragment_size": 4096,
+        "free_bytes": 7399919616,
+        "passes_guard": false,
+        "sample": 1,
+        "total_bytes": 494384795648
+      },
+      {
+        "device_id_sha256": "5b3feea8a5e2106a56f1f2041c9da362adafb3224ac54c8c1790bbd24cc31b65",
+        "fragment_size": 4096,
+        "free_bytes": 7399948288,
+        "passes_guard": false,
+        "sample": 2,
+        "total_bytes": 494384795648
+      },
+      {
+        "device_id_sha256": "5b3feea8a5e2106a56f1f2041c9da362adafb3224ac54c8c1790bbd24cc31b65",
+        "fragment_size": 4096,
+        "free_bytes": 7399940096,
+        "passes_guard": false,
+        "sample": 3,
+        "total_bytes": 494384795648
+      },
+      {
+        "device_id_sha256": "5b3feea8a5e2106a56f1f2041c9da362adafb3224ac54c8c1790bbd24cc31b65",
+        "fragment_size": 4096,
+        "free_bytes": 7399886848,
+        "passes_guard": false,
+        "sample": 4,
+        "total_bytes": 494384795648
+      },
+      {
+        "device_id_sha256": "5b3feea8a5e2106a56f1f2041c9da362adafb3224ac54c8c1790bbd24cc31b65",
+        "fragment_size": 4096,
+        "free_bytes": 7399641088,
+        "passes_guard": false,
+        "sample": 5,
+        "total_bytes": 494384795648
+      }
+    ],
+    "shortfall_at_minimum_bytes": 1921113908
+  },
+  "result": "NO_GO_CAPACITY_GUARD_FAILED_NO_ELIGIBLE_EXTERNAL_WORKTREE_ROUTE",
+  "route_decision": {
+    "cleanup_authorized": false,
+    "external_archive_copy_authorized_in_this_gate": false,
+    "external_worktree_creation_authorized": false,
+    "local_topic_branch_creation_authorized": false,
+    "selected_route": null
+  },
+  "schema_version": "paper2skills.open-capability-w0-capacity-preflight.v1",
+  "unknowns": [
+    "actual external write behavior without a future authorized sentinel",
+    "future APFS free-space stability"
+  ]
+}

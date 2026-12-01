@@ -1,0 +1,38 @@
+{
+  "attempts": [
+    {
+      "attempt": "wheel-download-1-and-bounded-retry",
+      "result": "blocked_and_cleaned",
+      "reason": "server-side wheel download was too slow; exact temporary containers were stopped and removed",
+      "receipt": "remote-receipts/portal-wheel-download.txt",
+      "exit_code": 137
+    },
+    {
+      "attempt": 1,
+      "result": "blocked_and_cleaned",
+      "reason": "Portal readiness failed; auto-remove prevented exact application traceback, so the result is insufficient rather than inferred",
+      "cleanup": "attempts/attempt1-cleanup.txt"
+    },
+    {
+      "attempt": 2,
+      "result": "blocked_and_cleaned",
+      "reason": "cap-drop container root could not traverse the host UID 1000 mode-0700 synthetic runtime directory",
+      "fix": "run the candidate as the staging owner UID/GID without widening permissions",
+      "evidence": "attempts/attempt2-portal.log"
+    },
+    {
+      "attempt": 3,
+      "result": "blocked_and_cleaned",
+      "reason": "the evidence harness parsed the expected Nginx 400 forgery response as JSON",
+      "fix": "parse response bodies only when Content-Type is application/json",
+      "cleanup": "attempts/attempt3-cleanup.txt"
+    },
+    {
+      "attempt": 4,
+      "result": "pass",
+      "receipt": "remote-receipts/runtime-matrix.json"
+    }
+  ],
+  "all_failed_attempts_cleaned": true,
+  "production_mutated": false
+}

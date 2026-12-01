@@ -1,0 +1,80 @@
+{
+  "schema_version": "p2s.codex-july-copy-only-external-archive-preflight.v1",
+  "generated_at": "2026-09-01T14:23:59+08:00",
+  "scope": "Codex 2026-07 hash-bound sessions copy-only external archive preflight and copy",
+  "evidence_grade": "L2-local-read-only-preflight",
+  "authorization": {
+    "instruction_sha256": "6a43795c8863a8bee109643500622dbf0790fdd5aabdee98b7e554e84051df44",
+    "external_copy_authorized": true,
+    "local_source_delete_authorized": false,
+    "move_authorized": false,
+    "compression_authorized": false,
+    "sqlite_read_authorized": false,
+    "sqlite_write_authorized": false,
+    "target_creation_authorized": false,
+    "forward_port_authorized": false,
+    "production_mutation_authorized": false
+  },
+  "source_binding": {
+    "partition": "2026/07",
+    "item_count": 1895,
+    "logical_bytes": 16342593037,
+    "allocated_bytes": 16346578944,
+    "item_id_set_sha256": "7d2c3f4372a348638c0ba9c09c47288a86665c2cd9e6536ae2b9fbbf129858cc",
+    "metadata_binding_sha256": "c2746bde42049b22b0d2bb715e8a78ec8cd58d2f66b9d4148f388a669b11fb92",
+    "current_match_count": 1895,
+    "missing_count": 0,
+    "metadata_drift_count": 0,
+    "open_item_count": 0,
+    "lsof_status": "ok",
+    "source_queue_json_sha256": "e49a3108c7759ce5054e35a2dbdfadc9293d548251610536f0eebf1de42f7a66",
+    "source_queue_csv_sha256": "42370c44436a8eacac5cc00c1a1681f63341fb4ef2ba90e97cad8dabd242376f"
+  },
+  "destination_policy": {
+    "required_independent_device": true,
+    "required_real_mount": true,
+    "symlink_allowed": false,
+    "required_writable": true,
+    "minimum_available_bytes": 21474836480,
+    "proposed_archive_basename": "codex-session-archive-2026-07-7d2c3f4372a3",
+    "preexisting_target_allowed": false,
+    "copy_mode": "copy_only_no_source_mutation",
+    "verification_required": "1895 item-id/path-set plus logical-size and metadata binding before any later source decision"
+  },
+  "volume_observation": {
+    "observed_entry_count": 1,
+    "eligible_external_volume_count": 0,
+    "only_entry_is_symlink": true,
+    "only_entry_is_mount": false,
+    "only_entry_same_device_as_project": true,
+    "only_entry_writable": false,
+    "only_entry_available_bytes": 2300887040,
+    "raw_volume_names_recorded": false
+  },
+  "execution": {
+    "preflight_passed": false,
+    "copy_attempted": false,
+    "destination_created": false,
+    "copied_item_count": 0,
+    "copied_logical_bytes": 0,
+    "verification_attempted": false,
+    "local_source_mutated": false,
+    "sqlite_mutated": false,
+    "git_mutated": false,
+    "production_mutated": false
+  },
+  "facts": [
+    "the 2026-07 source allowlist remains exact and closed",
+    "all 1895 source items match the frozen metadata binding and none is currently open",
+    "no independent eligible external volume is mounted",
+    "no copy or source mutation occurred"
+  ],
+  "unknowns": [
+    "external volume identity, owner, filesystem, encryption, durability and free capacity",
+    "destination path collision and writable sentinel result on a future external volume",
+    "copy verification and actual external allocated bytes"
+  ],
+  "gate_result": "BLOCKED_L2_EXTERNAL_ARCHIVE_PREFLIGHT_NO_ELIGIBLE_VOLUME",
+  "verdict": "NO_GO_EXTERNAL_ARCHIVE_COPY_NOT_STARTED_AND_LOCAL_SOURCE_UNCHANGED",
+  "next_evidence": "mount exactly one independent writable external volume with at least 21474836480 available bytes, then rerun the same preflight before copy"
+}

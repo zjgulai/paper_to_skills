@@ -1,0 +1,70 @@
+{
+  "tag": "GAP3",
+  "task": "两张清单：为 3 张缺 `## ② 母婴出海应用案例` 的卡补 ② 节，为 7 张缺 `## ⑤ 商业价值评估` 的卡补 ⑤ 节（每张只插入缺失的那一节，不改其他节）",
+  "date": "2026-10-03",
+  "backup_dir": "archive/batch25-GAP3/before/",
+  "method": {
+    "basis": "只依据每张卡自己的 ①（方法）与 ③（代码）实际读取的字段与其真实打印/输出的量",
+    "run_harness": "用 build_playbook.section_map(code) + extract_first_code_block 抽出站点实际会渲染的那一块（与页面同源），在仓库根 cwd + PYTHONPATH=仓库根 下实跑，捕获 stdout；未修改任何卡片代码",
+    "sec2_structure": "业务背景（谁/场景/痛点）→ 数据要求（③ 实际读取字段）→ ③ 真实打印出来的产出（原样引用 stdout）→ 业务价值",
+    "sec5_structure": "ROI量化（写出算式并标明口径）+ 实施难度（⭐1–5）+ 优先级（⭐1–5）+ 未验证项（依赖哪些假设）",
+    "roi_rule": "ROI 一律为估计并写出算式；③ 打印出的量作为算式输入并标『（③ 实测）』；未把估计写成实测；未编数",
+    "only_insertion": "对 archive/batch25-GAP3/before/ 逐张 diff：均为 +N / -0（无任何原有行被改）"
+  },
+  "acceptance": {
+    "check_gap": "10/10 缺模块=[]",
+    "card_structure": {
+      "gap_cards_before": 31,
+      "gap_cards_after": 1,
+      "new_gap_cards": 0,
+      "remaining": "Skill-Navier-Stokes-Warehouse ['⑤']（不在本次清单内）",
+      "result": "PASS 卡片结构（标题层级 / frontmatter / 缺口棘轮）"
+    },
+    "note": "gap_cards 由 31 降至 1（降 30），多于本次 10 张：同期 GAP1/GAP2 两个 agent 在改其它卡片；本人的 10 张已逐张 check_gap + 精确标题比对确认归零"
+  },
+  "cards": [
+    {"file": "paper2skills-vault/04-供应链/Skill-Supplier-Development-Roadmap-Tracking.md", "section": "②", "lines_2": 20, "status": "已补 ②", "needs_human": false,
+     "sec3_output": "宁波精工 QUALIFIED→UPGRADE→PREFERRED；OTIF=97.2% IQC=97.9%",
+     "caveat": ""},
+    {"file": "paper2skills-vault/24-标签工程/Skill-Supply-Chain-Data-Mesh-Architecture.md", "section": "②", "lines_2": 26, "status": "已补 ②", "needs_human": false,
+     "sec3_output": "4 域数据产品注册；DP-SUP-001 200h>168h SLA 不健康；总览 4 产品/4 域/11 Tag",
+     "caveat": "该卡后文另有一个既有的 `## ③ 应用场景`（重复二级编号），属改动前既有现象，本次未动。"},
+    {"file": "paper2skills-vault/24-标签工程/Skill-Supply-Chain-Finance-Risk-Tag.md", "section": "②", "lines_2": 20, "status": "已补 ②", "needs_human": false,
+     "sec3_output": "MCC-Brand[CRITICAL] 现金覆盖5天；SUP-SZ[CRITICAL] 流动性CRITICAL/杠杆HIGH/现金覆盖4天；两者均需 CFO 审批",
+     "caveat": ""},
+    {"file": "paper2skills-vault/02-A_B实验/Skill-AB-Experimental-Design.md", "section": "⑤", "lines_5": 6, "status": "已补 ⑤", "needs_human": false,
+     "sec3_output": "转化率场景每组 13,915 人；客单价场景每组 566 人；CUPED 方差缩减 63.2%（2.9093→1.0706）",
+     "roi_basis": "以 1/(1−0.632)≈2.72 倍等效样本换算周期缩短；单实验 ~14d→~5d，省 ~9d；全年 30 实验 → ≈0.75 分析师产能 ≈6 万元/年"},
+    {"file": "paper2skills-vault/04-供应链/Skill-AlphaFold-Bin-Packing.md", "section": "⑤", "lines_5": 6, "status": "已补 ⑤", "needs_human": true,
+     "sec3_output": "容积利用率仅 5.33%、27 件即停（样例 40HQ 585×235×238cm）",
+     "roi_basis": "条件式：按 ① 目标 78%→94% 推算 200 柜 × $4,000 × 16% ≈ $128k/年",
+     "caveat": "③ 实测 5.33% 远低于 ① 的贪心基线 75–80%、亦与 ② 宣称的 94% 矛盾；③ 的实现在 6 种旋转里取贪心最低点（未做 ① 描述的 MCTS 搜索），ROI 前提不成立 → 需人工"},
+    {"file": "paper2skills-vault/04-供应链/Skill-Commodity-Futures-Cost-Baseline.md", "section": "⑤", "lines_5": 6, "status": "已补 ⑤", "needs_human": true,
+     "sec3_output": "售价 $458.52 / 估计成本 $488.93 / 毛利率 −6.6% / 撑持 1 周；Granger p-value=0.9640",
+     "roi_basis": "按忍住一次跟降：500 件/周 × $458.52 × 35% ≈ $80k/次 × 2 次/年 ≈ $160k",
+     "caveat": "格兰杰因果检验 p=0.9640（远不显著）说明该夹具下『期货/BDI→竞品售价』的因果前提未被支持，ROI 依赖真实数据中该因果成立 → 需人工"},
+    {"file": "paper2skills-vault/11-AI人文/Skill-Cross-Cultural-AI-Bias-Correction.md", "section": "⑤", "lines_5": 6, "status": "已补 ⑤", "needs_human": true,
+     "sec3_output": "公平性损失 0.0589→0.1811；平均偏见减少比例 −6.44%（Vietnam −122.5%、Saudi −51.9% 恶化；USA +65.4%、Germany +44.8% 改善）",
+     "roi_basis": "条件式：仅取确有好转的 USA/Germany 外推 500 万 GMV × 5% ≈ 25 万元/年",
+     "caveat": "③ 的修正方向相反（平均变差），按本实现给不出正向 ROI；且 fit_and_correct 的 5 轮循环每轮以同一数据重算同一函数（不迭代更新），『修正后』与『修正前』量纲不可比 → 需人工"},
+    {"file": "paper2skills-vault/04-供应链/Skill-Monodense-单品价格弹性估计.md", "section": "⑤", "lines_5": 6, "status": "已补 ⑤", "needs_human": true,
+     "sec3_output": "Loss 恒为 17614.1994（100 epoch 不降）；前 10 样本弹性全 0.0000、平均弹性 0.0000（① 要求应为负值）",
+     "roi_basis": "条件式：年 GMV 1,000 万 × 10% 低弹性 SKU × 客单 +3% ≈ 3 万元/年",
+     "caveat": "③ 的 MonodenseDLM.fit 只前向计算损失、从未调用 layer.update() 做反向传播，权重始终为初始随机值 → 弹性恒 0；无法据此给弹性分层定价收益 → 需人工"},
+    {"file": "paper2skills-vault/08-知识图谱/Skill-RAG-Fusion-Multi-Query.md", "section": "⑤", "lines_5": 6, "status": "已补 ⑤", "needs_human": false,
+     "sec3_output": "单查询覆盖 5 篇 → 5 路融合 21 篇（覆盖率 +320.0%）；RRF doc_A 0.0484 居首（k=60）；3 场景全跑通",
+     "roi_basis": "按漏检减少：1,000 问询/日 × 3% 漏检 × 20 元/次 × 365 ≈ 21.9 万元/年",
+     "caveat": "① 写『覆盖 +40%（论文数据）』而 ③ 夹具实测 +320%，口径不同不可互证；③ 检索为 mock"},
+    {"file": "paper2skills-vault/05-推荐系统/Skill-Topological-Data-Analysis-Cross-Sell.md", "section": "⑤", "lines_5": 6, "status": "已补 ⑤", "needs_human": false,
+     "sec3_output": "49 个拓扑特征 / 8 条跨品类链 / Top 链 prenatal_vitamin→organic_food 置信度 0.38 / 推荐数 3",
+     "roi_basis": "按跨品类再营销：Top-3 链 × 5,000 人/链 × 5% 转化 × $45 ≈ $33,750/批，季度执行 ≈ $135k/年",
+     "caveat": "0.38 是合成夹具的类别共现比非真实转化率；③ 以 ward 层次聚类近似持续同调（未真算 Betti 数）"}
+  ],
+  "constraints_honored": [
+    "只改这 10 张卡；未动 config/、playbook/、AGENTS.md、门禁",
+    "未运行 build",
+    "对备份逐张 diff：全部 +N / -0（只插入缺失节，未改 ①③④⑤ 及其它任何行）",
+    "② 标题精确为 `## ② 母婴出海应用案例`（二级），插在 `## ③` 之前；⑤ 标题精确为 `## ⑤ 商业价值评估`",
+    "ROI 全部为估计并写出算式、标明口径；③ 实测数作为输入并标注『（③ 实测）』；均附『未验证项』"
+  ]
+}

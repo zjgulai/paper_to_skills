@@ -1,0 +1,92 @@
+{
+  "gate_id": "P0-6G",
+  "verified_at": "2026-08-14T03:10:57Z",
+  "evidence_grade": "L4 production static-only",
+  "status": "PASS",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "BLOCKED_AND_ROLLED_BACK",
+      "failure": "public /build-report.json returned HTTP 403",
+      "root_cause": "rsync -a propagated the private staging candidate-root mode 0700 to the active root",
+      "automatic_rollback": "PASS",
+      "restored_tree_sha256": "41629057e44ed0f9df54d57a0be34d25a836a93f26ad23c63a4d5f728c7d5373"
+    },
+    {
+      "attempt": 2,
+      "status": "PASS",
+      "release_tool_revision": "normalize candidate root to 0755 before rsync and assert active root remains 0755",
+      "active_tree_sha256": "fb63b854f5776e38b3343826cbb4581e9707ddf01feb21356d9d738112d4b208"
+    }
+  ],
+  "static_tree": {
+    "root": "/opt/paper2skills/html",
+    "mode": "0755",
+    "owner": "ubuntu:ubuntu",
+    "tree_sha256": "fb63b854f5776e38b3343826cbb4581e9707ddf01feb21356d9d738112d4b208",
+    "file_count": 1561,
+    "total_bytes": 71387480,
+    "appledouble_count": 0,
+    "symlink_count": 0,
+    "build_report_sha256": "4a5f01bfb83a152272c1011f69c14e84df15bd435b1465dec046d496d8cfe823",
+    "capabilities_html_sha256": "a5003546e4776ec3ceaa0834cf18b52b34523b0e287bac9082af6f4e55613b6f",
+    "capabilities_json_sha256": "2f7d7faaf0a0a85d4c18aaaeefcc0ba807c21a049b7437656f2132bc34b2025c",
+    "capability_gate_js_sha256": "eb810951db155af4b1528c7308cdf25ec062929fe1d7776b33af697b33177138",
+    "chat_page_js_sha256": "6af5ecb4185e7e5223a05b328199d017009666febc6597cf965e99270f4fafd3"
+  },
+  "build_metrics": {
+    "skill_pages": 1373,
+    "domains": 25,
+    "edges": 15337,
+    "generated_at": "2026-08-14T10:53:36"
+  },
+  "rollback_backup": {
+    "directory": "/opt/paper2skills/backups/p0-6g-20260814T105059+0800",
+    "directory_mode": "0700",
+    "archive_mode": "0600",
+    "archive_sha256": "3939e9a39d97472834587debf0bdf64a538cc8de15b8caa3d40ca0ee74f30547",
+    "archive_check_after_activation": "PASS",
+    "safe_member_check": "PASS"
+  },
+  "unchanged_runtime": {
+    "p2s_service": {
+      "state": "active/running",
+      "main_pid": 1734095,
+      "nrestarts": 0,
+      "app_sha256": "1663c6f921a7df9234be27ff8a5256ec542da0b63d498d6aa20ea171af22915d",
+      "feishu_oauth_sha256": "cab7dc89ffe40420bf2aab00cfedc73a2ee7dcc70f8bc1bf7950f1c039173790",
+      "capabilities_sha256": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068",
+      "identity_dropin_sha256": "616e1c060841a900e59e97f6fdee5e7f88e34859871bed43412b8448bff7babd"
+    },
+    "nginx": {
+      "container": "ai_video_nginx",
+      "started_at": "2026-08-11T02:06:49.371229405Z",
+      "restart_count": 0,
+      "health": "healthy",
+      "skills_conf_sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162",
+      "reload_or_restart_performed": false
+    },
+    "database": {
+      "integrity_check": "ok",
+      "agent_reports": 4,
+      "session_usage": 2,
+      "diagnosis_runs": 0,
+      "users": 0
+    },
+    "post_success_logs": {
+      "service_warning_or_higher": 0,
+      "nginx_error_like": 0
+    }
+  },
+  "validation": {
+    "service_contract_tests": "42 passed",
+    "static_internal_references": 86668,
+    "static_missing_references": 0,
+    "duplicate_problem_solved_warnings": 0,
+    "historical_workflows_without_measurement_step": 20,
+    "local_browser_candidate_qa": "PASS",
+    "public_anonymous_browser_boundary": "Portal login redirect confirmed",
+    "signed_in_role_mapping_verified": false
+  },
+  "forbidden_mutations_observed": []
+}

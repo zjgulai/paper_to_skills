@@ -1,0 +1,28 @@
+{
+  "objectTypes": [
+    { "key": "DOMAIN", "displayName": "领域", "status": "active",
+      "description": "paper2skills-vault 下已注册的编号领域目录。权威来源是 CLAUDE.md 的 Domain Mapping 表，由 paper2skills_common/domains.py 解析。" },
+    { "key": "SKILL", "displayName": "Skill 卡", "status": "active",
+      "description": "已注册域目录下的 Skill-*.md。五模块契约见 07-资源库/MasterPrompt.md。" },
+    { "key": "PAPER", "displayName": "论文", "status": "active",
+      "description": "ArXiv 或其他来源的原始论文，作为 Skill 卡的上游。档案在 paper2skills-vault/papers/。" },
+    { "key": "CODEMODULE", "displayName": "代码模块", "status": "active",
+      "description": "paper2skills-code/<domain>/<skill_snake_case>/ 下的可运行实现。" },
+    { "key": "WORKFLOW", "displayName": "业务工作流", "status": "active",
+      "description": "MAS 层 WF-A..WF-E 业务流程，以及 选题→萃取→审核→同步 生产线。" },
+    { "key": "ARTIFACT", "displayName": "派生审计产物", "status": "active",
+      "description": "由脚本重建、禁止手工编辑的 JSON：candidate_queue / sync_status / asset_inventory / fitness_snapshot / workflow_runs。" },
+    { "key": "GATE", "displayName": "门禁", "status": "active",
+      "description": "证据门禁与质量门禁。fail-closed，不得降级通过。" }
+  ],
+  "linkTypes": [
+    { "key": "BELONGS_TO", "displayName": "隶属于", "inverseDisplayName": "包含", "directional": true, "status": "active" },
+    { "key": "EXTRACTED_INTO", "displayName": "萃取为", "inverseDisplayName": "源自", "directional": true, "status": "active" },
+    { "key": "ENABLED_BY", "displayName": "由…实现", "inverseDisplayName": "实现", "directional": true, "status": "active" },
+    { "key": "SERVES", "displayName": "服务于", "inverseDisplayName": "依赖", "directional": true, "status": "active" },
+    { "key": "REQUIRES", "displayName": "先决于", "inverseDisplayName": "被依赖", "directional": true, "status": "active" },
+    { "key": "GOVERNED_BY", "displayName": "受…约束", "inverseDisplayName": "约束", "directional": true, "status": "active" }
+  ],
+  "openWorld": false,
+  "policy": "strict"
+}

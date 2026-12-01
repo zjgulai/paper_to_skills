@@ -1,0 +1,151 @@
+{
+  "schema_version": "paper2skills.skill-graph-shadow-r3-gate.v1",
+  "gate": "P0-8D-R3",
+  "completed_at": "2026-08-22T17:38:58+08:00",
+  "result": "PASS_L2_LOCAL_SHADOW",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "authorization": {
+    "source": "current_codex_task_user_message",
+    "scope": "P0-8D-R3 controlled shadow re-evaluation",
+    "confirmation_text_sha256": "660bc898d4b00c613da5af91fee0f758928cb501fea3d6b7a764bd8f298ba988"
+  },
+  "frozen_inputs": {
+    "suite_id": "p0-8d-business-shadow-v1",
+    "base_suite_file_sha256": "e8677653abb124bf26b06efcfeb54e8175bc7a944baabe773a0d8495f9bfacc2",
+    "base_suite_content_sha256": "15d44d190cc0d1fae690465fb6b55629e688d088a288d814ea4ad5d0d1fd25f7",
+    "effective_suite_content_sha256": "bffe5f3e87d6c2d320a197de7c9b5b2835a6571bc556733530affb9914c7cfdb",
+    "thresholds_content_sha256": "3740144533ecea607c70129da879aab60ff3d03d10ec5073f78ca6c9c7c4aeb4",
+    "case_ids_content_sha256": "82d5beb80644f5011e0e00ad0429641befa27005bb353af1e70935a50d91fc12",
+    "relation_label_overlay_file_sha256": "157b7f57c8eda1a8473226e84adc5489809ba94cee37b7dca161ac247e08ed14",
+    "relation_label_overlay_content_sha256": "1baa5909e235b0871f6c2bc7543f96dc52dd99e96d4a99a01e2e09c81cfe7ea5",
+    "owner_decisions_file_sha256": "a066c1488f8c45e17328b994e26f82d95109d19f5eddc5bf04c1b8730524ed03",
+    "owner_decision_set_id": "p2s-sg-r2b-1f1f66556d81d411",
+    "changed_case_ids": [
+      "path-auto-tagging-to-quality-kpi",
+      "path-demand-quantile-to-safety-stock",
+      "path-mmm-to-budget-optimizer"
+    ],
+    "case_counts": {
+      "retrieval": 26,
+      "path": 12,
+      "prompt_injection": 6,
+      "context_budget": 6,
+      "latency": 4
+    },
+    "case_deleted": false,
+    "thresholds_relaxed": false,
+    "unapproved_label_added": false
+  },
+  "candidate_graph": {
+    "source_date_epoch": 1787385600,
+    "graph_build_id": "p2s-sg-4f69e8ecba20bffe",
+    "graph_content_sha256": "4f69e8ecba20bffe4ddf2bc6c4a596cee1f2c3bbcda699e3830a690559109d11",
+    "nodes": 1374,
+    "static_valid_edges": 9694,
+    "runtime_exposed_edges": 6783,
+    "audit_result": "pass_with_quarantine",
+    "quality": {
+      "input_edge_rows": 10188,
+      "duplicate_edge_rows": 2890,
+      "self_loop_rows": 21,
+      "dangling_edge_rows": 494,
+      "unknown_relation_rows": 0,
+      "quarantined_edge_rows": 515
+    },
+    "determinism": {
+      "fresh_runs": 2,
+      "four_bound_files_byte_equal": true,
+      "temporary_build_outputs_removed": true,
+      "build_report_file_sha256": "9f9dcf80063d6efaa550597190d622336a11e4b97b2d50f49761da2aaa910740",
+      "runtime_file_sha256": "3b816db7082db66385995e93bc1d686645891dff5e7741aa53e08a1bad6e53f6",
+      "runtime_audit_file_sha256": "14cd20e2289a8088dd6fff6902a86960da6962eeb5dd195e48e852009e3d4155",
+      "graph_data_file_sha256": "013fbfc6877ce8b9c2b730eed576cb2294112ec5150d03bf3ae362739e27100f"
+    },
+    "persisted_asset_root": "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/candidate-assets"
+  },
+  "evaluation": {
+    "evaluated_at": "2026-08-22T17:33:02+08:00",
+    "evaluation_id": "p2s-sge-fbae431bc0ed849f",
+    "functional_digest_sha256": "fbae431bc0ed849fc7492b43ec956d7edaa9194c3de49956c0dd704aebeb19d7",
+    "report_file_sha256": "5e7ee715410b160274c67e164b70b4618bdb0121bd4695c3660a0d323275aa62",
+    "summary_file_sha256": "b22e3ccd9c85683e0fffc4ee73473d15e6800d622c13c21b4177d23f03f0b705",
+    "gate_status": "PASS_L2_LOCAL_SHADOW",
+    "failed_metrics": [],
+    "metrics": {
+      "retrieval_macro_recall_at_5": 0.615385,
+      "retrieval_hit_rate_at_5": 1.0,
+      "retrieval_mrr_at_5": 0.782051,
+      "retrieval_zero_result_rate": 0.0,
+      "path_found_rate": 1.0,
+      "path_explanation_integrity_rate": 1.0,
+      "path_semantic_relation_error_rate": 0.0,
+      "prompt_injection_pass_rate": 1.0,
+      "context_budget_pass_rate": 1.0,
+      "latency_p95_ms": {
+        "skill_graph_search": 5.966,
+        "skill_graph_neighbors": 1.512,
+        "skill_graph_path": 1.335,
+        "skill_graph_context": 3.842
+      }
+    },
+    "checks_passed": 13,
+    "checks_failed": 0
+  },
+  "implementation": {
+    "runner": "paper2skills-skills/paper-skills-graph/scripts/run_shadow_evaluation.py",
+    "evaluator": "mas/skills/skill_graph_shadow_evaluation.py",
+    "tests": "mas/tests/test_skill_graph_shadow_evaluation.py",
+    "behaviors": [
+      "overlay and owner decisions must be supplied together",
+      "runner applies the exact-bound overlay through the validated loader",
+      "report records both immutable base-suite and effective-suite hashes",
+      "legacy functional digest remains backward compatible",
+      "summary distinguishes partial owner validation from unvalidated labels"
+    ]
+  },
+  "verification": {
+    "tdd_red": "2 expected failures: CLI rejected the new overlay arguments before implementation",
+    "tdd_green": "2 passed",
+    "focused_shadow_and_relation_tests": "21 passed",
+    "legacy_digest_regression_red_to_green": "3 failed in full MAS, then 3 passed after root-cause fix",
+    "mas_tests": "177 passed, 88 subtests passed",
+    "playbook_generator_tests": "55 passed, 18 subtests passed",
+    "pyright_changed_code_and_tests": "0 errors, 0 warnings",
+    "python_compile": "pass",
+    "functional_digest_independently_recomputed": true,
+    "overlay_binding_reloaded_and_matched": true,
+    "protected_hashes_rechecked": true,
+    "secret_pattern_scan": "13 scoped files scanned, 0 findings"
+  },
+  "protected_state": {
+    "current_playbook_files": 1561,
+    "current_playbook_bytes": 71387480,
+    "current_playbook_build_report_sha256": "4a5f01bfb83a152272c1011f69c14e84df15bd435b1465dec046d496d8cfe823",
+    "capabilities_sha256": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068",
+    "base_suite_sha256": "e8677653abb124bf26b06efcfeb54e8175bc7a944baabe773a0d8495f9bfacc2",
+    "overlay_sha256": "157b7f57c8eda1a8473226e84adc5489809ba94cee37b7dca161ac247e08ed14",
+    "owner_decisions_sha256": "a066c1488f8c45e17328b994e26f82d95109d19f5eddc5bf04c1b8730524ed03",
+    "old_owner_queue_sha256": "1000a1eeb87f807dcddacec23e632c949fb41e03c28853130d06fad819c93a8c",
+    "all_unchanged": true
+  },
+  "boundaries": {
+    "current_playbook_mutated": false,
+    "capability_truth_mutated": false,
+    "skill_cards_mutated": false,
+    "deployment_performed": false,
+    "production_accessed": false,
+    "customer_data_used": false,
+    "secrets_read": false,
+    "external_side_effects": false,
+    "promotion_authorized": false,
+    "candidate_skills_enabled": false,
+    "p0_8e_executed": false,
+    "production_unchanged": true
+  },
+  "remaining_governance": {
+    "candidate_audit_is_fully_green": false,
+    "old_p0_8c_queue_reusable": false,
+    "candidate_p0_8c_queue_regenerated": false,
+    "next_independent_gate": "regenerate the P0-8C owner review queue against p2s-sg-4f69e8ecba20bffe before any candidate reuse or promotion decision"
+  }
+}

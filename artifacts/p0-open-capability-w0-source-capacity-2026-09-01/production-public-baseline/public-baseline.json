@@ -1,0 +1,768 @@
+{
+  "base_origin": "https://skills.lute-tlz-dddd.top",
+  "boundaries": {
+    "cookies_saved": false,
+    "database_accessed": false,
+    "deployment_performed": false,
+    "feishu_called": false,
+    "host_accessed": false,
+    "post_requests_sent": false,
+    "production_mutated": false,
+    "provider_called": false,
+    "tokens_saved": false
+  },
+  "browser_observation": {
+    "agents_online_execution_observed_unavailable": true,
+    "agents_title": "智能体广场 · paper2skills",
+    "browser_post_or_form_submission_performed": false,
+    "chat_enabled_submit_buttons_observed": 0,
+    "chat_title": "AI 知识库对话 · paper2skills",
+    "diagnostic_title": "业务诊断中心 — paper2skills",
+    "pricing_commercial_language_observed": true,
+    "pricing_title": "接入方案与交付边界 · paper2skills",
+    "root_title": "证据型业务诊断 · paper2skills",
+    "transport": "visible_codex_in_app_browser"
+  },
+  "classifier_correction": {
+    "applied_without_new_http_requests": true,
+    "original_result": "NO_GO_PUBLIC_BASELINE_DRIFT_OR_TRANSPORT_FAILURE",
+    "reason": "HEAD 405 is a stable method capability observation and does not invalidate successful GET baseline"
+  },
+  "content_sha256": "7574102a572072e3abbefb43593385b91c781d35aab6f8bc0850eef0ee4a1f1e",
+  "evidence_grade": "L3-production-public-read-only",
+  "facts": [
+    "public GET and HEAD were executed twice for seven allowlisted paths",
+    "response bodies were hashed in memory and not persisted",
+    "capability truth comparison used status fields only",
+    "visible browser observation did not submit forms",
+    "api capabilities returned GET 200 and stable HEAD 405 method-not-allowed in both rounds"
+  ],
+  "generated_at": "2026-09-02T18:02:10+08:00",
+  "inferences": [
+    "commercial or pilot language remains publicly visible and conflicts with the approved future non-commercial design direction",
+    "publicly observed unavailable execution remains current production state until a later authorized release"
+  ],
+  "local_truth_binding": {
+    "capabilities_file_sha256": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068",
+    "capabilities_logical_path": "paper2skills-services/capabilities.json"
+  },
+  "result": "PASS_L3_PUBLIC_READ_ONLY_BASELINE_FROZEN",
+  "rounds": [
+    {
+      "endpoints": [
+        {
+          "path": "/",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "26317",
+                "content-type": "text/html",
+                "etag": "\"0-66cd\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 26317,
+              "body_sha256": "5160c9a71c94c60a5937de3be46564916f8203f2dce7745542e6e75e65b94ff8",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "26317",
+                "content-type": "text/html",
+                "etag": "\"0-66cd\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "证据型业务诊断 · paper2skills",
+                "markers": {
+                  "commercial_or_pilot_language": true,
+                  "diagnosis_form": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/build-report.json",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "no-cache, must-revalidate",
+                "content-length": "237",
+                "content-type": "application/json",
+                "etag": "\"0-ed\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 237,
+              "body_sha256": "4a5f01bfb83a152272c1011f69c14e84df15bd435b1465dec046d496d8cfe823",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "no-cache, must-revalidate",
+                "content-length": "237",
+                "content-type": "application/json",
+                "etag": "\"0-ed\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "json_parse": "pass",
+                "selected_fields": {
+                  "domains": 25,
+                  "edges": 15337,
+                  "generated_at": "2026-08-14T10:53:36",
+                  "skill_pages": 1373
+                },
+                "top_level_keys": [
+                  "domains",
+                  "edges",
+                  "generated_at",
+                  "skill_pages",
+                  "static_reference_contract"
+                ],
+                "top_level_type": "dict"
+              }
+            }
+          ]
+        },
+        {
+          "path": "/api/capabilities",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "content-length": "31",
+                "content-type": "application/json"
+              },
+              "status": 405,
+              "structure": null
+            },
+            {
+              "body_bytes": 7249,
+              "body_sha256": "1eba5c89f1aafd5e871175aa1e533da4461d551200bcd784396fc39da37b6f22",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "content-length": "7249",
+                "content-type": "application/json"
+              },
+              "status": 200,
+              "structure": {
+                "capability_count": 13,
+                "capability_statuses": {
+                  "agent_analysis": "unavailable",
+                  "agent_catalog": "available",
+                  "chat_analysis": "unavailable",
+                  "diagnosis_preview": "available",
+                  "feishu_automation": "unavailable",
+                  "feishu_data_read": "pilot_only",
+                  "feishu_event_ingest": "unavailable",
+                  "feishu_login": "unavailable",
+                  "mas_execution": "unavailable",
+                  "privacy_controls": "available",
+                  "public_knowledge": "available",
+                  "server_report_sync": "available",
+                  "skill_api": "pilot_only"
+                },
+                "current_role": "visitor",
+                "json_parse": "pass",
+                "role_labels": [
+                  "enterprise_pilot",
+                  "feishu_user",
+                  "visitor"
+                ],
+                "top_level_keys": [
+                  "authenticated",
+                  "capabilities",
+                  "current_role",
+                  "current_role_label",
+                  "identity_contract",
+                  "identity_mode",
+                  "roles",
+                  "schema_version",
+                  "updated_at"
+                ],
+                "top_level_type": "dict"
+              }
+            }
+          ]
+        },
+        {
+          "path": "/diagnostic.html",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "25449",
+                "content-type": "text/html",
+                "etag": "\"0-6369\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 25449,
+              "body_sha256": "8e8f0d2fac009c4be55b739eac67c7897517a48bfdd941f5f4b23df1c0aaf175",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "25449",
+                "content-type": "text/html",
+                "etag": "\"0-6369\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "业务诊断中心 — paper2skills",
+                "markers": {
+                  "access_plan_link": true,
+                  "skill_count_1373": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/agents.html",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "156867",
+                "content-type": "text/html",
+                "etag": "\"0-264c3\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 156867,
+              "body_sha256": "704082f985fd8e00047a8b218c35425f637afe0135d376172c3925346cb0f128",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "156867",
+                "content-type": "text/html",
+                "etag": "\"0-264c3\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "智能体广场 · paper2skills",
+                "markers": {
+                  "agent_catalog_26": true,
+                  "online_analysis_unavailable": false,
+                  "zero_online_entry": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/chat.html",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "12218",
+                "content-type": "text/html",
+                "etag": "\"0-2fba\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 12218,
+              "body_sha256": "91c7772620a52d7b03ddf61c1cf8381cdc3542feba00fb55df2c4e4101fcda1e",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "12218",
+                "content-type": "text/html",
+                "etag": "\"0-2fba\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "AI 知识库对话 · paper2skills",
+                "markers": {
+                  "chat_page_marker": true,
+                  "unavailable_language": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/pricing.html",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "13673",
+                "content-type": "text/html",
+                "etag": "\"0-3569\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 13673,
+              "body_sha256": "63e1d920b6766f0d54720abf9afb84b4446d2546f40f921ac00de3fba480f9f5",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "13673",
+                "content-type": "text/html",
+                "etag": "\"0-3569\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "接入方案与交付边界 · paper2skills",
+                "markers": {
+                  "commercial_or_pilot_language": true,
+                  "scope_boundary_language": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "round": 1
+    },
+    {
+      "endpoints": [
+        {
+          "path": "/",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "26317",
+                "content-type": "text/html",
+                "etag": "\"0-66cd\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 26317,
+              "body_sha256": "5160c9a71c94c60a5937de3be46564916f8203f2dce7745542e6e75e65b94ff8",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "26317",
+                "content-type": "text/html",
+                "etag": "\"0-66cd\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "证据型业务诊断 · paper2skills",
+                "markers": {
+                  "commercial_or_pilot_language": true,
+                  "diagnosis_form": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/build-report.json",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "no-cache, must-revalidate",
+                "content-length": "237",
+                "content-type": "application/json",
+                "etag": "\"0-ed\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 237,
+              "body_sha256": "4a5f01bfb83a152272c1011f69c14e84df15bd435b1465dec046d496d8cfe823",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "no-cache, must-revalidate",
+                "content-length": "237",
+                "content-type": "application/json",
+                "etag": "\"0-ed\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "json_parse": "pass",
+                "selected_fields": {
+                  "domains": 25,
+                  "edges": 15337,
+                  "generated_at": "2026-08-14T10:53:36",
+                  "skill_pages": 1373
+                },
+                "top_level_keys": [
+                  "domains",
+                  "edges",
+                  "generated_at",
+                  "skill_pages",
+                  "static_reference_contract"
+                ],
+                "top_level_type": "dict"
+              }
+            }
+          ]
+        },
+        {
+          "path": "/api/capabilities",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "content-length": "31",
+                "content-type": "application/json"
+              },
+              "status": 405,
+              "structure": null
+            },
+            {
+              "body_bytes": 7249,
+              "body_sha256": "1eba5c89f1aafd5e871175aa1e533da4461d551200bcd784396fc39da37b6f22",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "content-length": "7249",
+                "content-type": "application/json"
+              },
+              "status": 200,
+              "structure": {
+                "capability_count": 13,
+                "capability_statuses": {
+                  "agent_analysis": "unavailable",
+                  "agent_catalog": "available",
+                  "chat_analysis": "unavailable",
+                  "diagnosis_preview": "available",
+                  "feishu_automation": "unavailable",
+                  "feishu_data_read": "pilot_only",
+                  "feishu_event_ingest": "unavailable",
+                  "feishu_login": "unavailable",
+                  "mas_execution": "unavailable",
+                  "privacy_controls": "available",
+                  "public_knowledge": "available",
+                  "server_report_sync": "available",
+                  "skill_api": "pilot_only"
+                },
+                "current_role": "visitor",
+                "json_parse": "pass",
+                "role_labels": [
+                  "enterprise_pilot",
+                  "feishu_user",
+                  "visitor"
+                ],
+                "top_level_keys": [
+                  "authenticated",
+                  "capabilities",
+                  "current_role",
+                  "current_role_label",
+                  "identity_contract",
+                  "identity_mode",
+                  "roles",
+                  "schema_version",
+                  "updated_at"
+                ],
+                "top_level_type": "dict"
+              }
+            }
+          ]
+        },
+        {
+          "path": "/diagnostic.html",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "25449",
+                "content-type": "text/html",
+                "etag": "\"0-6369\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 25449,
+              "body_sha256": "8e8f0d2fac009c4be55b739eac67c7897517a48bfdd941f5f4b23df1c0aaf175",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "25449",
+                "content-type": "text/html",
+                "etag": "\"0-6369\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "业务诊断中心 — paper2skills",
+                "markers": {
+                  "access_plan_link": true,
+                  "skill_count_1373": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/agents.html",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "156867",
+                "content-type": "text/html",
+                "etag": "\"0-264c3\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 156867,
+              "body_sha256": "704082f985fd8e00047a8b218c35425f637afe0135d376172c3925346cb0f128",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "156867",
+                "content-type": "text/html",
+                "etag": "\"0-264c3\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "智能体广场 · paper2skills",
+                "markers": {
+                  "agent_catalog_26": true,
+                  "online_analysis_unavailable": false,
+                  "zero_online_entry": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/chat.html",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "12218",
+                "content-type": "text/html",
+                "etag": "\"0-2fba\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 12218,
+              "body_sha256": "91c7772620a52d7b03ddf61c1cf8381cdc3542feba00fb55df2c4e4101fcda1e",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "12218",
+                "content-type": "text/html",
+                "etag": "\"0-2fba\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "AI 知识库对话 · paper2skills",
+                "markers": {
+                  "chat_page_marker": true,
+                  "unavailable_language": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/pricing.html",
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": null,
+              "error_type": null,
+              "method": "HEAD",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "13673",
+                "content-type": "text/html",
+                "etag": "\"0-3569\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": null
+            },
+            {
+              "body_bytes": 13673,
+              "body_sha256": "63e1d920b6766f0d54720abf9afb84b4446d2546f40f921ac00de3fba480f9f5",
+              "error_type": null,
+              "method": "GET",
+              "redirect_target": null,
+              "safe_headers": {
+                "cache-control": "public, max-age=3600",
+                "content-length": "13673",
+                "content-type": "text/html",
+                "etag": "\"0-3569\"",
+                "last-modified": "Thu, 01 Jan 1970 00:00:00 GMT"
+              },
+              "status": 200,
+              "structure": {
+                "html_title": "接入方案与交付边界 · paper2skills",
+                "markers": {
+                  "commercial_or_pilot_language": true,
+                  "scope_boundary_language": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "round": 2
+    }
+  ],
+  "schema_version": "paper2skills.open-capability-w0-public-baseline.v1",
+  "stability": {
+    "/": true,
+    "/agents.html": true,
+    "/api/capabilities": true,
+    "/build-report.json": true,
+    "/chat.html": true,
+    "/diagnostic.html": true,
+    "/pricing.html": true
+  },
+  "summary": {
+    "all_endpoint_views_stable": true,
+    "all_get_status_2xx_or_3xx": true,
+    "all_status_2xx_or_3xx": false,
+    "capability_status_diff": {},
+    "get_count": 14,
+    "head_count": 14,
+    "head_status_acceptable_including_405_method_not_allowed": true,
+    "local_public_capability_status_match": true,
+    "method_specific_observations": {
+      "/api/capabilities": {
+        "GET": 200,
+        "HEAD": 405,
+        "stable_across_rounds": true
+      }
+    },
+    "post_count": 0,
+    "request_count": 28,
+    "transport_complete": true
+  },
+  "unknowns": [
+    "Host-side file and process identity because Host access is not authorized",
+    "POST behavior because canaries are explicitly not authorized"
+  ]
+}

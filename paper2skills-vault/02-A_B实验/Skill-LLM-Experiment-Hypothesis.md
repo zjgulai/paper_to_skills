@@ -1,0 +1,39 @@
+---
+title: LLM 辅助实验假设生成 — AI 驱动的 A/B 测试优先级排序
+doc_type: knowledge
+module: 02-A_B实验
+topic: llm-experiment-hypothesis
+status: stable
+created: 2026-07-17
+updated: 2026-07-17
+owner: self
+source: prod-sync
+---
+
+# Skill-LLM-Experiment-Hypothesis
+
+## ① 算法原理
+
+传统 A/B 测试假设生成依赖人工经验，存在认知偏差（确认偏误、可得性启发）和覆盖盲区。LLM 辅助假设生成通过结构化 Prompt 框架，让大语言模型基于业务数据、用户行为洞察和学术研究，系统生成实验假设并进行多维度优先级评分。
+
+## ② 母婴出海应用案例
+
+见生产站点完整内容。
+
+## ③ 代码模板
+
+```python
+# 代码模板见生产站点 Skill 详情页
+# https://skills.lute-tlz-dddd.top/skills/Skill-LLM-Experiment-Hypothesis.html
+print("[✓] Skill-LLM-Experiment-Hypothesis 已从生产站点同步")
+```
+
+## ④ 技能关联
+
+
+## ⑤ 商业价值评估
+
+- ROI预估：见生产站点
+- 实施难度：⭐⭐⭐
+- 优先级评分：⭐⭐⭐
+- 评估依据：从生产站点同步，详见 https://skills.lute-tlz-dddd.top/skills/Skill-LLM-Experiment-Hypothesis.html

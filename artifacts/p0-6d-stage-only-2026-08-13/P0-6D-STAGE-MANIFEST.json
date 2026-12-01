@@ -1,0 +1,78 @@
+{
+  "activation_authorized": false,
+  "baseline": {
+    "service_app_sha256": "5ceda964f1a368ec1fe43d3f3d85ae49f2d16fd9a3295bac82b4ad0940e32900",
+    "service_capabilities": "absent",
+    "service_oauth_sha256": "4a091650a92d197c715d011ef48dc0fe7a8338b3a18a2ce11520409941688b3d",
+    "skills_conf_sha256": "bd91937c8aaf8e814d6f27405d0c5d4753d289e979a7a1664bee0582159c5a62",
+    "static_build_sha256": "0724df27cd0bc7c29790394f6d4d375befced09d966a500fbaae5bc9e22e56a1"
+  },
+  "candidate": {
+    "direct_deepseek_absent": true,
+    "skills_conf_sha256": "bb903a67389bf38a157feb45dacba5b3654b24d4f7b8d1b40a7cc1398134ab81",
+    "target_upstream": "http://10.0.0.16:8765"
+  },
+  "evidence_grade": "L4-authorized-live-stage-only",
+  "files": {
+    "EXACT_CANDIDATE_RECEIPT.json": {
+      "bytes": 1140,
+      "sha256": "3bd5ebee1e4a67852c15417ff23cb3e914bb80dfee955a5b9cd800000f9b549b"
+    },
+    "ACTIVE_PATH_UNCHANGED.json": {
+      "bytes": 1662,
+      "sha256": "baa7844105f594f4ea767829b9c89838821d3defd6efbc38ddfb4ab1ef4c753f"
+    },
+    "SHA256SUMS": {
+      "bytes": 396,
+      "sha256": "bf45067414ed910c31ff5130b33d4f57d759f5630d14431fc9bf3c09bd631d36"
+    },
+    "SKILLS_CONF_REDACTED_DIFF.patch": {
+      "bytes": 3443,
+      "sha256": "f9c32a921cce2e21658725cba06014bd47a3dcccb4cb3886efce5ae5e7b91937"
+    },
+    "TRANSFORMER_RECEIPT.json": {
+      "bytes": 521,
+      "sha256": "ea022f3150e94b030c312f5b855b2d2f90ffc8ecd7d758d57fb4cded5462069a"
+    },
+    "NGINX_SYNTAX_TEST.json": {
+      "bytes": 706,
+      "sha256": "a697c8233b046f1783ba3c256bf76cc26cd099d79ed978cbd03141cfa4c606c7"
+    },
+    "verify_stage.py": {
+      "bytes": 7501,
+      "sha256": "e671b6fbb344d07d0be95792a4f1a0ce6c9f966f86f2604314eef9abdf99a494"
+    },
+    "p2s-operator-tooling-p0-6c-20260813.tar.gz": {
+      "bytes": 4123,
+      "sha256": "b5e21aaa8a372139548c60a99f181180886c0d9ce66c7045c210b77a5be5ad62"
+    },
+    "p2s-service-p0-6c-20260813.tar.gz": {
+      "bytes": 24265,
+      "sha256": "3805ad4a7ec95e00d20a6a5ade2046124622e721d5050f6743561305df5650b6"
+    },
+    "p2s-static-p0-6c-20260813.tar.gz": {
+      "bytes": 12385349,
+      "sha256": "10896fb3b410fea833fabe188e00805865105c9c0c8c89770f685c3b0f7ea183"
+    },
+    "release-manifest.json": {
+      "bytes": 195881,
+      "sha256": "ac6282187142afb627c195ecc74725ca4dbe099be8fb092e1ace59d335aefa13"
+    },
+    "skills.conf.candidate": {
+      "bytes": 6642,
+      "sha256": "bb903a67389bf38a157feb45dacba5b3654b24d4f7b8d1b40a7cc1398134ab81"
+    }
+  },
+  "forbidden_in_this_gate": [
+    "active file replacement",
+    "service restart",
+    "nginx reload",
+    "static directory write",
+    "AppleDouble deletion"
+  ],
+  "production_active_paths_modified": false,
+  "remote_stage_path": "/opt/paper2skills/staging/p0-6d-20260813T170003+0800",
+  "stage_id": "p0-6d-20260813T170003+0800",
+  "stage_write_authorized": true,
+  "transformer_defect_caught_before_upload": "route-specific callback URI was initially reused; fixed to origin-only and regression-tested"
+}

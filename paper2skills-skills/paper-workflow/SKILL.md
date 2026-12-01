@@ -15,7 +15,7 @@ version: 0.1.0
 1. **paper-选题** - 从 ArXiv 筛选高质量论文
 2. **paper-萃取** - 使用 Master Prompt 生成 Skill 卡片
 3. **paper-审核** - 质量检查和修改
-4. **paper-同步** - 多端同步（Obsidian Vault、GitHub、Notion）
+4. **paper-同步** - 多端同步（飞书、GitHub、Notion）
 
 ## 工作流程
 
@@ -38,7 +38,7 @@ version: 0.1.0
 - 生成可运行的 Python 代码模板
 - **强制执行代码验证**
 
-**进度**：50%（与 Step 3 可并行）
+**进度**：50%
 
 ### Step 3: 质量审核
 
@@ -48,9 +48,10 @@ version: 0.1.0
 - 检查应用案例是否具体明确
 - 检查代码是否完整可运行
 - 检查商业价值评估是否有量化依据
+- 先运行证据台账 validator，区分论文结果、本地复现、模拟、商业假设、生产只读观察、授权 live 回执和未知项
 - 使用量化评分表评分（≥7分通过）
 
-**进度**：70%（与 Step 2 可并行执行）
+**进度**：70%
 
 ### Step 4: 多端同步
 
@@ -58,25 +59,31 @@ version: 0.1.0
 
 - 同步到 Obsidian vault
 - 同步到 GitHub 代码仓库
-- 同步到 Notion（可选）
+- 同步到飞书/Notion（可选）
 - 更新同步状态追踪
 
 **进度**：100%
 
-## 并行处理
+## 并行与串行边界
 
-**可并行的步骤**：
-- Step 2（论文萃取）和 Step 3（质量审核）可以并行执行
-- 当论文内容准备完成后，即可同时进行萃取和审核
+- **同一候选必须串行**：Step 2 先产生 Skill、代码与 `claim-ledger.json`，Step 3 再对该不可变候选执行证据校验与质量审核。审核不能与它所依赖的萃取产物同时生成。
+- **多候选可流水线并行**：候选 A 的 Step 2 产物已冻结后，可与候选 B 的 Step 2 并行执行 A 的 Step 3；每个候选仍保持独立 manifest、ledger 和回执。
+- Step 1 必须先完成；Step 4 必须等 Step 3 的证据门禁与质量门禁均通过。
 
-**并行执行条件**：
-- 论文内容已获取
-- Master Prompt 已准备好
+## 证据门禁（同步前必须）
 
-**串行依赖**：
-- Step 1（选题）必须先完成
-- Step 3 必须等 Step 2 的代码生成完成后才能检查代码质量
-- Step 4 必须等 Step 3 审核通过后才能同步
+```bash
+python3 paper2skills-skills/paper-审核/scripts/validate_evidence_ledger.py \
+  --root . \
+  --ledger paper2skills-vault/papers/<领域>/<论文ID>/claim-ledger.json \
+  --expected-candidate-id <manifest.candidate_id> \
+  --target-state verified \
+  --json
+```
+
+ledger 输入必须是仓库相对路径，不得包含 `..`，且 symlink resolve 后不得逃出项目根。validator 未运行、candidate ID 不匹配、返回非零、或 manifest 的 `evidence_gate_status` 不是 `pass`，都必须停在同步前。`UNKNOWN` 和 `BUSINESS_ASSUMPTION` 可作为已标注上下文保留，但不得设为支撑候选验证的证据。
+
+workflow dry-run 只返回 `status: planned` 与 `candidate_gate_passed: false`，表示计划生成成功，不表示候选通过。若请求 apply 时证据门禁未实际运行且 pass，workflow 必须返回 `status: blocked`、非零退出，并且不生成任何 sync stage。
 
 ## 异常处理
 
@@ -155,22 +162,22 @@ Step 4: 多端同步 ░░░░░░░░░░░ 0%
 ### Master Prompt
 
 完整的 Master Prompt 存储在：
-- **`<REPO_ROOT>/paper2skills-vault/07-资源库/MasterPrompt.md`**
+- **`paper2skills-vault/07-资源库/MasterPrompt.md`**
 
 ### 关键词库
 
 论文搜索关键词库：
-- **`<REPO_ROOT>/paper2skills-vault/07-资源库/关键词库.md`**
+- **`paper2skills-vault/07-资源库/关键词库.md`**
 
 ### 已有 Skill 卡片
 
 已生成的 Skill 卡片：
-- **`<REPO_ROOT>/paper2skills-vault/01-因果推断/Skill-Uplift-Modeling.md`**
+- **`paper2skills-vault/01-因果推断/Skill-Uplift-Modeling.md`**
 
 ### 代码模板
 
 Python 代码模板：
-- **`<REPO_ROOT>/paper2skills-code/`**
+- **`paper2skills-code/`**
 
 ## 子技能详情
 

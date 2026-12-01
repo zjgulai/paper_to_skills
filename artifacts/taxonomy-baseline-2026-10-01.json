@@ -1,0 +1,15 @@
+{
+ "artifact": "taxonomy-baseline",
+ "date": "2026-10-01",
+ "status": "CLOBBERED_TOMBSTONE",
+ "what_happened": "build_taxonomy_baseline.py 原本把 DATE 硬编码为 2026-10-01，导致 2026-10-02 重跑基线时直接覆盖了这个冻结快照。脚本已改为：默认按当天日期命名、目标文件已存在且内容不同则拒绝写入（需 --force）、并新增 --date 覆盖参数。",
+ "not_recoverable": "2026-10-01 那次重跑之后的基线全文（1374 卡 / 有效 1209 / 站点边 9708 / 运行时边 6783 等）已无法从该文件复原，因为它被覆盖过两次。",
+ "where_the_numbers_are": [
+   "AGENTS.md 的 Current State 表与 P0/P3 执行状态段逐条记有 2026-10-01 的实测数字",
+   "artifacts/p0-taxonomy-baseline-2026-10-01/taxonomy-baseline-2026-10-01.prefix-fix.json —— 2026-10-01 修复前快照（cards 1374 / edges 15337，即带解析器 bug 的旧构建）",
+   "artifacts/p0-taxonomy-baseline-2026-10-01/build-report.2026-10-01.json —— 当日 build-report 备份",
+   "playbook/build-report.json 的服务端备份包 html.pre-deploy-20261001*.tar.gz（共 5 个回滚点）内可解出当日 build-report"
+ ],
+ "current_baseline": "artifacts/taxonomy-baseline-2026-10-02.json",
+ "rule_written_down": "冻结快照一律新建日期文件，不改写历史；要更新历史文件必须显式 --force"
+}

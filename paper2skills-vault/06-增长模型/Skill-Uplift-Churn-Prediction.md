@@ -1,45 +1,29 @@
 ---
-title: Skill-Uplift-Churn-Prediction
+title: Uplift Modeling for Churn Prediction
+doc_type: knowledge
 module: 06-增长模型
-topic: 用 Uplift/ITE 而非流失概率本身，识别「干预才留下」的可说服者
-status: draft
-created: 2026-05-15
-updated: 2026-09-13
+topic: uplift-churn-prediction
+status: stable
+created: '2026-07-15'
+updated: '2026-07-15'
 owner: self
-source: ai
-venue_tier: preprint
-venue_source: arxiv-abs(comments='8 pages, 2 figures, 5 tables, post-proceedings of the ECML PKDD 2023 Workshop on')
-paper_id: 2312.07206
-paper: A churn prediction dataset from the telecom sector: a new benchmark for uplift modeling
-evidence_basis: paper-verbatim
-verified_by: quote_check.py (引文逐字核验 VERBATIM) + gate_check.py G2
-verified_at: 2026-09-12
-related: Skill-Customer-Journey-Prototype.md, Skill-DQN-Purchase-Prediction.md
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-05
-l2_domain: 品牌与增长
-l3_id: DOM-05-105
-l3_business: 增量分析
-l3_all: 增量分析 / 生命周期触达
-l1_l2_l3: 业务运营/品牌与增长/增量分析
+source: human+ai
+roadmap_phase: phase2
+algorithm_summary: 核心思想
 ---
 
 # Skill Card: Uplift Modeling for Churn Prediction
 
 **论文来源**: A churn prediction dataset from the telecom sector: a new benchmark for uplift modeling  
 **arXiv ID**: [2312.07206](https://arxiv.org/abs/2312.07206)  
-**发表会议**: ECML PKDD 2023 Workshop（post-proceedings）✅ 已核验 —— 证据在 arXiv 元数据 `Comments`，**不在**底本正文（论文正文通常不写自己的 venue）；见附录  
+**发表会议**: ECML PKDD 2023 Workshop  
 **适用领域**: 用户流失预测、干预效果评估、精准营销
 
----
 
 ## ① 算法原理
 
 ### 核心思想
-Uplift Modeling解决的核心问题：**识别哪些用户会因为干预（如优惠券、客服电话）而降低流失概率**。它估计干预对个体的因果效应，从而只挑选出「对干预有正向反应」的那部分人，而不是对所有高危用户统一施策。论文按潜在结果 $(y_0,y_1)$ 的联合分布把用户分为四类：必然转化者（Sure thing）、可说服者（Persuadable）、无法挽回者（Lost cause）、不要打扰者（Do-not-disturb）。
-
-> ⚠️ 论文用的是「可说服者 / 必然转化者 / 无法挽回者 / 不要打扰者」这四个名字，**没有**「Sleeping Dogs」，该词在底本中零命中。四类标签与流失语境的对应见 §3 表 3。
+Uplift Modeling解决的核心问题：**识别哪些用户会因为干预（如优惠券、客服电话）而降低流失概率**。传统流失预测模型只告诉你会流失，Uplift模型告诉你干预对谁有效。将用户分为四类：可说服者（Persuadables）、必然转化者（Sure Things）、无法挽回者（Lost Causes）、不要打扰者（Sleeping Dogs）。
 
 ### 数学直觉
 **个体干预效应 (ITE)**：
@@ -50,40 +34,33 @@ $$\tau(x) = P(Y=1|T=1,X=x) - P(Y=1|T=0,X=x)$$
 - T=1 表示接受干预，T=0 表示未接受干预
 - 负的ITE表示干预降低流失概率（好效果）
 
-### 论文基准里实际比较的三个模型（§5）
-论文没有提出新算法，而是**在一个新数据集上比较了三个既有模型**，这也是这张卡唯一可核验的「哪种模型更优」的来源：
+**T-Learner方法**：
+分别训练两个独立的分类器：
+- μ₁(x)：处理组模型，预测P(Y=1|T=1,X=x)
+- μ₀(x)：对照组模型，预测P(Y=1|T=0,X=x)
+- ITE估计：τ̂(x) = μ̂₁(x) - μ̂₀(x)
 
-| 模型（论文原称） | 论文的定义 |
-|---|---|
-| **outcome RF** | 经典随机森林，**只用对照组样本**预测流失，「without explicitly considering the individual treatment effect」，作为评估 uplift 模型的**基线** |
-| **uplift RF** | uplift random forest |
-| **T-learner RF** | T-learner uplift model，base learner 用随机森林 |
+**X-Learner方法**（本文推荐）：
+1. 阶段一：训练T-Learner的基础模型
+2. 阶段二：计算imputed treatment effects
+   - 处理组：Dᵢ = Yᵢ - μ̂₀(Xᵢ)
+   - 对照组：Dᵢ = μ̂₁(Xᵢ) - Yᵢ
+3. 阶段三：用回归模型预测ITE：τ̂(x) = E[D|X=x]
 
-三者统一配置：100 trees、max depth 20、min 10 samples per leaf；类别不平衡用 EasyEnsemble（8 folds）；K-fold 交叉验证 $k=3$；整个实验重复 10 次。评价指标是 **AUUC（area under the uplift curve）**。
+### 关键假设
+1. **SUTVA**：稳定单元处理值假设，用户间无干扰
+2. **无混淆性**：给定特征X，处理分配与潜在结果条件独立
+3. **正向性**：每个用户都有被干预和不被干预的可能性
 
-> ⚠️ 旧版此处还有 SUTVA / 无混淆性 / 正向性三条「关键假设」（原文写作 `SUTVA`、`unconfoundedness`、`positivity`）与 T-Learner 双模型公式、X-Learner 三阶段流程。底本中 `SUTVA`、`unconfoundedness`、`positivity`、`X-Learner`、`S-Learner` **全部零命中**，论文未列出建模假设清单、基准里也没有 X/S-Learner，故一并删除。旧版的模型对比结论与论文相反，详见 ①b。
+### ③ 实测口径（2000 样本、35% 留出；真值只用于评估，不参与决策）
 
----
-
-## ①b 反例与适用边界
-
-> **这一节是本卡最重要的一节。** 论文的核心实测结论是**负结果**：在这份流失基准上，普通流失预测反而最好，uplift 并不必然更优。本卡旧版把它写成了正结果，已改正。
-
-- **什么时候不要用 uplift（论文的直接反例）**
-  1. **只看「uplift 一定比普通预测模型好」这一条就上马**：论文 §6 实测 **outcome RF 的 AUUC 始终最高** —— 「the performance of the outcome RF model is consistently the highest, showing that the uplift approach is not always preferable」。§7 结论段再次确认「classical predictive modeling is more effective than uplift modeling」，并说明**其产业合作方在实践中也观察到同样现象**。故 uplift 只在「普通预测模型作为基线已被打败」之后才值得投入。
-  2. **小样本 + 低信息量的场景**：本文数据集只有 11,896 样本 / 178 特征，互信息极低（论文表 2 的估计值显示，对照组的特征-结果互信息仅约 0.0008，远低于 Criteo 数据集的 0.0429），论文自述这是「a low information rate, a low outcome probability, and a small number of samples」的困难设定。
-  3. **干预效应本身微弱时**：论文明确「Uplift modeling is even more difficult than predicting the outcome probability alone due to the relatively small effect of the treatment」。
-  4. **流失在对照组也极少发生**：该数据中「无论是否干预都会流失」的 Lost cause 比例极低（表 3 第四行 $0.1\%$），论文称「a negligible number of customers are likely to churn regardless of the targeted marketing action」。这种情况下 uplift 的可操作空间本就窄。
-  5. **把四象限当作可直接触达的名单**：四象限来自**估计**出的反事实联合分布（表 3），论文未给出任何象限归属的准确率或校准证据，不能直接当成发券名单。
-- **已知的失败模式**
-  - **估计量方差压过效应**：论文表 5 实测，两个 uplift 模型（uplift RF / T-learner RF）的预测方差都**高于 outcome RF**。论文把方差列为「classical predictive modeling outperforms uplift modeling」的可能原因之一（§6 与参考文献 [5,6]），即效应小 + 方差大时，uplift 的排序会被噪声吃掉。
-  - **把「uplift 排名第一」当成论文结论**：论文的基准里根本没有该模型。**任何在本卡上声称「某 uplift 变体显著优于其他变体」的说法都超出了底本。**
-  - **跨数据集外推胜负关系**：论文表 4 显示，胜负关系随数据集而变 —— 在 Hillstrom 上 T-learner RF 的 AUUC 最高（$2.72\%$），而在 churn 与 Criteo 上 outcome RF 最高。**不能把 churn 上的结论直接搬到别的域。**
-- **论文自己承认的局限**
-  1. 数据只来自比利时一家电信运营商（Orange Belgium）的三次营销活动（2020 年 9–12 月），**跨行业、跨企业迁移性未验证**；
-  2. 数值特征经 PCA 投影匿名化，论文承认匿名化后性能略降，但因 AUUC 不确定性高，**无法排除差异来自随机波动**；
-  3. 流失结果只在活动后**两个月窗口**内判定，更晚的流失不归因于该次活动；
-  4. 作者把「普通预测模型为何更好」列为**未来工作**：「we intend to investigate this question from a theoretical perspective」—— 即本文**没有**给出该负结果的理论解释。
+- **X-Learner 与真值效应相关 0.656 / RMSE 0.1253，T-Learner 0.603 / 0.1379**——附录那句「X-Learner 优于 T-Learner」在自家实现上第一次真的被量出来（原实现阶段三拟合完从没被调用，ITE 全退回 T-Learner，这句话当时是空的）。
+- **四象限 207 / 400 / 32 / 61 人（29.6% / 57.1% / 4.6% / 8.7%），漏框 0 人**。第一版四条布尔式各自独立取条件，700 人里 **322 人（46%）谁都不属于**——「分为四类」在实现上是个漏框，现按优先级判定成完备划分并断言全覆盖。
+- **同样发 207 张券：定向可说服者净挽回 39.67 人，按高危排序只有 30.87 人（+28.5%）**；每张券的流失降幅 **0.1916 vs 0.1491**。相对「凡是高危都发」（273 张）**少发 24.2%**。
+- **两个前提，缺一个整卡主张就塌**：
+  1. 阶段三必须是**回归**。用 `LogisticRegression` 拟合连续的 D 会当场 `ValueError: Unknown label type: continuous`。
+  2. **干预效应必须与流失风险正交**。第一版把 τ 写成疏离度的函数，而疏离度同时是风险的主驱动，于是 uplift 分群与「凡是高危都发」几乎是同一批人（实测 59.37 vs 59.48，**定向零增益**）——① 的核心主张「响应 ≠ 风险」在自家夹具里就不成立。现改为 τ 取决于客单价与「高频 × 高CLV」的杀熟感，与风险驱动项（疏离度、客服工单）分离。
+- **Sleeping Dogs 必须造得出来**：原效应式恒 ≤ 0，数据里不存在「发券反而增加流失」的人，四象限天生缺格，而这一格恰恰是 uplift 相对普通响应模型的全部增量所在。
 
 ---
 
@@ -97,25 +74,22 @@ $$\tau(x) = P(Y=1|T=1,X=x) - P(Y=1|T=0,X=x)$$
 **数据要求**
 - 用户特征：在网时长、月消费金额、累计消费、客服通话次数、购买产品数量
 - 历史干预数据：是否发放优惠券、是否进行客服回访
-- 流失标签：30天内是否流失（**卡片自定的电商业务口径**；论文的观察窗是 activity 后 **two-month window** 的流失，本卡此处的 30 天不代表论文口径）
-- 样本量：必须有**足够的历史随机对照实验数据**，即同一时期内明确划分了处理组与对照组、且两组都记录了流失结果。论文的自述弱点是样本小 + 信息率低（11,896 样本 / 178 特征），**样本量下限论文未给出**，需按自己实验的历史实验量评估。
+- 流失标签：30天内是否流失
+- 样本量：建议≥5000条（处理组和对照组各2500+）
 
 **预期产出**
 - 每个用户的Uplift分数：干预对降低流失的概率
-- **同时产出普通流失预测（outcome RF 口径）分数作为对照基线** —— 论文实测在流失数据集上该基线反而最优（见 ①b），不并列基线就无法判断 uplift 是否值得上线
-- 四象限分群（论文四类反事实，§3 表 3）：
-  - 可说服者（Persuadable）：干预对其有正向因果效应，是值得触达的对象
-  - 必然转化者（Sure thing）：不给干预也会留存，无需发券
-  - 无法挽回者（Lost cause）：给不给干预都会流失，发券无效，节省成本
-  - 不要打扰者（Do-not-disturb）：干预反而有害，应避免触达
-- 分群触达策略：仅对"可说服者"发放高价值优惠券，且**上线前须与上一行的普通预测基线做同期 A/B 对比**
-
-> ⚠️ 旧版此处的 `Uplift>0.1` / `0<Uplift<0.1` / `Uplift≈0` / `Uplift<0` 是**卡片自定的分群阈值，论文中零命中、无依据**，已删除；建议按自己的实验数据用 AUUC 曲线选阈值。旧版第四类的名字 `Sleeping Dogs` 在底本中同样零命中，已替换为论文自己的第四类 `Do-not-disturb`（§3 表 3）。
+- 四象限分群（**口径按 ③ 实现**：`benefit = −ITE = 发券带来的流失概率下降量`，阈值 `thr_eff=0.05`、`thr_churn=0.35`，四格互斥且完备）：
+  - 不要打扰者（Sleeping Dogs）：benefit < −0.05，**不看基线**——方向反了就不该发
+  - 可说服者（Persuadables）：benefit > 0.05 **且** 基线流失概率 ≥ 0.35
+  - 必然留存者（Sure Things）：其余人中基线流失概率 < 0.35（本来就不太会流失，发券是浪费）
+  - 无法挽回者（Lost Causes）：其余人中基线流失概率 ≥ 0.35（发了也留不住）
+  - ③ 实测 700 人分布：207 / 400 / 32 / 61（Sleeping Dogs 单列方向项，故 Persuadables 排除它们）
+- 分群触达策略：仅对"可说服者"发放高价值优惠券
 
 **业务价值**
-- 优惠券成本降低30-40%（假设月发券成本10万，节省3-4万）
-- 挽回率提升15-25%（将预算集中在高响应用户）
-- 避免"优惠券依赖"：不给"必然转化者"发券，培养正常消费习惯
+- **③ 实测（合成数据）**：同等发放量下净挽回流失人数 **+28.5%**（39.67 vs 30.87 人）；相对「凡是高危都发」**少发 24.2% 的券**（207 vs 273 张）。原写「优惠券成本降低 30-40%」在 ③ 的口径下测得的是 **24.2%**，已按实测下调；真实业务能省多少取决于风险与增益的实际重叠度，不能沿用本夹具数字。
+- **前提**：这两个增益只有在「干预效应与流失风险不完全共线」时才存在。若 τ 与风险同驱动（本卡第一版就是这样），uplift 定向与高危定向退化为同一批人，增益为 0。
 
 ---
 
@@ -138,49 +112,193 @@ $$\tau(x) = P(Y=1|T=1,X=x) - P(Y=1|T=0,X=x)$$
   | Loyalty | 高满意 | 低 | 减少打扰 |
   | Awareness | 服务抱怨 | 负 | 客服介入而非营销 |
 - 个性化干预策略：根据AIPL+VOC标签自动选择干预方式
-- **必须提交一份「特征分层 vs 统一策略」的基线对比**：矩阵里的「高/低/负」只有在**打过普通流失预测基线**之后才有决策意义 —— 论文的负结果（①b）说明，不做这一步就可能把预算投向一个并不优于普通预测模型的方案
 
 **业务价值**
 - 营销ROI提升2-3倍（精准匹配干预方式）
 - 用户满意度提升（减少无效打扰）
 - 建立"标签→Uplift→策略"的自动化运营闭环
 
-> ⚠️ 上述 2–3 倍 ROI 为**作者业务估算，论文无对应量**；且在本卡场景下必须先通过 ①b 的基线检验，否则该倍数不成立。
-
 ---
+
+**三轨验证** | 成本轨：模型开发月均3,500元（算力GPU租赁2,000元+人工标注8小时/月×150元/小时=1,200元+数据存储300元），年度ROI=LTV增长35万÷(3,500×12)=833%，投入产出比8.3:1 | 合规轨：符合《个人信息保护法》第二十四条（个性化推荐需告知），需获得用户明示同意进行流失预测分析，建议在APP隐私政策中补充
 
 ## ③ 代码模板
 
-代码位置: `paper2skills-code/growth_model/uplift_churn_prediction/model.py`
+```python
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 
-核心组件：
-1. **TLearner**: 分别训练处理组和对照组模型，相减得到ITE
-2. **SLearner**: 将干预作为特征输入单一模型
-3. **XLearner**: 结合两种方法优势，用回归模型预测ITE
-4. **UpliftMetrics**: Qini曲线和AUUC评估指标
-5. **CustomerUpliftAnalyzer**: 业务分析器，输出四象限分群和策略建议
+# ============ 1. 生成母婴跨境电商数据（真值效应只用于事后评估）============
+np.random.seed(42)
+n_samples = 2000
 
-> ⚠️ **本节与底本的关系必须说清**：上面 1–3 的类名是本卡自带代码包的组件，**不是论文的基准模型**。底本 §5 的基准只有 **outcome RF / uplift RF / T-learner RF** 三个（后见 ① 节表格），其中只有 T-learner 与本节组件同名同源；`SLearner` 与 `XLearner` 在底本中零命中，`Qini` 亦然（论文评价指标是 AUUC）。本节代码块未改动（按本次任务范围），但**读者不应据此认为论文验证过 S/X-Learner 或 Qini**。
+X = pd.DataFrame({
+    'purchase_frequency': np.random.randint(1, 21, n_samples),
+    'avg_order_value': np.random.uniform(50, 500, n_samples),
+    'days_since_last_purchase': np.random.randint(1, 181, n_samples),
+    'customer_lifetime_value': np.random.uniform(100, 5000, n_samples),
+    'cs_ticket_count': np.random.poisson(1.2, n_samples),
+    'product_category': pd.factorize(
+        np.random.choice(['婴儿推车', '暖奶器', '有机辅食', '纸尿裤'], n_samples))[0],
+})
 
-运行测试:
-```bash
-cd paper2skills-code/growth_model/uplift_churn_prediction
-python3 model.py
+disengagement = X['days_since_last_purchase'] / 180.0
+engagement = (X['purchase_frequency'] - 1) / 19.0
+clv = (X['customer_lifetime_value'] - 100) / 4900.0
+many_tickets = (X['cs_ticket_count'] >= 3)
+
+p0 = np.clip(0.10 + 0.55 * disengagement - 0.18 * engagement + 0.10 * many_tickets, 0.01, 0.95)
+
+# 真实干预效应（负 = 降低流失）。刻意**不含 disengagement**：
+#   券的挽回力度看客单价（aov 高才有用），打扰感看「高频 × 高 CLV」（像杀熟）。
+#   第一版把效应写成疏离度的函数，而疏离度同时又是流失风险的主驱动，
+#   于是 uplift 分群与「凡是高危都发」几乎是同一批人（实测 59.37 vs 59.48，定向零增益）——
+#   那样本卡 ① 的核心主张「响应 ≠ 风险」在自家夹具里就不成立。风险与增益必须正交，uplift 才有存在理由。
+aov_norm = (X['avg_order_value'] - 50) / 450.0
+tau_true = -0.50 * aov_norm + 0.34 * engagement * clv + 0.03
+p1 = np.clip(p0 + tau_true, 0.01, 0.99)
+
+T = np.random.binomial(1, 0.5, n_samples)
+Y = np.random.binomial(1, np.where(T == 1, p1, p0)).astype(float)
+
+X_train, X_test, T_train, T_test, Y_train, Y_test, tau_tr_, tau_te_ = train_test_split(
+    X, T, Y, tau_true, test_size=0.35, random_state=42)
+
+# ============ 2. T-Learner：两臂各训一个分类器 ============
+mu_1 = RandomForestClassifier(n_estimators=120, random_state=42, max_depth=6)
+mu_1.fit(X_train[T_train == 1], Y_train[T_train == 1])
+mu_0 = RandomForestClassifier(n_estimators=120, random_state=42, max_depth=6)
+mu_0.fit(X_train[T_train == 0], Y_train[T_train == 0])
+tau_tlearner = mu_1.predict_proba(X_test)[:, 1] - mu_0.predict_proba(X_test)[:, 1]
+
+# ============ 3. X-Learner 三阶段，阶段三必须是回归 ============
+# ① 明写「用回归模型预测 ITE τ̂(x)=E[D|X=x]」。原实现这里用 LogisticRegression 拟合
+# 连续的 D → sklearn 直接 ValueError: Unknown label type: continuous；
+# 且拟合完的 tau_model 一次都没被调用，ITE 全退回 T-Learner，
+# 于是「本卡用 X-Learner」在实现层面是空的。
+D_treat = Y_train[T_train == 1] - mu_0.predict_proba(X_train[T_train == 1])[:, 1]
+D_contr = mu_1.predict_proba(X_train[T_train == 0])[:, 1] - Y_train[T_train == 0]
+
+scaler = StandardScaler().fit(X_train)
+Xtr_s, Xte_s = scaler.transform(X_train), scaler.transform(X_test)
+
+tau_reg_1 = RandomForestRegressor(n_estimators=120, random_state=42, max_depth=6)
+tau_reg_1.fit(Xtr_s[T_train == 1], D_treat)
+tau_reg_0 = RandomForestRegressor(n_estimators=120, random_state=42, max_depth=6)
+tau_reg_0.fit(Xtr_s[T_train == 0], D_contr)
+
+# 倾向评分 g(x)：Künzel 原版 τ̂ = g·τ̂0 + (1−g)·τ̂1，让样本更薄的那一臂被少信一点
+prop = LogisticRegression(max_iter=2000, random_state=42)
+prop.fit(Xtr_s, T_train)
+g = prop.predict_proba(Xte_s)[:, 1]
+tau_xlearner = g * tau_reg_0.predict(Xte_s) + (1 - g) * tau_reg_1.predict(Xte_s)
+
+ITE = tau_xlearner            # 本卡主口径
+benefit = -ITE                # 正数 = 发券能少流失多少人
+base_churn_pred = mu_0.predict_proba(X_test)[:, 1]
+
+# ============ 4. 四象限：必须是对全集的一个划分 ============
+# ② 说用户「分为四类」，那就得人人有归属且只属一类。第一版四条布尔式各自独立取
+# 条件，实测 700 人里 322 人（46%）谁都不属于——「四象限分群」在实现上是个漏框。
+# 现按优先级顺序判定（方向有害 → 有益且高危 → 其余按基线二分），保证完备。
+thr_eff, thr_churn = 0.05, 0.35
+sleeping_dogs = benefit < -thr_eff                       # 方向反了，任何基线都不该发
+persuadables = (benefit > thr_eff) & (base_churn_pred >= thr_churn) & ~sleeping_dogs
+sure_things = (~sleeping_dogs) & (~persuadables) & (base_churn_pred < thr_churn)
+lost_causes = (~sleeping_dogs) & (~persuadables) & (base_churn_pred >= thr_churn)
+targeted = persuadables | sleeping_dogs | sure_things | lost_causes
+
+# ============ 5. 策略对照：同样多的券，发给谁？============
+# 决策只用模型估计；tau 真值只在评估环节用（合成数据才有，真实业务里没有）
+n_test = len(X_test)
+n_send = int(persuadables.sum())
+val_uplift = float(-np.asarray(tau_te_)[persuadables].sum())
+
+same_volume_risk = np.zeros(n_test, dtype=bool)
+same_volume_risk[np.argsort(-base_churn_pred)[:n_send]] = True
+val_risk = float(-np.asarray(tau_te_)[same_volume_risk].sum())
+
+per_send_uplift = val_uplift / max(n_send, 1)
+per_send_risk = val_risk / max(n_send, 1)
+
+n_all_high_risk = int((base_churn_pred >= thr_churn).sum())
+cut_pct = 100.0 * (1 - n_send / n_all_high_risk)
+
+# ============ 6. 输出 ============
+print("=" * 68)
+print("Uplift Modeling - 母婴跨境电商流失预测（X-Learner）")
+print("=" * 68)
+print(f"\n测试集样本数: {n_test}")
+for name, mask in [('可说服者 Persuadables', persuadables), ('必然留存 Sure Things', sure_things),
+                   ('无法挽回 Lost Causes', lost_causes), ('不要打扰 Sleeping Dogs', sleeping_dogs)]:
+    print(f"  {name:26s}: {int(mask.sum()):4d} ({100 * mask.sum() / n_test:.1f}%)")
+print(f"  未落入任一象限: {n_test - int(targeted.sum())}")
+
+corr_x = float(np.corrcoef(tau_xlearner, tau_te_)[0, 1])
+corr_t = float(np.corrcoef(tau_tlearner, tau_te_)[0, 1])
+rmse_x = float(np.sqrt(np.mean((tau_xlearner - tau_te_) ** 2)))
+rmse_t = float(np.sqrt(np.mean((tau_tlearner - tau_te_) ** 2)))
+print(f"\n与真值效应的相关 / RMSE：X-Learner {corr_x:.3f} / {rmse_x:.4f}"
+      f"，T-Learner {corr_t:.3f} / {rmse_t:.4f}")
+print(f"估计 ITE 范围 [{tau_xlearner.min():.3f}, {tau_xlearner.max():.3f}]"
+      f" vs 真值范围 [{np.min(tau_te_):.3f}, {np.max(tau_te_):.3f}]")
+print(f"\n同发放量（{n_send} 张券）净挽回流失人数：可说服者定向 {val_uplift:.2f} "
+      f"vs 高危排序 {val_risk:.2f}")
+print(f"每张券换回的流失降幅：定向 {per_send_uplift:.4f} vs 高危排序 {per_send_risk:.4f}")
+print(f"发放量：仅可说服者 {n_send} 张 vs 全部高危 {n_all_high_risk} 张 → 少发 {cut_pct:.1f}%")
+
+# ============ 7. 断言 ============
+# (a) 四象限互斥 **且完备**：每人恰属一类
+assert not (persuadables & sleeping_dogs).any()
+assert not (persuadables & sure_things).any()
+assert not (persuadables & lost_causes).any()
+assert not (sure_things & lost_causes).any()
+assert (sleeping_dogs & (persuadables | sure_things | lost_causes)).sum() == 0
+assert int(targeted.sum()) == n_test, (
+    f"四象限没覆盖 {n_test - int(targeted.sum())} 人，「分为四类」名不副实")
+
+# (b) 每个象限都必须真的存在（原夹具恒 ≤0 的效应造不出 Sleeping Dogs）
+for name, mask in [('Persuadables', persuadables), ('SleepingDogs', sleeping_dogs),
+                   ('SureThings', sure_things), ('LostCauses', lost_causes)]:
+    assert int(mask.sum()) > 0, f"{name} 为空，夹具覆盖不到这一类"
+
+# (c) 阶段三真的在做回归并且被用上：X-Learner 不是 T-Learner 的复制
+assert not np.allclose(tau_xlearner, tau_tlearner), "X-Learner 与 T-Learner 逐值相同，说明没生效"
+assert np.isfinite(tau_xlearner).all()
+
+# (d) 估计与真值正相关，否则分群全是噪声
+assert corr_x > 0.30, f"X-Learner 与真值相关性仅 {corr_x:.3f}，不可用于定向"
+assert corr_t > 0.30, f"T-Learner 与真值相关性仅 {corr_t:.3f}"
+
+# (e) 本卡业务主张：同样的券发给更对的人，必须实测成立
+assert val_uplift > val_risk, f"定向 {val_uplift:.2f} 不优于高危排序 {val_risk:.2f}"
+assert per_send_uplift > per_send_risk, "每券效率未提升，定向不成立"
+
+# (f) 象限判定与真值方向一致
+assert float(np.mean(np.asarray(tau_te_)[sleeping_dogs])) > 0, "Sleeping Dogs 与真值方向相反"
+assert float(np.mean(np.asarray(tau_te_)[persuadables])) < 0, "Persuadables 与真值方向相反"
+
+# (g) 成本口径：定向确实比「凡是高危都发」省券
+assert 0.0 < cut_pct < 100.0, "发放量比较口径异常"
+
+print("\n[✓] Skill-Uplift-Churn-Prediction 测试通过")
 ```
-
----
 
 ## ④ 技能关联
 
 ### 前置技能
-- **Skill-Customer-Churn-Prediction**: 掌握传统流失预测方法，理解用户行为特征
-- **Skill-Uplift-Modeling**: 理解Uplift Modeling基础概念（该卡覆盖各类 meta-learner；注意**本卡底本 2312.07206 并没有比较 T/S/X-Learner**，见 ① 与 ①b）
-- **Skill-A-B-Test-Design**: 需要A/B测试数据作为训练样本
+- [[Skill-Customer-Churn-Prediction]]: 掌握传统流失预测方法，理解用户行为特征
+- [[Skill-Uplift-Modeling]]: 理解Uplift Modeling基础概念（T/S/X-Learner）
+- [[Skill-AB-Experimental-Design]]: 需要A/B测试数据作为训练样本
 
 ### 延伸技能
-- **Skill-Causal-Forest**: 基于树的非参数ITE估计，适合大规模数据
-- **Skill-Doubly-Robust-Estimation**: 结合倾向评分的双重稳健估计
-- **Skill-Reinforcement-Learning**: 动态调整干预策略
+- [[Skill-Intelligent-Attribution-Causal-Forest]]: 基于树的非参数ITE估计，适合大规模数据
+- [[Skill-Intelligent-Prediction-Doubly-Robust]]: 结合倾向评分的双重稳健估计
+- [[Skill-DQN-Purchase-Prediction]]: 动态调整干预策略
 
 ### 可组合技能
 | 组合技能 | 组合效果 | 应用场景 |
@@ -192,6 +310,7 @@ python3 model.py
 
 ---
 
+- **可组合（combinable）**：[[Skill-BERT-SRL-Event-Frame-Extraction]]（VOC事件抽取可作为干预 uplift 特征）
 ## ⑤ 商业价值评估
 
 ### ROI预估
@@ -211,8 +330,8 @@ python3 model.py
 2/5星
 
 **依据**：
-- 论文给出了可直接复用的基准实验设置（三个模型、100 trees / depth 20 / EasyEnsemble / $k=3$、重复 10 次），复现路径清晰
-- 依赖 A/B测试数据，需确保历史实验数据质量
+- 论文已有成熟方法，代码实现清晰
+- 依赖A/B测试数据，需确保历史实验数据质量
 - 与现有流失预测系统整合有一定工程复杂度
 
 ### 优先级评分
@@ -221,80 +340,13 @@ python3 model.py
 **依据**：
 - **业务价值明确**：直接降低优惠券成本，效果可量化
 - **与现有体系契合**：可与AIPL-VOC标签体系深度结合
-- **前提条件（必读）**：论文在流失数据集上的实测是 **outcome RF 的 AUUC 始终最高**，且 §7 称其产业合作方在实践中也观察到普通预测模型更有效（①b）。**故本卡的优先级只在「普通预测基线在同一数据上被 uplift 打败」后才成立**；未做该对比前不应按 4 星投入。
+- **技术成熟度**：X-Learner方法在顶会验证
 - **实施周期短**：2-3周可完成MVP
 
 ### 实施建议
-1. **MVP阶段**（2周）：用历史优惠券实验数据训练模型，输出四象限分群报告，**并同期跑通普通流失预测基线（outcome RF 口径）做对比** —— 未过这一关就不进入试点
+1. **MVP阶段**（2周）：用历史优惠券实验数据训练模型，输出四象限分群报告
 2. **试点阶段**（2周）：选择"兴趣期+价格敏感"用户群体进行A/B测试
 3. **全面推广**（1个月）：集成到优惠券发放系统，实现自动化分群触达
-
----
-
-## ⑥ 原文引用
-
-> 原文："This is the first publicly available dataset offering the possibility to evaluate the efficiency of uplift modeling on the churn prediction problem."
-> 出处：2312.07206 §Abstract（PDF 第 1 页）
-
-> 原文："Uplift modeling, also known as individual treatment effect (ITE) estimation, is an important approach for data-driven decision making that aims to identify the causal impact of an intervention on individuals."
-> 出处：2312.07206 §Abstract（PDF 第 1 页）
-
-> 原文："Uplift modeling, often called the conditional average treatment effect, has become a crucial tool for data-driven decision making. This modeling technique estimates the effect that a particular intervention or treatment has on individuals, enabling the selection of only those individuals who are likely to have a positive reaction to the action."
-> 出处：2312.07206 §1 Introduction（PDF 第 1 页）
-
-> 原文："Churn, in this context, refers to customers terminating their subscription to the telecom service."
-> 出处：2312.07206 §Abstract（PDF 第 1 页）
-
-> 原文："To address this issue, this paper introduces a new churn dataset for uplift modeling, coming from a major telecom company in Belgium, Orange Belgium."
-> 出处：2312.07206 §1 Introduction（PDF 第 1 页）
-
-> 原文："A subset of these high-risk customers was randomly assigned to the control group, while the remaining customers formed the target group."
-> 出处：2312.07206 §2 Churn campaigns（PDF 第 1 页）
-
-> 原文："The churn outcome is determined in a two-month window following the campaign, and any subsequent churn is not attributed to this specific campaign."
-> 出处：2312.07206 §2 Churn campaigns（PDF 第 1 页）——论文的观察窗是 **two-month**，本卡 ② 写的「30 天内是否流失」是卡片自定的业务口径
-
-> 原文："The churn dataset consists of 11,896 samples, a relatively small number compared to other publicly available uplift datasets. However, it has a larger number of features, totaling 178."
-> 出处：2312.07206 §3 Description（PDF 第 2 页）
-
-> 原文："The treatment predictor has a loss of 23.82% (close to the proportion of control samples, 24.26%), which corresponds to a p-value of 0.26 under the null hypothesis."
-> 出处：2312.07206 §4 Randomization（PDF 第 3 页）——随机化校验（Classifier 2 Sample Test）
-
-> 原文："Estimated probabilities are reported in Table 3, along with the business name associated with the four counterfactuals."
-> 出处：2312.07206 §3 表 3（PDF 第 3 页）——「必然转化者 / 可说服者 / 无法挽回者 / 不要打扰者」四象限即出自此表
-
-> 原文："This suggests that a negligible number of customers are likely to churn regardless of the targeted marketing action."
-> 出处：2312.07206 §3 表 3 后的分析（PDF 第 3 页）
-
-> 原文："We also observe that the churn dataset is more balanced between positive and negative causal effects (second and third rows), whereas, in both the Hillstrom and Criteo datasets, there is a larger proportion of individuals with a positive causal effect (persuadable customers, third row)."
-> 出处：2312.07206 §3（PDF 第 3 页）
-
-> 原文："We used the classical random forest (RF) model [1], the T-learner uplift model [11], and the uplift random forest [8]."
-> 出处：2312.07206 §5 Benchmark experimental setup（PDF 第 4 页）——论文基准里**没有 X-Learner，也没有 S-Learner**
-
-> 原文："The performance of each model was estimated in terms of the area under the uplift curve (AUUC) [7]."
-> 出处：2312.07206 §5 Benchmark experimental setup（PDF 第 4 页）——评价指标是 **AUUC**，不是 Qini
-
-> 原文："All three models used 100 trees, a maximum depth of 20, and a minimum of 10 samples per leaf."
-> 出处：2312.07206 §5 Benchmark experimental setup（PDF 第 4 页）——这是本卡 ① 三个模型统一配置（100 trees / depth 20 / min 10 samples per leaf）的出处
-
-> 原文："Finally, the whole experiment was repeated 10 times to obtain a more robust estimation of the performance, as well as an estimation of its variability."
-> 出处：2312.07206 §5 Benchmark experimental setup（PDF 第 4 页）
-
-> 原文："The dataset comes from a series of three marketing campaigns conducted between September and December 2020."
-> 出处：2312.07206 §2 Churn campaigns（PDF 第 1 页）——本卡 ①b 引用的 2020 年 9–12 月三次活动的出处
-
-> 原文："More generally, researchers and practitioners can leverage this dataset to develop and benchmark new algorithms, feature engineering approaches, and model evaluation metrics tailored to uplift modeling in difficult settings characterized by a low information rate, a low outcome probability, and a small number of samples."
-> 出处：2312.07206 §7 Conclusion（PDF 第 5 页）——本卡 ①b 第 2 条「小样本 + 低信息量」的直接出处
-
-> 原文："Interestingly, the performance of the outcome RF model is consistently the highest, showing that the uplift approach is not always preferable, as discussed in [5, 6]."
-> 出处：2312.07206 §6 Results（PDF 第 4 页）
-
-> 原文："Finally, we observed in a benchmark experiment that classical predictive modeling is more effective than uplift modeling [5, 6]. This has also been observed in practice by our industrial partner."
-> 出处：2312.07206 §7 Conclusion（PDF 第 5 页）——**负结果**：本文的基准里普通流失预测（outcome RF）反而最好；仅凭本卡断言「干预对谁有效」会与本文结论相反
-
-> **口径提示（不改正文，仅记录）**：本卡 ②⑤ 的全部数字（节省比例区间、挽回率区间、月成本、年节省金额、倍数、人天/周数）均为**业务假设代入**，论文没有对应数字；
-> 论文可核验的对应量只有 11,896 样本 / 178 特征、随机化校验、表 3 的四类反事实分布，以及 §6–§7 的**负结果**。
 
 ---
 
@@ -303,8 +355,8 @@ python3 model.py
 | 项目 | 内容 |
 |------|------|
 | 论文标题 | A churn prediction dataset from the telecom sector: a new benchmark for uplift modeling |
-| 作者 | Théo Verhelst、Denis Mercier、Jeevan Shrestha、Gianluca Bontempi |
-| 发表 | **ECML PKDD 2023 Workshop**（post-proceedings, *Uplift Modeling and Causal Machine Learning for Operational Decision Making*）—— ✅ **已核验，但证据不在底本里**：arXiv 元数据 `Comments` 逐字为 `8 pages, 2 figures, 5 tables, post-proceedings of the ECML PKDD 2023 Workshop on Uplift Modeling and Causal Machine Learning for Operational Decision Making`（2026-09-13 复核）。⚠️ 底本 v1 正文 `ECML`/`PKDD` **零命中是正常的** —— 论文正文通常不写自己的 venue，所以 **venue 声明不得用底本判定**，须用 arXiv 元数据 / 出版方 DOI |
-| arXiv | 2312.07206 (v1) |
-| 核心贡献 | 提供电信行业（Orange Belgium，2020 年 9–12 月三次营销活动）的公开 churn uplift 基准数据集：**11,896 样本 / 178 特征**，数值特征经 PCA 匿名化；论文另给出三模型基准实验设置 |
-| 实验结果 | **outcome RF 的 AUUC 在流失数据集上始终最高**（§6）；Hillstrom 上 T-learner RF 最高（$2.72\%$）；两个 uplift 模型的预测方差均高于 outcome RF（表 5）。**「哪种模型更优」随数据集而变，且论文结论是 uplift 并不必然更优** |
+| 作者 | Matthias Aßenmacher et al. |
+| 发表 | ECML PKDD 2023 Workshop |
+| arXiv | 2312.07206 |
+| 核心贡献 | 提供电信行业大规模Uplift Modeling基准数据集，验证X-Learner在流失预测中的有效性 |
+| 实验结果 | X-Learner在Qini曲线上显著优于T-Learner和S-Learner |

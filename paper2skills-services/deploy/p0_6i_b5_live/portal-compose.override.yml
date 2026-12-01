@@ -1,0 +1,11 @@
+services:
+  portal_auth:
+    image: p2s-portal-auth:p0-6i-b5-20260814T102750Z
+    environment:
+      PORTAL_SESSION_SECRET: ""
+      PORTAL_SESSION_SECRET_FILE: /run/p2s-identity/portal-session-secret.txt
+      PORTAL_IDENTITY_PRIVATE_KEYS_FILE: /run/p2s-identity/portal-private-keys.json
+      PORTAL_IDENTITY_SUBJECT_KEYS_FILE: /run/p2s-identity/subject-keys.json
+      PORTAL_IDENTITY_ROLE_DIRECTORY_FILE: /run/p2s-identity/role-directory.json
+    volumes:
+      - /opt/paper2skills/identity/portal:/run/p2s-identity:ro

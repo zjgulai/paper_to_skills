@@ -1,0 +1,453 @@
+{
+  "anonymous_public_capability": {
+    "authenticated": false,
+    "current_role": "visitor",
+    "identity_mode": "portal_assertion_v2"
+  },
+  "captured_at": "2026-08-14T11:17:26.442304+00:00",
+  "docker_container_count": 78,
+  "docker_inventory": {
+    "ai_video_backend": {
+      "id": "46804873854c8c0d3e05d910c98b1457a4d36f54106afdb98b15f4d5ec715880",
+      "image": "lighthouse-backend:0bb5022e2f03c212f1681789428e0e1c42b13255",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "ai_video_frontend": {
+      "id": "27f8aac0dca9da75c98c0289a3f31e6d92d97a6989780e439ceae17921dc9508",
+      "image": "lighthouse-frontend:0bb5022e2f03c212f1681789428e0e1c42b13255",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "ai_video_nginx": {
+      "id": "c063896eb2cc354e67a3a256ec5460795ff8056c5ef6facdbbcba5936b1d23b1",
+      "image": "nginx:alpine",
+      "status": "Up 33 minutes (healthy)"
+    },
+    "ai_video_rendering": {
+      "id": "3a438e9d510854463dab31213dcb49da916d3f7b07c6fcf5394ba5aa51f45591",
+      "image": "lighthouse-rendering:0bb5022e2f03c212f1681789428e0e1c42b13255",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "ana_caijing_web": {
+      "id": "6ec4cb2c71c60183d9eedc5e090fe99887371d9d4b53633170787a615c8fee5c",
+      "image": "ana-caijing:latest",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "asset_brandos_web": {
+      "id": "baa1fe18016aad11e8ae9a50c4af2077395498765a00a11e255b05986807226f",
+      "image": "nginx:alpine",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "bos-platform-api": {
+      "id": "4b67fd219e86cdd2f7ec9d20c654754dd703211577d8edcbc78b1c06c6aa3a5c",
+      "image": "bos_platform-bos-api",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "bos-platform-db": {
+      "id": "50dcb0d0d78e5777a924472ddf16cb125d826d03b79ba70d5528c6a20746c5e2",
+      "image": "postgres:16-alpine",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "bos-platform-web": {
+      "id": "b9a99316fa8c73cb8694280f87eb8fa611326c5488a140a5aecfd0a2023f578d",
+      "image": "bos_platform-bos-web",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "bos-web-nginx": {
+      "id": "efd958f7dfcc9887ae781727ca93ab6b4d4031ed3a52c406f10231a2b6c9dfa4",
+      "image": "nginx:1.27-alpine",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "data_achieve_scrapy_api": {
+      "id": "511f02a66fd347ee670cacc752e365e3e08cad837a8bea35c552e8221cea3efc",
+      "image": "data_achieve_scrapy_api:latest",
+      "status": "Up 13 minutes (healthy)"
+    },
+    "data_achieve_scrapy_console": {
+      "id": "81fd974bf794c24d90b50cfda8e43abea6beb773d209b39bf0a55de8d714470c",
+      "image": "data_achieve_scrapy_console:latest",
+      "status": "Up 19 minutes (healthy)"
+    },
+    "data_achieve_scrapy_db": {
+      "id": "04f08f33c6fc6399647cae5ec6f4fa789a55b8f2b1f538611f6b6adf463644bd",
+      "image": "postgres:16",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "data_achieve_scrapy_edge": {
+      "id": "0f20cac6a92bda21cee69d85569382b72ea2eb0f59018749cafe0c2d4cdad564",
+      "image": "nginx:1.27-alpine",
+      "status": "Up 18 minutes (healthy)"
+    },
+    "data_achieve_scrapy_web": {
+      "id": "4d1ff18013ca33425ae622206c1f99b82c899168a86194f61be1d204d19c1190",
+      "image": "data_achieve_scrapy_web:latest",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "doccanvas-kgraph-app-1": {
+      "id": "f6f1566c067b59237b5d43063d00600798a7d30fc8cdd197868131c1d5fc62bc",
+      "image": "doccanvas-kgraph:20260801T060302Z-f5be76673c0a",
+      "status": "Up 13 days"
+    },
+    "doccanvas-kgraph-edge-1": {
+      "id": "b8c8039047579163c6db68ee0d7eadefbcf897d5be0f9f15e7a78bcc5b98478c",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "flowise-chinese": {
+      "id": "fbaf770db6db1a67def46d2c730fec52ab9a50ebcdcb5d14f12ff724f7bc2912",
+      "image": "flowise-chinese:git-45d25b20cce03fa5f310a8144287e7444df20406",
+      "status": "Up 7 days (healthy)"
+    },
+    "flowise-postgres": {
+      "id": "326fc99b16037b719a664b7ecbf9f6ee57f5b4d3cebf1395c65066319f514492",
+      "image": "postgres:16-alpine",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "flowise-training-candidate": {
+      "id": "8737f54b3329614bdaca8c74924c30fd19fd34f368ca44701b606c9f71147148",
+      "image": "flowise-chinese:git-96f6ae464f7f4757883a5ba6bec26ca951b4da4d",
+      "status": "Up 9 days (healthy)"
+    },
+    "flowise-training-postgres": {
+      "id": "6b2c0a00cff79417d0a43e4312673b21e8fab0a76b6cab083d7f2fc14724a251",
+      "image": "sha256:e684c11a6c7c127c1b7602063cc6a13db0a12b62dfd770d83936c089751d498d",
+      "status": "Up 9 days (healthy)"
+    },
+    "flowise-training-proxy": {
+      "id": "f9e94c368c16ec100015ad6abba2d7a503b025942f1f5689346469ced9fbb144",
+      "image": "sha256:812d47f806db497c53f9b47e76bdab38bcf5d724c69d3986df5ee4336c210559",
+      "status": "Up 9 days (healthy)"
+    },
+    "hot_article_prod-backend-1": {
+      "id": "6fc37967241ddd44ba32c7e7e4069a4d0e008931737eab5c15dbe13deff8791b",
+      "image": "hot-article/backend:6f15d8d909b7327920e81f15cf0eb889a7f333aa85848acc4dcba0cd4a37d0ba-linux-amd64",
+      "status": "Up 4 days (healthy)"
+    },
+    "hot_article_prod-frontend-1": {
+      "id": "612b566b2c41bad61f1bbbd0608a8fa504708da8e266cc1db57dccbf3be0d3eb",
+      "image": "hot-article/frontend:6f15d8d909b7327920e81f15cf0eb889a7f333aa85848acc4dcba0cd4a37d0ba-linux-amd64",
+      "status": "Up 4 days (healthy)"
+    },
+    "hot_article_prod-postgres-1": {
+      "id": "4e294b11e4e1926bcab9d1a1ad889e5604daed4cbc3a2c5a8583f866f41b4c0e",
+      "image": "hot-article/postgres:15-cae15a3b718f-linux-amd64",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "hot_article_prod-redis-1": {
+      "id": "a44a1bf40e8ac902ec1fba848911eef6a31d0601ecf0675c6198bf5e54942fe6",
+      "image": "hot-article/redis:7-b1addbe72465-linux-amd64",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "kb_consultant_agent_app": {
+      "id": "3aafda9e0190a0488d083bbdbc06816b5ad05fb6eee8d3b907abf96ebfebb184",
+      "image": "kb-consultant-agent:local",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "lute_portal_auth": {
+      "id": "263fdb243bd6f3079b522f4b41358aa78326f321d1c9183c18087da415e7b5ac",
+      "image": "p2s-portal-auth:p0-6i-b5-20260814T102750Z",
+      "status": "Up About a minute (healthy)"
+    },
+    "lute_starlink_backend": {
+      "id": "b46fad4ed959478aef30ec79a5df989f2f3351bdc205a6ce0e1f5eb63102cf96",
+      "image": "lute-starlink-brand-backend",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "lute_starlink_frontend": {
+      "id": "bc064569b886b229470df85e3ebaab8c4a6f7ca2e70cbfd4cd46d16904415012",
+      "image": "lute-starlink-brand-frontend",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "medical_audit_app": {
+      "id": "22a80e18921a7deb7b3315c6c5328489474f0789c93d3bb5b70e5410fdc228ae",
+      "image": "medical-audit-kb:prod",
+      "status": "Up 5 days (healthy)"
+    },
+    "medical_audit_clamav": {
+      "id": "205bf152481ff5221cbfb653fab7581f06ba44d203dea3eaa66b9183ce8b379d",
+      "image": "clamav/clamav:stable",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "medical_audit_pg": {
+      "id": "5c6ae46ee4a1bec3c7921502ffb174baf4a825e61f385460a8d8c06cf88c4c06",
+      "image": "pgvector/pgvector:pg16",
+      "status": "Up 8 days (healthy)"
+    },
+    "melwater_api": {
+      "id": "1f0d77442fe2d6d964c4d2b99f16538d520dddcded3c591916cf7ed504bae2cd",
+      "image": "melwater_ana-api",
+      "status": "Up 4 days (healthy)"
+    },
+    "melwater_web": {
+      "id": "c8325c12a9e07ec5790c5a88ff06b400cad0dd3464eb67ddd30f2a3601af22c5",
+      "image": "melwater_ana-web",
+      "status": "Up 4 days (healthy)"
+    },
+    "mkd_candidate_static": {
+      "id": "e542fe925c95c6c7eedd4d6e1e1b48b4123b7786cb4be821ad92da2aa95e7588",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 4 days (healthy)"
+    },
+    "mkd_distill_438e-ingress-1": {
+      "id": "c829dec1584261c4fb1b52654e0b484fcbe7a831d9cc5e8ff319b93e8b81db41",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 2 days (healthy)"
+    },
+    "mkd_distill_438e-static-1": {
+      "id": "7a0a740de2ac91ad15bbfa5d17ec9487189735d7ccc10fe7289b35a2f2145fd7",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 2 days (healthy)"
+    },
+    "mkd_distill_88d4-ingress-1": {
+      "id": "42d6810cc8c563604aa541df2ed2a6f9bbd7b9c5b9bd0afd18a5c757f8f67893",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 3 days (healthy)"
+    },
+    "mkd_distill_88d4-static-1": {
+      "id": "00719b9b83f0c8f128fbcfd1032086f0d9178024daeae046ffecd273e2b479e4",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 3 days (healthy)"
+    },
+    "mkd_distill_a2fe-ingress-1": {
+      "id": "3223a675bdb5b702130ccbcb8d7d97c1ed2cf8afdf02c9d2d3fecad9226535c1",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 4 days (healthy)"
+    },
+    "mkd_distill_a2fe-static-1": {
+      "id": "755f1f88f6882b10befa90ba37be8016ec2920c16030f04ba919dcda5f8f0253",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 4 days (healthy)"
+    },
+    "plugin-hub-api": {
+      "id": "751a4e6977656a01622fa2721ff93c70da4687a28fc3720ac2550fd9be0a1ed5",
+      "image": "plugin-hub-api:latest",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "plugin-hub-web": {
+      "id": "f059fe11b140462ac98936b7f0bdd34386832cdc63a9f192c821fbd65a1c4565",
+      "image": "plugin-hub-web:latest",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "plugin-hub-worker": {
+      "id": "f8c97738305d539887163af8613ab55412c2c9cb905e810fdd665f1d4be81512",
+      "image": "plugin-hub-api:latest",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "present-html-everything-web": {
+      "id": "fd15264497617e8b16724e02c19e4f34148c575a96467b165ba21d9da25a3138",
+      "image": "present-html-everything:latest",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "promptforge_app": {
+      "id": "5c3badf9e74d46b0109fbc8003919110ad1ae7987d2b4e8a8f142b93fd12187c",
+      "image": "promptforge_app",
+      "status": "Up 10 days (healthy)"
+    },
+    "promptforge_mysql": {
+      "id": "1e9f89180f5d747bafa6a715ea6fbedbfd65e87cc0807aaca8391589a000b36b",
+      "image": "mysql:8.0",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "reddit_voc_api": {
+      "id": "51035a8a67254b1ce531ab13e0951def7a69b7541e214faa84a812fe2fc4f70b",
+      "image": "reddit-voc-site:unified",
+      "status": "Up 6 days (healthy)"
+    },
+    "reddit_voc_insights_web": {
+      "id": "d028c50473b83580934620438e3ea20d601997613b0a38910876153535052608",
+      "image": "reddit-voc-insights:da9b94b5e0a6e39941765779164303e54b92a338b1754d035dd3fea798052acc",
+      "status": "Up 4 days (healthy)"
+    },
+    "reddit_voc_libretranslate": {
+      "id": "b5141dd28df3f20d894e0973fa94d4b005356480ec761b462860264d876630e5",
+      "image": "libretranslate/libretranslate:v1.9.6",
+      "status": "Up 6 days"
+    },
+    "reddit_voc_site_app": {
+      "id": "513f5e0825bf150456ceb9832f2bc1d07d53a10e51b7a3af7d9bd7d613e86979",
+      "image": "reddit-voc-site:20260707",
+      "status": "Up 5 days (healthy)"
+    },
+    "scm-governance-workbench": {
+      "id": "866615f64b2b85f1fa0001be8ceb0b40c69b2f75f77024597cddc64a617740df",
+      "image": "scm-governance-workbench:20260618",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "shopifykb-app": {
+      "id": "91eda1142ebbec23bc14382b11b4a235439c298dfdf453bee88b7a3d797416f1",
+      "image": "shopify-kb-app:latest",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "shopifykb-neo4j": {
+      "id": "b01cd4c0186496d13fe6adc090d9caa2a79dd4888f7edcadc395aa2a1d30139d",
+      "image": "neo4j:5-community",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voa-mas-api": {
+      "id": "a3de757f47f557593165b5e482b0819d3cd4ca874380a65b131f6552f5ff2287",
+      "image": "voa-mas-api:20260618",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voa-mas-web": {
+      "id": "d22352f287355efcab19c22250f3a29099bd3a661e1e23d0b83c5311a648d5d1",
+      "image": "voa-mas-web:20260618",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_bi_pg": {
+      "id": "9ed04661e16427ba5e97c31697775a7f307795ec9eed3a8f3deada3f3b988674",
+      "image": "sha256:f7ebf09eb01b02bb9904972705248217baeaed03e2a0a7ed24a77740b0aee98c",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_label_workbench_api": {
+      "id": "5c1f31aca1f2e77700ede55b0c9dc7fb000784956ac194f47b686f56d9317509",
+      "image": "voc-label-workbench-api:local",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_label_workbench_web": {
+      "id": "7d1144dbe9f68b2cca0feb44354578d2f457d1b4b7c7412dee969edde67f4499",
+      "image": "voc-label-workbench-web:local",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_labeling_api_api": {
+      "id": "6afb999773896da1fdadff1fb55329358b3bd1436bafcffa9f6959a1365bf5a0",
+      "image": "local/voc-labeling-api:5e4cb0f31f15c5dceab18edcebdd56b9f8b85bf4c2d72cdfac1ac55a079989d8",
+      "status": "Up 2 weeks (healthy)"
+    },
+    "voc_labeling_api_eval-worker-1": {
+      "id": "ef2bff6c4144e046af6bd440291ed30be871d979209cc33d4c2f8fd286981b1d",
+      "image": "local/voc-labeling-api:5e4cb0f31f15c5dceab18edcebdd56b9f8b85bf4c2d72cdfac1ac55a079989d8",
+      "status": "Up 2 weeks (healthy)"
+    },
+    "voc_labeling_api_eval-worker-2": {
+      "id": "12282c8138eff322d984426e0d59a458deff5333a5368a287b41cbefde247b1c",
+      "image": "local/voc-labeling-api:5e4cb0f31f15c5dceab18edcebdd56b9f8b85bf4c2d72cdfac1ac55a079989d8",
+      "status": "Up 7 days (healthy)"
+    },
+    "voc_labeling_api_eval-worker-3": {
+      "id": "cec2319094e22b532faa0e6af1f9e4501e97c33c032e1e53b67854f778177aaa",
+      "image": "local/voc-labeling-api:5e4cb0f31f15c5dceab18edcebdd56b9f8b85bf4c2d72cdfac1ac55a079989d8",
+      "status": "Up 7 days (healthy)"
+    },
+    "voc_labeling_api_eval-worker-4": {
+      "id": "871a701d40ad1fa2daec6491555c9b6826fd6e650d64fdc888737df5579a9d69",
+      "image": "local/voc-labeling-api:5e4cb0f31f15c5dceab18edcebdd56b9f8b85bf4c2d72cdfac1ac55a079989d8",
+      "status": "Up 2 weeks (healthy)"
+    },
+    "voc_labeling_api_ingress_proxy": {
+      "id": "da4fc860126f2b4ad2cdd5a61c4283d0ca601cec3275b82cb9c031adf51f537b",
+      "image": "nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+      "status": "Up 2 weeks (healthy)"
+    },
+    "voc_labeling_api_migrate": {
+      "id": "5cb3a6be2f7ba0779b794311143ddaa66c8a3d8ea2e550b2faf45c4764b014e2",
+      "image": "postgres@sha256:e013e867e712fec275706a6c51c966f0bb0c93cfa8f51000f85a15f9865a28cb",
+      "status": "Exited (0) 4 weeks ago"
+    },
+    "voc_labeling_api_minio": {
+      "id": "79dc70318f38f2ea1a7c8d4f4f7ce10d04b5ca85568e7cd3e372ae2cae0e20ab",
+      "image": "local/voc-labeling-minio:RELEASE.2025-10-15T17-29-55Z",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_labeling_api_object_store_init": {
+      "id": "226d16ae409a0ea1ce521f1af0b0d43819b0f10401f7011028827ab8e661bbe9",
+      "image": "local/voc-labeling-api:530667f8c7403ae25834ca9168cbf2b20562dcbbfd94d9fa932c79787e45e46d",
+      "status": "Exited (0) 4 weeks ago"
+    },
+    "voc_labeling_api_postgres": {
+      "id": "dc53b9d84b0d752e66f6e9aeb97693375ed4c8d3f2ef2ae0029b950838409be8",
+      "image": "postgres@sha256:e013e867e712fec275706a6c51c966f0bb0c93cfa8f51000f85a15f9865a28cb",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_nps_api_legacy_68895c343d5e": {
+      "id": "8358ecf31dacf25e8622cc58c5d1ff615a8a5d7aceea241ee769ff7d9cdc423a",
+      "image": "local/voc-nps-api:rollback-68895c343d5e7e14d2fb3205ae50978a1c84a202fd346ab851336b6a75784fac",
+      "status": "Exited (0) 2 days ago"
+    },
+    "voc_nps_api_service": {
+      "id": "cbc484674146021fe2c7ba5bf667613bcd73045c999b6aa38b60042d1ca3a48b",
+      "image": "local/voc-nps-api:077315071da04bc356494e63a2f3d6cdefddb5ff",
+      "status": "Up 2 days (healthy)"
+    },
+    "voc_superset": {
+      "id": "44d44b052e0591654257f48a438ae1ef350f0aa712f3b574d709c85745a9d0e8",
+      "image": "apache/superset:6.1.0",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_superset_beat": {
+      "id": "db9774fa46027f50ef8790ae08f5d3a384ed4defb1cbb9996b07fb760fff3d1a",
+      "image": "apache/superset:6.1.0",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_superset_redis": {
+      "id": "2fa18b504e2f2c553c19528c8df9bec2090df3d82f3c925f09826384156c2c52",
+      "image": "redis:7",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "voc_superset_worker": {
+      "id": "75166874955f4f2ff5fe20b0ecacd24651149ea0ffabd635b2396ee40aa1caf9",
+      "image": "apache/superset:6.1.0",
+      "status": "Up 3 weeks (healthy)"
+    },
+    "wcpt-app": {
+      "id": "f8a1cc54f4353dc3031f7e398b0fd7fbff92eb245a4efe04fe142bad54158319",
+      "image": "wcpt:9ca5277-directzip",
+      "status": "Up 28 hours (healthy)"
+    },
+    "xmind_site-web-1": {
+      "id": "03dfa5492c7022d6deaaee7ddf846be4f910cdaad67fa5855119e471d98ce42d",
+      "image": "xmind-site:7c85af5d6e2c",
+      "status": "Up 2 days (healthy)"
+    }
+  },
+  "gate": "P0-6I-B6",
+  "p2s": {
+    "active": "active",
+    "app_sha256": "226e241f42dce9454a1ac3bf007c6f8dde019b600b4a7bf471e382df238f057e",
+    "identity_mode_v2": true,
+    "retention_mutation_disabled": true
+  },
+  "phase": "after-role-reactivate",
+  "portal_source_sha256": "86313d5edeb7ad46a9a9d774d024eb5faed955ac9400f1cc5941b94804b75d04",
+  "reports_db": {
+    "integrity": "ok",
+    "row_content_read": false,
+    "row_counts": {
+      "agent_reports": 4,
+      "diagnosis_runs": 0,
+      "session_usage": 2,
+      "users": 0
+    },
+    "sha256": "ee30d5153b00094731e37e98859e0407b3b10838d0b71a2dd55715618382b466"
+  },
+  "role_directory": {
+    "active_feishu_user_count": 1,
+    "enterprise_pilot_count": 0,
+    "expires_at": [
+      1786790239
+    ],
+    "grant_versions": [
+      2
+    ],
+    "portal_p2s_equal": true,
+    "sha256": "45c953082d5f890febcb7596aa116a4cbb27ce004ec92deed94ef1f3c2fc8cc4",
+    "subject_count": 1,
+    "subject_recorded": false
+  },
+  "skills_container_sha256": "30bdc564a21cc3fde04a461d272fccf0eb3155178767ad70e7ac940ed8d24492",
+  "skills_host_sha256": "30bdc564a21cc3fde04a461d272fccf0eb3155178767ad70e7ac940ed8d24492",
+  "target_containers": {
+    "ai_video_nginx": {
+      "health": "healthy",
+      "id": "c063896eb2cc354e67a3a256ec5460795ff8056c5ef6facdbbcba5936b1d23b1",
+      "image_id": "sha256:812d47f806db497c53f9b47e76bdab38bcf5d724c69d3986df5ee4336c210559",
+      "restart_count": 0,
+      "running": true
+    },
+    "lute_portal_auth": {
+      "health": "healthy",
+      "id": "263fdb243bd6f3079b522f4b41358aa78326f321d1c9183c18087da415e7b5ac",
+      "image_id": "sha256:9bf798e8875e36fc332f427f16d36ac415a5b072a190058afc28f64b2a72c28a",
+      "restart_count": 0,
+      "running": true
+    }
+  }
+}

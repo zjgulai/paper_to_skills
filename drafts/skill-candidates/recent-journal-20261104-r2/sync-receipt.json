@@ -1,0 +1,122 @@
+{
+  "synced_at": "2026-11-05T07:38:44+00:00",
+  "status_before": "reviewed",
+  "status_after": "synced",
+  "targets": [
+    "paper2skills-vault",
+    "paper2skills-code"
+  ],
+  "not_synced": [
+    "github",
+    "feishu",
+    "production"
+  ],
+  "used_sync_py": false,
+  "why_not_sync_py": "sync.py 只复制 __init__.py/model.py/example.py，会漏掉 test_model.py，且无证据门",
+  "preflight": "三个目标路径在复制前均不存在，未覆盖任何既有文件",
+  "ledger_path_rewrite": "ledger-path-rewrite.json",
+  "post_sync_checks": [
+    {
+      "check": "formal ledger @ synced",
+      "result": "valid: true, 21 claims, 0 errors"
+    },
+    {
+      "check": "formal code tests",
+      "result": "Ran 47 tests, OK"
+    },
+    {
+      "check": "formal example",
+      "result": "exit 0, [✓] demo ok"
+    },
+    {
+      "check": "formal card structure",
+      "result": "PASS"
+    },
+    {
+      "check": "graph analyzer",
+      "result": "节点已入库：前置 1（Bundle-Recommendation-Complementary）/ 延伸 2（Dynamic-Bundle-Pricing、PASTA-Offline-Assortment）/ 可组合 0"
+    },
+    {
+      "check": "contract suites (playbook-generator + services)",
+      "result": "176 passed, exit 0"
+    },
+    {
+      "check": "paper2skills_common.doctor",
+      "result": "markdown/ast/domains 均空；deps 为两个既有可选模块；alignment 1359 skills / 834 with code"
+    }
+  ],
+  "files": [
+    {
+      "path": "paper2skills-vault/04-供应链/Skill-Ising-Basket-Assortment-Optimization.md",
+      "sha256": "2356d88c936b26b3937884629b6c80a6917e3df65cc8b62fe3dae1de79bed732",
+      "bytes": 10429
+    },
+    {
+      "path": "paper2skills-code/supply_chain/ising_basket_assortment_optimization/__init__.py",
+      "sha256": "d35f81b1735f86e5e4e94c7bc58c45ebec255d8bab08c9532c7ed81812d61afe",
+      "bytes": 350
+    },
+    {
+      "path": "paper2skills-code/supply_chain/ising_basket_assortment_optimization/model.py",
+      "sha256": "cb8fe03de1b135b6ae958ec23cced6194d2ceabeb680740f72128b5ccd37ca80",
+      "bytes": 17790
+    },
+    {
+      "path": "paper2skills-code/supply_chain/ising_basket_assortment_optimization/example.py",
+      "sha256": "bca0b34e8acaa4cb09d4b4288a3f536cd0e90f9e524af57a077d8d7c6722fafc",
+      "bytes": 3673
+    },
+    {
+      "path": "paper2skills-code/supply_chain/ising_basket_assortment_optimization/test_model.py",
+      "sha256": "dadefd5456ad7aabba4f4bd80e8bef07bef2145291ae8c50ef6abcb981f3e106",
+      "bytes": 16111
+    },
+    {
+      "path": "paper2skills-vault/papers/04-供应链/2502.16260v3/paper.pdf",
+      "sha256": "ea864f04e31779c0e2a5d1a0558b8fa2b2730d33a6f3f6cf1fa27748d607ae4f",
+      "bytes": 869971
+    },
+    {
+      "path": "paper2skills-vault/papers/04-供应链/2502.16260v3/paper-text.txt",
+      "sha256": "9fc1213f201e03998f3a1cfb3a2c2eb0008292f396848285507550c80e340b5c",
+      "bytes": 166724
+    },
+    {
+      "path": "paper2skills-vault/papers/04-供应链/2502.16260v3/notes.md",
+      "sha256": "4a96dc475b218b71235a4984cb293a7278adaef7aadbba41ae1b1bb3063e4ffd",
+      "bytes": 4666
+    },
+    {
+      "path": "paper2skills-vault/papers/04-供应链/2502.16260v3/extract.md",
+      "sha256": "19692ce1afa33709a2e4540794b3a4e57bfc666e5f4509fd84ea735224295c5c",
+      "bytes": 4862
+    },
+    {
+      "path": "paper2skills-vault/papers/04-供应链/2502.16260v3/verification_report.md",
+      "sha256": "38d24b3c60debca93f38b0a40a72dd8d6838d9f5339c52efdb843c749691fd2d",
+      "bytes": 8416
+    },
+    {
+      "path": "paper2skills-vault/papers/04-供应链/2502.16260v3/claim-ledger.json",
+      "sha256": "38d6637a2d236cf261128840d8967b9048cc258979a46c738dde1b7939612baa",
+      "bytes": 21194
+    },
+    {
+      "path": "paper2skills-vault/papers/04-供应链/2502.16260v3/receipts/local-repro-unit-tests.json",
+      "sha256": "cf3e859b2419a4e1428e11225e7cdf89c3c129040b07150577911b2e0405a9b1",
+      "bytes": 6534
+    },
+    {
+      "path": "paper2skills-vault/papers/04-供应链/2502.16260v3/receipts/simulation-parameter-recovery.json",
+      "sha256": "e51c7eb4ce200365081975aac84fd282f40998cbcf0d35ab0aadbc975ddfc342",
+      "bytes": 1339
+    }
+  ],
+  "post_sync_corrections": [
+    {
+      "date": "2026-11-05",
+      "file": "paper2skills-vault/04-供应链/Skill-Ising-Basket-Assortment-Optimization.md",
+      "change": "④ 关系标签 延伸（对照）→ 对照"
+    }
+  ]
+}

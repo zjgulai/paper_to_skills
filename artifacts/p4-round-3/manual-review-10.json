@@ -1,0 +1,102 @@
+{
+ "artifact": "paper2skills.p4-manual-review",
+ "round": "p4-round-3",
+ "sampled": 10,
+ "method": "按节点轮转取每个节点当前最高分候选，共 10 条，逐条对照 biz_nodes_catalog 的节点交付原文判相关性",
+ "reviewer": "Qoder agent 本人判定 —— 按 C-054 属制作自检，**不等于独立复核**",
+ "verdicts": [
+  {
+   "i": 1,
+   "node": "CO-01",
+   "arxiv_id": "2601.08418",
+   "title": "Taxon: Hierarchical Tax Code Prediction",
+   "verdict": "relevant",
+   "why": "节点交付明写\"税务配置\"，该文讲电商平台发票/合规的税号预测，对象一致"
+  },
+  {
+   "i": 2,
+   "node": "CO-08",
+   "arxiv_id": "2510.23873",
+   "title": "Spatio-Temporal Graph for Economic Dispatch",
+   "verdict": "irrelevant",
+   "why": "\"wholesale\" 命中电力批发市场（FERC 2222），与 B2B 报价到订单无关"
+  },
+  {
+   "i": 3,
+   "node": "CO-10",
+   "arxiv_id": "2509.09750",
+   "title": "Faster R-CNN / YOLO Retail Object Detection",
+   "verdict": "irrelevant",
+   "why": "\"retail\" 命中货架商品检测，节点要的是独立站配置/发布治理"
+  },
+  {
+   "i": 4,
+   "node": "SP-03",
+   "arxiv_id": "2608.10182",
+   "title": "From Prediction to Incrementality",
+   "verdict": "misplaced",
+   "why": "方法本身对项目有价值（增量优化），但属于 AD-07/AD-05 而非\"年度季度战略目标体系\""
+  },
+  {
+   "i": 5,
+   "node": "TP-07",
+   "arxiv_id": "2608.17393",
+   "title": "LEGO-RL: Harness-Native RL Coding Agents",
+   "verdict": "irrelevant",
+   "why": "摘要无审计/关账语义，命中来自 control 一词的歧义"
+  },
+  {
+   "i": 6,
+   "node": "CO-01",
+   "arxiv_id": "2407.13687",
+   "title": "Dynamic Pricing in Securities Lending",
+   "verdict": "irrelevant",
+   "why": "\"marketplace\" 在证券市场语境，非渠道店铺接入"
+  },
+  {
+   "i": 7,
+   "node": "CO-08",
+   "arxiv_id": "2602.16525",
+   "title": "Demand Response in Smart Grids (DRL)",
+   "verdict": "irrelevant",
+   "why": "电网需求响应，\"capacity-constrained/wholesale\" 歧义"
+  },
+  {
+   "i": 8,
+   "node": "SP-03",
+   "arxiv_id": "2609.17297",
+   "title": "Goal-oriented Forecasting for 5G PRB Allocation",
+   "verdict": "irrelevant",
+   "why": "\"resource allocation\" 指无线频谱资源块分配"
+  },
+  {
+   "i": 9,
+   "node": "TP-07",
+   "arxiv_id": "2608.28400",
+   "title": "Smart Contract Vulnerability Auditing",
+   "verdict": "irrelevant",
+   "why": "\"audit\" 指代码漏洞审计，非财务关账审计"
+  },
+  {
+   "i": 10,
+   "node": "CO-08",
+   "arxiv_id": "2604.20586",
+   "title": "MARL Retail P2P Trading / Wholesale Market",
+   "verdict": "irrelevant",
+   "why": "电力零售 P2P 与批发现货市场"
+  }
+ ],
+ "counts": {
+  "relevant": 1,
+  "misplaced": 1,
+  "irrelevant": 8
+ },
+ "precision_relevant_only": "1/10",
+ "precision_relevant_or_misplaced": "2/10",
+ "root_cause": "下限按词存在与否过滤，而上下文 OR 组里的词高度歧义：wholesale=电力批发市场、marketplace=证券市场、resource allocation=无线频谱、control=控制系统、audit=代码审计。arXiv 主体是电信/能源/软工论文，合法地使用这些词。",
+ "next_fix_options": [
+  "给歧义词强制共现锚点词（ecommerce|retail|online shopping）才能计入 fit",
+  "按 arXiv 分类过滤（econ.GN / cs.IR / cs.CY / cs.SE）——当前 fetch_arxiv_results 不支持 categories，且 sortBy 写死 submittedDate",
+  "对 CO-10/TP-07 这类节点改信息源（KDD/NeurIPS 应用赛道、行业白皮书），arXiv 上真薄"
+ ]
+}

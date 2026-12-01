@@ -1,0 +1,136 @@
+{
+  "round": "P4 实验② 端到端：卡 A/B 审核第 3-5 轮与主 agent 逐条裁决",
+  "date": "2026-10-08",
+  "auditor_failures": {
+    "round3_both_agents": {
+      "verdict_given": "阻断",
+      "problem": "两个 agent 引用的字符串在盘上 grep -c 全为 0（6,059 / {V1+V2+V3} / 综合地板 / r[\"lo\"] / 期初加盟），③ 行数与断言数报成修复前的 559/25，给出的 md5 与任何一份文件（含 .pre-p48 备份）都不相等",
+      "conclusion": "它们把上一轮审核报告里引用的旧文句当成本轮实测；本轮 7 条阻断里 6 条是不存在的问题",
+      "rule_extracted": "派审核任务必须把目标 md5 与关键计数写进题面；主 agent 收到缺陷清单先逐条 grep 再决定修不修"
+    },
+    "round4_cardB": {
+      "verdict_given": "不可同步",
+      "mixed_reading": "开工时主 agent 正在改卡 B，导致它同时看到新 prose（0.15）与旧 code（0.16），并把 LOCAL_REPRO 的 receipt.mode 判成应为 synthetic（与 evidence.py 的类型表相反）",
+      "kept_items": [
+        "③ 内还留着同一条被 stdout 推翻的全称句",
+        "「期初加盟」只改了台账没改正文",
+        "台账里出现论文中不存在的系数",
+        "scope.subject 仍写 §3 方法"
+      ],
+      "rejected_items": [
+        "receipt.mode 应为 synthetic（evidence.py: _RECEIPT_MODE_BY_TYPE['LOCAL_REPRO']='local'）",
+        "「0.14/0.58 属编造输入」——同句已标口径示例，且它们是场景输入不是结果"
+      ]
+    }
+  },
+  "real_defects_found_by_round4_cardA_and_fixed": {
+    "D1_new_assert_crashes_cited_seed": "主 agent 自己加的 `assert _counts[5] != _counts[21]` 在 SEED=42 上 rc=1、无 [✓]，而同一张卡的 ① 正引用「6 个种子全部成立」；改为只断言「每条网格至少 1 对」，并把密度/种子的真实分布写进正文与回执",
+    "D2_roi_formula_reinstitutionalises_blocked_op": "⑤ 的年化式 `毛贡献下界 × (1 − ρ·重叠率)` 在 ρ=1 精确复算出被撤回的两个单点（14227×0.0678=964.6、16453×0.2475=4072.1），且与 ③ 的实现不一致（③ 是对逐次抽样先折算再取 5% 分位再减留出宽度）；已把公式改成 ③ 的真实定义，并把旧式点名为禁写项",
+    "D3_fake_provenance_widths": "① 说 ③ 分开打印两种宽度，grep stdout = 0；改成 ③ 真的逐条打印自助宽度/留出宽度贡献",
+    "D4_wrong_blocked_set": "⑤ 的被拦首单写成 V1+V5=15,000，而 stdout 的 CROWD_OUT 是 V2 与 V5（V1 是被推荐那条）；改为 V2+V5=18,960",
+    "D5_seed_conditional_attribution": "「V5 vs V2 纯由 ρ 造成」在 6 个种子里有 2 个不成立；改为按回执逐行读数陈述",
+    "extra_self_found": [
+      "密网格复算误用循环残留的 model_band（加了一条逐位相等的校准断言把它钉住）",
+      "「析取规则会减少一对」实为减少两对（③ 已实测判 0 对）",
+      "「只有 ρ=1 才翻面」是 5 档网格错觉：密网格实测翻转点 0.830",
+      "「与 ρ 无关的硬判定」其实依赖口径：自蚀基线由中位换 P90 时告警 1→0；首单预算到 19,000 起 ρ 不再改变选择"
+    ]
+  },
+  "false_positives_rejected_with_evidence": {
+    "table2_column": "审核称 0.764 落在 512 维列。按字符中心配对：表头 64/128/256/512 dim 中心 = 21.5/43.0/65.0/85.0，CTVAE 四值 0.745/0.758/0.764/0.761 中心 = 28.0/50.0/71.0/92.0，四对偏移均为 +6.5~7.0 且严格单调，即值与列按打印顺序 1:1 对应 → 0.764 就是 256 维列，且是四列里 CTVAE 最高的一档，卡片写法成立",
+    "price_band_count": "审核称 stdout 只有 2 条 PRICE_BAND_CONFLICT。按第三步候选行计数为 3 条（V1 与 V2 共用一行时 V1 同时带 CANNIBALISATION_DOMINANT/PRICE_BAND_CONFLICT），交付行也逐字打印 V1、V3、V5 → 正文「3 条」正确",
+    "rho_050_overlap": "审核称 ρ=0.50 上 V5×V2 可分。回执第 69 行逐字打印「在 ρ=0.25/0.50 上重叠」→ 正文写法与 stdout 一致",
+    "abstract_locator": "审核称 cannibalization 不在摘要第 28 行。sed -n '28p' 输出 \"assessing cannibalization risks and identifying potential target segments.\" → locator 成立",
+    "tautological_assert_charge": "审核称 `len({p[1]}) >= 2` 是被端点断言蕴含的死断言 —— 该端点断言在本版本已被替换掉，全库 grep `picks\\[1\\.0\\]\\[1\\] != picks\\[0\\.0\\]\\[1\\]` 命中 1 条、`len({p\\[1]`命中 1 条，两条都在且后者不必然被前者蕴含（前者只比较端点两档，后者看整档集合）"
+  },
+  "ledger_state": {
+    "cardA": {
+      "claims": 15,
+      "types": {
+        "PAPER_RESULT": 7,
+        "SIMULATION": 6,
+        "BUSINESS_ASSUMPTION": 2
+      },
+      "validate": {
+        "verified": 0,
+        "reviewed": 0,
+        "synced": 0
+      }
+    },
+    "cardB": {
+      "claims": 11,
+      "types": {
+        "PAPER_RESULT": 4,
+        "LOCAL_REPRO": 2,
+        "SIMULATION": 3,
+        "BUSINESS_ASSUMPTION": 2
+      },
+      "validate": {
+        "verified": 0,
+        "reviewed": 0,
+        "synced": 0
+      }
+    },
+    "note": "卡 B 的 irf-direction / second-proxy-magnitude 由 PAPER_RESULT 降为 LOCAL_REPRO（论文里 9 个数逐个 grep 命中 0）；降级过程中主 agent 一度把论文不存在的系数写进台账，已由独立复核抓出并按 Table 4 Panel A 真值（第 708-712、715-719、722-726 行）回填"
+  },
+  "measured_final_state": {
+    "cardA": {
+      "c3_lines": 655,
+      "asserts": 32,
+      "rc_three_seeds": [
+        0,
+        0,
+        0
+      ],
+      "stdout_stable": true,
+      "links": 12
+    },
+    "cardB": {
+      "c3_lines": 386,
+      "asserts": 25,
+      "rc_three_seeds": [
+        0,
+        0,
+        0
+      ],
+      "stdout_stable": true,
+      "links": 6
+    },
+    "withdrawn_numerals_residue_in_prose": 0,
+    "seed_robustness": {
+      "flip_rho1": "6/6 True",
+      "rho0_insep": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "grid5_insep": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "grid21_insep": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "rho_flip_point_measured": 0.83,
+    "budget_flip_threshold": 19000,
+    "cannibalisation_margin": {
+      "vs_median": 0.0193,
+      "alerts_median": 1,
+      "alerts_p90": 0
+    }
+  },
+  "next": "同步门禁审核（review-P4-experiment2-sync-gate-20261008.md）放行后：卡回 vault → ps 2 条 → apply_adjudication → 门禁/自测/链接/build/基线 → 请求部署授权"
+}

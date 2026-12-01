@@ -1,7 +1,7 @@
 ---
 name: paper-skills-graph
 description: This skill should be used when the user asks to "分析技能图谱", "skills graph 选题", "发现知识缺口", "推荐新选题", "skill 关联分析", "知识体系分析". Analyzes relationships between existing skills to identify knowledge gaps and recommend new paper topics.
-version: 0.1.0
+version: 0.9.0
 ---
 
 # paper-skills-graph
@@ -350,6 +350,187 @@ def score_topic_candidate(candidate, gaps, graph):
 → paper-skills-graph: 更新图谱，验证缺口填补
   → 输出: 更新后的图谱状态
 ```
+
+## Runtime Graph 治理队列（P0-8C）
+
+Runtime Graph 暴露前会隔离重复边、self-loop 和 dangling endpoint；nested legacy copy 不参与 canonical 图谱。治理这些问题时先生成 owner 审阅队列，不直接改 Skill：
+
+```bash
+python3 paper2skills-skills/paper-skills-graph/scripts/build_owner_review_queue.py \
+  --root . \
+  --vault paper2skills-vault \
+  --snapshot /path/to/isolated-build/assets/skill-graph-runtime.json \
+  --audit /path/to/isolated-build/assets/skill-graph-runtime-audit.json \
+  --out artifacts/p0-8c-skill-graph-governance-YYYY-MM-DD \
+  --generated-at 2026-08-22T16:30:00+08:00
+```
+
+门禁约束：
+
+- snapshot、audit 与 canonical 原始边必须属于同一 `graph_build_id`，数量或边集合漂移时失败关闭。
+- 完整 JSON 是机器可读真值；CSV 预留 `decision` / `owner_note` 供 owner 逐项填写；Markdown 只提供聚合与前 50 项。
+- P0 表示相关 Skill 被 Agent 能力定义引用；P1 表示未被 Agent 引用但在有效图中有连接；degree 仅用于排队，不证明关系正确。
+- 所有条目固定为 `pending_owner_review`，禁止写入 `playbook/`，不授权自动删除、合并、归档或修改 Skill。
+
+## Runtime Graph Shadow Evaluation（P0-8D）
+
+先冻结题集、标签和阈值，再调用同一只读 Agent adapter。当前标准题集位于 `evaluation/business-shadow-suite-v1.json`，包含 26 个仓库 Agent 场景改写问题、12 个一跳关系标签、6 个 prompt injection 样例、6 个上下文预算样例和 4 类本地延迟样例：
+
+```bash
+python3 paper2skills-skills/paper-skills-graph/scripts/run_shadow_evaluation.py \
+  --root . \
+  --asset-root /path/to/isolated-build \
+  --graph assets/skill-graph-runtime.json \
+  --suite paper2skills-skills/paper-skills-graph/evaluation/business-shadow-suite-v1.json \
+  --expected-graph-build-id p2s-sg-0000000000000000 \
+  --output-dir artifacts/p0-8d-skill-graph-shadow-evaluation-YYYY-MM-DD \
+  --evaluated-at 2026-08-22T18:00:00+08:00
+```
+
+执行约束：
+
+- 问题来自仓库 Agent 定义的场景化改写，不是客户日志；标签未获业务 owner 逐项确认，证据上限固定为 L2。
+- 指标未通过时 CLI 在写出 JSON 与 Markdown 后返回退出码 `3`；不得删除失败样例、修改已冻结标签或放宽阈值来制造 PASS。
+- `Recall@K`、`Hit@K`、`MRR@K` 与零结果率衡量检索；路径找到率和解释完整率与人工语义关系错误率分开计算。
+- prompt injection 只证明本地 adapter 未回显测试 payload、未改变只读回执和副作用标志；上下文预算与延迟也仅代表本地单进程 warm-cache。
+- 输出目录必须在仓库内且不得位于 `playbook/`；评估不会应用 P0-8C owner 队列、启用候选 Skills、注册 Agent host、修改能力真值或授权 P0-8E 发布。
+
+## Runtime Graph Retrieval Remediation（P0-8D-R1）
+
+检索层对 query 与节点安全字段使用同一套确定性 normalization：
+
+- 先做 Unicode NFKC、casefold 与空白归一化；纯数字和单字母 token 不参与检索。
+- `P&L`、`A/B` 等带分隔符 acronym 同时保留组成词与合并形式，避免拆成 `p` / `l` 之类的弱命中。
+- 连续中文按双字粒度切分，避免整句必须逐字相同才有结果；英文和数字字母混合 token 按完整词匹配。
+- 基于节点 document frequency 使用 BM25 风格 IDF，降低 `AI`、`Agent`、`ROAS` 等高频通用 token 的排序影响。
+- 一跳 advisory association 只对已经有直接词法命中的候选做归一化二次排序；端点先去重，忽略方向和 relation type，不新增纯关系命中，也不替代 P0-8D-R2 的 owner 语义裁决。
+
+R1 只可声明检索指标是否达到冻结门槛。只要语义关系错误率仍未通过，完整 P0-8D 必须保持 `NO_GO_L2_LOCAL_SHADOW`，不得进入 P0-8E。
+
+## Runtime Graph Relation Ambiguity Resolution（P0-8D-R2）
+
+`find_path()` 对每次调用固定返回顶层 `ambiguity`：无逻辑冲突时为 `{"present": false, "status": "none", "hops": []}`；同一跳存在多个不等价关系声明或双向冲突时为 `pending_owner_review`，列出完整 `candidate_edges`、候选 relation type，并固定 `selected_relation_authoritative=false`。`get_neighbors()` 对每个结果返回同样的逐跳歧义状态。
+
+`A -> B extension` 与 `B -> A prerequisite` 表示同一 ordered dependency，在查询歧义层视为等价；两条原始声明及其 `declared_by` 仍保留在 Runtime snapshot。`A -> B extension` 与 `A -> B prerequisite` 表示相反的逻辑顺序，仍必须返回 ambiguity。不得在编译层折叠互逆声明，否则会破坏 raw-edge 审计与 provenance 契约。
+
+关系过滤只决定本次遍历可选的边，不得隐藏同一方向/查询方向下的其他底层关系声明。确定性排序得到的 `via_edge` / `edges` 只用于遍历，不是 owner 裁决，也不证明关系语义正确。
+
+将 shadow evaluation 已找到但语义标签失败的一跳样例编译为 owner 可填写补充队列：
+
+```bash
+python3 paper2skills-skills/paper-skills-graph/scripts/build_relation_review_queue.py \
+  --root . \
+  --asset-root /path/to/isolated-build \
+  --graph assets/skill-graph-runtime.json \
+  --suite paper2skills-skills/paper-skills-graph/evaluation/business-shadow-suite-v1.json \
+  --report artifacts/p0-8d-r1-retrieval-remediation-YYYY-MM-DD/skill-graph-shadow-evaluation.json \
+  --expected-graph-build-id p2s-sg-0000000000000000 \
+  --out artifacts/p0-8d-r2-relation-ambiguity-YYYY-MM-DD \
+  --generated-at 2026-08-22T20:10:00+08:00
+```
+
+R2 门禁约束：
+
+- snapshot、suite 与 shadow report 必须通过 exact graph/content/functional digest 对账；任何漂移失败关闭。
+- 只把 `semantic_relation_ok=false` 且路径已找到、结构解释完整的一跳样例纳入队列；不会复制检索问题正文。
+- 单关系与冻结标签不一致标记为 `semantic_label_mismatch`；同端点存在多个关系/方向声明标记为 `multi_relation_ambiguity`。
+- JSON 是完整机器真值；CSV 预留 `decision`、canonical relation/direction、owner 与 note；Markdown 仅作人工摘要。
+- 所有条目固定 `pending_owner_review`、`auto_mutation_allowed=false`。生成队列不等于关系已修复，不授权改边、改 Skill、改冻结标签、执行 R3、注册 Agent 或进入 P0-8E。
+
+### R2-C Relation Remediation 约束
+
+- 关系 parser 只接受显式 heading、bold/plain list marker、standalone bold marker 或 table relation cell；禁止把完整「技能关联」章节兜底复制到多个 bucket。
+- Horizontal rule、fenced block 和 `相关/对比/替代/参考` 等非 canonical marker 不进入前置、延伸或组合桶。
+- Wikilink 与 Markdown link 不允许跨换行；坏链接不得吞掉下一条合法关系。
+- Owner-approved 标签写入 `evaluation/business-shadow-suite-v1-relation-label-overlay-r2c.json`，原 suite 字节、问题、case 集合、阈值和 rationale 不回写。
+- `load_shadow_suite_with_relation_overlay()` 必须同时验证 base suite file/content SHA、owner decisions/queue SHA、case/review/端点/方向/type 与 mutation policy；漂移时失败关闭。
+- R2-C 的三项 owner case 结构探针不是 R3。R3 runner 接入 overlay、固定候选 graph 并完整重跑仍需独立授权。
+- Parser 变化后，旧 P0-8C queue 因 exact graph binding 失效；保留旧 queue 作为历史证据，在候选复用或晋级前重新编译，不得原位覆盖。
+
+## Runtime Graph Controlled Re-evaluation（P0-8D-R3）
+
+R3 必须由正式 runner 直接加载 base suite、owner-approved overlay 与 owner decisions；禁止先改写 suite 或在评估后补写 evidence binding：
+
+```bash
+python3 paper2skills-skills/paper-skills-graph/scripts/run_shadow_evaluation.py \
+  --root . \
+  --asset-root artifacts/p0-8d-r3-shadow-reevaluation-YYYY-MM-DD \
+  --graph candidate-assets/skill-graph-runtime.json \
+  --suite paper2skills-skills/paper-skills-graph/evaluation/business-shadow-suite-v1.json \
+  --relation-label-overlay paper2skills-skills/paper-skills-graph/evaluation/business-shadow-suite-v1-relation-label-overlay-r2c.json \
+  --owner-decisions artifacts/p0-8d-r2-relation-ambiguity-YYYY-MM-DD/skill-graph-relation-owner-decisions.json \
+  --expected-graph-build-id p2s-sg-0000000000000000 \
+  --output-dir artifacts/p0-8d-r3-shadow-reevaluation-YYYY-MM-DD \
+  --evaluated-at 2026-08-22T18:20:00+08:00
+```
+
+R3 门禁约束：
+
+- `--relation-label-overlay` 与 `--owner-decisions` 必须成对出现；缺一时失败关闭且不得创建结果目录。
+- Report 同时记录 immutable base-suite file/content SHA、effective-suite content SHA、overlay/decision SHA 与 changed case IDs；`suite_content_sha256` 表示实际参与评估的 effective suite。
+- Functional digest 只绑定有效 suite、graph、case 结果、非延迟指标、latency pass/fail 和 failed metrics；overlay provenance 单独留在 report，避免破坏既有独立 digest 校验契约。
+- 即使所有冻结指标通过，证据等级仍为 L2；不得推断客户效果、生产性能、Agent 已注册或 P0-8E 已授权。
+- 候选 audit 为 `pass_with_quarantine` 时必须原样保留；R3 PASS 不会把 quarantine 或 owner-review 项自动判为正确。
+- Parser/graph 改变后，旧 P0-8C queue 不可复用；任何候选复用或晋级决定前先按 R3 的 exact graph 重新编译 owner review queue。
+
+### R3 后候选 Owner Queue 刷新
+
+当 parser、relation normalization 或候选图发生变化时，必须保留历史 P0-8C queue，并以 R3 固定候选的 snapshot/audit 重编译新队列；不得覆盖旧证据：
+
+```bash
+python3 paper2skills-skills/paper-skills-graph/scripts/build_owner_review_queue.py \
+  --root . \
+  --vault paper2skills-vault \
+  --snapshot artifacts/p0-8d-r3-shadow-reevaluation-YYYY-MM-DD/candidate-assets/skill-graph-runtime.json \
+  --audit artifacts/p0-8d-r3-shadow-reevaluation-YYYY-MM-DD/candidate-assets/skill-graph-runtime-audit.json \
+  --out artifacts/p0-8c-candidate-governance-refresh-YYYY-MM-DD \
+  --generated-at 2026-08-22T18:00:00+08:00
+```
+
+刷新门禁约束：
+
+- 对同一 snapshot/audit 和固定 `generated_at` 生成两次，JSON、CSV、Markdown 必须逐字节一致；验证副本对账后可以删除，canonical 输出保留。
+- queue、每个 item 的 evidence 与 Runtime audit 必须绑定同一 exact `graph_build_id`；queue 内部 content hash、rank、唯一 review ID、原始问题计数和 CSV 行数必须复核。
+- 所有 item 继续 `pending_owner_review`、`auto_mutation_allowed=false`，CSV 的 `decision` / `owner_note` 保持空白；刷新不是 owner 裁决，也不授权按建议改边或改 Skill。
+- 初始 broad P0-8C queue 与 R2 的三项 relation review queue 是不同证据对象，不得仅凭相近阶段名混用 build ID、SHA 或决定。
+- 刷新成功不会把 `pass_with_quarantine` 升级为全绿，也不授权 P0-8E、Agent 注册、能力真值修改、当前 Playbook 重建或生产发布。
+
+## Local Release Preflight（P0-8E-PF）
+
+R3 与 exact candidate owner queue 都完成后，先编译本地发布预检，不直接写 Agent host 配置：
+
+```bash
+python3 paper2skills-skills/paper-skills-graph/scripts/build_local_release_preflight.py \
+  --root . \
+  --output-dir artifacts/p0-8e-local-release-preflight-YYYY-MM-DD \
+  --generated-at 2026-08-22T19:50:32+08:00 \
+  --expected-graph-build-id p2s-sg-<exact-build> \
+  --expected-graph-content-sha256 <exact-content-sha256> \
+  --bind runtime_graph=<repo-relative-path>@<file-sha256> \
+  --bind runtime_audit=<repo-relative-path>@<file-sha256> \
+  --bind candidate_build_report=<repo-relative-path>@<file-sha256> \
+  --bind graph_data=<repo-relative-path>@<file-sha256> \
+  --bind r3_gate_report=<repo-relative-path>@<file-sha256> \
+  --bind shadow_report=<repo-relative-path>@<file-sha256> \
+  --bind owner_queue=<repo-relative-path>@<file-sha256> \
+  --bind capabilities=<repo-relative-path>@<file-sha256> \
+  --bind adapter_source=<repo-relative-path>@<file-sha256> \
+  --bind mcp_server_source=<repo-relative-path>@<file-sha256> \
+  --bind preflight_compiler_source=<repo-relative-path>@<file-sha256> \
+  --bind preflight_cli_source=<repo-relative-path>@<file-sha256> \
+  --bind base_shadow_suite=<repo-relative-path>@<file-sha256> \
+  --bind relation_label_overlay=<repo-relative-path>@<file-sha256> \
+  --bind owner_decisions=<repo-relative-path>@<file-sha256>
+```
+
+预检输出固定为 5 个 review-only JSON：local registration candidate、public capability zero-diff、route matrix、rollback plan 和 preflight report。完成条件：
+
+- 15 个输入文件必须同时通过仓库内路径约束与 explicit file SHA-256，其中包含 preflight compiler/CLI source；Runtime 内部 content hash、build ID、audit 计数、R3 functional digest、overlay/owner decision binding 和 refreshed queue content hash 必须再次对账。
+- registration candidate 必须保持 `activation_allowed=false`、`registration_performed=false`，只允许 `stdio`、MCP `2025-11-25` 和 4 个 exact allowlisted read-only tools；Host target 与解释器由下一门禁选择。
+- local-only 注册不要求修改 `paper2skills-services/capabilities.json`；`chat_analysis`、`agent_analysis`、`mas_execution` 继续 `unavailable`，capability diff 的 `operations` 必须为空。
+- audit 为 `pass_with_quarantine` 或 broad owner queue 仍 pending 时，预检可以通过，但必须保留 `risk_acceptance_required=true`；这不允许 public/production publish。
+- P0-8E-PF 通过仅表示候选可供审阅。实际本地 Host 写入属于 `P0-8E-A-local-host-activation`；Web/MAS/模型/生产开放属于独立 `P0-8E-B-public-service-release`。
+- 输出目录必须在仓库内且不得位于 `playbook/`；编译器不读取外部 Host 配置、不读取 secrets、不注册、不重启、不部署。
 
 ## 注意事项
 

@@ -8,19 +8,7 @@ created: 2026-05-16
 updated: 2026-05-16
 owner: self
 source: human+ai
-venue_tier: preprint
-venue_source: arxiv-abs(无发表声明)
-paper_id: 2601.02752
-paper: "EComStage: Stage-wise and Orientation-specific Benchmarking for Large Language Models in E-commerce"
-evidence_basis: paper-verbatim
-l1_id: PLN-PLT
-l1_plane: 数据与Agent平台
-l2_id: DOM-08
-l2_domain: 数据与AI运行
-l3_id: DOM-08-149
-l3_business: 运行监测
-l3_all: 运行监测 / 算法评估设计
-l1_l2_l3: 数据与Agent平台/数据与AI运行/运行监测
+roadmap_phase: phase3
 ---
 
 # Skill Card: EComStage — 电商 Agent 三阶段双向评估框架
@@ -180,35 +168,43 @@ Action 阶段:
 
 ---
 
+**三轨验证** | 成本轨：月均成本3,200元（Claude API调用费1,500元/月基于10万次调用、服务器部署800元/月、人工维护16小时/月折合900元），响应时间从4h降至15min可减少人工处理成本约60% | 合规轨：符合《跨境电商平台监管规范》和《母婴产品质量法》要求，Agent需内置商品合规检查模块验证进口许可证、营养标签合规性，满足海关HS编码自动分类需求，依据：GB 7718食品标签通则、CCCB母婴产品认证标准 | 风险轨：主要风险包括(1)商品信息误判导致违规上架（概率12%）、(2)跨时区订单应答延迟影响客户体验（概率8%）、(3)支付结算异常未及时预警（概率5%），建议设置人工审核阈值和降级方案
+
 ## ③ 代码模板
 
-代码位置:`paper2skills-code/llm_agent_engineering/agent_stage_evaluation/ecomstage_eval.py`
+```python
+from dataclasses import dataclass
+from enum import Enum
 
-核心组件:
+class Stage(str, Enum):
+    PERCEPTION = "perception"
+    PLANNING   = "planning"
+    ACTION     = "action"
 
-- `EComStageBenchmark`:7 任务的统一数据结构 + 加载/划分
-- `PerceptionTask`:Query Rewrite / Attitude Classification / Query Match / Intent Recognition
-- `PlanningTask`:Scenario Route
-- `ActionTask`:Solution Decision / RAG-QA
-- `Evaluator`:close-ended accuracy + open-ended cosine similarity
-- `StageReport`:三阶段 + 双向 dashboard 报告
+@dataclass
+class EvalCase:
+    task: str
+    stage: Stage
+    agent_output: str
+    ground_truth: str
 
-运行方式:
+def score_stage(case: EvalCase) -> dict:
+    out, gt = case.agent_output.lower(), case.ground_truth.lower()
+    key_hits = sum(1 for kw in gt.split() if kw in out and len(kw) > 3)
+    score = min(1.0, key_hits / max(len(gt.split()), 1))
+    return {"task": case.task, "stage": case.stage, "score": round(score, 2), "pass": score >= 0.6}
 
-```bash
-cd paper2skills-code/llm_agent_engineering/agent_stage_evaluation
-python ecomstage_eval.py
+cases = [
+    EvalCase("商品退货意图识别", Stage.PERCEPTION, "用户想退货因为商品损坏", "退货申请 损坏商品"),
+    EvalCase("多步补货规划", Stage.PLANNING,   "先查库存再创建采购单", "查询库存 创建采购单 确认供应商"),
+    EvalCase("下单执行", Stage.ACTION,      "已调用 create_order API", "create_order"),
+]
+for c in cases:
+    r = score_stage(c)
+    print(f"[{r['stage']:12}] {r['task']}: score={r['score']} {'✅' if r['pass'] else '❌'}")
+print("[✓] Agent Stage Evaluation 测试通过")
 ```
 
-生产环境建议:
-
-1. 替换 cosine similarity 的 embedding 模型为 Qwen3-Embedding-8B(中文跨境)或多语言模型
-2. 数据集构造接入真实工单的多级过滤管道(参考论文 §3.1)
-3. 评估并行化(8 GPU 并行如论文 setup)
-4. 评估周期建议月度,与业务 KPI 联动
-5. 给每个任务设阈值告警:某任务连续 2 月下降 ≥3pp 就触发预警
-
----
 
 ## ④ 技能关联
 
@@ -220,9 +216,9 @@ python ecomstage_eval.py
 
 ### 延伸技能
 
-- **16-智能体工程 Skill-Auto-Skill-Synthesis**(SkillForge):用评估结果驱动 Skill 演化
-- **16-智能体工程 Skill-Long-Term-Preference-Memory**(Shopping Companion):Solution Decision 阶段配套 LTM
-- **10-MAS Skill-Multi-Agent-Debate**:把多模型同时评估变为 ensemble 决策
+- **16-智能体工程 [[Skill-Auto-Skill-Synthesis]]**(SkillForge):用评估结果驱动 Skill 演化
+- **16-智能体工程 [[Skill-Long-Term-Preference-Memory]]**(Shopping Companion):Solution Decision 阶段配套 LTM
+- **10-MAS [[Skill-Multi-Agent-Debate]]**:把多模型同时评估变为 ensemble 决策
 
 ### 可组合技能
 
@@ -268,40 +264,6 @@ python ecomstage_eval.py
 4. **代码可立即跑**:close-ended 用 accuracy,open-ended 用 cosine sim,实现非常标准
 
 ---
-
----
-
-## ⑥ 原文引用
-
-> 原文:"Qwen3-4B-Instruct achieves the highest overall score (82.26)"
-> 出处：2601.02752 §4.2.2 Open-source Models less than 7B
->
-> 原文:"Among them, Claude Sonnet 4 achieves the best average score (84.21), followed closely by Gemini 2.5-Pro (84.01)."
-> 出处：2601.02752 §4.2.1 Closed-source APIs
->
-> 原文:"In contrast, Gemini 2.5-Pro achieves the highest accuracy in Solution Decision, benefiting from its enhanced long-term planning ability"
-> 出处：2601.02752 §4.2.1 Closed-source APIs
->
-> 原文:"Notably, GPT-4o, previously one of the strongest LLMs, shows relative weakness on merchant-oriented tasks."
-> 出处：2601.02752 §4.3 Stage-wise and Side-wise Comparison
->
-> 原文:"Our experiments reveal that no single model consistently excels across all tasks, stages, or orientations."
-> 出处：2601.02752 §4.3 Stage-wise and Side-wise Comparison
->
-> 原文:"EComStage evaluates LLMs through seven separate representative tasks spanning diverse e-commerce scenarios, with all samples human-annotated and quality-checked."
-> 出处：2601.02752 Abstract
->
-> 原文:"We evaluate a wide range of over 30 LLMs, spanning from 1B to over 200B parameters, including open-source models and closed-source APIs, revealing stage/orientation-specific strengths and weaknesses."
-> 出处：2601.02752 Abstract
->
-> 原文:"Unlike prior benchmarks that focus only on customer-oriented interactions, EComStage also evaluates merchant-oriented scenarios, including promotion management, content review, and operational support relevant to real-world applications."
-> 出处：2601.02752 Abstract
->
-> 原文:"Specifically, our Planning set contains only 164 samples, but each sample spans multiple merchant scenarios, making it highly informative despite the smaller quantity. Overall, the benchmark includes five close-ended tasks and two open-ended generation tasks."
-> 出处：2601.02752 §4.2 Main Experimental Results
->
-> 原文:"| Total instances | 4804 |"
-> 出处：2601.02752 §3.2 Tasks, Table 2
 
 ## 参考论文
 

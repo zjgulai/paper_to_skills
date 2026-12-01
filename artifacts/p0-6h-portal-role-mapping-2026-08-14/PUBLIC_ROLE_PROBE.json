@@ -1,0 +1,44 @@
+{
+  "gate_id": "P0-6H",
+  "status": "PASS_AS_READ_ONLY_OBSERVATION",
+  "evidence_grade": "L3-production-read-only",
+  "raw_probe_receipt_sha256": "428f258f9936524f00a53f1aa51afb2b92bff88f0d43f01ec0a28707c744d333",
+  "anonymous_surface_status": {
+    "/": 302,
+    "/capabilities.html": 302,
+    "/diagnostic.html": 302,
+    "/agents.html": 302,
+    "/domains/index.html": 302,
+    "/topics/index.html": 302,
+    "/graph/overview.html": 302,
+    "/playbooks/index.html": 302,
+    "/skills/index.html": 200,
+    "/assets/capabilities.json": 200,
+    "/build-report.json": 200
+  },
+  "identity_variants": {
+    "anonymous": "visitor_only",
+    "fake_p2s_cookie": "visitor_only",
+    "fake_portal_cookie": "visitor_only",
+    "fake_identity_headers": "visitor_only",
+    "fake_bearer": "visitor_only"
+  },
+  "projection_common_to_all_variants": {
+    "http_status": 200,
+    "current_role": "visitor",
+    "authenticated": false,
+    "identity_mode": "visitor_only",
+    "identity_contract": "portal_visitor_fail_closed",
+    "public_knowledge_action_enabled": true,
+    "agent_catalog_action_enabled": true,
+    "feishu_data_read_action_enabled": false
+  },
+  "invalid_portal_cookie_page_status": 302,
+  "client_original_uri_spoof_status": 400,
+  "supported_claim": "forged identity inputs fail closed and the public API projection remains visitor-only",
+  "blocked_claims": [
+    "all visitor-declared knowledge and diagnostic surfaces are anonymously reachable",
+    "ordinary-login role mapping is production-validated",
+    "enterprise-pilot role mapping is production-validated"
+  ]
+}

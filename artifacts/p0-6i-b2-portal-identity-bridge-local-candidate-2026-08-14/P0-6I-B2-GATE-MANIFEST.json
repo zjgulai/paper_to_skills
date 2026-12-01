@@ -1,0 +1,38 @@
+{
+  "gate_id": "P0-6I-B2",
+  "completed_at": "2026-08-14T06:27:02Z",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "local_candidate_result": "PASS",
+  "production_activation_result": "NO-GO",
+  "artifacts": {
+    "CHANGE_SCOPE.json": "a51db5749d6428907a61b5c03f63c64f039d094759f31a31341af7f1104a7a3a",
+    "FOUR_CONSUMER_COMPATIBILITY_MATRIX.json": "c16e0e6e0ec049194a4d43a0c7abb932e7f59b86190286241967e8a982b83880",
+    "LOCAL_TEST_REPORT.json": "9a2fe8924e454de55e6fffdc4e96cbab94c8295cb1941d5ff2ba8a626668b456",
+    "NGINX_CANDIDATE_RECEIPT.json": "ce2046150b310dc5965827909a5649fef4d3e8ac19cb04921cb364347eee507f",
+    "skills.conf.candidate": "64f8560205330269eb10698cdace210fa9ad4c1047f6aa53dcda9b892b8f57b6",
+    "packages/SHA256SUMS": "c599f859587bf893a83d23eaad716af81a11e555ef3ed9ab709383fde5e906cf",
+    "packages/p2s-service-p0-6i-b2-local.tar.gz": "3893c7004066d54ebf63ee740a3ecfb574b65eaf953799a8108dcda7569d6952",
+    "packages/service-release-manifest.json": "d3b5f8f77ef83df8916c453a32425a373a96a521f30767116422879c42356553"
+  },
+  "passed": [
+    "Ed25519 Portal issuer and p2s public-key verification contract",
+    "cross-process atomic same-host replay contract",
+    "client assertion rejection and subrequest-only forwarding",
+    "exact reversible and idempotent skills.conf candidate",
+    "three-role capability matrix",
+    "13 targeted and 77 full local tests",
+    "reproducible service package",
+    "production visitor-only default preserved"
+  ],
+  "blockers": [
+    "real Portal /portal/identity endpoint not integrated",
+    "nginx -t and runtime auth_request not executed",
+    "production cryptography runtime and secure storage paths not verified",
+    "four-consumer old-session runtime compatibility not verified",
+    "production role approval directory and key custody not established",
+    "cross-host replay outside SQLite single-file scope"
+  ],
+  "network_access": false,
+  "production_authorized": false,
+  "production_applied": false
+}

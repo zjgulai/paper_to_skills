@@ -1,0 +1,83 @@
+{
+  "activation_authorized": true,
+  "backup_path": "/opt/paper2skills/backups/p0-6e-20260814T100042+0800",
+  "baseline": {
+    "capabilities": "absent",
+    "database_bytes": 40960,
+    "database_sha256": "4cc3ed194e69922a6d6c46b592588565e9ff3d57a5f8cdd3f17a36a7167bef40",
+    "identity_drop_in": "absent",
+    "service_app_sha256": "5ceda964f1a368ec1fe43d3f3d85ae49f2d16fd9a3295bac82b4ad0940e32900",
+    "service_main_pid": 1442451,
+    "service_oauth_sha256": "4a091650a92d197c715d011ef48dc0fe7a8338b3a18a2ce11520409941688b3d"
+  },
+  "candidate": {
+    "app_sha256": "1663c6f921a7df9234be27ff8a5256ec542da0b63d498d6aa20ea171af22915d",
+    "capabilities_sha256": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068",
+    "feishu_oauth_sha256": "cab7dc89ffe40420bf2aab00cfedc73a2ee7dcc70f8bc1bf7950f1c039173790",
+    "identity_drop_in_sha256": "616e1c060841a900e59e97f6fdee5e7f88e34859871bed43412b8448bff7babd",
+    "package_sha256": "bb9edf43d6800d9e9f28dd409d55102deabaf58715ba329f3ebbfb0860d126cb",
+    "requirements_sha256": "eaf657b3587871dfa1ef816f9daae7a287da969ccd66e94690042d7da0f6d9fe"
+  },
+  "first_attempt": {
+    "automatic_rollback": "PASS",
+    "failure": "localhost probe raced Uvicorn socket readiness",
+    "logical_database_rows_preserved": true,
+    "rollback_database_sha256": "3ee9950a405a9083a012f0f9bd94184963feb6dee4393f3a493c0cdc2f33702b"
+  },
+  "evidence_grade": "L4-authorized-live-service-only",
+  "files": {
+    "P0-6E-GATE-MANIFEST.json": {
+      "self_hash_excluded": true
+    },
+    "SHA256SUMS": {
+      "bytes": 196,
+      "sha256": "b208c233f7ae945f0c6f02a6688a697c648ed20c46137871b73e33e7f09e8930"
+    },
+    "activate_service.sh": {
+      "bytes": 3133,
+      "sha256": "0e23c635f50cbb77162760d241d231b3e8be640ceeff6939ee89a9e593e1c38f"
+    },
+    "p0_6e_service_smoke.py": {
+      "bytes": 4920,
+      "sha256": "7fe076949058a02e82baff27a93e266c7707a1c75a613d2c9f345743596df01c"
+    },
+    "p2s-service-p0-6e-20260814.tar.gz": {
+      "bytes": 24439,
+      "sha256": "bb9edf43d6800d9e9f28dd409d55102deabaf58715ba329f3ebbfb0860d126cb"
+    },
+    "prepare_service_backup.sh": {
+      "bytes": 1998,
+      "sha256": "cbdff135c911af91034d6df36d764b560c6e7a70a8b9bf6339bc680ee8445f25"
+    },
+    "rollback_service.sh": {
+      "bytes": 2317,
+      "sha256": "d8e4e7707f8f2cfb65f59695d00d0c1224db358f951e97d86ceaeb2376c59406"
+    },
+    "service-release-manifest.json": {
+      "bytes": 1018,
+      "sha256": "e65d7b5119b8a3688dfe1659bbef9a362ce0c679778a6e262cf810515312c9d4"
+    },
+    "verify_and_extract_service.py": {
+      "bytes": 3952,
+      "sha256": "90e951b39c58e000ad808a12a13c7253e2670f54711bbb17fa181d966c640138"
+    }
+  },
+  "forbidden_in_this_gate": [
+    "skills.conf replacement",
+    "nginx reload or restart",
+    "static active directory write",
+    "Docker container mutation",
+    "dependency installation or upgrade",
+    "retention deletion"
+  ],
+  "preflight_adversarial_findings": {
+    "old_reports_that_old_candidate_would_delete": 4,
+    "old_usage_rows_that_old_candidate_would_delete": 2,
+    "original_rollback_could_not_restore_absent_capabilities": true,
+    "resolved_before_activation": true
+  },
+  "remote_stage_path": "/opt/paper2skills/staging/p0-6e-20260814T100042+0800",
+  "rollback_required_on_failure": true,
+  "scope": "p2s-service only",
+  "stage_id": "p0-6e-20260814T100042+0800"
+}

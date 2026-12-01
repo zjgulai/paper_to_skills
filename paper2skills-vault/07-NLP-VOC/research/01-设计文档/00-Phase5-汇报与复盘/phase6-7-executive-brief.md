@@ -37,7 +37,7 @@ Phase 5 结束时，AI 打标管道虽然 5K 子集覆盖率 97.22%，但有几�
 
 1. **字典里有错字段**：v3.9 字典里有些 tag_id 含义模糊、字段质量参差不齐，业务部门用起来会撞墙
 2. **准确率虚高**：自动共识口径 (口径 A) 显示得很好看，但严格人工真值口径 (口径 B) 一抽样，发现 precision 只有 **0.639**——意味着 36% 的标签其实贴错了
-3. **没有人能看到结果**：364K 条打过标的数据躺在 jsonl 文件里，没有任何"按部门 / 按维度切片"的能力——业务部门要看一份产品中心的 top-10 问题，得让算法同事写 SQL
+3. **没有人能看到结果**：364K 条打过标的数据躺在 jsonl 文件里，没有任何"按部门 / 按维度切片"的能力——业务部门要看一份产品中心/品线的 top-10 问题，得让算法同事写 SQL
 
 Phase 6+7 就是来解决这 3 个问题：
 
@@ -53,7 +53,7 @@ Phase 6+7 就是来解决这 3 个问题：
 | 维度 | Phase 5 前 | Phase 6+7 后 |
 |---|---|---|
 | 业务能不能用 AI 打标的结果 | 不能（精度太低） | **能**（precision 0.896，可发布到部门看板） |
-| 拿到一份"全球客服中心 negative top 10"要多久 | 找算法同事写 SQL，2-3 小时 | **自己点击 dashboard，10 秒** |
+| 拿到一份"全球客服与体验中心 negative top 10"要多久 | 找算法同事写 SQL，2-3 小时 | **自己点击 dashboard，10 秒** |
 | 每月维护字典的成本 | 算法同事人工改 Excel，1-2 天 | **`monthly_evolution_cron.py` 自动化，~30 分钟人工 review** |
 | LLM 成本（增量） | / | **$0**（Phase 6 用 v4.1 字典 + 离线过滤；Phase 7 纯工程） |
 
@@ -101,7 +101,7 @@ Phase 6+7 就是来解决这 3 个问题：
 | 图表 (Charts) | 12 | 柱状图、堆叠图、饼图、表格 |
 | 过滤器 (Filters) | 10 | 部门 polarity + Overview 三维度 |
 
-**用户体验**：业务部门同事打开 `http://localhost:8088/dashboard/3/`（产品中心看板），点击「情感极性 = 负向」，**3 秒内** 看到「延迟 12.3k / 尺码小 4.7k / 使用体验差 3.4k」三个最痛的负向标签。
+**用户体验**：业务部门同事打开 `http://localhost:8088/dashboard/3/`（产品中心/品线看板），点击「情感极性 = 负向」，**3 秒内** 看到「延迟 12.3k / 尺码小 4.7k / 使用体验差 3.4k」三个最痛的负向标签。
 
 ### 角度 4：可复制性——纯工程，0 LLM 成本
 
@@ -151,7 +151,7 @@ Phase 7 D1 (2026-05-08) ── voc_bi 数据库 + ETL + 6 SQL 视图
 |---|---|
 | precision 0.896 是抽样作弊吗？ | [phase6_d9_progress_report.md](../../04-输出结果/03-审计报告/phase6_d9_progress_report.md) §spot_check 100 条 + golden_set 149 条人工真值双验证 |
 | Week 2 Gate 7/7 是怎么算的？ | [phase6_d9_week2_gate.md](../../04-输出结果/03-审计报告/phase6_d9_week2_gate.md) 列出 7 项每项的判定 |
-| BI 看板真的能交互吗？ | [phase7_d4_progress_report.md §四](../../04-输出结果/03-审计报告/phase7_d4_progress_report.md) Playwright 实测：产品中心 polarity=负向 → top-10 完全换面 |
+| BI 看板真的能交互吗？ | [phase7_d4_progress_report.md §四](../../04-输出结果/03-审计报告/phase7_d4_progress_report.md) Playwright 实测：产品中心/品线 polarity=负向 → top-10 完全换面 |
 | Phase 7 真的只用 4 天吗？ | [phase7_complete_retrospective.md](../../04-输出结果/03-审计报告/phase7_complete_retrospective.md) git log 4 commits + ~7h 累计 |
 | 迁移到别的服务器要多久？ | docker compose + 3 个工厂脚本 = ~10 分钟（详见 [Superset_BI_SOP.md](../07-操作指南/Superset_BI_SOP.md)） |
 

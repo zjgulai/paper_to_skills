@@ -1,0 +1,117 @@
+{
+  "authorization": {
+    "authorization_bindable_to_exact_mount": false,
+    "effective_scope_sha256": "d1d440891b82d52f5594fac7d5a0961fc86f0895eb5090d86eb5827b33453be4",
+    "instruction_sha256": "28c78d55aff60b1b27fc082fc3aaf39ac0d858d1a9bb11293ab2c21910207c2a",
+    "owner_supplied_exact_mount_path": null,
+    "placeholder_detected": true,
+    "preflight_evidence_write_authorized": true,
+    "sentinel_authorization_stated": true,
+    "sentinel_authorization_usable": false
+  },
+  "boundaries": {
+    "archive_performed": false,
+    "branch_created": false,
+    "cleanup_performed": false,
+    "commit_performed": false,
+    "database_accessed": false,
+    "deployment_performed": false,
+    "feishu_called": false,
+    "git_ref_created": false,
+    "host_accessed": false,
+    "move_performed": false,
+    "provider_called": false,
+    "source_copied": false,
+    "source_deleted": false,
+    "target_directory_created": false,
+    "volume_mounted_or_unmounted": false,
+    "worktree_created": false,
+    "writable_sentinel_attempted": false,
+    "writable_sentinel_created": false,
+    "writable_sentinel_deleted": false
+  },
+  "content_sha256": "966090153e926b04412d280f942551183538a651bfb24e6f560981c39d446214",
+  "discovery": {
+    "diskutil_external_all_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "diskutil_external_physical_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "diskutil_external_virtual_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "diskutil_round_count": 5,
+    "eligible_external_mount_count": 0,
+    "mount_table_external_candidate_count": 0,
+    "mounted_external_candidate_count": 0,
+    "volume_root_entries": [
+      {
+        "entry_is_mount": false,
+        "entry_type": "symlink",
+        "resolved_is_mount": true,
+        "resolved_target": "SYSTEM_ROOT"
+      }
+    ],
+    "volume_root_entry_count": 1
+  },
+  "evidence_grade": "L1-local-read-only-discovery",
+  "facts": [
+    "The authorization text contains an unfilled owner-path placeholder instead of an exact mount path.",
+    "Five one-second-spaced diskutil rounds reported zero external, zero external virtual and zero external physical disks.",
+    "The volume root contains only the local system-root symlink and no external mount candidate.",
+    "No exact volume metadata, capacity samples, target collision check or sentinel operation could be bound to a target."
+  ],
+  "gate_result": "BLOCKED_W0_C2_EXACT_MOUNT_PATH_MISSING_AND_EXTERNAL_DEVICE_NOT_VISIBLE",
+  "generated_at": "2026-09-02T19:46:28+08:00",
+  "inferences": [
+    "The user assertion that an external volume is visible is not corroborated by the current macOS diskutil or mount surfaces.",
+    "Automatically choosing a path would replace the required owner decision and could write the sentinel to the wrong device."
+  ],
+  "preflight": {
+    "capacity_guard_bytes": 9320754996,
+    "capacity_sample_count": 0,
+    "exact_mount_metadata_evaluated": false,
+    "filesystem_evaluated": false,
+    "owner_evaluated": false,
+    "real_mount_evaluated": false,
+    "sentinel_stage_entered": false,
+    "symlink_evaluated": false,
+    "target_collision_evaluated": false
+  },
+  "schema_version": "paper2skills.open-capability-w0-c2-external-volume-preflight-blocked.v1",
+  "source_bindings": {
+    "w0_capacity_route_decision_file_sha256": "bc8bc4de1b3884e34a151769032c842b5b6abdb866565d12c265f65469d7539e",
+    "w0_capacity_route_receipt_sha256": "cd4206bbdccd0e749dbc44383d3ab1f2b615b56168f7da550772ef7fcdc7f7e3",
+    "w0_plan_sha256": "181bf4d167e1ab2b34b2ee0fd2edd47b0bd630484054ac331cd9674af605135c"
+  },
+  "supported_claims": [
+    "W0-C2 discovery was attempted and failed closed before any external write.",
+    "No external disk or eligible mount is visible in the current environment.",
+    "The exact owner-selected mount path is missing."
+  ],
+  "unknowns": [
+    "Whether the intended device is physically connected, unlocked, mounted in another user session or visible only outside the current environment.",
+    "The intended exact mount path and exact future worktree target root.",
+    "Capacity, filesystem, owner, symlink, write behavior and collision status of the intended volume."
+  ],
+  "unsupported_claims": [
+    "The external volume preflight passed.",
+    "The external volume is writable.",
+    "The external volume has sufficient capacity.",
+    "A sentinel was created or removed.",
+    "A Git target may now be created."
+  ]
+}

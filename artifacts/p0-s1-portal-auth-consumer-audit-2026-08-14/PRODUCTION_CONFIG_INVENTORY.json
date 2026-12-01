@@ -1,0 +1,60 @@
+{
+  "gate_id": "P0-S1",
+  "observed_at": "2026-08-14T04:17:42Z",
+  "evidence_grade": "L3-production-read-only",
+  "host": "101.34.52.232",
+  "sources": [
+    {
+      "path": "/opt/ai-video/deploy/lighthouse/nginx.conf",
+      "sha256": "f4bba23188178875ee8a1ae024ae1f8f2a863b6b8cf86c2ef8a3d53aaafd8cb1",
+      "mode": "0644",
+      "owner": "ubuntu:ubuntu"
+    },
+    {
+      "path": "/opt/ai-video/deploy/lighthouse/auth_gate.conf",
+      "sha256": "6a9da740db6d2b9c3b2e63ebc0f7d4285b73015482c36bbb498f7924cfca941e",
+      "mode": "0644",
+      "owner": "root:root"
+    },
+    {
+      "path": "/opt/ai-video/deploy/lighthouse/skills.conf",
+      "sha256": "d624fe73f4ef4e5c39e68dcf2d0fe0002ab0a00313cde5b760cab0f15192877d",
+      "mode": "0644",
+      "owner": "ubuntu:ubuntu"
+    }
+  ],
+  "portal_upstream": "portal_auth:8787",
+  "portal_auth_path": "/portal/auth",
+  "direct_auth_gate_include_consumers": 1,
+  "effective_portal_auth_consumers": 4,
+  "consumers": [
+    {
+      "host": "lute-tlz-dddd.top",
+      "protected_surface": "/systems.html",
+      "integration": "inline auth_request",
+      "public_exception": "site root remains public"
+    },
+    {
+      "host": "mkt.lute-tlz-dddd.top",
+      "protected_surface": "/",
+      "integration": "inline auth_request",
+      "public_exception": "none observed"
+    },
+    {
+      "host": "shopify.lute-tlz-dddd.top",
+      "protected_surface": "/",
+      "integration": "inline auth_request",
+      "public_exception": "none observed"
+    },
+    {
+      "host": "skills.lute-tlz-dddd.top",
+      "protected_surface": "15 inherited locations",
+      "integration": "include auth_gate.conf at server scope",
+      "public_exception": "20 locations explicitly set auth_request off"
+    }
+  ],
+  "auth_request_set_count": 0,
+  "proxy_identity_headers_forwarded": [],
+  "secret_header_file_content_inspected": false,
+  "production_mutation": false
+}

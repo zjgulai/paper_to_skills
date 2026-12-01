@@ -1,0 +1,141 @@
+{
+  "schema_version": "paper2skills.stockout-l4-evidence.v1",
+  "evidence_state": "template_unfilled",
+  "claim": {
+    "claim_id": "workflow:wf-a:outcomes:2",
+    "claim_text": "断货率从 8% 降至 3%，减少丢单损失",
+    "validated_scope": "stockout_rate_only_single_historical_cohort_example",
+    "owner_role": "business_owner",
+    "owner_approved_at": null,
+    "owner_approval_reference": null,
+    "sanitized_no_secrets_no_customer_pii": null,
+    "evidence_grade_requested": "L4-authorized-live",
+    "currency": "not_applicable",
+    "currency_reason": "本批只验证断货率，不验证丢单金额。"
+  },
+  "privacy": {
+    "aggregation_level": "market_group_arm_period",
+    "contains_raw_records": false,
+    "contains_sku_identifiers": false,
+    "contains_order_identifiers": false,
+    "contains_customer_pii": false,
+    "contains_secrets": false,
+    "human_sanitization_review_reference": null
+  },
+  "protocol": {
+    "metric": {
+      "name": "stockout_rate",
+      "grain": "sku_day",
+      "formula": "stockout_sku_days / active_sku_days",
+      "inventory_field": "sellable_or_available_to_promise_inventory",
+      "stockout_threshold_operator": "less_than_or_equal_to_zero",
+      "minimum_consecutive_stockout_hours": 12,
+      "active_sku_day_rule": "planned_normal_sale_and_sale_eligible",
+      "excluded_sku_day_reasons": [
+        "prelaunch",
+        "planned_stop_sale",
+        "permanently_delisted",
+        "compliance_blocked",
+        "voluntarily_paused",
+        "inventory_data_outage"
+      ]
+    },
+    "time_window": {
+      "date_format": "ISO-8601",
+      "rollout_date": null,
+      "pre_start": null,
+      "pre_end": null,
+      "stabilization_start": null,
+      "stabilization_end": null,
+      "post_start": null,
+      "post_end": null,
+      "pre_weeks": 8,
+      "stabilization_weeks": 2,
+      "post_weeks": 8,
+      "stabilization_excluded_from_effect": true,
+      "timezone_strategy": "marketplace_local_iana",
+      "marketplace_timezones": []
+    },
+    "design": {
+      "name": "matched_control_pre_post",
+      "primary_population": "rollout_assignment",
+      "secondary_population": "per_protocol",
+      "per_protocol_min_adoption_rate": 0.8,
+      "control_workflow_adoption_allowed": false,
+      "exact_match_strata": [
+        "marketplace",
+        "channel",
+        "category",
+        "lifecycle_stage"
+      ],
+      "continuous_match_covariates": [
+        "baseline_sales",
+        "baseline_stockout_rate",
+        "replenishment_lead_time"
+      ],
+      "max_abs_smd": 0.1,
+      "min_treatment_retention_rate": 0.8
+    },
+    "data_quality": {
+      "min_hourly_record_coverage": 0.99,
+      "max_arm_missing_rate_difference": 0.005,
+      "missing_sku_days_imputed": false,
+      "missing_sku_days_in_denominator": false
+    },
+    "decision": {
+      "scope": "single_historical_cohort_example",
+      "target_pre_rate": 0.08,
+      "target_post_rate": 0.03,
+      "display_rounding": "nearest_whole_percentage_point_half_up",
+      "requires_negative_did": true,
+      "on_mismatch": "retain_pending_and_require_owner_reapproval_for_rewrite",
+      "causal_claim_allowed": false
+    }
+  },
+  "provenance": {
+    "source_description": null,
+    "data_as_of_date": null,
+    "extraction_completed_at": null,
+    "calculation_reference": null
+  },
+  "sample": {
+    "description": null,
+    "initial_treatment_sku_count": null,
+    "matched_treatment_sku_count": null,
+    "matched_control_sku_count": null,
+    "per_protocol_treatment_sku_count": null
+  },
+  "matching": {
+    "exact_strata_all_matched": null,
+    "balance": [
+      {
+        "covariate": "baseline_sales",
+        "treatment_mean": null,
+        "treatment_sd": null,
+        "control_mean": null,
+        "control_sd": null,
+        "reported_abs_smd": null
+      },
+      {
+        "covariate": "baseline_stockout_rate",
+        "treatment_mean": null,
+        "treatment_sd": null,
+        "control_mean": null,
+        "control_sd": null,
+        "reported_abs_smd": null
+      },
+      {
+        "covariate": "replenishment_lead_time",
+        "treatment_mean": null,
+        "treatment_sd": null,
+        "control_mean": null,
+        "control_sd": null,
+        "reported_abs_smd": null
+      }
+    ]
+  },
+  "outcomes": {
+    "primary_rollout_assignment": [],
+    "secondary_per_protocol": []
+  }
+}

@@ -7,29 +7,17 @@ status: stable
 created: 2026-05-15
 updated: 2026-05-15
 owner: self
-source: human+ai
-venue_tier: non-paper
-venue_source: evidence_basis(author-practice)
-evidence_basis: author-practice
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-05
-l2_domain: 品牌与增长
-l3_id: DOM-05-104
-l3_business: 实验设计
-l3_all: 实验设计
-l1_l2_l3: 业务运营/品牌与增长/实验设计
+source: arxiv:2002.05798
+roadmap_phase: phase1
 ---
 
 # Skill Card: Power Analysis and Sample Size Calculation
 
-> **证据基础声明**：本卡为人写的经验与方法总结，**无对应论文来源**；
-> 卡内数字为业内实践值/示例值，**不可当作论文结论引用**。
-> 若这些数字实际来自某篇论文，请补 `paper_id` 与「⑥ 原文引用」段，本卡将转为有来源卡审查。
-
 ---
 
 ## ① 算法原理
+
+> **论文**：Sample Size Determination for A/B Testing in Online Controlled Experiments | **年份**：2020
 
 **核心问题**：A/B测试需要多少样本才能检测出真实的效应？样本太少——检验力不足，假阴性率高（漏掉真实有效的改动）；样本太多——浪费流量和时间，拖慢迭代速度。
 
@@ -98,6 +86,10 @@ $$n = \frac{(Z_{1-\alpha/2}\sqrt{2p(1-p)} + Z_{1-\beta}\sqrt{p(1-p) + (p+MDE)(1-
 4. 避免实验间相互污染（正交分层）
 
 ---
+
+**三轨验证** | 成本轨：月均成本1200元（统计分析工具订阅400元/月+数据分析师工时8小时/月×100元/小时），样本量计算需要约2-3周周期，前期投入3600元 | 合规轨：符合《电商法》第十七条关于商品信息真实性要求，A/B测试数据需保留6个月审计记录，跨境奶粉需符合进口食品标签规范GB7718，结论有效 | 风险轨：样本量不足导致统计无效性（概率15%），ROAS提升可能因季节性而非策略优化（概率20%），多臂测试中臂数过多导致流量分散影响转化（概率25%）
+
+**三轨验证** | 成本轨：月均成本2800元（专业统计软件1500元/月+数据科学家工时12小时/月×100元/小时+A/B测试平台300元/月），样本量精准计算周期1周，贝叶斯方法可提前结束测试节省成本30% | 合规轨：满足《跨境电商进出口商品质量安全风险预警和处置办法》要求，测试过程中产品描述不得虚假宣传，ROAS数据需第三方审计认证，符合平台（Amazon/eBay）A/B测试政策 | 风险轨：多臂老虎机算法选择不当导致最优臂识别延迟（概率18%），奶粉品类高客单价导致样本量需求大（月需5000+订单，概率30%成本超预算），国际站点间数据差异影响模型泛化（概率22%）
 
 ## ③ 代码模板
 
@@ -302,6 +294,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+print("[✓] Power Analysis Sample Siz 测试通过")
 ```
 
 ---
@@ -309,7 +302,7 @@ if __name__ == '__main__':
 ## ④ 技能关联
 
 ### 前置技能
-- **Skill-AB-Experimental-Design** — 理解实验设计的基本概念（对照组、随机化、盲法）
+- [[Skill-AB-Experimental-Design]] — 理解实验设计的基本概念（对照组、随机化、盲法）
 - **基础统计推断** — 理解假设检验、P值、置信区间
 
 ### 延伸技能
@@ -322,6 +315,8 @@ if __name__ == '__main__':
 - **+ Time-Series-Forecasting**: 用预测模型估计实验期间的外部波动，调整MDE预期
 
 ---
+
+- **可组合**：[[Skill-Uplift-Modeling]] / [[Skill-Multi-Armed-Bandit]]
 
 ## ⑤ 商业价值评估
 

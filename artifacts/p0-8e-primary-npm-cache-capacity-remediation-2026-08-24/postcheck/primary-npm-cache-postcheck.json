@@ -1,0 +1,126 @@
+{
+  "authorization": {
+    "binding_sha256": "8efd2bd13c9b52b40e98facb0c63c7f1104e5ab0acb52c8fa43015dc841a398b",
+    "scope": "primary_npm_cache_contents_only"
+  },
+  "capacity": {
+    "baseline_free_bytes": [
+      5199228928,
+      5199355904,
+      5199323136
+    ],
+    "guard_bytes": 9320754996,
+    "maximum_free_bytes": 10701041664,
+    "minimum_free_bytes": 10700648448,
+    "minimum_margin_bytes": 1379893452,
+    "samples": [
+      {
+        "free_bytes": 10700648448,
+        "guard_pass": true,
+        "margin_bytes": 1379893452,
+        "sample": 1
+      },
+      {
+        "free_bytes": 10701041664,
+        "guard_pass": true,
+        "margin_bytes": 1380286668,
+        "sample": 2
+      },
+      {
+        "free_bytes": 10700955648,
+        "guard_pass": true,
+        "margin_bytes": 1380200652,
+        "sample": 3
+      },
+      {
+        "free_bytes": 10700955648,
+        "guard_pass": true,
+        "margin_bytes": 1380200652,
+        "sample": 4
+      },
+      {
+        "free_bytes": 10700849152,
+        "guard_pass": true,
+        "margin_bytes": 1380094156,
+        "sample": 5
+      }
+    ]
+  },
+  "checks": {
+    "active_npm_npx_zero": true,
+    "canonical_exact_clean": true,
+    "canonical_one_worktree": true,
+    "five_capacity_samples_pass": true,
+    "lsof_status_ok": true,
+    "open_records_zero": true,
+    "p2s_exact": true,
+    "process_probe_ok": true,
+    "proposed_local_ref_absent": true,
+    "proposed_remote_ref_absent": true,
+    "proposed_target_absent": true,
+    "siblings_exact": true,
+    "target_allocated_zero": true,
+    "target_binding_exact": true,
+    "target_children_zero": true,
+    "target_find_status_ok": true,
+    "target_root_preserved": true
+  },
+  "evidence_grade": "L4_AUTHORIZED_LOCAL_SIDE_EFFECT_POSTCHECK",
+  "execution": {
+    "all_freshness_guards_pass": true,
+    "command": "/usr/bin/find -P /Users/pray/.npm/_cacache -xdev -depth -mindepth 1 -delete",
+    "delete_returncode": 0,
+    "delete_stderr_present": false,
+    "delete_stdout_present": false,
+    "deleted_entries": 18377,
+    "destructive_command_invocations": 1,
+    "pre_delete_free_bytes": 5220245504,
+    "pre_delete_predicted_margin_bytes": 1465155788,
+    "second_destructive_command_invocations": 0
+  },
+  "generated_at_utc": "2026-08-24T03:52:23Z",
+  "hypothesis": "The primary npm content-addressed cache alone can raise stable free space above the isolated-target guard.",
+  "result": "improved_resolved",
+  "round": 1,
+  "schema": "p2s_primary_npm_cache_postcheck_v1",
+  "scope_flags": {
+    "dependency_installed": false,
+    "docker_scanned": false,
+    "git_modified": false,
+    "other_cache_modified": false,
+    "p2s_temp_modified": false,
+    "primary_cache_contents_modified": true,
+    "primary_cache_root_preserved": true,
+    "process_stopped": false,
+    "production_accessed": false,
+    "secret_read": false,
+    "target_created": false
+  },
+  "sentinels": {
+    "canonical_clean": true,
+    "canonical_head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "canonical_tree": "8e8820a8f3e5b7e1fa91b112e9cfa1035a416247",
+    "canonical_worktree_count": 1,
+    "p2s_allocated_bytes": 2725761024,
+    "p2s_directory_root_count": 27,
+    "p2s_path_set_sha256": "36d77152b766a18930f18d5478094fca2da0c3bae5d7c8f612f006eaab0113b3",
+    "p2s_regular_file_count": 12,
+    "parent_sibling_count": 6,
+    "parent_sibling_metadata_sha256": "62e958ba067cb15be328a5fbcb3dca886fbeb7fce7905bd67cfd5eecca1b493d",
+    "proposed_local_ref_absent": true,
+    "proposed_remote_ref_absent": true,
+    "proposed_target_absent": true
+  },
+  "target": {
+    "active_npm_npx_process_count": 0,
+    "allocated_bytes_after": 0,
+    "allocated_bytes_before": 5565665280,
+    "binding_sha256": "0c40a1ffa2bbe581719f8fdeba7dbe7d2fe30027c592a19ae6ee15a41e6920f6",
+    "child_entries_after": 0,
+    "child_entries_before": 18377,
+    "logical_path": "HOME/.npm/_cacache",
+    "open_records": 0,
+    "released_allocated_bytes": 5565665280,
+    "root_preserved": true
+  }
+}

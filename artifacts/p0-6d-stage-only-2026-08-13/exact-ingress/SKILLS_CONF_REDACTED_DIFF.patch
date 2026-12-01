@@ -1,0 +1,85 @@
+--- production/skills.conf@bd91937c8aaf8e814d6f27405d0c5d4753d289e979a7a1664bee0582159c5a62
++++ staging/skills.conf.candidate
+@@ -13,23 +13,6 @@
+     root /var/www/skills;
+     index index.html;
+ 
+-    location /api/agent {
+-        proxy_pass https://api.deepseek.com/chat/completions;
+-        proxy_ssl_server_name on;
+-        proxy_set_header Host api.deepseek.com;
+-        proxy_set_header Content-Type application/json;
+-        include /etc/nginx/skills-secret-headers.conf;
+-        proxy_set_header Authorization $deepseek_authorization;
+-        proxy_pass_request_headers off;
+-        proxy_pass_request_body on;
+-        proxy_read_timeout 120s;
+-        proxy_send_timeout 120s;
+-        add_header X-Accel-Buffering no;
+-        add_header Access-Control-Allow-Origin "https://skills.lute-tlz-dddd.top";
+-        add_header Access-Control-Allow-Methods "POST, OPTIONS";
+-        add_header Access-Control-Allow-Headers "Content-Type";
+-        if ($request_method = OPTIONS) { return 204; }
+-    }
+ 
+     location /api/agent/check-limit {
+         proxy_pass http://10.0.0.16:8765/api/agent/check-limit;
+@@ -53,21 +36,6 @@
+         if ($request_method = OPTIONS) { return 204; }
+     }
+ 
+-    location /api/chat {
+-        proxy_pass https://api.deepseek.com/chat/completions;
+-        proxy_ssl_server_name on;
+-        proxy_set_header Host api.deepseek.com;
+-        proxy_set_header Content-Type application/json;
+-        include /etc/nginx/skills-secret-headers.conf;
+-        proxy_set_header Authorization $deepseek_authorization;
+-        proxy_pass_request_headers off;
+-        proxy_pass_request_body on;
+-        proxy_read_timeout 60s;
+-        add_header Access-Control-Allow-Origin "https://skills.lute-tlz-dddd.top";
+-        add_header Access-Control-Allow-Methods "POST, OPTIONS";
+-        add_header Access-Control-Allow-Headers "Content-Type";
+-        if ($request_method = OPTIONS) { return 204; }
+-    }
+ 
+     location /api/feishu-callback {
+         proxy_pass http://10.0.0.16:8765/api/feishu-callback;
+@@ -152,6 +120,36 @@
+         add_header Access-Control-Allow-Origin "*";
+     }
+ 
++    # P0-6C: paper2skills capability truth / fail-closed model route
++    location = /api/capabilities {
++        proxy_pass http://10.0.0.16:8765;
++        proxy_set_header Host $host;
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header X-Forwarded-Proto $scheme;
++        proxy_read_timeout 15s;
++    }
++
++    # P0-6C: paper2skills capability truth / fail-closed model route
++    location = /api/chat {
++        proxy_pass http://10.0.0.16:8765;
++        proxy_set_header Host $host;
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header X-Forwarded-Proto $scheme;
++        proxy_read_timeout 30s;
++    }
++
++    # P0-6C: paper2skills capability truth / fail-closed model route
++    location = /api/agent {
++        proxy_pass http://10.0.0.16:8765;
++        proxy_set_header Host $host;
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header X-Forwarded-Proto $scheme;
++        proxy_read_timeout 30s;
++    }
++
+     location / {
+         try_files $uri $uri/ $uri.html =404;
+         add_header Cache-Control "public, max-age=3600";

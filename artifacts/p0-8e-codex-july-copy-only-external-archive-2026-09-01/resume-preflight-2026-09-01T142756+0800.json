@@ -1,0 +1,40 @@
+{
+  "schema_version": "p2s.codex-july-copy-only-external-archive-resume-preflight.v1",
+  "generated_at": "2026-09-01T14:27:56+08:00",
+  "scope": "resume authorized Codex 2026-07 copy-only external archive gate",
+  "evidence_grade": "L2-local-read-only-preflight",
+  "source_binding": {
+    "item_count": 1895,
+    "current_match_count": 1895,
+    "missing_count": 0,
+    "metadata_drift_count": 0,
+    "open_item_count": 0,
+    "lsof_status": "ok",
+    "metadata_binding_sha256": "c2746bde42049b22b0d2bb715e8a78ec8cd58d2f66b9d4148f388a669b11fb92"
+  },
+  "destination_discovery": {
+    "minimum_available_bytes": 21474836480,
+    "volumes_directory_entry_count": 1,
+    "eligible_volume_count": 0,
+    "mount_table_large_writable_candidate_count": 0,
+    "diskutil_external_physical_disk_count_round_1": 0,
+    "diskutil_external_physical_disk_count_round_2": 0,
+    "independent_volume_mount_count_round_1": 0,
+    "independent_volume_mount_count_round_2": 0,
+    "retry_interval_seconds": 5
+  },
+  "execution": {
+    "preflight_passed": false,
+    "writable_sentinel_attempted": false,
+    "destination_created": false,
+    "copy_attempted": false,
+    "copied_item_count": 0,
+    "local_source_mutated": false,
+    "sqlite_mutated": false,
+    "git_mutated": false,
+    "production_mutated": false
+  },
+  "gate_result": "BLOCKED_L2_EXTERNAL_DEVICE_NOT_VISIBLE_TO_MACOS",
+  "verdict": "NO_GO_COPY_NOT_STARTED_SOURCE_UNCHANGED",
+  "next_evidence": "macOS diskutil must show an external physical disk and exactly one independent writable mounted volume with at least 21474836480 available bytes"
+}

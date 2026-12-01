@@ -1,0 +1,317 @@
+{
+  "schema_version": "paper2skills.claim-ledger.v1",
+  "candidate_id": "recent-journal-20261105-r3",
+  "material_claims_complete": true,
+  "claims": [
+    {
+      "claim_id": "r3-problem-peeking",
+      "statement": "按固定时点反复检验会抬高第一类错误：论文 Fig.1 报告 α=0.10、500 次观测时错误率达到 70%。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "研究问题"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "§1 与 Figure 1；冻结提取文本 char 13957 附近"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-design-based",
+      "statement": "方法把潜在结果视为固定常数，只对随机分配做推断（design-based）；估计目标是样本内的同期处理效应 CTE，即在已观测分配路径下多给一次处理的短期效应。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "估计框架"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "§2 与 Definition 4.1；冻结提取文本 char 22808 起"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-assumption-2-1",
+      "statement": "Assumption 2.1 要求每个时点、每个处理臂的分配概率都被 ε 夹住：0+ε < p_{t|t−1}(w) < 1−ε。这是 IPW 与序列有效性的前提。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "核心假设"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "Assumption 2.1；冻结提取文本 char 27571 起"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-variance-bound",
+      "statement": "Theorem 2.1 给出方差上界估计：σ̂²_{t|t−1} = 1{W_t=1}Y_t²/p(1)² + 1{W_t=0}Y_t²/p(0)²，用 a²+b² ≥ 2ab 把不可同时观测的 Y(1)Y(0) 换成上界。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "方差估计"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "Theorem 2.1 与式 (5)；冻结提取文本 char 29029 起"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-theorem-4-1",
+      "statement": "Theorem 4.1：running mean 的 (1−α) 渐近置信序列为 (1/t)Στ̂_j ± (1/t)·sqrt(((S_{t|t−1}η²+1)/η²)·log((S_{t|t−1}η²+1)/α²))，对任意数据依赖停时有效。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "单序列置信序列"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "Theorem 4.1；冻结提取文本 char 51329 起"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-lemma-4-2",
+      "statement": "Lemma 4.2：标准 A/B（n 个互不干扰单元）的 ATE 置信序列形式相同，前置系数为 1/n、方差和为 S_n。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "标准 A/B 特例"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "Lemma 4.2；冻结提取文本 char 59170 起"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-theorem-4-3",
+      "statement": "Theorem 4.3：面板情形（n 个单元 × t 期）的置信序列前置系数为 1/(t·n)，S_{·,t} 为全部单元格方差上界之和。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "面板置信序列"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "Theorem 4.3；冻结提取文本 char 69547 起"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-panel-scaling",
+      "statement": "论文明确写面板置信序列的宽度「further scale approximately with 1/√n」；结合 1/(t·n) 前置系数与 S 随 n 增长，净收缩约 1/√(n·t)，不是 1/(n·t)。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "带宽标度"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "Theorem 4.3 后一段；冻结提取文本 char 71722"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-eta-selection",
+      "statement": "Appendix F 令 f(x)=((tx+1)/(t²x))·log((tx+1)/α²)，x=η²，由 ∂f/∂x=0 推出 tη²+1 = -W₋₁(-α²/e)。论文正文同页印出的形式是 −α²·exp(1)，与它自己的求导结果不一致；论文未给出 α=0.05、t*=10 的具体数值。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "调节参数"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "Appendix F；冻结提取文本 char 179824 起（在线附录 A–F 全部在文本内）"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得。「论文印刷式为 −α²·exp(1)、按推导应为 −α²/e」是本实现对原文两处表述差异的判断，不是论文的结论；η²=0.8212 是本实现按 −α²/e 算出的值，论文没有报告该数值。"
+    },
+    {
+      "claim_id": "r3-exact-cs-not-implemented",
+      "statement": "论文的 exact 置信序列（Theorem 3.2）需要 Kummer 合流超几何并对 τ 反演；本实现只做 asymptotic 档，未实现 exact 档。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "实现范围"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "Theorem 3.2；冻结提取文本 char 41911 起"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-netflix-case",
+      "statement": "论文用 Netflix 三个真实实验演示：约第 70 个单位检出显著负效应、约第 80 个确认至少 5% 损害、最终约 −20%。这是方法可行性的证据，不是业务 ROI。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "实证演示"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "§7 与摘要；冻结提取文本 char 538 与 §7.2"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-table2-mislabeled",
+      "statement": "论文 Table 2 的 Type-1 Error 列写作 98%/97%/96%，按数值只可能是覆盖率；卡片不引用该列以避免把 coverage 当错误率。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "内部标注不一致"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Ham, Lindon, Tingley & Bojinov (2026), \"Design-Based Confidence Sequences: A General Approach to Risk Mitigation in Panel Experiments\", Management Science, DOI 10.1287/mnsc.2024.08235；本卡依据 arXiv:2210.08639v4 提取文本。",
+        "locator": "§6 的 Table 2"
+      },
+      "fidelity_limit": "locator 基于 arXiv v4 的提取文本；出版版未取得，公式编号与卷期信息未与出版版核对。在线附录 A–F 全部包含在该提取文本内。"
+    },
+    {
+      "claim_id": "r3-published-version",
+      "statement": "Management Science 出版版未取得；arXiv v4 的提取文本包含完整的在线附录 A–F（含 Theorem 3.2 与 4.1 的证明、exact 序列闭式、η 优化）。",
+      "evidence_type": "UNKNOWN",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "unknown",
+        "subject": "出版版与附录可获取性"
+      },
+      "supports_candidate_verification": false,
+      "blocker": "出版版的公式编号与卷期信息无法核对；附录内容已可读。",
+      "next_evidence": "取得出版版后核对公式编号与卷期信息，并据此修正 notes 与台账。"
+    },
+    {
+      "claim_id": "r3-author-code",
+      "statement": "未定位到作者公开实现，本卡代码是独立实现而非复现。",
+      "evidence_type": "UNKNOWN",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "unknown",
+        "subject": "作者代码可用性"
+      },
+      "supports_candidate_verification": false,
+      "blocker": "arXiv 页面与有限搜索均无代码链接；不能断言代码不存在。",
+      "next_evidence": "若出现官方实现，逐函数比对并更新独立实现声明。"
+    },
+    {
+      "claim_id": "r3-staggered-not-implemented",
+      "statement": "论文支持每期单元数变化；本实现要求每期单元数固定，遇到不一致直接报错。该行为已由单元测试覆盖。",
+      "evidence_type": "LOCAL_REPRO",
+      "evidence_grade": "L2-fixture-or-dry-run",
+      "scope": {
+        "environment": "local",
+        "subject": "paper2skills-code/ab_testing/design_based_confidence_sequences"
+      },
+      "supports_candidate_verification": true,
+      "receipt": {
+        "path": "receipts/local-repro-unit-tests.json",
+        "observed_at": "2026-11-05T12:48:07+00:00",
+        "mode": "local"
+      },
+      "boundary": "只证明实现会拒绝不等长的期，不证明论文的 staggered 公式已被正确实现。"
+    },
+    {
+      "claim_id": "r3-unit-tests",
+      "statement": "本卡实现（IPW 估计、方差上界、三类置信序列、η 选择、决策规则）在本地 43 项单元测试下通过，仅依赖标准库。",
+      "evidence_type": "LOCAL_REPRO",
+      "evidence_grade": "L2-fixture-or-dry-run",
+      "scope": {
+        "environment": "local",
+        "subject": "paper2skills-code/ab_testing/design_based_confidence_sequences"
+      },
+      "supports_candidate_verification": true,
+      "receipt": {
+        "path": "receipts/local-repro-unit-tests.json",
+        "observed_at": "2026-11-05T12:48:07+00:00",
+        "mode": "local"
+      },
+      "boundary": "本地测试通过只证明实现自洽，不证明论文结论或生产可用。"
+    },
+    {
+      "claim_id": "r3-stop-time",
+      "statement": "在合成面板上（每期 5,000 用户、50% 处理、α=0.05、δ_harm=1.0pp、δ_gain=0.8pp、t_min=5），10 seed 实测中位停时：有害 −2pp 约 11 期（5–21）、无差异约 15 期（13–35，判停）、+1.5pp 约 19 期（5–25）；单 seed 波动明显，不构成承诺。",
+      "evidence_type": "SIMULATION",
+      "evidence_grade": "LO-S-synthetic",
+      "scope": {
+        "environment": "synthetic",
+        "subject": "example.py 生成的三个合成面板"
+      },
+      "supports_candidate_verification": false,
+      "assumptions": [
+        "单元当期进入并当期随机分配，分配概率在当期已知（示例取常数 0.5）",
+        "结果为二值（CVR），重尾指标会让方差上界过宽、失去决策价值",
+        "单元之间无干扰，不满足时需先粗化单元",
+        "阈值 δ_harm/δ_gain 为示例设定，不是从业务损益反推的",
+        "10 seed 实测；单 seed 波动明显，不构成承诺"
+      ],
+      "receipt": {
+        "path": "receipts/simulation-stop-time.json",
+        "observed_at": "2026-11-05T12:48:07+00:00",
+        "mode": "synthetic"
+      }
+    },
+    {
+      "claim_id": "r3-roi-assumption",
+      "statement": "有害场景按 14 天计划跑满，中位在第 10.5 天停，省下 3.5 天 × 2,500 处理组用户/天 = 8,750 处理组用户-天；按真实效应 −2.0pp 与客单 180 元计约 3.2 万元 GMV（毛利 30% 约 0.95 万元）。",
+      "evidence_type": "BUSINESS_ASSUMPTION",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "business-hypothesis",
+        "subject": "母婴跨境的早停收益假设"
+      },
+      "supports_candidate_verification": false,
+      "assumptions": [
+        "每期 5,000 用户、客单 180 元、毛利率 30% 均为假设值",
+        "只有处理组承受负效应，对照组不受损，因此按 2,500 处理组用户/天计算",
+        "假设效应在剩余天数保持不变；若 CTE 衰减，实际损失更小",
+        "未扣实验平台成本与误判（假停）的代价"
+      ],
+      "next_evidence": "用自家实验的流量与客单数据重算；并统计实际有多少实验是「看到不好就停」而非跑满。"
+    },
+    {
+      "claim_id": "r3-implementation-cost",
+      "statement": "卡片估计一次性接入约 3–5 人日、每轮实验配置约 0.5 人日；能否收回取决于有害实验的发生频率，本卡没有该数据。",
+      "evidence_type": "BUSINESS_ASSUMPTION",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "business-hypothesis",
+        "subject": "本卡的落地人力成本"
+      },
+      "supports_candidate_verification": false,
+      "assumptions": [
+        "按 1 名数据/算法工程师的投入估算，未给人力单价",
+        "假设当期固定比例分流、p 由设计给出；若需逐期记录条件概率，接入成本显著更高",
+        "未计入实验平台改造与合规评审时间"
+      ],
+      "next_evidence": "实际执行一次接入与若干轮实验，记录真实人日与实验频率。"
+    }
+  ]
+}

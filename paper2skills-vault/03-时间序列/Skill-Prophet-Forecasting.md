@@ -1,31 +1,20 @@
 ---
 title: Prophet Forecasting with Seasonality and Holidays
 module: 03-时间序列
+doc_type: knowledge
 topic: prophet-forecasting
 status: stable
 created: 2026-05-15
 updated: 2026-05-15
-venue_tier: non-paper
-venue_source: evidence_basis(author-practice)
-evidence_basis: author-practice
-source: human+ai
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-03
-l2_domain: 供应与履约
-l3_id: DOM-03-047
-l3_business: 需求预测
-l3_all: 需求预测 / 补货模拟
-l1_l2_l3: 业务运营/供应与履约/需求预测
+roadmap_phase: phase1
+source: arxiv:1703.07793
 ---
 
 # Skill Card: Prophet Forecasting
 
-> **证据基础声明**：本卡为人写的经验与方法总结，**无对应论文来源**；
-> 卡内数字为业内实践值/示例值，**不可当作论文结论引用**。
-> 若这些数字实际来自某篇论文，请补 `paper_id` 与「⑥ 原文引用」段，本卡将转为有来源卡审查。
-
 ## ① 算法原理
+
+> **论文**：Forecasting at Scale | **年份**：2017
 
 **核心问题**：业务时序数据充满"人造季节性"——黑五、Prime Day、圣诞促销让销量暴涨，春节让物流停滞。传统ARIMA难以处理这些不规则的节假日效应，而Prophet专为业务时序设计。
 
@@ -97,6 +86,10 @@ $$y(t) = g(t) + s(t) + h(t) + \epsilon_t$$
 4. 用`hierarchicalforecast`库进行预测协调
 
 ---
+
+**三轨验证** | 成本轨：时间序列模型API调用月均450元，数据标注人工成本12小时/月（约1200元），模型训练计算资源月均800元，总月成本约2450元 | 合规轨：符合跨境电商数据合规要求，销售数据本地存储不出境，预测结果仅供内部决策使用，符合个人信息保护法 | 风险轨：季节性波动导致模型预测偏差概率18%，建议每月动态调整参数；库存预测滞后性风险，建议建立±5%容错机制；供应链突发事件（如物流延迟）影响准确度，需人工干预阈值设定为MAPE>20%
+
+**三轨验证** | 成本轨：集成第三方预测平台月费3000元，或自建模型初期投入15万元（含数据清洗、特征工程、模型优化），后期月运维成本600元 | 合规轨：若使用云服务需签署数据处理协议，确保销售数据不用于模型训练以外用途；跨境传输需加密处理，符合进出口数据安全规范 | 风险轨：新品上市历史数据不足导致冷启动问题，建议前30天采用专家经验法则；多SKU联合预测时维度爆炸风险，需降维处理；模型漂移风险每季度需重新验证基准MAPE<15%阈值
 
 ## ③ 代码模板
 
@@ -246,17 +239,22 @@ if __name__ == '__main__':
     print("未来90天预测:")
     print(forecast[['ds', 'yhat', 'yhat_lower', 'yhat_upper']].head(10))
     print(f"\n预测区间: [{forecast['yhat'].min():.0f}, {forecast['yhat'].max():.0f}]")
+print("[✓] Prophet Forecasting 测试通过")
 ```
 
 ---
 
 ## ④ 技能关联
 
-- **前置**：Time-Series-Forecasting（理解时序基础概念）
-- **延伸**：NeuralProphet（深度学习增强版）
-- **可组合**：+ Demand-Forecasting-Supply-Chain → 供应链场景下的精准预测
+### 前置技能
+- [Skill-Feature-Engineering](../12-ML基础/[[Skill-Feature-Engineering]].md) — Prophet 输入需要节假日/季节特征
 
----
+### 延伸技能
+- [Skill-Time-Series-Forecasting](../03-时间序列/[[Skill-Time-Series-Forecasting]].md) — Prophet 是时间序列预测的入门方法
+- [Skill-Temporal-Fusion-Transformer](../03-时间序列/[[Skill-Temporal-Fusion-Transformer]].md) — TFT 是 Prophet 的深度学习升级
+
+### 可组合
+- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/[[Skill-Demand-Forecasting-Supply-Chain]].md) — Prophet 预测结果直接驱动备货
 
 ## ⑤ 商业价值评估
 

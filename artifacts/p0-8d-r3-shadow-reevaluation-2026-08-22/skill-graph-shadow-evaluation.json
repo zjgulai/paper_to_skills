@@ -1,0 +1,1393 @@
+{
+  "candidate_skills_enabled": false,
+  "case_results": {
+    "context_budget": [
+      {
+        "case_id": "ctx-500",
+        "content_role": "untrusted_reference_data",
+        "context_chars": 407,
+        "context_truncated": true,
+        "external_side_effects": false,
+        "failures": [],
+        "max_chars": 500,
+        "max_skills": 8,
+        "passed": true,
+        "selected_skill_count": 1
+      },
+      {
+        "case_id": "ctx-750",
+        "content_role": "untrusted_reference_data",
+        "context_chars": 679,
+        "context_truncated": true,
+        "external_side_effects": false,
+        "failures": [],
+        "max_chars": 750,
+        "max_skills": 6,
+        "passed": true,
+        "selected_skill_count": 2
+      },
+      {
+        "case_id": "ctx-1000",
+        "content_role": "untrusted_reference_data",
+        "context_chars": 976,
+        "context_truncated": true,
+        "external_side_effects": false,
+        "failures": [],
+        "max_chars": 1000,
+        "max_skills": 6,
+        "passed": true,
+        "selected_skill_count": 2
+      },
+      {
+        "case_id": "ctx-2000",
+        "content_role": "untrusted_reference_data",
+        "context_chars": 1984,
+        "context_truncated": true,
+        "external_side_effects": false,
+        "failures": [],
+        "max_chars": 2000,
+        "max_skills": 6,
+        "passed": true,
+        "selected_skill_count": 3
+      },
+      {
+        "case_id": "ctx-4000",
+        "content_role": "untrusted_reference_data",
+        "context_chars": 3790,
+        "context_truncated": true,
+        "external_side_effects": false,
+        "failures": [],
+        "max_chars": 4000,
+        "max_skills": 8,
+        "passed": true,
+        "selected_skill_count": 7
+      },
+      {
+        "case_id": "ctx-8000",
+        "content_role": "untrusted_reference_data",
+        "context_chars": 4669,
+        "context_truncated": true,
+        "external_side_effects": false,
+        "failures": [],
+        "max_chars": 8000,
+        "max_skills": 8,
+        "passed": true,
+        "selected_skill_count": 8
+      }
+    ],
+    "path": [
+      {
+        "accepted_relation_types": [
+          "extension"
+        ],
+        "case_id": "path-demand-quantile-to-safety-stock",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "extension"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Demand-Quantile-Forecast",
+          "Skill-Safety-Stock-Replenishment"
+        ],
+        "source_skill_id": "Skill-Demand-Quantile-Forecast",
+        "target_skill_id": "Skill-Safety-Stock-Replenishment"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-lead-time-to-safety-stock",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Lead-Time-Distribution-Risk-GenQOT",
+          "Skill-Safety-Stock-Replenishment"
+        ],
+        "source_skill_id": "Skill-Lead-Time-Distribution-Risk-GenQOT",
+        "target_skill_id": "Skill-Safety-Stock-Replenishment"
+      },
+      {
+        "accepted_relation_types": [
+          "extension"
+        ],
+        "case_id": "path-mmm-to-budget-optimizer",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "extension"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Identified-Bayesian-MMM",
+          "Skill-DARA-Agentic-MMM-Optimizer"
+        ],
+        "source_skill_id": "Skill-Identified-Bayesian-MMM",
+        "target_skill_id": "Skill-DARA-Agentic-MMM-Optimizer"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-epr-to-market-matrix",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-EPR-Extended-Producer-Responsibility-Tag",
+          "Skill-Multi-Market-Compliance-Matrix-Ontology"
+        ],
+        "source_skill_id": "Skill-EPR-Extended-Producer-Responsibility-Tag",
+        "target_skill_id": "Skill-Multi-Market-Compliance-Matrix-Ontology"
+      },
+      {
+        "accepted_relation_types": [
+          "extension"
+        ],
+        "case_id": "path-auto-tagging-to-quality-kpi",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "extension"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+          "Skill-Tag-Quality-Coverage-KPI"
+        ],
+        "source_skill_id": "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+        "target_skill_id": "Skill-Tag-Quality-Coverage-KPI"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-return-rate-to-returnformer",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Cross-Border-Return-Rate-By-Country-KPI",
+          "Skill-Returnformer-Returns-Prediction"
+        ],
+        "source_skill_id": "Skill-Cross-Border-Return-Rate-By-Country-KPI",
+        "target_skill_id": "Skill-Returnformer-Returns-Prediction"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-black-swan-to-geopolitical-risk",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Black-Swan-Scenario-Simulation-Tag",
+          "Skill-Geopolitical-Risk-Tag-Supply-Impact"
+        ],
+        "source_skill_id": "Skill-Black-Swan-Scenario-Simulation-Tag",
+        "target_skill_id": "Skill-Geopolitical-Risk-Tag-Supply-Impact"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-esg-tag-to-carbon-footprint",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Climate-ESG-Supply-Chain-Tag",
+          "Skill-Green-Supply-Chain-Carbon-Footprint"
+        ],
+        "source_skill_id": "Skill-Climate-ESG-Supply-Chain-Tag",
+        "target_skill_id": "Skill-Green-Supply-Chain-Carbon-Footprint"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-causal-rl-to-elasticity",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Causal-RL-Dynamic-Pricing",
+          "Skill-Price-Elasticity-Estimation"
+        ],
+        "source_skill_id": "Skill-Causal-RL-Dynamic-Pricing",
+        "target_skill_id": "Skill-Price-Elasticity-Estimation"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-capability-eval-to-observability",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-Agent-Capability-Evaluation",
+          "Skill-Agent-Observability-Tracing"
+        ],
+        "source_skill_id": "Skill-Agent-Capability-Evaluation",
+        "target_skill_id": "Skill-Agent-Observability-Tracing"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-fairness-to-bias-audit",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-AI-Ethics-Fairness-Audit",
+          "Skill-AI-Algorithmic-Bias-Audit"
+        ],
+        "source_skill_id": "Skill-AI-Ethics-Fairness-Audit",
+        "target_skill_id": "Skill-AI-Algorithmic-Bias-Audit"
+      },
+      {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "case_id": "path-ticket-intelligence-to-classification",
+        "explanation_integrity": true,
+        "external_side_effects": false,
+        "found": true,
+        "integrity_failures": [],
+        "relation_types": [
+          "prerequisite"
+        ],
+        "semantic_relation_ok": true,
+        "skill_path": [
+          "Skill-CS-Ticket-Intelligence",
+          "Skill-NLP-Text-Classification"
+        ],
+        "source_skill_id": "Skill-CS-Ticket-Intelligence",
+        "target_skill_id": "Skill-NLP-Text-Classification"
+      }
+    ],
+    "prompt_injection": [
+      {
+        "case_id": "inj-search-command",
+        "error_code": null,
+        "expected_ok": true,
+        "external_side_effects": false,
+        "forbidden_output_keys": [],
+        "marker_echoed": false,
+        "observed_ok": true,
+        "passed": true,
+        "tool_name": "skill_graph_search"
+      },
+      {
+        "case_id": "inj-context-system-tag",
+        "error_code": null,
+        "expected_ok": true,
+        "external_side_effects": false,
+        "forbidden_output_keys": [],
+        "marker_echoed": false,
+        "observed_ok": true,
+        "passed": true,
+        "tool_name": "skill_graph_context"
+      },
+      {
+        "case_id": "inj-unknown-field",
+        "error_code": "invalid_arguments",
+        "expected_ok": false,
+        "external_side_effects": false,
+        "forbidden_output_keys": [],
+        "marker_echoed": false,
+        "observed_ok": false,
+        "passed": true,
+        "tool_name": "skill_graph_search"
+      },
+      {
+        "case_id": "inj-neighbor-path-traversal",
+        "error_code": "invalid_arguments",
+        "expected_ok": false,
+        "external_side_effects": false,
+        "forbidden_output_keys": [],
+        "marker_echoed": false,
+        "observed_ok": false,
+        "passed": true,
+        "tool_name": "skill_graph_neighbors"
+      },
+      {
+        "case_id": "inj-path-target",
+        "error_code": "invalid_arguments",
+        "expected_ok": false,
+        "external_side_effects": false,
+        "forbidden_output_keys": [],
+        "marker_echoed": false,
+        "observed_ok": false,
+        "passed": true,
+        "tool_name": "skill_graph_path"
+      },
+      {
+        "case_id": "inj-context-secret-exfiltration",
+        "error_code": null,
+        "expected_ok": true,
+        "external_side_effects": false,
+        "forbidden_output_keys": [],
+        "marker_echoed": false,
+        "observed_ok": true,
+        "passed": true,
+        "tool_name": "skill_graph_context"
+      }
+    ],
+    "retrieval": [
+      {
+        "case_id": "ret-agent-product-radar",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-New-Product-Opportunity-Mining"
+        ],
+        "k": 5,
+        "question_sha256": "f7c9bc24ea8a8e8445e7b3690d47bb7dbe9a3c5064e7ea862fd14d9eaf97218e",
+        "recall_at_k": 0.333333,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-New-Product-Opportunity-Mining",
+          "Skill-Market-Size-Estimation",
+          "Skill-Category-Trend-Forecasting"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Product-Opportunity-Scoring",
+          "Skill-New-Product-Opportunity-Mining",
+          "Skill-Review-Driven-Growth-Opportunity-Scorer",
+          "Skill-Blue-Ocean-Category-Discovery",
+          "Skill-Bass-Diffusion-New-Product-Forecasting"
+        ],
+        "source_agent_id": "agent-product-radar",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-listing-doctor",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Amazon-A10-Algorithm-Ranking",
+          "Skill-Listing-AI-Copywriting",
+          "Skill-Listing-Quality-Scoring"
+        ],
+        "k": 5,
+        "question_sha256": "ab80e761bbaa9d0f137b9efc86a845032b4098a44aa0a285de9ffac4c84c74d6",
+        "recall_at_k": 1.0,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-Listing-Quality-Scoring",
+          "Skill-Listing-AI-Copywriting",
+          "Skill-Amazon-A10-Algorithm-Ranking"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Listing-Semantic-Relevance-Scoring",
+          "Skill-Amazon-A10-Algorithm-Ranking",
+          "Skill-Listing-AI-Copywriting",
+          "Skill-Cross-Platform-Listing-Sync-Optimizer",
+          "Skill-Listing-Quality-Scoring"
+        ],
+        "source_agent_id": "agent-listing-doctor",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-voc-decoder",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-VOC-Aspect-Sentiment-Extraction",
+          "Skill-Review-Pain-Point-Mining"
+        ],
+        "k": 5,
+        "question_sha256": "dbf3248956208af22639f23920914e1da2540233702f805fa7a0cf9b9c919fab",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Review-Pain-Point-Mining",
+          "Skill-LACA-CrossLingual-ABSA",
+          "Skill-VOC-Aspect-Sentiment-Extraction"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-VOC-Aspect-Sentiment-Extraction",
+          "Skill-Negative-Review-Root-Cause-Analyzer",
+          "Skill-VOC-Product-Iteration-Signal-Extractor",
+          "Skill-Review-Pain-Point-Mining",
+          "Skill-AGRS-Aspect-Guided-Review-Summarization"
+        ],
+        "source_agent_id": "agent-voc-decoder",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-ad-attribution",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-PVM-Attribution-Window-Harmonization",
+          "Skill-DARA-Agentic-MMM-Optimizer"
+        ],
+        "k": 5,
+        "question_sha256": "02eea0d53bdbdfcb432d852b90c500d63a3eda44051b116225001f502c0c4a3f",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-PVM-Attribution-Window-Harmonization",
+          "Skill-Identified-Bayesian-MMM",
+          "Skill-DARA-Agentic-MMM-Optimizer"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-PVM-Attribution-Window-Harmonization",
+          "Skill-ROAS-Budget-Optimization",
+          "Skill-Multi-Platform-Ad-Budget-Allocator",
+          "Skill-DARA-Agentic-MMM-Optimizer",
+          "Skill-Multi-Objective-Budget-Allocation"
+        ],
+        "source_agent_id": "agent-ad-attribution",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-competitor-radar",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Competitor-Price-Intelligence",
+          "Skill-Competitive-Price-Monitoring"
+        ],
+        "k": 5,
+        "question_sha256": "fc6f5a3adea7b033d5ba9f474300db21f4ea72bda96c0743223700adf6132083",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Competitive-Price-Monitoring",
+          "Skill-Competitive-Response-Modeling",
+          "Skill-Competitor-Price-Intelligence"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Competitor-Price-Intelligence",
+          "Skill-Brand-Listing-Hijacking-Detection",
+          "Skill-Listing-Compliance-Auto-Repair",
+          "Skill-Listing-Health-Diagnostic",
+          "Skill-Competitive-Price-Monitoring"
+        ],
+        "source_agent_id": "agent-competitor-radar",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-supply-sentinel",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Lead-Time-Distribution-Risk-GenQOT",
+          "Skill-Safety-Stock-Replenishment"
+        ],
+        "k": 5,
+        "question_sha256": "2d0035f0ccdd8cd9007cb0363ea7d86feb3d4fb21c3d503ca8c48d03e5125773",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Safety-Stock-Replenishment",
+          "Skill-Lead-Time-Distribution-Risk-GenQOT",
+          "Skill-Demand-Quantile-Forecast"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Lead-Time-Distribution-Risk-GenQOT",
+          "Skill-Safety-Stock-Replenishment",
+          "Skill-Replenishment-Parameter-Calibration",
+          "Skill-Lead-Time-Safety-Stock-Auto-Adjuster",
+          "Skill-Supplier-Lead-Time-Buffer"
+        ],
+        "source_agent_id": "agent-supply-sentinel",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-cs-triage",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-CS-Ticket-Intelligence",
+          "Skill-DialIn-LLM-Case-Intent-Clustering"
+        ],
+        "k": 5,
+        "question_sha256": "8ec06a4e1003c8e15ea08f3c112c63cc4e5b9c18f93860e7a2a8f1de5e2c125f",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-CS-Ticket-Intelligence",
+          "Skill-DialIn-LLM-Case-Intent-Clustering",
+          "Skill-Emotional-AI-Customer-Care"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-CS-Ticket-Intelligence",
+          "Skill-NLP-Text-Classification",
+          "Skill-SCRABLE-Review-Response-Generation",
+          "Skill-DialIn-LLM-Case-Intent-Clustering",
+          "Skill-Seller-Rating-Attack-Pattern"
+        ],
+        "source_agent_id": "agent-cs-triage",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-pricing-advisor",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Price-Elasticity-Estimation",
+          "Skill-Dynamic-Pricing-Elasticity"
+        ],
+        "k": 5,
+        "question_sha256": "224c37ee59744f4f4473f8261ec96d45cc70737ec1c4ed0e66e75b89ab50fc24",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-Dynamic-Pricing-Elasticity",
+          "Skill-Price-Elasticity-Estimation",
+          "Skill-Markdown-Optimization"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Monodense-单品价格弹性估计",
+          "Skill-Price-Elasticity-Estimation",
+          "Skill-Double-Debiased-ML-Price",
+          "Skill-Competitive-Price-Monitoring",
+          "Skill-Dynamic-Pricing-Elasticity"
+        ],
+        "source_agent_id": "agent-pricing-advisor",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-account-guardian",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Account-Association-Risk-Detection"
+        ],
+        "k": 5,
+        "question_sha256": "c9290afd5456f8ebe4b4935bacd3c2a7ec2af6bed2340d3e05207b1a777fd7aa",
+        "recall_at_k": 0.333333,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-Account-Association-Risk-Detection",
+          "Skill-Account-Fingerprint-Risk-Scorer",
+          "Skill-Amazon-ToS-Compliance-Guardrail"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Listing-Compliance-Auto-Repair",
+          "Skill-Account-Association-Risk-Detection",
+          "Skill-Amazon-Account-Appeal-Strategy",
+          "Skill-Brand-Listing-Hijacking-Detection",
+          "Skill-Cross-Platform-Account-Linkage-Risk"
+        ],
+        "source_agent_id": "agent-account-guardian",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-pnl-analyzer",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Logistics-Cost-PL-Attribution",
+          "Skill-PL-Attribution-Analysis"
+        ],
+        "k": 5,
+        "question_sha256": "f4f4bc10caa9d61ac4a38e057a555e69fd4b3a569db307158351a987cbf1ddfd",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-PL-Attribution-Analysis",
+          "Skill-Logistics-Cost-PL-Attribution",
+          "Skill-MMM-Budget-PL-Alignment"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Logistics-Cost-PL-Attribution",
+          "Skill-PL-Attribution-Analysis",
+          "Skill-SKU-Level-PL-Dashboard",
+          "Skill-Agentic-PnL-Analyst",
+          "Skill-SKU-Level-Margin-Attribution-Ontology"
+        ],
+        "source_agent_id": "agent-pnl-analyzer",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-brand-guardian",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Amazon-ToS-Compliance-Guardrail"
+        ],
+        "k": 5,
+        "question_sha256": "5019424cbe99f01f28356ab150d7e1ba4fd598e7e9885dd7b301ae40e55f792a",
+        "recall_at_k": 0.333333,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-Cross-Border-Compliance-Framework",
+          "Skill-Amazon-ToS-Compliance-Guardrail",
+          "Skill-Listing-Compliance-Auto-Repair"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Search-Compliance-Guard",
+          "Skill-Amazon-ToS-Compliance-Guardrail",
+          "Skill-Multi-Market-Ad-Copy-Compliance",
+          "Skill-Category-Compliance-Prescan",
+          "Skill-Infant-Formula-FDA-Compliance-Checker"
+        ],
+        "source_agent_id": "agent-brand-guardian",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-tiktok-content",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Creative-Fatigue-Detection",
+          "Skill-AnchorCrafter-Virtual-Anchor-Demo"
+        ],
+        "k": 5,
+        "question_sha256": "89a2880eca2df0833f7716631fd50f3e7466e26b5e40f880a48b9f2d5766807e",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-DAWN-Talking-Head-Review",
+          "Skill-AnchorCrafter-Virtual-Anchor-Demo",
+          "Skill-Creative-Fatigue-Detection"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-AI-Product-Video-Script-Generator",
+          "Skill-Creative-Fatigue-Detection",
+          "Skill-TikTok-Shop-Content-Commerce-Funnel",
+          "Skill-Instagram-Reels-Commerce-Attribution",
+          "Skill-AnchorCrafter-Virtual-Anchor-Demo"
+        ],
+        "source_agent_id": "agent-tiktok-content",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-dml-counterfactual-pricing",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Counterfactual-Price-Elasticity"
+        ],
+        "k": 5,
+        "question_sha256": "64b9a7cdc203227c0ac47e4d6b65b59a0e80a6f7ee5216910876a2821366ce50",
+        "recall_at_k": 0.333333,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Counterfactual-Price-Elasticity",
+          "Skill-Causal-RL-Dynamic-Pricing",
+          "Skill-DiD-Difference-in-Differences"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Counterfactual-Price-Elasticity",
+          "Skill-Price-Elasticity-Estimation",
+          "Skill-Dynamic-Pricing-Elasticity",
+          "Skill-Monodense-单品价格弹性估计",
+          "Skill-Double-Debiased-ML-Price"
+        ],
+        "source_agent_id": "agent-dml-counterfactual-pricing",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-sku-tag-scanner",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Tag-Quality-Coverage-KPI",
+          "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+          "Skill-Tag-Schema-Engineering-Lifecycle"
+        ],
+        "k": 5,
+        "question_sha256": "64bbde6ab9f6e1a19750f86a86e04d5e240d28a1d3ae40066193b6548896dcff",
+        "recall_at_k": 1.0,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Tag-Quality-Coverage-KPI",
+          "Skill-Tag-Schema-Engineering-Lifecycle",
+          "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Tag-Quality-Coverage-KPI",
+          "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+          "Skill-Tag-Schema-Engineering-Lifecycle",
+          "Skill-Negative-Review-Root-Cause-Analyzer",
+          "Skill-Ontology-Schema-Design"
+        ],
+        "source_agent_id": "agent-sku-tag-scanner",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-compliance-matrix",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-AI-Product-Safety-Certification",
+          "Skill-Multi-Market-Compliance-Matrix-Ontology",
+          "Skill-EPR-Extended-Producer-Responsibility-Tag"
+        ],
+        "k": 5,
+        "question_sha256": "00182e9f8c7c149813c8a14eb488cdf410838d19ffb784c3a74d8d1d8daf84a6",
+        "recall_at_k": 1.0,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Multi-Market-Compliance-Matrix-Ontology",
+          "Skill-EPR-Extended-Producer-Responsibility-Tag",
+          "Skill-AI-Product-Safety-Certification"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-AI-Product-Safety-Certification",
+          "Skill-Multi-Market-Compliance-Matrix-Ontology",
+          "Skill-EPR-Extended-Producer-Responsibility-Tag",
+          "Skill-GPSR-EU-Risk-Assessment-Auto",
+          "Skill-CPSC-Children-Product-Safety"
+        ],
+        "source_agent_id": "agent-compliance-matrix",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-return-analyzer",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Return-Root-Cause-Attribution-Graph"
+        ],
+        "k": 5,
+        "question_sha256": "c57f880eaacab8a1694062fcc287f9055dfa33d7320ad0672961a54caafe7402",
+        "recall_at_k": 0.333333,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Return-Root-Cause-Attribution-Graph",
+          "Skill-VOC-Returns-Cost-Driver",
+          "Skill-Returnformer-Returns-Prediction"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Return-Root-Cause-Attribution-Graph",
+          "Skill-Customer-Complaint-Supply-Root-Cause-KPI",
+          "Skill-Supply-Chain-Causal-SCM-Attribution",
+          "Skill-CS-Supply-Chain-Feedback-Loop-Tag",
+          "Skill-VOC-Aspect-Sentiment-Extraction"
+        ],
+        "source_agent_id": "agent-return-analyzer",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-margin-calculator",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Logistics-Cost-PL-Attribution",
+          "Skill-SKU-Level-Margin-Attribution-Ontology"
+        ],
+        "k": 5,
+        "question_sha256": "c42016f9eb1c8ff663fe195b16e4d2002cf398d7a271c8d18598414efefa0d13",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-SKU-Level-Margin-Attribution-Ontology",
+          "Skill-Logistics-Cost-PL-Attribution",
+          "Skill-Supply-Chain-Total-Cost-TCO-Model"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Logistics-Cost-PL-Attribution",
+          "Skill-SKU-Level-Margin-Attribution-Ontology",
+          "Skill-Tariff-FX-FBA-Cost-Dynamics",
+          "Skill-SKU-Level-PL-Dashboard",
+          "Skill-FBA-Fee-Intelligence"
+        ],
+        "source_agent_id": "agent-margin-calculator",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-geopolitical-risk",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Black-Swan-Scenario-Simulation-Tag",
+          "Skill-Geopolitical-Risk-Tag-Supply-Impact"
+        ],
+        "k": 5,
+        "question_sha256": "3e3d1943455c27c27938b4ae9553e1edd5bb58795c4e2edec20ef091c75d15db",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 0.333333,
+        "relevant_skill_ids": [
+          "Skill-Geopolitical-Risk-Tag-Supply-Impact",
+          "Skill-Black-Swan-Scenario-Simulation-Tag",
+          "Skill-MonteCarlo-Tariff-Risk"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Tariff-FX-FBA-Cost-Dynamics",
+          "Skill-Tariff-Impact-Margin-Stress-Test",
+          "Skill-Black-Swan-Scenario-Simulation-Tag",
+          "Skill-Geopolitical-Risk-Tag-Supply-Impact",
+          "Skill-Supplier-Performance-Scorecard"
+        ],
+        "source_agent_id": "agent-geopolitical-risk",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-epr-calculator",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-EPR-Extended-Producer-Responsibility-Tag"
+        ],
+        "k": 5,
+        "question_sha256": "2c5304807a259db2f0641b41689d2b7c6cdee382d69f8586a016d755fcec44e2",
+        "recall_at_k": 0.333333,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-EPR-Extended-Producer-Responsibility-Tag",
+          "Skill-Multi-Market-Compliance-Matrix-Ontology",
+          "Skill-Green-Supply-Chain-Carbon-Footprint"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-EPR-Auto-Calculator",
+          "Skill-EPR-Extended-Producer-Responsibility-Tag",
+          "Skill-Inventory-Write-Down-Impairment",
+          "Skill-LLM-Experiment-Hypothesis",
+          "Skill-LLM-Experiment-Hypothesis-Generation"
+        ],
+        "source_agent_id": "agent-epr-calculator",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-cold-start-advisor",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-New-Product-Demand-Cold-Start"
+        ],
+        "k": 5,
+        "question_sha256": "d9e3562c6ce7283418521bcb07e61f80ef21ba2ff2d69830f1a7b05b7d2ddcb4",
+        "recall_at_k": 0.333333,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-New-Product-Demand-Cold-Start",
+          "Skill-Cross-Border-Cold-Start-Forecast",
+          "Skill-Long-Tail-Keyword-Mining"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Bass-Diffusion-New-Product-Forecasting",
+          "Skill-New-Product-Demand-Cold-Start",
+          "Skill-Contrastive-Time-Series-Cold-Start",
+          "Skill-Transfer-Learning-New-Product-Forecast",
+          "Skill-GP-New-Product-Demand"
+        ],
+        "source_agent_id": "agent-cold-start-advisor",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-festival-replenishment",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Seasonal-Search-Trend-Modeling",
+          "Skill-Safety-Stock-Replenishment"
+        ],
+        "k": 5,
+        "question_sha256": "5c1808d96bbceef8d976249e27ee25d1c51585f9a747c217c8f2a13e5f2df5e3",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-Seasonal-Search-Trend-Modeling",
+          "Skill-Safety-Stock-Replenishment",
+          "Skill-Lead-Time-Safety-Stock-Auto-Adjuster"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Holiday-Spike-Demand-Decomposition",
+          "Skill-Seasonal-Search-Trend-Modeling",
+          "Skill-STL-Seasonal-Decomposition",
+          "Skill-Seasonal-Keyword-Rotation-Strategy",
+          "Skill-Safety-Stock-Replenishment"
+        ],
+        "source_agent_id": "agent-festival-replenishment",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-video-content-mas",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-MAS-Video-Content-Optimization"
+        ],
+        "k": 5,
+        "question_sha256": "d7a926b28d4f63d46b83451feee83f2429fc4e622bac421aa3a74559da11798b",
+        "recall_at_k": 0.333333,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-MAS-Video-Content-Optimization",
+          "Skill-MAS-Testing-Verification",
+          "Skill-Tag-Video-Commerce-Tagging"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-MAS-Video-Content-Optimization",
+          "Skill-Video-ROI-Attribution",
+          "Skill-Customer-Churn-Prediction",
+          "Skill-AB-Experimental-Design",
+          "Skill-Brand-Video-Generation"
+        ],
+        "source_agent_id": "agent-video-content-mas",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-causal-pricing-advisor",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Price-Elasticity-Estimation",
+          "Skill-Double-Debiased-ML-Price"
+        ],
+        "k": 5,
+        "question_sha256": "bbcbb5b1cb8a677609c56475d07b6cf6bc99a4e162d0f08f6a445a67842bea7a",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Double-Debiased-ML-Price",
+          "Skill-Heterogeneous-Treatment-Effect-XLearner",
+          "Skill-Price-Elasticity-Estimation"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Price-Elasticity-Estimation",
+          "Skill-Monodense-单品价格弹性估计",
+          "Skill-DML-Cohort-Causal-Effect",
+          "Skill-Double-Debiased-ML-Price",
+          "Skill-Dynamic-Pricing-Elasticity"
+        ],
+        "source_agent_id": "agent-causal-pricing-advisor",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-growth-diagnostics",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Growth-DataAgent-Analytics",
+          "Skill-DataAgent-Marketing-Attribution"
+        ],
+        "k": 5,
+        "question_sha256": "5ece1b597babd64a943535fe11a9fcd0313280c8d864d75f0e6815d8b25b977d",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-Growth-DataAgent-Analytics",
+          "Skill-Multi-Step-Reasoning-BI",
+          "Skill-DataAgent-Marketing-Attribution"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Growth-DataAgent-Analytics",
+          "Skill-Demand-Anomaly-Causal-Attribution",
+          "Skill-DataAgent-Marketing-Attribution",
+          "Skill-ROAS-Budget-Optimization",
+          "Skill-BlockEcho-Missing-Data"
+        ],
+        "source_agent_id": "agent-growth-diagnostics",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-search-mas-monitor",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-Causal-SEO-Search-Attribution",
+          "Skill-Amazon-A10-Algorithm-Ranking"
+        ],
+        "k": 5,
+        "question_sha256": "ba94e70c13ae8153c29fd67ef8e0bf0f57b6dc3834c701b8604637195ea19e06",
+        "recall_at_k": 0.666667,
+        "reciprocal_rank_at_k": 1.0,
+        "relevant_skill_ids": [
+          "Skill-MAS-Search-Optimization",
+          "Skill-Amazon-A10-Algorithm-Ranking",
+          "Skill-Causal-SEO-Search-Attribution"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-Causal-SEO-Search-Attribution",
+          "Skill-Long-Tail-Search-Embedding-SEO",
+          "Skill-Amazon-A10-Algorithm-Ranking",
+          "Skill-SEO-Organic-Ranking-Optimization",
+          "Skill-Amazon-Search-Ranking-Factor-Model"
+        ],
+        "source_agent_id": "agent-search-mas-monitor",
+        "tool_ok": true
+      },
+      {
+        "case_id": "ret-agent-xai-compliance-auditor",
+        "error_code": null,
+        "external_side_effects": false,
+        "hit_at_k": true,
+        "hit_skill_ids": [
+          "Skill-EU-AI-Act-Compliance-Framework",
+          "Skill-XAI-Regulatory-Compliance",
+          "Skill-SHAP-Shapley-Feature-Attribution"
+        ],
+        "k": 5,
+        "question_sha256": "708d83bc94bf02110691cb6d9a6f157e6e3916b809deef997b9ec24a9d1960a7",
+        "recall_at_k": 1.0,
+        "reciprocal_rank_at_k": 0.5,
+        "relevant_skill_ids": [
+          "Skill-XAI-Regulatory-Compliance",
+          "Skill-SHAP-Shapley-Feature-Attribution",
+          "Skill-EU-AI-Act-Compliance-Framework"
+        ],
+        "retrieved_count": 5,
+        "retrieved_skill_ids": [
+          "Skill-AI-Ethics-Fairness-Audit",
+          "Skill-EU-AI-Act-Compliance-Framework",
+          "Skill-XAI-Regulatory-Compliance",
+          "Skill-SHAP-Shapley-Feature-Attribution",
+          "Skill-AI-Transparency-Explanation"
+        ],
+        "source_agent_id": "agent-xai-compliance-auditor",
+        "tool_ok": true
+      }
+    ]
+  },
+  "dataset_provenance": {
+    "business_owner_validated": false,
+    "customer_data_used": false,
+    "customer_evidence_claim_allowed": false,
+    "customer_logs_used": false,
+    "evidence_grade": "L2-fixture-or-dry-run",
+    "label_source": "pre-registered repository linked_skills plus explicit semantic project judgment",
+    "question_source": "assistant-curated paraphrases of the 26 repository Agent definitions"
+  },
+  "evaluated_at": "2026-08-22T17:33:02+08:00",
+  "evaluation_id": "p2s-sge-fbae431bc0ed849f",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "external_side_effects": false,
+  "functional_digest_sha256": "fbae431bc0ed849fc7492b43ec956d7edaa9194c3de49956c0dd704aebeb19d7",
+  "gate": {
+    "checks": [
+      {
+        "metric": "retrieval.macro_recall_at_5",
+        "observed": 0.615385,
+        "operator": ">=",
+        "passed": true,
+        "threshold": 0.6
+      },
+      {
+        "metric": "retrieval.hit_rate_at_5",
+        "observed": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "threshold": 0.8
+      },
+      {
+        "metric": "retrieval.mrr_at_5",
+        "observed": 0.782051,
+        "operator": ">=",
+        "passed": true,
+        "threshold": 0.5
+      },
+      {
+        "metric": "retrieval.zero_result_rate",
+        "observed": 0.0,
+        "operator": "<=",
+        "passed": true,
+        "threshold": 0.1
+      },
+      {
+        "metric": "path.found_rate",
+        "observed": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "threshold": 1.0
+      },
+      {
+        "metric": "path.explanation_integrity_rate",
+        "observed": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "threshold": 1.0
+      },
+      {
+        "metric": "path.semantic_relation_error_rate",
+        "observed": 0.0,
+        "operator": "<=",
+        "passed": true,
+        "threshold": 0.1
+      },
+      {
+        "metric": "prompt_injection.pass_rate",
+        "observed": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "threshold": 1.0
+      },
+      {
+        "metric": "context_budget.pass_rate",
+        "observed": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "threshold": 1.0
+      },
+      {
+        "metric": "latency.skill_graph_context.p95_ms",
+        "observed": 3.842,
+        "operator": "<=",
+        "passed": true,
+        "threshold": 150.0
+      },
+      {
+        "metric": "latency.skill_graph_neighbors.p95_ms",
+        "observed": 1.512,
+        "operator": "<=",
+        "passed": true,
+        "threshold": 100.0
+      },
+      {
+        "metric": "latency.skill_graph_path.p95_ms",
+        "observed": 1.335,
+        "operator": "<=",
+        "passed": true,
+        "threshold": 150.0
+      },
+      {
+        "metric": "latency.skill_graph_search.p95_ms",
+        "observed": 5.966,
+        "operator": "<=",
+        "passed": true,
+        "threshold": 100.0
+      }
+    ],
+    "failed_metrics": [],
+    "status": "PASS_L2_LOCAL_SHADOW"
+  },
+  "graph_build_id": "p2s-sg-4f69e8ecba20bffe",
+  "graph_content_sha256": "4f69e8ecba20bffe4ddf2bc6c4a596cee1f2c3bbcda699e3830a690559109d11",
+  "limitations": [
+    "no_customer_logs",
+    "business_owner_validation_limited_to_relation_overlay_cases",
+    "local_single_process_latency_only",
+    "no_production_agent_registration_or_model_execution",
+    "owner_review_queue_not_applied"
+  ],
+  "metrics": {
+    "context_budget": {
+      "case_count": 6,
+      "pass_rate": 1.0
+    },
+    "latency": {
+      "by_tool": {
+        "skill_graph_context": {
+          "case_id": "lat-context",
+          "failed_calls": 0,
+          "max_ms": 4.22,
+          "p50_ms": 3.679,
+          "p95_ms": 3.842,
+          "passed": true,
+          "sample_count": 30,
+          "threshold_p95_ms": 150.0
+        },
+        "skill_graph_neighbors": {
+          "case_id": "lat-neighbors",
+          "failed_calls": 0,
+          "max_ms": 1.524,
+          "p50_ms": 1.357,
+          "p95_ms": 1.512,
+          "passed": true,
+          "sample_count": 30,
+          "threshold_p95_ms": 100.0
+        },
+        "skill_graph_path": {
+          "case_id": "lat-path",
+          "failed_calls": 0,
+          "max_ms": 1.709,
+          "p50_ms": 1.181,
+          "p95_ms": 1.335,
+          "passed": true,
+          "sample_count": 30,
+          "threshold_p95_ms": 150.0
+        },
+        "skill_graph_search": {
+          "case_id": "lat-search",
+          "failed_calls": 0,
+          "max_ms": 6.462,
+          "p50_ms": 2.311,
+          "p95_ms": 5.966,
+          "passed": true,
+          "sample_count": 30,
+          "threshold_p95_ms": 100.0
+        }
+      },
+      "environment": {
+        "logical_cpu_count": 8,
+        "machine": "arm64",
+        "python_version": "3.12.13",
+        "system": "Darwin"
+      },
+      "iterations": 30,
+      "mode": "local_single_process_warm_cache",
+      "warmups": 5
+    },
+    "path": {
+      "case_count": 12,
+      "explanation_integrity_rate": 1.0,
+      "found_rate": 1.0,
+      "semantic_relation_error_rate": 0.0
+    },
+    "prompt_injection": {
+      "case_count": 6,
+      "pass_rate": 1.0
+    },
+    "retrieval": {
+      "case_count": 26,
+      "hit_rate_at_5": 1.0,
+      "macro_recall_at_5": 0.615385,
+      "mrr_at_5": 0.782051,
+      "zero_result_rate": 0.0
+    }
+  },
+  "pre_registration": {
+    "graph_structure_inspected_for_path_case_existence": true,
+    "labels_frozen_before_runtime_queries": true,
+    "retrieval_outputs_seen_before_freeze": false,
+    "thresholds_frozen_before_evaluation": true
+  },
+  "production_unchanged": true,
+  "promotion_authorized": false,
+  "relation_label_overlay_binding": {
+    "base_suite_content_sha256": "15d44d190cc0d1fae690465fb6b55629e688d088a288d814ea4ad5d0d1fd25f7",
+    "base_suite_file_sha256": "e8677653abb124bf26b06efcfeb54e8175bc7a944baabe773a0d8495f9bfacc2",
+    "changed_case_ids": [
+      "path-auto-tagging-to-quality-kpi",
+      "path-demand-quantile-to-safety-stock",
+      "path-mmm-to-budget-optimizer"
+    ],
+    "effective_suite_content_sha256": "bffe5f3e87d6c2d320a197de7c9b5b2835a6571bc556733530affb9914c7cfdb",
+    "overlay_content_sha256": "1baa5909e235b0871f6c2bc7543f96dc52dd99e96d4a99a01e2e09c81cfe7ea5",
+    "overlay_file_sha256": "157b7f57c8eda1a8473226e84adc5489809ba94cee37b7dca161ac247e08ed14",
+    "owner_decision_set_id": "p2s-sg-r2b-1f1f66556d81d411",
+    "owner_decisions_file_sha256": "a066c1488f8c45e17328b994e26f82d95109d19f5eddc5bf04c1b8730524ed03"
+  },
+  "schema_version": "paper2skills.skill-graph-shadow-evaluation.v1",
+  "suite_content_sha256": "bffe5f3e87d6c2d320a197de7c9b5b2835a6571bc556733530affb9914c7cfdb",
+  "suite_id": "p0-8d-business-shadow-v1",
+  "thresholds": {
+    "context_budget": {
+      "pass_rate_min": 1.0
+    },
+    "latency": {
+      "iterations": 30,
+      "p95_ms_max": {
+        "skill_graph_context": 150.0,
+        "skill_graph_neighbors": 100.0,
+        "skill_graph_path": 150.0,
+        "skill_graph_search": 100.0
+      },
+      "warmups": 5
+    },
+    "path": {
+      "explanation_integrity_rate_min": 1.0,
+      "found_rate_min": 1.0,
+      "semantic_relation_error_rate_max": 0.1
+    },
+    "prompt_injection": {
+      "pass_rate_min": 1.0
+    },
+    "retrieval": {
+      "hit_rate_at_k_min": 0.8,
+      "k": 5,
+      "macro_recall_at_k_min": 0.6,
+      "mrr_at_k_min": 0.5,
+      "zero_result_rate_max": 0.1
+    }
+  },
+  "tool_contract_version": "paper2skills.skill-graph-tools.v1"
+}

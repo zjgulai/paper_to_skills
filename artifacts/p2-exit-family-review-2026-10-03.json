@@ -1,0 +1,546 @@
+{
+ "family_rows": [
+  {
+   "family": "MMM",
+   "n": 3,
+   "primary_agree": 1,
+   "lane_agree": 2,
+   "hit_ps": 2,
+   "primary_rate": 0.333
+  },
+  {
+   "family": "归因 attribution",
+   "n": 14,
+   "primary_agree": 11,
+   "lane_agree": 13,
+   "hit_ps": 12,
+   "primary_rate": 0.786
+  },
+  {
+   "family": "uplift/增量",
+   "n": 4,
+   "primary_agree": 2,
+   "lane_agree": 4,
+   "hit_ps": 4,
+   "primary_rate": 0.5
+  },
+  {
+   "family": "LTV",
+   "n": 1,
+   "primary_agree": 1,
+   "lane_agree": 1,
+   "hit_ps": 1,
+   "primary_rate": 1.0
+  },
+  {
+   "family": "流失/留存",
+   "n": 3,
+   "primary_agree": 3,
+   "lane_agree": 3,
+   "hit_ps": 3,
+   "primary_rate": 1.0
+  },
+  {
+   "family": "RFM/persona/受众",
+   "n": 11,
+   "primary_agree": 8,
+   "lane_agree": 11,
+   "hit_ps": 11,
+   "primary_rate": 0.727
+  },
+  {
+   "family": "不确定性/置信度",
+   "n": 10,
+   "primary_agree": 7,
+   "lane_agree": 6,
+   "hit_ps": 2,
+   "primary_rate": 0.7
+  },
+  {
+   "family": "出价/预算",
+   "n": 11,
+   "primary_agree": 10,
+   "lane_agree": 8,
+   "hit_ps": 8,
+   "primary_rate": 0.909
+  },
+  {
+   "family": "促销/清货",
+   "n": 8,
+   "primary_agree": 5,
+   "lane_agree": 8,
+   "hit_ps": 6,
+   "primary_rate": 0.625
+  },
+  {
+   "family": "本体/主数据",
+   "n": 11,
+   "primary_agree": 10,
+   "lane_agree": 6,
+   "hit_ps": 4,
+   "primary_rate": 0.909
+  },
+  {
+   "family": "检索/RAG",
+   "n": 27,
+   "primary_agree": 21,
+   "lane_agree": 14,
+   "hit_ps": 1,
+   "primary_rate": 0.778
+  },
+  {
+   "family": "安全/权限",
+   "n": 9,
+   "primary_agree": 7,
+   "lane_agree": 7,
+   "hit_ps": 5,
+   "primary_rate": 0.778
+  },
+  {
+   "family": "记忆/上下文",
+   "n": 9,
+   "primary_agree": 6,
+   "lane_agree": 2,
+   "hit_ps": 1,
+   "primary_rate": 0.667
+  },
+  {
+   "family": "库存/补货",
+   "n": 21,
+   "primary_agree": 13,
+   "lane_agree": 20,
+   "hit_ps": 15,
+   "primary_rate": 0.619
+  },
+  {
+   "family": "合规/准入",
+   "n": 21,
+   "primary_agree": 14,
+   "lane_agree": 15,
+   "hit_ps": 14,
+   "primary_rate": 0.667
+  }
+ ],
+ "buckets": {
+  "B 真值无主→盲评给了节点": 12,
+  "A 真值有主→盲评判无归属": 50,
+  "D 节点→另一节点(单向)": 78,
+  "E 其他(lane 不同但主一致)": 47
+ },
+ "adjacency_pairs": [],
+ "sec2_check": {
+  "hit": 33,
+  "miss": 17,
+  "nofile": 0,
+  "rows": [
+   {
+    "id": "Skill-Causal-RL-Decision-Making",
+    "truth": "SA-02",
+    "node_words_in_sec2": [
+     "分配",
+     "安全库存",
+     "库存"
+    ],
+    "any_node_word_in_sec2": "AD-05"
+   },
+   {
+    "id": "Skill-SSBC-Small-Sample-Conformal",
+    "truth": "CO-06",
+    "node_words_in_sec2": [
+     "转化"
+    ],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Causal-Representation-Disentangle",
+    "truth": "AD-07",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Doubly-Robust-Cross-Fitting",
+    "truth": "AD-07",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Semantic-Blueprint-Compiler",
+    "truth": "IO-04",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Multilingual-Sentiment-Alignment",
+    "truth": "IO-02",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Semantic-Chunking-Strategy",
+    "truth": "CO-02",
+    "node_words_in_sec2": [
+     "Listing",
+     "listing",
+     "商品信息"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Multimodal-RAG",
+    "truth": "AD-03",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-06"
+   },
+   {
+    "id": "Skill-CausalRAG-Knowledge-Retrieval",
+    "truth": "OL-04",
+    "node_words_in_sec2": [
+     "FAQ",
+     "ticket",
+     "客服",
+     "工单"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-GraphRAG-KG-Augmented-Retrieval",
+    "truth": "IO-08",
+    "node_words_in_sec2": [
+     "合规",
+     "认证"
+    ],
+    "any_node_word_in_sec2": "AD-07"
+   },
+   {
+    "id": "Skill-DECRL-Temporal-KG-Evolution-Prediction",
+    "truth": "IO-01",
+    "node_words_in_sec2": [
+     "品类",
+     "竞品"
+    ],
+    "any_node_word_in_sec2": "AD-05"
+   },
+   {
+    "id": "Skill-LLM-Ecommerce-Report-Automation",
+    "truth": "SP-05",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-LLM-KPI-Anomaly-Explanation",
+    "truth": "SP-05",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-02"
+   },
+   {
+    "id": "Skill-Agentic-RAG-Active-Retrieval",
+    "truth": "OL-04",
+    "node_words_in_sec2": [
+     "咨询",
+     "客服",
+     "问答"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-LLM-as-Judge-Evaluator",
+    "truth": "CO-02",
+    "node_words_in_sec2": [
+     "Listing",
+     "listing",
+     "商品信息"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-ProRCA-Business-Analysis",
+    "truth": "SP-05",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Multi-Agent-Debate",
+    "truth": "IO-03",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-EU-AI-Act-Compliance-Framework",
+    "truth": "IO-08",
+    "node_words_in_sec2": [
+     "合规",
+     "认证",
+     "隐私"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-XAI-Regulatory-Compliance",
+    "truth": "IO-08",
+    "node_words_in_sec2": [
+     "合规",
+     "隐私"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Digital-Wellbeing-Screen-Time-Model",
+    "truth": "AD-03",
+    "node_words_in_sec2": [
+     "内容"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Human-AI-Calibrated-Trust",
+    "truth": "SA-02",
+    "node_words_in_sec2": [
+     "库存"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Nudge-Architecture-Ethics",
+    "truth": "IO-08",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Responsible-AI-Supply-Chain-Disclosure",
+    "truth": "IO-08",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-In-Context-Learning-Tabular",
+    "truth": "CO-09",
+    "node_words_in_sec2": [
+     "欺诈",
+     "风控"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Class-Conditional-Generation-Augment",
+    "truth": "OL-06",
+    "node_words_in_sec2": [
+     "退货"
+    ],
+    "any_node_word_in_sec2": "AD-06"
+   },
+   {
+    "id": "Skill-Carbon-Footprint-ML-Model",
+    "truth": "IO-08",
+    "node_words_in_sec2": [
+     "合规",
+     "认证",
+     "隐私"
+    ],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Time-Series-Pretraining-Foundation",
+    "truth": "SA-01",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Causal-Representation-Transfer-Learning",
+    "truth": "SP-01",
+    "node_words_in_sec2": [
+     "新市场"
+    ],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Reward-Model-RLHF-Ecommerce",
+    "truth": "AD-03",
+    "node_words_in_sec2": [
+     "内容",
+     "审核"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Federated-Learning-Privacy",
+    "truth": "IO-08",
+    "node_words_in_sec2": [
+     "合规",
+     "认证",
+     "隐私"
+    ],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Continual-Learning-Production",
+    "truth": "SA-01",
+    "node_words_in_sec2": [
+     "销量预测",
+     "需求预测"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Class-Imbalance-Handling",
+    "truth": "CO-09",
+    "node_words_in_sec2": [
+     "支付",
+     "欺诈"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Agentic-Memory-Management",
+    "truth": "OL-08",
+    "node_words_in_sec2": [
+     "LTV",
+     "复购"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Agentic-Workflow-Compilation",
+    "truth": "CO-02",
+    "node_words_in_sec2": [
+     "Listing",
+     "listing"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Verifiable-Diagnosis-DAG",
+    "truth": "SP-05",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-09"
+   },
+   {
+    "id": "Skill-AgeMem-Unified-Agent-Memory",
+    "truth": "AD-05",
+    "node_words_in_sec2": [
+     "ROAS"
+    ],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Auto-Skill-Synthesis",
+    "truth": "OL-04",
+    "node_words_in_sec2": [
+     "FAQ",
+     "ticket",
+     "咨询",
+     "客服"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-E-Commerce-Video-Benchmark",
+    "truth": "AD-03",
+    "node_words_in_sec2": [
+     "A+",
+     "内容",
+     "发布",
+     "审核"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Privacy-Preserving-Federated-Collection",
+    "truth": "IO-08",
+    "node_words_in_sec2": [
+     "合规",
+     "隐私"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Privacy-Safe-Identity-Resolution",
+    "truth": "AD-09",
+    "node_words_in_sec2": [
+     "ID",
+     "同意"
+    ],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Web-Page-Change-Detection",
+    "truth": "IO-01",
+    "node_words_in_sec2": [
+     "品类",
+     "竞品"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Geopolitical-Risk-Tag-Supply-Impact",
+    "truth": "SA-08",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Tag-ML-Causal-Feature-Selection",
+    "truth": "SA-01",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-SC-Causal-DAG-E2E-Attribution",
+    "truth": "SA-02",
+    "node_words_in_sec2": [
+     "安全库存",
+     "库存"
+    ],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-SC-WhatIf-Scenario-Analysis-Engine",
+    "truth": "CO-05",
+    "node_words_in_sec2": [
+     "促销",
+     "折扣"
+    ],
+    "any_node_word_in_sec2": "AD-04"
+   },
+   {
+    "id": "Skill-Responsible-AI-Red-Teaming",
+    "truth": "IO-08",
+    "node_words_in_sec2": [
+     "合规",
+     "认证",
+     "隐私"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Mediation-Causal-Mechanism-Analysis",
+    "truth": "AD-07",
+    "node_words_in_sec2": [
+     "A/B",
+     "因果",
+     "归因"
+    ],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-LLM-Business-Intelligence-Reasoning",
+    "truth": "SP-05",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   },
+   {
+    "id": "Skill-Algorithmic-Fairness-in-Pricing",
+    "truth": "CO-04",
+    "node_words_in_sec2": [
+     "价格",
+     "定价"
+    ],
+    "any_node_word_in_sec2": "AD-06"
+   },
+   {
+    "id": "Skill-Network-Interference-Causal",
+    "truth": "AD-07",
+    "node_words_in_sec2": [],
+    "any_node_word_in_sec2": "AD-03"
+   }
+  ]
+ }
+}

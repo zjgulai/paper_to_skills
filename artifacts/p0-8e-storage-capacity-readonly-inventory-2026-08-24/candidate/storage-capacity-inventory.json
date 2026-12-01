@@ -1,0 +1,327 @@
+{
+  "authorization": {
+    "authorized_scope": {
+      "branch_or_worktree_create": false,
+      "build_deploy_production": false,
+      "delete_or_move": false,
+      "dependency_install": false,
+      "docker_scan_or_mutation": false,
+      "read_only_storage_inventory": true,
+      "secret_or_content_read": false,
+      "source_mutation": false,
+      "worktree_location_decision_preparation": true
+    },
+    "authorized_scope_sha256": "1264c3611372645c48d6a930891de7742a6b3bde79499d905467fcdbac6a3845",
+    "confirmation_text_sha256": "8efd2bd13c9b52b40e98facb0c63c7f1104e5ab0acb52c8fa43015dc841a398b"
+  },
+  "capacity": {
+    "free_loss_during_inventory_bytes": 3150315520,
+    "initial_free_bytes": 4274810880,
+    "latest_frozen_free_bytes": 1124495360,
+    "latest_shortfall_bytes": 8196259636,
+    "projected_free_after_safe_candidates_bytes": 7255203840,
+    "remaining_shortfall_after_safe_candidates_bytes": 2065551156,
+    "required_free_before_target_bytes": 9320754996,
+    "safe_cache_candidate_bytes": 6130708480,
+    "stable_free_samples_bytes": [
+      1130307584,
+      1124241408,
+      1124495360
+    ]
+  },
+  "content_sha256": "a56296dc777368731fc9be26c18436e84efe027b6822b954405c1e621d80af67",
+  "debug_discipline": {
+    "modification_rounds": 0,
+    "remaining_hypotheses": [
+      "a writer completed before the bounded sample",
+      "APFS or system accounting changed outside visible local snapshots",
+      "data outside the authorized aggregate roots grew"
+    ],
+    "rounds": [
+      {
+        "evidence": "free space fell from 4274810880 to 1124495360 bytes; the safe candidate set became insufficient by 2065551156 bytes",
+        "hypothesis": "bounded standard rebuildable caches can cover the target guard",
+        "result": "worse",
+        "round": 1
+      },
+      {
+        "evidence": "snapshots 0; unique deleted-open 377455840 bytes; five-second writable growth 22208 bytes",
+        "hypothesis": "an active writer, deleted-open files, or local snapshots explain the volatility",
+        "result": "no_resolution",
+        "round": 2
+      }
+    ],
+    "stop_loss_applied": true,
+    "third_diagnostic_expansion_performed": false
+  },
+  "deferred_or_preserved": [
+    {
+      "allocated_bytes": 2382102528,
+      "blocking_reasons": [
+        "symlink_entries_76",
+        "open_records_1"
+      ],
+      "disposition": "blocked",
+      "item_id": "cache-home-npm-npx",
+      "path_scope": "HOME/.npm/_npx"
+    },
+    {
+      "allocated_bytes": 483782656,
+      "blocking_reasons": [
+        "active_processes_2",
+        "symlink_entries_25"
+      ],
+      "disposition": "blocked",
+      "item_id": "cache-home-opencode",
+      "path_scope": "HOME/.cache/opencode"
+    },
+    {
+      "allocated_bytes": 91639808,
+      "blocking_reasons": [
+        "symlink_entries_38"
+      ],
+      "disposition": "blocked",
+      "item_id": "cache-home-uv",
+      "path_scope": "HOME/.cache/uv"
+    },
+    {
+      "allocated_bytes": 91648000,
+      "blocking_reasons": [
+        "symlink_entries_11"
+      ],
+      "disposition": "blocked",
+      "item_id": "cache-home-huggingface",
+      "path_scope": "HOME/.cache/huggingface"
+    },
+    {
+      "allocated_bytes": 795893760,
+      "blocking_reasons": [
+        "active_store_version_unverified"
+      ],
+      "disposition": "defer_runtime_truth",
+      "item_id": "cache-library-pnpm-v3",
+      "path_scope": "HOME/Library/pnpm/store/v3"
+    },
+    {
+      "allocated_bytes": 4762939392,
+      "blocking_reasons": [
+        "git_workspace",
+        "tracked_modified_21",
+        "untracked_31",
+        "remote_count_1"
+      ],
+      "disposition": "preserve_important",
+      "item_id": "private-tmp-dirty-voc-git-workspace",
+      "path_scope": "PRIVATE_TMP/name_sha256:4a1046f3eeca3b2387bc68c2be5ecac930b8a7b8640937c8abd0ccf8e9e29830"
+    },
+    {
+      "allocated_bytes": 1851277312,
+      "blocking_reasons": [
+        "current_agent_runtime_surface"
+      ],
+      "disposition": "preserve_active_runtime",
+      "item_id": "cache-home-codex-runtimes",
+      "path_scope": "HOME/.cache/codex-runtimes"
+    }
+  ],
+  "evidence_grade": "L2-local-readonly-aggregate-metadata",
+  "generated_at": "2026-08-24T01:20:51+08:00",
+  "inventory_id": "p2s-storage-capacity-2ede0fccfa2307ab",
+  "mutation_policy": {
+    "branch_created": false,
+    "checkout_performed": false,
+    "cleanup_performed": false,
+    "commit_performed": false,
+    "dependency_installed": false,
+    "directory_deleted": false,
+    "directory_moved": false,
+    "docker_scanned": false,
+    "external_side_effects": false,
+    "file_contents_read": false,
+    "git_config_mutated": false,
+    "host_configuration_mutated": false,
+    "process_stopped": false,
+    "production_accessed": false,
+    "ref_created": false,
+    "remote_mutated": false,
+    "source_files_mutated": false,
+    "worktree_created": false
+  },
+  "next_gate": {
+    "delete_or_move_authorized": false,
+    "name": "hash-bound p2s temp provenance review and worktree location owner decision",
+    "requires_separate_authorization": true,
+    "status": "not_executed_not_authorized"
+  },
+  "overall_status": "NO_GO_PENDING_CAPACITY_STABILIZATION_CLEANUP_AND_WORKTREE_LOCATION_DECISIONS",
+  "private_tmp": {
+    "dirty_git_workspace_preserved": true,
+    "p2s_prefix_group": {
+      "allocated_bytes": 2725761024,
+      "build_marker_roots": 14,
+      "disposition": "next_readonly_provenance_review_not_cleanup_authorized",
+      "entries": 27,
+      "git_roots": 0,
+      "newest_mtime_utc": "2026-08-23T15:14:36.297548+00:00",
+      "oldest_mtime_utc": "2026-08-20T16:35:27.614042+00:00",
+      "venv_roots": 2
+    },
+    "total_allocated_bytes": 7852855296
+  },
+  "result": "PASS_L2_LOCAL_STORAGE_CAPACITY_READONLY_INVENTORY_ASSESSED",
+  "safe_cache_candidates": {
+    "cleanup_authorized": false,
+    "primary": {
+      "allocated_bytes": 5565665280,
+      "deletion_authorized": false,
+      "disposition": "conditional_exact_cleanup_candidate",
+      "guards": {
+        "device_mismatches": 0,
+        "entries": 18377,
+        "open_records": 0,
+        "owner_mismatches": 0,
+        "scan_errors": 0,
+        "symlinks": 0,
+        "tree_scan": "ok"
+      },
+      "item_id": "cache-home-npm-cacache",
+      "path_scope": "HOME/.npm/_cacache",
+      "recovery": "redownload_required_no_local_rollback"
+    },
+    "secondary": [
+      {
+        "allocated_bytes": 155537408,
+        "deletion_authorized": false,
+        "disposition": "conditional_secondary_cleanup_candidate",
+        "guards": {
+          "device_mismatches": 0,
+          "entries": 1816,
+          "open_records": 0,
+          "owner_mismatches": 0,
+          "scan_errors": 0,
+          "symlinks": 0,
+          "tree_scan": "ok"
+        },
+        "item_id": "cache-library-go-build",
+        "path_scope": "HOME/Library/Caches/go-build",
+        "recovery": "redownload_or_rebuild_required"
+      },
+      {
+        "allocated_bytes": 104034304,
+        "deletion_authorized": false,
+        "disposition": "conditional_secondary_cleanup_candidate",
+        "guards": {
+          "device_mismatches": 0,
+          "entries": 2315,
+          "open_records": 0,
+          "owner_mismatches": 0,
+          "scan_errors": 0,
+          "symlinks": 0,
+          "tree_scan": "ok"
+        },
+        "item_id": "cache-library-homebrew",
+        "path_scope": "HOME/Library/Caches/Homebrew",
+        "recovery": "redownload_or_rebuild_required"
+      },
+      {
+        "allocated_bytes": 100409344,
+        "deletion_authorized": false,
+        "disposition": "conditional_secondary_cleanup_candidate",
+        "guards": {
+          "device_mismatches": 0,
+          "entries": 3898,
+          "open_records": 0,
+          "owner_mismatches": 0,
+          "scan_errors": 0,
+          "symlinks": 0,
+          "tree_scan": "ok"
+        },
+        "item_id": "cache-home-cargo-registry",
+        "path_scope": "HOME/.cargo/registry",
+        "recovery": "redownload_or_rebuild_required"
+      },
+      {
+        "allocated_bytes": 59682816,
+        "deletion_authorized": false,
+        "disposition": "conditional_secondary_cleanup_candidate",
+        "guards": {
+          "device_mismatches": 0,
+          "entries": 4492,
+          "open_records": 0,
+          "owner_mismatches": 0,
+          "scan_errors": 0,
+          "symlinks": 0,
+          "tree_scan": "ok"
+        },
+        "item_id": "cache-home-go-module",
+        "path_scope": "HOME/go/pkg/mod",
+        "recovery": "redownload_or_rebuild_required"
+      },
+      {
+        "allocated_bytes": 21491712,
+        "deletion_authorized": false,
+        "disposition": "conditional_secondary_cleanup_candidate",
+        "guards": {
+          "device_mismatches": 0,
+          "entries": 1468,
+          "open_records": 0,
+          "owner_mismatches": 0,
+          "scan_errors": 0,
+          "symlinks": 0,
+          "tree_scan": "ok"
+        },
+        "item_id": "cache-library-pip",
+        "path_scope": "HOME/Library/Caches/pip",
+        "recovery": "redownload_or_rebuild_required"
+      },
+      {
+        "allocated_bytes": 123887616,
+        "deletion_authorized": false,
+        "disposition": "conditional_secondary_cleanup_candidate",
+        "guards": {
+          "device_mismatches": 0,
+          "entries": 5841,
+          "open_records": 0,
+          "owner_mismatches": 0,
+          "scan_errors": 0,
+          "symlinks": 0,
+          "tree_scan": "ok"
+        },
+        "item_id": "cache-home-node",
+        "path_scope": "HOME/.cache/node",
+        "recovery": "redownload_or_rebuild_required"
+      }
+    ],
+    "total_allocated_bytes": 6130708480
+  },
+  "schema_version": "paper2skills.storage-capacity-readonly-inventory.v1",
+  "source_binding": {
+    "canonical_head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "canonical_tree": "8e8820a8f3e5b7e1fa91b112e9cfa1035a416247",
+    "previous_readiness_content_sha256": "214b2b46d9587decb010c62a4a844734453099ed17c16a0a94136f8ee8df6427",
+    "previous_readiness_file_sha256": "08244e853c748c4a7ca51bb97a24f84b1896801b43ececa092362646031bd755",
+    "previous_readiness_path": "artifacts/p0-8e-isolated-git-target-readiness-2026-08-23/candidate/isolated-git-target-readiness.json"
+  },
+  "volatility_diagnostics": {
+    "deleted_open": {
+      "records": 451,
+      "unique_files": 121,
+      "unique_logical_size_bytes": 377455840
+    },
+    "five_second_writable_growth_bytes": 22208,
+    "large_active_writer_identified": false,
+    "library_caches_coverage": {
+      "operation_not_permitted_lines": 9,
+      "status": "partial"
+    },
+    "local_snapshot_count": 0,
+    "root_cause_status": "unexplained_capacity_volatility"
+  },
+  "worktree_location": {
+    "creation_authorized": false,
+    "owner_decision": null,
+    "recommended": "repository_external_sibling",
+    "target_basename": "paper_to_skills-p0-8e-b1-forward-port-91ac6c77",
+    "target_path_sha256": "e022886edac19c4aa51eaa10488ea354e50c701073cbf6eae6722c3682620f18"
+  }
+}

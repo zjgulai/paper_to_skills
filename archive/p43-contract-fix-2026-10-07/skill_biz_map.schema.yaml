@@ -1,0 +1,196 @@
+# ============================================================================
+# paper2skills 业务分类轴 · 记录契约与受控词表
+# schema_version: p2s.skill_biz_map.v1
+# 日期: 2026-10-01
+# 决策依据（用户 2026-10-01 确认）：
+#   1) 主分类轴 = Sanbao 59 业务节点（7 域 × 59 scenario），不是 20 个 SCN 候选场景，也不是 12 条价值流
+#   2) 责任轴 = 三宝自下而上确认的 20 个专业责任节点（C-018…C-051）为主；
+#      AGT-001…050 作为其上的第二视角映射，不新增第 21 专业身份
+#   3) 现有 25 个 `NN-中文` 技术域降级为「方法域 method_domain」第二视图，
+#      对外不再称"业务域"；不搬文件、不改文件名、不改目录
+#   4) 新品工程侧（IO-04 / IO-05 / OL-07，对应 AGT-009/010/011/012/013）显式声明为
+#      检索范围外（retrieval_out_of_scope），保留标签能力，不投论文检索配额
+# ============================================================================
+schema_version: p2s.skill_biz_map.v1
+taxonomy_version: v1-draft
+lane_of_truth: 本文件与 biz_nodes_catalog.yaml 是业务轴唯一真值源；存量 4 套带外索引须改为从 skill_biz_map.yaml 派生。
+
+# ---------------------------------------------------------------------------
+# 一、每条 Skill 的记录字段（skill_biz_map.yaml 的 value 结构）
+# ---------------------------------------------------------------------------
+record_fields:
+  biz_primary:
+    type: id|null
+    enum_from: biz_nodes_catalog.yaml#nodes[*].id
+    required: true
+    rule: "有且只有 1 个主节点；无业务归属时置 null 并同时填写 lane=cvs|cross_cutting + value_stream"
+  biz_secondary:
+    type: list<id>
+    max: 3
+    rule: "同一 Skill 可服务多个节点（如价格弹性→CO-04/CO-05/TP-06）；辅标签不改变主标签的责任归属"
+  lane:
+    type: enum
+    enum: [bvs, cvs, cross_cutting]
+    meaning:
+      bvs: 直接服务某条业务经营结果（可定位到 59 节点）
+      cvs: 能力供给（Skill/Tool/Release/岗位产品化），服务 AGT-045…050 与 MGT
+      cross_cutting: 方法基础件（如保形预测、因果发现），被多节点复用而无单一归属
+  role_node:
+    type: id
+    enum_from: role_nodes_confirmed
+    derivation: "由 biz_primary 经 biz_nodes_catalog.yaml#role_node 派生；不得手写偏离，偏离须 note 说明"
+    special: UNMAPPED   # 该业务节点尚无已确认专业责任节点，见 role_gaps
+  role_basis:
+    type: enum
+    enum: [confirmed, derived, none]
+  role_fallback_agt:
+    type: id|null
+    enum_from: AGT-001…AGT-050
+    rule: "role_node=UNMAPPED 时必填，登记来源侧岗位，供 Career 讨论时对照，不构成新身份"
+  deliverable:
+    type: string
+    rule: "取自 role_nodes_confirmed[*].deliver 或 biz_nodes_catalog[*].deliver 原文，不得自由发挥"
+  value_stream:
+    type: list<id>
+    enum_from: value_streams
+    rule: "lane=cvs|cross_cutting 必填；lane=bvs 可空（由 chain_gate 表达）"
+  chain_gate:
+    type: string|null
+    pattern: "^J-\\d\\d(/G[1-4])?$"
+    enum_ids_from: chains
+    rule: "指明该 Skill 支撑 21 条经营链中的哪一条、哪个关口；G 关口由该链 steps 内的 gate 文本约束"
+  label_source:
+    type: enum
+    enum: [rule, llm, human, contested]
+    rule: "rule=词表命中且唯一；llm=模型判定（必须带 evidence_refs 原文引用）；human=已人审；contested=存在跨节点歧义待裁定"
+  confidence:
+    type: float
+    range: [0, 1]
+    rule: "label_source=llm 且 confidence<0.6 → 进复核队列，不得进入岗位能力页"
+  evidence_refs:
+    type: list<string>
+    rule: "引用卡片内原文片段（②应用案例 / ⑤商业价值）；空引用视为 llm 猜测，按 claim-ledger 的 L0-unverified 处理"
+  method_domain:
+    type: string
+    enum_from: paper2skills-vault/NN-*/
+    rule: "原技术域，保留不动，仅作第二视图；站点文案称「方法域」不称「业务域」"
+  paper:
+    type: id|null
+    rule: "仅填可回溯的 arXiv ID；现状 1038/1374 卡片 source 为 human+ai/prod-sync，无 ID 时留空，禁止猜测"
+
+# ---------------------------------------------------------------------------
+# 二、责任轴受控词表：三宝已确认的 20 个专业责任节点（C-018…C-051）
+#     原文来源 /Users/pray/project/Sage_hub/Career/.codex/context-pack.md
+#     这些是"已确认"内容，不是本方案新增；本方案不得在此之外发明节点。
+# ---------------------------------------------------------------------------
+role_nodes_confirmed:
+  C-018: {name: 消费者需求洞察,   deliver: 需求证据与问题地图}
+  C-021: {name: 商业论证,         deliver: 可比较的经营选项与验证建议}
+  C-023: {name: 产品定义,         deliver: 当前阶段可验证的产品要求与约束}
+  C-025: {name: 产品实现,         deliver: 可检验的方案或样品及其交付说明}
+  C-026: {name: 产品验证,         deliver: 带证据和适用范围的产品验证结论}
+  C-027: {name: 上市经营策划,     deliver: 带目标和成立条件的上市经营方案}
+  C-028: {name: 产品市场准入,     deliver: 有适用范围和依据的准入判断}
+  C-029: {name: 供给与交付准备,   deliver: 有条件的供给与交付方案及兑现依据}
+  C-030: {name: 渠道发布与可售核验, deliver: 带范围、版本和证据的发布结果与可售判断}
+  C-031: {name: 商品资料管理,     deliver: 可追溯、带版本的商品资料包}
+  C-033: {name: 内容策划与表达,   deliver: 带依据、版本、适用范围与验证意图的内容方案及素材}
+  C-034: {name: 品牌定位与主张,   deliver: 带依据、适用范围与版本的定位、核心主张和表达准则}
+  C-035: {name: 定价与促销,       deliver: 带适用范围、经济测算与执行条件的价格和促销方案}
+  C-036: {name: 经营经济性评估,   deliver: 带口径、依据和假设边界的成本、贡献与现金影响评估}
+  C-037: {name: 付费媒体投放与优化, deliver: 带范围、预算和版本依据的投放方案、执行结果与优化反馈}
+  C-038: {name: 经营实验与效果评估, deliver: 适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断}
+  C-039: {name: 经营数据供给与质量保障, deliver: 带来源、版本、适用范围和质量说明的经营数据，以及异常影响与修复反馈}
+  C-040: {name: 经营口径与对象关系治理, deliver: 带业务责任方、适用范围和版本的经营口径与对象关系约定}
+  C-044: {name: 需求分析与预测,   deliver: 带范围、来源依据、关键假设与不确定性的需求变化判断及未来需求情景}
+  C-051: {name: 经营知识整理与维护, deliver: 可定位、可追溯并标明专业归属、适用条件、版本和核验情况的知识条目及维护反馈}
+
+role_gaps:
+  # 15/59 业务节点尚无已确认专业责任节点（占 25.4%）。这不是分类噪声，
+  # 而是三宝责任网络的真实未覆盖区，须回到 Career 逐节点讨论后补 C 决定，
+  # 本方案只用 role_fallback_agt 登记，不新增专业身份（C-053/AGENTS.md 明令）。
+  unmapped_nodes: [IO-01, SP-03, AD-04, AD-06, AD-08, CO-03, CO-09, OL-04, OL-05, OL-06, OL-07, OL-08, OL-09, TP-04, TP-07]
+  clusters:
+    - {cluster: 服务与体验,          nodes: [OL-04, OL-06, OL-07],       fallback: [AGT-036, AGT-037, AGT-038, AGT-039], note: 三宝 20 节点内无任何服务侧责任节点}
+    - {cluster: 交易后资金与争议,    nodes: [OL-05, OL-09],              fallback: [AGT-037, AGT-040, AGT-050], note: 退款/拒付/举证/资金恢复无处归属，且是全库语料最薄处}
+    - {cluster: 留存与私域经营,      nodes: [AD-06, OL-08],              fallback: [AGT-034, AGT-039], note: C-037 明写不并达人/PR/CRM，CRM 与忠诚经营无节点}
+    - {cluster: 独立控制与法定义务,  nodes: [AD-08, TP-04, TP-07],        fallback: [AGT-043, AGT-042, AGT-005], note: 法务/税务/内控属独立控制平面，不属任何业务专业节点}
+    - {cluster: 渠道手段与经营治理,  nodes: [CO-03, CO-09, IO-01, SP-03, AD-04], fallback: [AGT-022, AGT-023, AGT-007, AGT-001, AGT-033], note: 搜索推荐/支付预筛/市场情报/目标体系/达人合作}
+
+# ---------------------------------------------------------------------------
+# 三、价值流轴（12 条 MECE：8 业务经营流 BVS + 4 能力供应流 CVS）
+#     来源 zjgulai/AI-Native-Organization docs/03-scenarios/END-TO-END-VALUE-STREAMS.md
+# ---------------------------------------------------------------------------
+value_streams:
+  BVS-01: {name: 存量GMV增长,           product: 存量GMV联营舱,       result_owner: AGT-023}
+  BVS-02: {name: 新品证据到商业验证,     product: 新品证据工厂,         result_owner: AGT-008}
+  BVS-03: {name: 供需补货与交付,         product: 供需履约控制塔,       result_owner: AGT-016}
+  BVS-04: {name: 新市场与合规上架,       product: 市场准入发布器,       result_owner: AGT-024}
+  BVS-05: {name: 客户旅程与复购,         product: 客户旅程修复台,       result_owner: AGT-034}
+  BVS-06: {name: 需求到数据产品与工具,   product: 数据产品工作台,       result_owner: AGT-047}
+  BVS-07: {name: 质量与账号重大事件,     product: 重大事件控制室,       result_owner: AGT-018}
+  BVS-08: {name: 经营复盘与能力组合,     product: 经营复盘与能力组合台, result_owner: AGT-001}
+  CVS-01: {name: 岗位与场景产品化,       product: 岗位产品编译器,       result_owner: AGT-004}
+  CVS-02: {name: 知识与Skill供应,        product: Skill供应链,          result_owner: AGT-048}
+  CVS-03: {name: Tool、MCP与API连接,     product: 企业连接器工厂,       result_owner: AGT-047}
+  CVS-04: {name: Release与运行保障,      product: Release与可靠性控制塔, result_owner: AGT-049}
+
+positioning_note: >
+  paper2skills 本体是 CVS-02 的实现（Skill 供应链），不是 BVS 页面；
+  AGT-048 在 Sanbao 59 节点指派中从未出现，正因供给层不进业务指派。
+
+chains:
+  # 21 条跨域经营链，原文与 steps/gate/recovery/verify 见 Sanbao index.html 的 chains 数据块
+  J-01: 新品机会到规模化经营
+  J-02: 新市场机会到首单与持续经营
+  J-03: 需求变化到库存、投放与现金再平衡
+  J-04: 商品组合到多渠道可售与订单增长
+  J-05: 品牌主张到内容、投放与贡献利润
+  J-06: 下单支付到异常恢复、结算与关账
+  J-07: 采购承诺到全球交付与到岸成本验证
+  J-08: 订单履约到服务恢复与客户增值
+  J-09: 客户声音到质量纠正、追偿与复发预防
+  J-10: 账户风险到停权预防与经营恢复
+  J-11: 企业商机到履约、回款与续约
+  J-12: 法规变化到合规恢复与持续经营
+  J-13: 经营复盘到资源重配与结果验证
+  J-14: 独立站上线到稳定运营与转化
+  J-15: 社媒与直播爆量到供给、履约与现金保护
+  J-16: 产品安全信号到停售、召回与复售决定
+  J-17: 知识产权事件到渠道处置与品牌恢复
+  J-18: 欺诈与拒付到证据提交和净资金恢复
+  J-19: 关税、汇率与运费冲击到经营组合再平衡
+  J-20: 测量故障到预算保护与决策恢复
+  J-21: 结算差异到追索、回款与关账
+
+decision_plane:
+  # 第三轴之上的正交决策权平面，仅作视图分组，不作为 Skill 分类轴
+  MGT-001: {name: 天時 CEO,     scope: 全局组合,        covers: [MGT-002, MGT-003]}
+  MGT-002: {name: 地利 CGO,     scope: 渠道·品牌·增长·服务·履约·产品, covers_count: 38}
+  MGT-003: {name: 人和 CGOv,    scope: 财务·合规·质量·账号·数据与AI平台, covers_count: 12}
+  rule: "38+12=50 无重无漏；管理层不带编制、不带资产权限；不作为 Skill 主分类轴"
+
+# ---------------------------------------------------------------------------
+# 四、硬性规则（违反即 validate_taxonomy_assets.py 报错退出非 0）
+# ---------------------------------------------------------------------------
+hard_rules:
+  - id: HR-1
+    rule: 不移动、不重命名 paper2skills-vault 下任何 .md 文件；业务轴只存在于 skill_biz_map.yaml 与 frontmatter 注入
+  - id: HR-2
+    rule: 每条 Skill 的 biz_primary 唯一；lane=cvs|cross_cutting 时允许为 null，但必须给出 value_stream
+  - id: HR-3
+    rule: role_node 只能取 20 个已确认节点或 UNMAPPED；禁止新增专业身份
+  - id: HR-4
+    rule: label_source=llm 必须带非空 evidence_refs，否则降为 contested 并进复核队列
+  - id: HR-5
+    rule: scope_status=retrieval_out_of_scope 的节点不得出现在论文检索配额表中（选题侧强制）
+  - id: HR-6
+    rule: 21 条链引用的 G-01…G-05 在 59 节点目录中被引用未定义；在其被 Career 侧确认前，平台侧 Skill 一律走 lane=cvs，不得临时挂到 AD-09 等邻近节点
+  - id: HR-7
+    rule: 存量 4 套索引（ps_override / handbook_map / risk_events / agents_data）的业务归属字段改为从 skill_biz_map.yaml 派生；派生 diff 非空即构建失败
+  - id: HR-8
+    rule: card_integrity=stub_prod_sync 的卡片不得标 label_source=human，也不得计入任何覆盖率分母；分母一律用 taxonomy-baseline 的 cards_effective（门禁码 [MAP-HR8]）
+  - id: HR-9
+    rule: 归属按「交付物」判定而非按「受益方」判定——卡片交付的是某业务对象上的决策/动作产出，才挂该业务节点为 biz_primary；交付的是治理资产、方法基础件或运行底座时走 lane=cvs|cross_cutting，其受益业务节点只能记入 biz_secondary。本条由金标准两次纠偏确立（Skill-AutoPKG-Multimodal-Product-Attribute-KG 归 IO-07 商品主数据而非 CO-03 搜索；Skill-Decision-Audit-Trail-Ontology 归 cvs/C-040 治理资产而非 TP-07 审计准备）
+  - id: HR-10
+    rule: HR-9 的「方法基础件」判据需再切一刀——通用技术族（共形预测、因果推断、检索器、特征选择等）是否走 cross_cutting，看**这张卡片有没有把技术绑定到一个具名业务对象**：problem/deliverable 指向具体对象（需求情景、安全库存、欺诈检测、VOC 打标）即归该对象走 bvs；只有交付物本身是无归属通用底座、或同时服务多个对象而无法单一归属时才 cross_cutting。本条由金标准 Skill-Conformal-Prediction-Demand-UQ（期望 SA-01，我按「共形预测=通用件」误判 cross_cutting）确立，并据此回溯纠正 10 条同族判定

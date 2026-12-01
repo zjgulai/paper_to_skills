@@ -1,0 +1,209 @@
+{
+  "authorization": {
+    "authorized_scope_sha256": "fc2887c1f6a8b59796eca5517c7b0f056e414e8235d2fa91aeb8fbf18de32c9f",
+    "capacity_decision_evidence_write_authorized": true,
+    "external_volume_metadata_read_authorized": true,
+    "instruction_sha256": "3713bf5b0c7b7262777579e1c54b77ee842bdefadefecbf9fe33c60e6e7c88b1",
+    "local_metadata_read_authorized": true,
+    "plan_capacity_status_metadata_write_authorized": true
+  },
+  "boundaries": {
+    "archive_performed": false,
+    "branch_created": false,
+    "cleanup_performed": false,
+    "commit_performed": false,
+    "database_accessed": false,
+    "delete_performed": false,
+    "deployment_performed": false,
+    "feishu_called": false,
+    "git_target_created": false,
+    "host_accessed": false,
+    "move_performed": false,
+    "provider_called": false,
+    "source_copied": false,
+    "volume_mounted_or_unmounted": false,
+    "worktree_created": false,
+    "writable_sentinel_created": false
+  },
+  "capacity_policy": {
+    "archive_policy_reused_for_worktree": false,
+    "external_target_requires_independent_physical_device": true,
+    "external_target_requires_non_symlink_real_mount": true,
+    "external_target_requires_owner_selection": true,
+    "external_target_requires_separate_write_capable_preflight": true,
+    "fixed_guard_bytes": 9320754996,
+    "local_target_required_pass_count": 5,
+    "sample_count": 5
+  },
+  "content_sha256": "1a7549e87a7381e4f2e8b7ec737cb8af3fe9a0f23b84355db83edc32da1d18b7",
+  "decision_id": "p2s-open-w0-capacity-route-3713bf5b0c7b7262",
+  "evidence_grade": "L2-local-read-only-metadata-plus-owner-authorized-project-evidence-write",
+  "external_volume_discovery": {
+    "diskutil_external_all_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "diskutil_external_physical_counts": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "diskutil_round_count": 5,
+    "eligible_external_worktree_volume_count": 0,
+    "raw_mount_labels_recorded": false,
+    "volume_root_entries": [
+      {
+        "device_id_sha256": "5b3feea8a5e2106a56f1f2041c9da362adafb3224ac54c8c1790bbd24cc31b65",
+        "entry_label_sha256": "a9fdbf3a8898eef12ecb1ebbb8421239b9f3fbcdd18135a8fb0b7c9c2f2cc5c5",
+        "entry_path_is_mount": false,
+        "entry_type": "symlink",
+        "free_bytes": 6669463552,
+        "os_access_write_reported": false,
+        "owner_uid_matches_project": false,
+        "passes_worktree_guard": false,
+        "realpath_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+        "resolved_target_is_mount": true,
+        "same_device_as_project": true,
+        "total_bytes": 494384795648
+      }
+    ],
+    "volume_root_entry_count": 1,
+    "writable_capability_limitation": "No eligible external volume was visible. os.access or disk metadata alone would not prove actual writes; no sentinel was authorized or created."
+  },
+  "facts": [
+    "The functional root and canonical checkout are on the same local device.",
+    "Five one-second-spaced local samples were taken from one device and all five were below the fixed guard.",
+    "statvfs and df -kP matched on all five local samples.",
+    "Five diskutil discovery rounds reported zero external disks and zero external physical disks.",
+    "The only immediate volume-root entry was a symlink resolving to the same local device and is not an eligible external target.",
+    "No writable sentinel or capacity mutation was performed."
+  ],
+  "gate_result": "PASS_L2_LOCAL_W0_CAPACITY_ROUTE_DECISION_RECORDED",
+  "generated_at": "2026-09-02T19:29:49+08:00",
+  "identity_reconciliation": {
+    "canonical_branch": "main",
+    "canonical_head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "canonical_status_rows": 0,
+    "canonical_tree": "8e8820a8f3e5b7e1fa91b112e9cfa1035a416247",
+    "canonical_worktree_count": 1,
+    "functional_and_canonical_same_device": true,
+    "functional_root_is_git": false,
+    "proposed_local_target_ref_absent": true,
+    "proposed_remote_target_ref_absent": true
+  },
+  "inferences": [
+    "A local canonical-branch route cannot pass the frozen capacity gate at the current free-space level.",
+    "An external physical volume route is the only recommended non-destructive capacity route because it avoids local cleanup or source deletion and preserves target isolation.",
+    "The user's earlier statement that an external volume was mounted is not current system evidence; macOS must report the device and mount before eligibility can be assessed."
+  ],
+  "local_volume": {
+    "device_id_sha256": "5b3feea8a5e2106a56f1f2041c9da362adafb3224ac54c8c1790bbd24cc31b65",
+    "filesystem_personality": "apfs",
+    "internal_reported": true,
+    "maximum_free_bytes": 6669586432,
+    "minimum_free_bytes": 6669250560,
+    "pass_count": 0,
+    "same_device_all_samples": true,
+    "samples": [
+      {
+        "df_kp_free_bytes": 6669254656,
+        "observed_at": "2026-09-02T19:29:44.789856+08:00",
+        "passes_guard": false,
+        "sample": 1,
+        "statvfs_df_match": true,
+        "statvfs_free_bytes": 6669254656
+      },
+      {
+        "df_kp_free_bytes": 6669250560,
+        "observed_at": "2026-09-02T19:29:45.852768+08:00",
+        "passes_guard": false,
+        "sample": 2,
+        "statvfs_df_match": true,
+        "statvfs_free_bytes": 6669250560
+      },
+      {
+        "df_kp_free_bytes": 6669586432,
+        "observed_at": "2026-09-02T19:29:46.935227+08:00",
+        "passes_guard": false,
+        "sample": 3,
+        "statvfs_df_match": true,
+        "statvfs_free_bytes": 6669586432
+      },
+      {
+        "df_kp_free_bytes": 6669541376,
+        "observed_at": "2026-09-02T19:29:48.016997+08:00",
+        "passes_guard": false,
+        "sample": 4,
+        "statvfs_df_match": true,
+        "statvfs_free_bytes": 6669541376
+      },
+      {
+        "df_kp_free_bytes": 6669520896,
+        "observed_at": "2026-09-02T19:29:49.097323+08:00",
+        "passes_guard": false,
+        "sample": 5,
+        "statvfs_df_match": true,
+        "statvfs_free_bytes": 6669520896
+      }
+    ],
+    "shortfall_at_minimum_bytes": 2651504436,
+    "statvfs_df_match_count": 5,
+    "total_bytes": 494384795648
+  },
+  "route_decision": {
+    "capacity_green": false,
+    "current_external_target_eligible": false,
+    "local_canonical_topic_branch_eligible": false,
+    "owner_selected_target": null,
+    "recommendation_count": 1,
+    "recommended_route": "RECONNECT_OR_PROVISION_MACOS_VISIBLE_EXTERNAL_PHYSICAL_VOLUME_THEN_RUN_SEPARATELY_AUTHORIZED_EXTERNAL_WORKTREE_CAPACITY_AND_WRITE_PREFLIGHT",
+    "rejected_routes": [
+      {
+        "reason": "local capacity is 0/5 below the fixed guard",
+        "route": "LOCAL_CANONICAL_TOPIC_BRANCH_NOW"
+      },
+      {
+        "reason": "no eligible external device is currently visible to macOS",
+        "route": "EXTERNAL_WORKTREE_CREATION_NOW"
+      },
+      {
+        "reason": "destructive or lifecycle mutation is outside this gate and carries higher data-loss risk",
+        "route": "LOCAL_CLEANUP_DELETE_MOVE_OR_ARCHIVE"
+      },
+      {
+        "reason": "fixed guard and provenance constraints cannot be weakened",
+        "route": "LOWER_GUARD_OR_USE_SPARSE_NO_CHECKOUT"
+      }
+    ],
+    "required_next_evidence": [
+      "diskutil reports at least one external physical disk",
+      "exact candidate is a non-symlink real mount on a device independent from the project",
+      "five consecutive free-space samples on that external device all meet 9320754996 bytes",
+      "a separately authorized bounded sentinel proves actual write and removal behavior",
+      "owner explicitly selects the exact external target root before Git target creation"
+    ],
+    "wider_w0_state": "NO_GO_W0_CAPACITY_NOT_GREEN_EXTERNAL_DEVICE_NOT_VISIBLE"
+  },
+  "source_bindings": {
+    "agents_md_sha256": "856b2fe79fd2bce47055e3a786162df8edb4dd1b98f21ba7aee9f69de34112d1",
+    "canonical_source_manifest_file_sha256": "225c68969ade42905cf063a194bbbacec23b5865dc7728d63095ad39117c5098",
+    "claude_md_sha256": "34fd96a93543073ecf69504e2e018c54f6865a36fa6f8f83fbb0d461b928154a",
+    "design_spec_sha256": "cdc68862eb8a0c9248d855f09b0fb3a4aecae028b6bc2c7f8b52c02022d0e9e9",
+    "external_archive_resume_preflight_sha256": "54528ce191110ee0002d7b945b0f4ba33958ce1a22907d033291ff197584701c",
+    "owner_decision_receipt_sha256": "cd44178611ab9618d311503661bda14b157862beb3ba9aadddec0ffe179710e0",
+    "owner_decisions_file_sha256": "f441b23af30403090c1c2c9d55280a4404a257b2b59ba25981a0155aaa464866",
+    "w0_capacity_preflight_sha256": "bf11259081e07b8dccd50aa5e6765d54d51e6644ba359f5ab4b2f42e5d679eb2",
+    "w0_plan_pre_decision_sha256": "db3232c759342506ac5c3b865413ba92925d1389073c1a36094090b6adc5399b"
+  },
+  "unknowns": [
+    "Why the external volume previously described by the user is not visible to the current macOS diskutil or volume mount surfaces.",
+    "Actual write behavior, filesystem durability, encryption and target collision status for any future external volume.",
+    "Future APFS free-space stability and whether local capacity will change without an authorized capacity action.",
+    "Whether the owner will explicitly select the recommended external-worktree route and exact target root."
+  ]
+}

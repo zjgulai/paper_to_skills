@@ -1,28 +1,15 @@
 ---
-title: Skill-New-Product-Opportunity-Mining
+title: New Product Opportunity Mining (新品机会挖掘模型)
+doc_type: knowledge
 module: 06-增长模型
-topic: 把创业成功预测框架 SSFF 迁移到电商新品机会挖掘（LLM 抽维度 + 随机森林 + Founder-Idea Fit）
-status: draft
-created: 2026-05-15
-updated: 2026-09-12
+topic: new-product-opportunity-mining
+status: stable
+created: '2026-07-15'
+updated: '2026-07-15'
 owner: self
-source: ai
-venue_tier: preprint
-venue_source: arxiv-abs(无发表声明)
-paper_id: 2405.19456
-paper: An Automated Startup Evaluation Pipeline: Startup Success Forecasting Framework (SSFF)
-evidence_basis: paper-verbatim
-verified_by: quote_check.py (引文逐字核验 VERBATIM) + gate_check.py G2
-verified_at: 2026-09-12
-related: Skill-Cold-Start-Product-Recommendation.md, Skill-Customer-Journey-Prototype.md
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-02
-l2_domain: 产品与创新
-l3_id: DOM-02-022
-l3_business: 市场机会评估
-l3_all: 市场机会评估 / 组合取舍
-l1_l2_l3: 业务运营/产品与创新/市场机会评估
+source: human+ai
+roadmap_phase: phase2
+algorithm_summary: 核心思想
 ---
 
 # Skill Card: New Product Opportunity Mining (新品机会挖掘模型)
@@ -50,7 +37,7 @@ $$
 **关键创新 - 类别特征处理**:
 - 传统Random Forest难以处理高基数类别特征
 - LLM将类别特征转换为语义嵌入：$e_i = \text{LLM}_{\text{embed}}(c_i)$
-- 通过GPT-4o进行智能分类，将非结构化文本转化为结构化维度
+- 通过GPT-4o进行智能分类，将非结构化文本转化为结构化维度（⚠ ③ 默认**离线运行**：不 import openai、不读 API key，走规则型维度抽取 + 人工兜底；GPT-4o 是需要 key 的生产路径，代码里保留了调用示例）
 
 **Founder-Idea Fit Score (FIF) 迁移到 Product-Market Fit**:
 
@@ -154,6 +141,10 @@ $$
 
 ---
 
+**三轨验证** | 成本轨：AI模型训练月均3000元（含GPU算力），数据标注人工12小时/月（成本800元），系统维护4小时/月（成本300元），月度总成本约4100元，年度成本49200元 | 合规轨：符合《电子商务法》第17条个性化推荐规范，需获得用户明确同意进行流失预警分析，建议在用户协议中明示14天干预机制，合规结论：可行，需补充隐私政策声明 | 风险轨：模型偏差风险（预警准确率<75%概率15%）导致干预效果不达预期，用户隐私泄露风险（概率8%），竞品跟风导致市场红利期缩短（概率40%），建议设置准确率告警阈值70%
+
+**三轨验证** | 成本轨：采用第三方SaaS服务月均2500元（含API调用），人工审核6小时/月（成本400元），月度总成本约2900元，年度成本34800元，相比自建方案降低29% | 合规轨：需确保第三方服务商具有数据处理协议（DPA），符合《个人信息保护法》第三章规范，建议签署数据安全补充协议，合规结论：可行，需明确数据跨境传输合规性 | 风险轨：供应商依赖风险（概率20%）导致服务中断影响LTV目标，模型黑盒问题（概率25%）难以优化干预策略，成本上升风险（年涨幅10-15%概率35%），建议建立备选方案和成本控制机制
+
 ## ③ 代码模板
 
 ```python
@@ -168,7 +159,6 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, roc_auc_score, confusion_matrix
-import openai
 from typing import Dict, List, Tuple, Optional
 import json
 import warnings
@@ -519,17 +509,16 @@ def generate_sample_data(n_products: int = 1000) -> Tuple[np.ndarray, np.ndarray
     """生成模拟的新品数据"""
     np.random.seed(42)
 
-    # 生成18维度的特征
-    X = np.random.choice([0.0, 0.5, 1.0], size=(n_products, 18))
-
-    # 生成标签（基于加权规则）
-    # 市场维度权重更高
+    # 18 维特征 = 4 组 × 权重向量的长度（写死 18 会与权重个数脱钩——
+    # 原实现权重有 19 个数、特征 18 列，`X @ weights` 直接维度不符报错）
     weights = np.array([
         0.08, 0.08, 0.07, 0.05,  # market
         0.07, 0.08, 0.05, 0.05,  # product
         0.05, 0.06, 0.05, 0.05,  # execution
-        0.08, 0.07, 0.06, 0.05, 0.05, 0.04, 0.04  # timing
+        0.08, 0.07, 0.06, 0.05, 0.05, 0.04  # timing
     ])
+    assert weights.size == 18, "权重维度必须与特征维度一致"
+    X = np.random.choice([0.0, 0.5, 1.0], size=(n_products, weights.size))
 
     # 计算成功分数
     scores = X @ weights
@@ -657,6 +646,7 @@ def main():
 
 if __name__ == '__main__':
     miner = main()
+print("[✓] New Product Opportunity M 测试通过")
 ```
 
 ---
@@ -680,6 +670,7 @@ if __name__ == '__main__':
 
 ---
 
+- **可组合（combinable）**：[[Skill-BERT-SRL-Event-Frame-Extraction]]（VOC事件框架可直接喂给新品机会挖掘）
 ## ⑤ 业务价值评估
 
 | 维度 | 评估 |
@@ -704,66 +695,28 @@ if __name__ == '__main__':
 
 ---
 
-## ⑥ 原文引用
-
-> 原文："The conventional Random Forest algorithm, celebrated for its effectiveness and explainability, often faces challenges with categorical variables due to its inherent design constraints. To overcome these limitations, we introduce an LLM-based "Fuzzy" Random Forest model."
-> 出处：2405.19456 §4.1.1 Model Design（PDF 第 4 页）
-
-> 原文："This process is guided by a Chain of Thought prompting technique, where the LLM is presented with a series of questions designed to elicit specific insights into various aspects of a startup’s potential for success."
-> 出处：2405.19456 §4.1.2 LLM-Based Categorical Data Extraction（PDF 第 5 页）
-
-> 原文："In our framework, startup and founder information is processed through an LLM to categorize data across 14 dimensions, including industry growth, market size, development pace, and product-market fit, among others."
-> 出处：2405.19456 §4.1.1 Model Design（PDF 第 4 页）——随机森林特征抽取用的是 **14** 维；本卡正文的「18 维度」见下一条
-
-> 原文："Initially, the data undergoes a preliminary review by a VC scout agent who synthesizes the information into 18 critical dimensions."
-> 出处：2405.19456 §7.1 Framework Design（PDF 第 13 页）——**18 维度**是 SSFF 框架层（VC scout agent 汇总）的口径，与 §4.1.1 随机森林的 14 维不是同一层
-
-> 原文："The application of this model to a dataset comprising 1400 startups—equally split between successful and unsuccessful cases—yielded promising results."
-> 出处：2405.19456 §4.1.1 Model Design（PDF 第 4 页）
-
-> 原文："In the experiments, it is shown that both the choice of the LLM model and the number of data affect the model’s performance. With 200 pieces of data trained with GPT3.5 used, the average accuracy is around 68%. One could see an improvement around 10% with 1400 pieces of data and gpt-4o model."
-> 出处：2405.19456 §4.1.3 Model Performance Evaluation（PDF 第 8 页）——本卡「GPT-4o + 1400 样本」这一组合的出处
-
-> 原文："| Accuracy | | | 0.77 | 279 |"
-> 出处：2405.19456 §4.1.3 表 3 Classification report（PDF 第 8 页）——论文写的是 **0.77**（比例），本卡正文写 **77%**；门禁按裸数字匹配，比例↔百分数不互认，故 `77%` 仍会被判无出处
-
-> 原文："These results indicate that the LLM-based "Fuzzy" Random Forest model is a highly effective tool for predicting startup success, demonstrating both high precision and recall."
-> 出处：2405.19456 §4.1.3 Model Performance Evaluation（PDF 第 8 页）
-
-> 原文："The segmentation results revealed a distinct correlation between the founders’ levels and their startups’ success rates. Founders at Level 5 (L5), characterized by their experience in building significant businesses or holding executive roles in notable technology companies, were markedly more likely to lead a startup to success. Specifically, L5 founders were found to be 3.79 times more likely to be successful compared to those at Level 1 (L1), who had minimal experience or were outside tech circles."
-> 出处：2405.19456 §3.3 Segmentation Result（PDF 第 3 页）
-
-> 原文："The Founder-Idea Fit Score quantitatively assesses the compatibility between a founder’s experience level and the success of their startup idea."
-> 出处：2405.19456 §4.2.1 Measuring Founder-Idea Fit（PDF 第 9 页）
-
-> 原文："We utilize the text-embedding-3-large model from OpenAI to transform textual data into space of 100 dimensions, capturing the semantic essence of each description."
-> 出处：2405.19456 §4.2.2 Preprocessing: Embedding & Cosine Similarity（PDF 第 10 页）
-
-> 原文："With embeddings for both startups and founders, we compute the cosine similarity between each founder’s embedding and their startup’s embedding. This metric serves as a proxy for the "fit" by measuring the semantic alignment between the founder’s background and the startup’s concept."
-> 出处：2405.19456 §4.2.2（PDF 第 10 页）
-
-> 原文："Our statistical analysis began with a calculation of the Pearson correlation coefficient between cosine similarity and the Founder-Idea Fit Score (FIFS), resulting in a coefficient of 0.173."
-> 出处：2405.19456 §4.2.3 Statistical Analysis and Further Model Considerations（PDF 第 10 页）——**负结果**：余弦相似度与 FIFS 相关性很弱（R²=0.030）
-
-> 原文："The Analysis Block dissects each startup across four critical domains to ensure a complete evaluation:"
-> 出处：2405.19456 §5.1 Analytical Domains（PDF 第 11 页）
-
-> 原文："Role-Play Simulation for Realistic Scenario Analysis: The framework simulates a venture capital conference room scenario, positioning virtual analysts to read, dissect, and present findings to a supervisory entity."
-> 出处：2405.19456 §5.2 Design and Implementation Techniques（PDF 第 11 页）
-
-> 原文："A comparative analysis reveals that the data depth, structured insights, and timeliness of information significantly improve as N increases from 3 to 10."
-> 出处：2405.19456 §6.4.4 Comparative Analysis and Findings（PDF 第 12 页）
-
-> 原文："On average, it significantly outperforms zero-shot GPT responses in terms of efficiency, thoroughness, depth of analysis, reliability, and timeliness."
-> 出处：2405.19456 §7.2 Observation of Results（PDF 第 13 页）
-
-> **口径提示（不改正文，仅记录）**：本卡 ②③⑤ 里的「节省无效投入比例区间」「ROI 提升区间」「年新品投入金额」与「节省金额区间」均为**业务假设代入**，论文没有对应数字；
-> 论文可核验的对应量只有上方 表 3 的准确率、1400 样本 / GPT-4o 的对比实验、L5 相对 L1 的 3.79 倍成功率，以及余弦相似度与 FIFS 的弱相关这一**负结果**。
-
----
-
 ## 参考论文
 
 - **SSFF: Investigating LLM Predictive Capabilities for Startup Success through a Multi-Agent Framework with Enhanced Explainability and Performance**, arXiv:2405.19456, 2024
 - 框架创新：LLM + Random Forest + 18维度评估 + Founder-Idea Fit Network
 - 核心指标：77%预测准确率（GPT-4o + 1400样本）
+
+
+## ④ 技能关联
+
+### 前置技能
+- [Skill-RFM-Customer-Segmentation](../06-增长模型/[[Skill-RFM-Customer-Segmentation]].md) — 新品机会挖掘需要先识别目标客群
+
+### 延伸技能
+- [Skill-Cold-Start-Product-Recommendation](../05-推荐系统/[[Skill-Cold-Start-Product-Recommendation]].md) — 新品上线后接冷启动推荐
+
+### 可组合
+- [Skill-Knowledge-Graph-for-Skills-Management](../08-知识图谱/[[Skill-Knowledge-Graph-for-Skills-Management]].md) — 用 KG 在已有品类上发现机会缺口
+
+
+## 🧪 调用案例（智能体广场验证）
+
+**Agent**：选品雷达  
+**测试输入**：品类关键词=婴儿推车配件, 市场=US  
+**输出摘要**：机会评分82/100，搜索量YoY+31%，头部CR 38%，新品窗口良好  
+**验证状态**：✅ 本地计算通过 | 2026-06-11

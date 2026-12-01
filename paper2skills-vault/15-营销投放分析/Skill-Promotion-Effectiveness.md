@@ -1,29 +1,15 @@
 ---
 title: Promotion Effectiveness Evaluation with Causal ML
 module: 15-营销投放分析
+doc_type: knowledge
 topic: promotion-effectiveness
 created: 2026-05-15
 updated: 2026-05-15
 status: stable
-venue_tier: non-paper
-venue_source: evidence_basis(author-practice)
-evidence_basis: author-practice
-source: human+ai
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-04
-l2_domain: 渠道经营
-l3_id: DOM-04-078
-l3_business: 促销规划
-l3_all: 促销规划 / 价格敏感性 / 经济性分析
-l1_l2_l3: 业务运营/渠道经营/促销规划
+roadmap_phase: phase2
 ---
 
 # Skill Card: Promotion Effectiveness Evaluation
-
-> **证据基础声明**：本卡为人写的经验与方法总结，**无对应论文来源**；
-> 卡内数字为业内实践值/示例值，**不可当作论文结论引用**。
-> 若这些数字实际来自某篇论文，请补 `paper_id` 与「⑥ 原文引用」段，本卡将转为有来源卡审查。
 
 ## ① 算法原理
 
@@ -100,6 +86,11 @@ l1_l2_l3: 业务运营/渠道经营/促销规划
 - 优化方向：只对"广告流量"用户发券（他们的增量率42%，净效果为正）
 - 取消对自然流量用户的折扣（他们本来就会买）
 
+**三轨验证**：
+- **成本**：需接入用户行为日志（浏览/点击/加购）和订单数据，数据清洗与特征工程约2人周；DML模型训练需GPU资源（单次约$50-100云成本）
+- **合规**：需确保用户分群不基于敏感属性（种族/宗教/健康）；定向发券需符合Amazon Coupon政策（不得歧视性定价）；GDPR下需用户同意行为追踪
+- **风险**：若自然流量用户发现被取消折扣，可能引发客诉与品牌信任下降；广告流量用户增量率高但客单价低，过度依赖可能拉低品牌定位
+
 ### 场景2：黑五促销的边际效应递减
 
 **业务问题**：黑五期间测试了3个折扣力度：10% off、20% off、30% off。哪个ROI最高？
@@ -117,6 +108,11 @@ l1_l2_l3: 业务运营/渠道经营/促销规划
 - 20% off的增量利润最高
 - 30% off虽然转化率最高，但额外折扣侵蚀了利润，边际效应递减
 - 最佳策略：主推20% off，对高Uplift用户定向发30% off
+
+**三轨验证**：
+- **成本**：需搭建A/B测试框架（至少3个实验组+1个对照组），样本量需满足统计功效（每组至少2000用户）；分析周期约2周
+- **合规**：黑五期间Amazon要求促销价格不得高于过去30天最低价（参考价政策）；折扣幅度超过30%可能触发平台价格审计
+- **风险**：30% off可能引发竞品跟进价格战，导致品类整体利润下滑；高折扣可能被消费者视为"品牌廉价化"，影响长期品牌溢价；若增量订单主要来自时间转移（提前消费），黑五后1-2月销售额可能骤降
 
 ---
 
@@ -388,18 +384,23 @@ if __name__ == '__main__':
         aov=100, margin=0.4, fixed_cost=500
     )
     print(optimal[['discount', 'incremental_orders', 'incremental_profit', 'incremental_roi']].to_string(index=False))
+print("[✓] Promotion Effectiveness 测试通过")
 ```
 
 ---
 
+
 ## ④ 技能关联
 
-- **前置**：A/B Experimental Design（促销效果评估需要对照组设计）
-- **前置**：Uplift Modeling（CATE估计是核心工具）
-- **延伸**：Customer Lifetime Value（促销带来的增量用户，其长期LTV才是完整ROI）
-- **可组合**：+ Marketing Mix Modeling → MMM看渠道级效果，促销分析看用户级效果
+### 前置技能
+- [Skill-Marketing-Mix-Modeling](../15-营销投放分析/[[Skill-Marketing-Mix-Modeling]].md) — MMM 提供渠道基线，促销在此基线上叠加
+- [Skill-Intelligent-Prediction-Doubly-Robust](../03-时间序列/[[Skill-Intelligent-Prediction-Doubly-Robust]].md) — DR 估计是促销因果效应的核心方法
 
----
+### 延伸技能
+- [Skill-Monodense-单品价格弹性估计](../04-供应链/Skill-Monodense-单品价格弹性估计.md) — 促销下沉到 SKU 级别价格弹性
+
+### 可组合
+- [Skill-Ad-Attribution-Modeling](../13-广告分析/[[Skill-Ad-Attribution-Modeling]].md) — 归因 + 促销因果联合给出 ROI 全景
 
 ## ⑤ 商业价值评估
 

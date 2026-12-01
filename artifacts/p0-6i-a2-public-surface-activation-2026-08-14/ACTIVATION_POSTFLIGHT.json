@@ -1,0 +1,88 @@
+{
+  "gate_id": "P0-6I-A2",
+  "activated_at": "2026-08-14T04:07:31Z",
+  "stability_checked_at": "2026-08-14T04:12:21Z",
+  "evidence_grade": "L4-authorized-live-skills-ingress-only",
+  "status": "PASS",
+  "production_applied": true,
+  "rollback_triggered": false,
+  "active_skills_conf": {
+    "baseline_sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162",
+    "active_sha256": "d624fe73f4ef4e5c39e68dcf2d0fe0002ab0a00313cde5b760cab0f15192877d",
+    "host_and_container_match": true,
+    "inode": 479549,
+    "mode": "0644",
+    "owner": "ubuntu:ubuntu",
+    "bytes": 10483
+  },
+  "backup": {
+    "path": "/opt/paper2skills/backups/p0-6i-a2-20260814T120343+0800",
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "skills_conf_sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162",
+    "manifest_sha256": "648e146294ebbd929eefdda8cd4fef935d82f9d20381b2fb8b64b352aefb09e9",
+    "verified": true
+  },
+  "nginx": {
+    "active_syntax": "PASS",
+    "reload_count_in_gate": 1,
+    "restart_or_recreate": false,
+    "container": "ai_video_nginx",
+    "state": "running",
+    "health": "healthy",
+    "started_at": "2026-08-11T02:06:49.371229405Z",
+    "restart_count": 0,
+    "master_pid": 1,
+    "error_count_since_reload": 0,
+    "warning": "existing listen http2 directive is deprecated; active syntax is valid"
+  },
+  "public_contract": {
+    "preflight_checks": 34,
+    "preflight_result": "PASS",
+    "post_activation_checks": 34,
+    "post_activation_result": "PASS",
+    "stability_checks": 34,
+    "stability_result": "PASS",
+    "stability_smoke_sha256": "96bb36ae3fe74ede783f4c91b475f6793626bc201babda719da44b38fe3670c2",
+    "public_exact_routes": 10,
+    "public_prefix_routes": 7,
+    "playbook_data_assets_public": true,
+    "settings_and_agent_report_protected": true,
+    "unknown_and_sensitive_paths_non_public": true,
+    "capability_role": "visitor",
+    "identity_mode": "visitor_only",
+    "chat_status": 503,
+    "agent_status": 503,
+    "client_original_uri_spoof_status": 400
+  },
+  "browser": {
+    "public_pages_checked": 10,
+    "protected_pages_checked": 3,
+    "result": "PASS",
+    "credentials_or_storage_inspected": false
+  },
+  "unchanged_boundaries": {
+    "auth_gate_sha256": "6a9da740db6d2b9c3b2e63ebc0f7d4285b73015482c36bbb498f7924cfca941e",
+    "auth_gate_mtime": "2026-08-09T08:44:35.576237557+08:00",
+    "portal_started_at": "2026-08-09T00:45:57.089035264Z",
+    "portal_restart_count": 0,
+    "build_report_sha256": "4a5f01bfb83a152272c1011f69c14e84df15bd435b1465dec046d496d8cfe823",
+    "service_app_sha256": "1663c6f921a7df9234be27ff8a5256ec542da0b63d498d6aa20ea171af22915d",
+    "capabilities_sha256": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068",
+    "service_pid": 1734095,
+    "service_nrestarts": 0,
+    "service_error_count_since_reload": 0,
+    "database_integrity": "ok",
+    "database_counts": {
+      "agent_reports": 4,
+      "session_usage": 2,
+      "diagnosis_runs": 0,
+      "users": 0
+    }
+  },
+  "first_preflight_block": {
+    "occurred_before_mutation": true,
+    "cause": "baseline smoke incorrectly expected target-only playbook-data assets to return 200",
+    "corrected_and_reverified": true
+  }
+}

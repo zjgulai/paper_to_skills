@@ -1,0 +1,258 @@
+# ============================================================================
+# P1 金标准标签集 · taxonomy_gold_labels.yaml
+# schema_version: p2s.gold_labels.v1   日期: 2026-10-01
+# 用途：P2 阶段规则预筛与 LLM 裁决的回归基线。校验器会逐条核对：
+#       卡片文件真实存在 / biz_primary 在 59 节点目录内 / lane 与 value_stream 自洽 /
+#       role_node 与派生规则一致 / UNMAPPED 必须有 role_fallback_agt。
+# 覆盖：25 个方法域各 1 条（每域 1 条，共 25）+ 2 条跨节点歧义裁定样本 = 27 条。
+#       原计划"20 条"是笔误（与 20 个专业责任节点混淆），实为按方法域取样。
+# 说明：expected_* 是人工裁定结果；lexicon_trap 记录词表法会误判的方向，
+#       这些就是 P2 里必须靠 LLM 裁决 + 人审纠正的位置。
+# ============================================================================
+schema_version: p2s.gold_labels.v1
+taxonomy_version: v1-draft
+adjudicated_by: 人工（paper2skills 侧，2026-10-01）
+status: 待第二次独立复核（制作自检不证明有效，依 C-054）
+
+labels:
+
+  Skill-Causal-Cohort-Analysis:
+    method_domain: 01-因果推断
+    expected_biz_primary: AD-07
+    expected_biz_secondary: [OL-08]
+    expected_lane: bvs
+    expected_role_node: C-038
+    rationale: 队列级因果效应估计服务"增长实验与增量评估"，交付的是带适用边界的效果判断，不是预测。
+    lexicon_trap: 因果词表若同时命中 AD-05（广告归因），会把它错分到投放；裁定依据是卡片里对象为用户队列而非渠道。
+
+  Skill-CUPED-Variance-Reduction:
+    method_domain: 02-A_B实验
+    expected_biz_primary: AD-07
+    expected_lane: bvs
+    expected_role_node: C-038
+    rationale: 方差缩减直接改变实验结论的可信度与周期，属经营实验与效果评估。
+    lexicon_trap: 无（词表稳定命中）。
+
+  Skill-Conformal-Prediction-Demand-UQ:
+    method_domain: 03-时间序列
+    expected_biz_primary: SA-01
+    expected_biz_secondary: [SA-02]
+    expected_lane: bvs
+    expected_role_node: C-044
+    rationale: 需求情景带不确定性区间，正对 C-044"区分事实/解释/预测，区间不冒充全量不确定性"。
+    lexicon_trap: 无。
+
+  Skill-Adaptive-Reorder-Point-Kalman:
+    method_domain: 04-供应链
+    expected_biz_primary: SA-02
+    expected_lane: bvs
+    expected_role_node: C-029
+    rationale: 补货点自适应是"供给与交付准备"的兑现条件计算，不是需求判断。
+
+  Skill-Baby-Age-Aware-Recommendation:
+    method_domain: 05-推荐系统
+    expected_biz_primary: CO-03
+    expected_biz_secondary: [OL-08]
+    expected_lane: bvs
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-022
+    rationale: 站内搜索/推荐与商品发现是渠道经营手段；三宝 20 节点里尚无"渠道货架经营"责任节点。
+    note: VOID 首轮转化产物（B003→AQ-004），说明业务节点缺口不等于知识缺口。
+
+  Skill-CC-OR-Net-LTV-Prediction:
+    method_domain: 06-增长模型
+    expected_biz_primary: OL-08
+    expected_biz_secondary: [TP-08, SP-04]
+    expected_lane: bvs
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-034
+    rationale: 客户长期价值属"订单到忠诚"；C-037 明写不并 CRM/留存，故责任节点空缺，回落来源侧续缘。
+
+  Skill-Competitive-VOC-Benchmarking:
+    method_domain: 07-NLP-VOC
+    expected_biz_primary: IO-02
+    expected_biz_secondary: [IO-01]
+    expected_lane: bvs
+    expected_role_node: C-018
+    rationale: 消费者声音与问题发现是需求证据与问题地图的直接输入；竞品维度作辅标签。
+
+  Skill-AutoPKG-Multimodal-Product-Attribute-KG:
+    method_domain: 08-知识图谱
+    expected_biz_primary: IO-07
+    expected_biz_secondary: [CO-02]
+    expected_lane: bvs
+    expected_role_node: C-031
+    rationale: 商品属性知识图谱服务"可追溯、带版本的商品资料包"。
+    lexicon_trap: 全库 105 条无业务归属里 34 条来自本域，词表法易因 KG/RAG 技术词主导而漏掉业务对象。
+
+  Skill-Agentic-PnL-Analyst:
+    method_domain: 09-DataAgent-LLM
+    expected_biz_primary: TP-06
+    expected_lane: bvs
+    expected_role_node: C-036
+    rationale: 订单/SKU 级贡献与现金影响评估，须带口径与假设边界。
+
+  Skill-AgenTracer-MAS-Failure-Attribution:
+    method_domain: 10-MAS
+    expected_biz_primary: null
+    expected_lane: cvs
+    expected_value_stream: [CVS-04]
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-049
+    rationale: 多智能体故障归因是 Agent 可靠运行能力，服务 Release 与运行保障流，不服务任何业务结果节点。
+    note: HR-6 的直接用例——G-01…G-05 未定义前，平台侧一律走 lane=cvs，不得硬挂业务节点。
+
+  Skill-AI-Ethics-Fairness-Audit:
+    method_domain: 11-AI人文
+    expected_biz_primary: null
+    expected_lane: cvs
+    expected_value_stream: [CVS-04]
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-005
+    rationale: 算法公平性审计属独立控制能力，不是业务场景；此前被"11-AI人文"技术域掩盖了它的平面归属。
+    note: 全库 6 条 audit 命中全是这一类，业务内控（TP-07）语料实质为零——真实内容缺口。
+
+  Skill-Conformal-Prediction-Framework:
+    method_domain: 12-ML基础
+    expected_biz_primary: null
+    expected_lane: cross_cutting
+    expected_value_stream: [CVS-02]
+    expected_role_node: C-051
+    rationale: 保形预测是不绑定业务对象的方法基础件，被 SA-01/CO-04/TP-08 多节点复用，故不设主业务节点。
+    note: cross_cutting 车道存在的理由——若强行给每个方法基础件配业务节点，会制造假归属。
+
+  Skill-Autobidding-Budget-Allocation-Optimization:
+    method_domain: 13-广告分析
+    expected_biz_primary: AD-05
+    expected_biz_secondary: [SP-04]
+    expected_lane: bvs
+    expected_role_node: C-037
+    rationale: 投放预算分配属付费媒体投放与优化；资源取舍影响作辅标签指向 SP-04。
+    lexicon_trap: 「预算」同现 SP-04 与 AD-05，须按动作对象（媒体账户 vs 全公司经营资源）裁定。
+
+  Skill-Baby-Age-Clock-RFM-Enhancement:
+    method_domain: 14-用户分析
+    expected_biz_primary: OL-08
+    expected_biz_secondary: [AD-06, SA-01]
+    expected_lane: bvs
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-034
+    rationale: 月龄时钟改造 RFM，落在忠诚与复购经营；其供给前瞻作用由 SA-01 辅标签表达。
+
+  Skill-Bayesian-MMM-Action-Plan-Generator:
+    method_domain: 15-营销投放分析
+    expected_biz_primary: AD-07
+    expected_biz_secondary: [AD-05, SP-04]
+    expected_lane: bvs
+    expected_role_node: C-038
+    rationale: MMM 的产出是渠道级增量与预算再配置的验证建议，属经营实验与效果评估；投放执行另归 C-037。
+    lexicon_trap: MMM 词表最易被误判为 AD-05 投放；裁定依据是"评估"而非"执行"。
+
+  Skill-Agent-Observability-Tracing:
+    method_domain: 16-智能体工程
+    expected_biz_primary: null
+    expected_lane: cvs
+    expected_value_stream: [CVS-04, CVS-03]
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-049
+    rationale: 可观测与追踪属运行保障能力。
+
+  Skill-Counterfactual-Price-Elasticity:
+    method_domain: 17-价格优化
+    expected_biz_primary: CO-04
+    expected_biz_secondary: [CO-05, TP-06]
+    expected_lane: bvs
+    expected_role_node: C-035
+    rationale: 反事实弹性直接支撑价格与促销方案的经济测算。
+
+  Skill-Cross-Border-Last-Mile-Routing:
+    method_domain: 18-物流履约
+    expected_biz_primary: OL-03
+    expected_biz_secondary: [SA-08]
+    expected_lane: bvs
+    expected_role_node: C-029
+    rationale: 末端配送追踪与交付异常属交付兑现；国际运输段作辅标签。
+
+  Skill-ATO-Spatio-Temporal-Graph:
+    method_domain: 19-风控反欺诈
+    expected_biz_primary: CO-09
+    expected_biz_secondary: [CO-07, OL-09]
+    expected_lane: bvs
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-050
+    rationale: 账户接管与交易风险预筛在"结账订单捕获支付授权与风险预筛"；C-030/C-035 明写不包办支付与风控，节点空缺。
+
+  Skill-Brand-Video-Generation:
+    method_domain: 20-AI视频生成
+    expected_biz_primary: AD-03
+    expected_biz_secondary: [AD-01]
+    expected_lane: bvs
+    expected_role_node: C-033
+    rationale: 带依据、版本与验证意图的内容素材；品牌主张一致性归 AD-01 辅标签。
+
+  Skill-CPSC-Children-Product-Safety:
+    method_domain: 21-合规决策
+    expected_biz_primary: IO-08
+    expected_biz_secondary: [SA-07]
+    expected_chain_gate: J-16
+    expected_lane: bvs
+    expected_role_node: C-028
+    rationale: 儿童用品安全义务与证据有效期审查，交付有适用范围的准入判断。
+    note: chain_gate=J-16（产品安全信号到停售、召回与复售决定），合规变化路径另有 J-12。
+
+  Skill-Amazon-SP-API-Data-Pipeline:
+    method_domain: 22-数据采集工程
+    expected_biz_primary: null
+    expected_lane: cvs
+    expected_value_stream: [CVS-03, BVS-06]
+    expected_role_node: C-039
+    rationale: 连接器与数据供给属能力供应流；其业务作用是经营数据供给与质量保障（C-039）。
+
+  Skill-Cash-Conversion-Cycle-Optimization:
+    method_domain: 23-运营财务
+    expected_biz_primary: TP-05
+    expected_biz_secondary: [TP-01, SP-04]
+    expected_lane: bvs
+    expected_role_node: C-036
+    rationale: 现金周转与占用是经营经济性评估的现金影响部分。
+
+  Skill-Decision-Audit-Trail-Ontology:
+    method_domain: 24-标签工程
+    expected_biz_primary: null
+    expected_lane: cvs
+    expected_value_stream: [CVS-02, CVS-01]
+    expected_role_node: C-040
+    rationale: 决策审计轨迹与本体是口径与对象关系治理资产，不是业务场景交付。
+
+  Skill-A9-Algorithm-Sales-Velocity-Optimization:
+    method_domain: 25-搜索流量工程
+    expected_biz_primary: CO-03
+    expected_biz_secondary: [IO-06, CO-04]
+    expected_lane: bvs
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-022
+    rationale: 平台搜索排名与商品发现属渠道经营手段，责任节点空缺（同 CO-03 集群）。
+
+# --- 歧义裁定样本：跨节点归属冲突，P2 必须让 LLM 二选一并给出证据 ---
+contested:
+
+  Skill-Return-Fraud-Detection-Tag-Engine:
+    method_domain: 24-标签工程
+    candidates: [OL-06, OL-05, OL-09, CO-09]
+    expected_biz_primary: OL-06
+    expected_biz_secondary: [OL-09, CO-09]
+    expected_lane: bvs
+    expected_role_node: UNMAPPED
+    expected_role_fallback_agt: AGT-020
+    rationale: 动作对象是退货件本身（逆向物流欺诈），拒付与支付预筛只是其下游影响，不作主标签。
+    ruling_rule: 主标签取"该 Skill 直接改变其状态的业务对象"，不取"受益方"。
+
+  Skill-Promotion-ROI-Pre-Post-Analysis:
+    method_domain: 23-运营财务
+    candidates: [CO-05, AD-07]
+    expected_biz_primary: AD-07
+    expected_biz_secondary: [CO-05]
+    expected_lane: bvs
+    expected_role_node: C-038
+    rationale: 前后期对比是效果评估方法（且属弱证据，需注明与实验结论的区别），促销方案本身才是 CO-05 交付。
+    ruling_rule: 方法用途为"判断效果"→ AD-07/C-038；用途为"决定怎么做"→ 对应动作节点。

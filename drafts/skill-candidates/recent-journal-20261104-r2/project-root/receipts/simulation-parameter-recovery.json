@@ -1,0 +1,13 @@
+{
+  "mode": "synthetic",
+  "observed_at": "2026-11-05T01:51:53+00:00",
+  "command": "python3.12 paper2skills-code/supply_chain/ising_basket_assortment_optimization/example.py",
+  "working_directory": "project-root",
+  "python_version": "3.12.13",
+  "exit_code": 0,
+  "output_sha256": "4bd722e60dea4f2091a2765e56cd9960aef8acb06e485b4c1477ab5032f2f582",
+  "hash_recipe": "sha256(raw_output.encode('utf-8'))",
+  "normalized_output": "=== 参数恢复（真值 → 估计）===\nθ_A  +0.90 → +0.88\nθ_B  +0.60 → +0.60\nθ_C  +0.50 → +0.53\nθ_(0,1) +1.00 → +1.02\nθ_(0,2) -1.40 → -1.41\n\n=== 组合与边际贡献（元/顾客）===\n只上 A                    6.399\nA + B                   9.248\n全部上架 A + B + C          8.795\nB 的边际贡献 +2.850（自身毛利 1.0）\nC 的边际贡献 -0.454（自身毛利 2.0）\n\n=== 三个方案 ===\n穷举最优       [0, 1] →  9.248\n全上架        [0, 1, 2] →  8.795\n毛利排序基准     [0, 1, 2] →  8.795\n模拟退火       [0, 1] →  9.248\n\n最优相对全上架: +0.454 元/顾客\n口径: 期望毛利，非净利润；不含流量、库存与合规成本。\n\n[✓] demo ok\n",
+  "seed": 20261105,
+  "note": "合成数据：由已知参数的 Ising 模型抽样 20,000 个购物篮，用于验证估计器与优化器，不是论文数据。"
+}

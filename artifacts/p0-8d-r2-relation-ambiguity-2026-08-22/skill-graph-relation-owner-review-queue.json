@@ -1,0 +1,257 @@
+{
+  "content_sha256": "f55634c2ffba033379b5e705318ad7b0a339f04adf629d5ad41e73e6c765c428",
+  "evaluation_functional_digest_sha256": "f81134186ca233fe938a5cb598e64ca71d8132df1e4f09294b70f1dc012aad89",
+  "evaluation_id": "p2s-sge-f81134186ca233fe",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "generated_at": "2026-08-22T10:05:12+08:00",
+  "graph_build_id": "p2s-sg-9f821a9e25eb518d",
+  "graph_content_sha256": "9f821a9e25eb518d85df096edcc25216d120db3bd4d855d7a801e5443b699eb4",
+  "items": [
+    {
+      "allowed_decisions": [
+        "confirm_existing_relation_and_correct_label",
+        "select_canonical_relation_in_separate_remediation_gate",
+        "correct_direction_in_separate_remediation_gate",
+        "remove_invalid_claim_in_separate_remediation_gate",
+        "defer_with_owner_note"
+      ],
+      "auto_mutation_allowed": false,
+      "candidate_edge_count": 1,
+      "candidate_edges": [
+        {
+          "declared_by": [
+            "Skill-Demand-Quantile-Forecast"
+          ],
+          "directed": true,
+          "relation_type": "extension",
+          "semantics": "advisory",
+          "source": "Skill-Demand-Quantile-Forecast",
+          "source_locator": "④ 技能关联",
+          "target": "Skill-Safety-Stock-Replenishment"
+        }
+      ],
+      "candidate_relation_types": [
+        "extension"
+      ],
+      "case_id": "path-demand-quantile-to-safety-stock",
+      "frozen_label": {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "business_owner_validated": false,
+        "rationale": "分位数需求预测应作为安全库存决策的输入前置。"
+      },
+      "issue_type": "semantic_label_mismatch",
+      "owner_decision": {
+        "canonical_direction": null,
+        "canonical_relation_type": null,
+        "decision": null,
+        "owner": null,
+        "owner_note": null
+      },
+      "owner_route": {
+        "basis": "source_domain_primary_target_domain_co_review",
+        "co_review_owner_keys": [
+          "04-供应链"
+        ],
+        "primary_owner_key": "03-时间序列"
+      },
+      "rank": 1,
+      "review_id": "p2s-sg-relation-review-5cb459f1e31c693e",
+      "selected_runtime_relation_authoritative": false,
+      "selected_runtime_relation_types": [
+        "extension"
+      ],
+      "source_evidence": {
+        "evaluation_id": "p2s-sge-f81134186ca233fe",
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "graph_build_id": "p2s-sg-9f821a9e25eb518d",
+        "source_path": "paper2skills-vault/03-时间序列/Skill-Demand-Quantile-Forecast.md",
+        "target_path": "paper2skills-vault/04-供应链/Skill-Safety-Stock-Replenishment.md"
+      },
+      "source_skill_id": "Skill-Demand-Quantile-Forecast",
+      "status": "pending_owner_review",
+      "target_skill_id": "Skill-Safety-Stock-Replenishment"
+    },
+    {
+      "allowed_decisions": [
+        "confirm_existing_relation_and_correct_label",
+        "select_canonical_relation_in_separate_remediation_gate",
+        "correct_direction_in_separate_remediation_gate",
+        "remove_invalid_claim_in_separate_remediation_gate",
+        "defer_with_owner_note"
+      ],
+      "auto_mutation_allowed": false,
+      "candidate_edge_count": 2,
+      "candidate_edges": [
+        {
+          "declared_by": [
+            "Skill-Identified-Bayesian-MMM"
+          ],
+          "directed": true,
+          "relation_type": "extension",
+          "semantics": "advisory",
+          "source": "Skill-Identified-Bayesian-MMM",
+          "source_locator": "④ 技能关联",
+          "target": "Skill-DARA-Agentic-MMM-Optimizer"
+        },
+        {
+          "declared_by": [
+            "Skill-Identified-Bayesian-MMM"
+          ],
+          "directed": true,
+          "relation_type": "prerequisite",
+          "semantics": "advisory",
+          "source": "Skill-Identified-Bayesian-MMM",
+          "source_locator": "④ 技能关联",
+          "target": "Skill-DARA-Agentic-MMM-Optimizer"
+        }
+      ],
+      "candidate_relation_types": [
+        "extension",
+        "prerequisite"
+      ],
+      "case_id": "path-mmm-to-budget-optimizer",
+      "frozen_label": {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "business_owner_validated": false,
+        "rationale": "归因估计应先于预算优化决策。"
+      },
+      "issue_type": "multi_relation_ambiguity",
+      "owner_decision": {
+        "canonical_direction": null,
+        "canonical_relation_type": null,
+        "decision": null,
+        "owner": null,
+        "owner_note": null
+      },
+      "owner_route": {
+        "basis": "source_domain_primary_target_domain_co_review",
+        "co_review_owner_keys": [],
+        "primary_owner_key": "15-营销投放分析"
+      },
+      "rank": 2,
+      "review_id": "p2s-sg-relation-review-e7bc4c5831cfa941",
+      "selected_runtime_relation_authoritative": false,
+      "selected_runtime_relation_types": [
+        "extension"
+      ],
+      "source_evidence": {
+        "evaluation_id": "p2s-sge-f81134186ca233fe",
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "graph_build_id": "p2s-sg-9f821a9e25eb518d",
+        "source_path": "paper2skills-vault/15-营销投放分析/Skill-Identified-Bayesian-MMM.md",
+        "target_path": "paper2skills-vault/15-营销投放分析/Skill-DARA-Agentic-MMM-Optimizer.md"
+      },
+      "source_skill_id": "Skill-Identified-Bayesian-MMM",
+      "status": "pending_owner_review",
+      "target_skill_id": "Skill-DARA-Agentic-MMM-Optimizer"
+    },
+    {
+      "allowed_decisions": [
+        "confirm_existing_relation_and_correct_label",
+        "select_canonical_relation_in_separate_remediation_gate",
+        "correct_direction_in_separate_remediation_gate",
+        "remove_invalid_claim_in_separate_remediation_gate",
+        "defer_with_owner_note"
+      ],
+      "auto_mutation_allowed": false,
+      "candidate_edge_count": 3,
+      "candidate_edges": [
+        {
+          "declared_by": [
+            "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM"
+          ],
+          "directed": true,
+          "relation_type": "extension",
+          "semantics": "advisory",
+          "source": "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+          "source_locator": "④ 技能关联",
+          "target": "Skill-Tag-Quality-Coverage-KPI"
+        },
+        {
+          "declared_by": [
+            "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM"
+          ],
+          "directed": true,
+          "relation_type": "prerequisite",
+          "semantics": "advisory",
+          "source": "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+          "source_locator": "④ 技能关联",
+          "target": "Skill-Tag-Quality-Coverage-KPI"
+        },
+        {
+          "declared_by": [
+            "Skill-Tag-Quality-Coverage-KPI"
+          ],
+          "directed": true,
+          "relation_type": "prerequisite",
+          "semantics": "advisory",
+          "source": "Skill-Tag-Quality-Coverage-KPI",
+          "source_locator": "④ 技能关联",
+          "target": "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM"
+        }
+      ],
+      "candidate_relation_types": [
+        "extension",
+        "prerequisite"
+      ],
+      "case_id": "path-auto-tagging-to-quality-kpi",
+      "frozen_label": {
+        "accepted_relation_types": [
+          "prerequisite"
+        ],
+        "business_owner_validated": false,
+        "rationale": "打标流水线产出是质量KPI测量的前置对象。"
+      },
+      "issue_type": "multi_relation_ambiguity",
+      "owner_decision": {
+        "canonical_direction": null,
+        "canonical_relation_type": null,
+        "decision": null,
+        "owner": null,
+        "owner_note": null
+      },
+      "owner_route": {
+        "basis": "source_domain_primary_target_domain_co_review",
+        "co_review_owner_keys": [],
+        "primary_owner_key": "24-标签工程"
+      },
+      "rank": 3,
+      "review_id": "p2s-sg-relation-review-1f56cb134f4a0b8d",
+      "selected_runtime_relation_authoritative": false,
+      "selected_runtime_relation_types": [
+        "extension"
+      ],
+      "source_evidence": {
+        "evaluation_id": "p2s-sge-f81134186ca233fe",
+        "evidence_grade": "L2-fixture-or-dry-run",
+        "graph_build_id": "p2s-sg-9f821a9e25eb518d",
+        "source_path": "paper2skills-vault/24-标签工程/Skill-Auto-Tagging-Pipeline-Rule-ML-LLM.md",
+        "target_path": "paper2skills-vault/24-标签工程/Skill-Tag-Quality-Coverage-KPI.md"
+      },
+      "source_skill_id": "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+      "status": "pending_owner_review",
+      "target_skill_id": "Skill-Tag-Quality-Coverage-KPI"
+    }
+  ],
+  "mutation_policy": {
+    "auto_mutation_allowed": false,
+    "mutation_performed": false,
+    "required_gate": "explicit_owner_decision_per_item_then_separate_remediation"
+  },
+  "result": "owner_review_required",
+  "schema_version": "paper2skills.skill-graph-relation-owner-review-queue.v1",
+  "source_gate_status": "NO_GO_L2_LOCAL_SHADOW",
+  "stats": {
+    "failed_semantic_path_cases": 3,
+    "multi_relation_ambiguity_items": 2,
+    "pending_owner_review_items": 3,
+    "review_items": 3,
+    "semantic_label_mismatch_items": 1
+  },
+  "suite_content_sha256": "15d44d190cc0d1fae690465fb6b55629e688d088a288d814ea4ad5d0d1fd25f7",
+  "suite_id": "p0-8d-business-shadow-v1"
+}

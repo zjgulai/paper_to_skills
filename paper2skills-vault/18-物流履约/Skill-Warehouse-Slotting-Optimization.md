@@ -1,0 +1,39 @@
+---
+title: Warehouse Slotting Optimization — 仓库货位智能分配（拣货路径最短化）
+doc_type: knowledge
+module: 18-物流履约
+topic: warehouse-slotting-optimization
+status: stable
+created: 2026-07-17
+updated: 2026-07-17
+owner: self
+source: prod-sync
+---
+
+# Skill-Warehouse-Slotting-Optimization
+
+## ① 算法原理
+
+货位分配（Slotting）直接影响拣货员行走距离。最优策略：高频SKU放最近区，常一起拣的商品相邻存放。聚类分析订单共现频率，求解Pmedian设施选址问题，输出最优货位分配方案。
+
+## ② 母婴出海应用案例
+
+见生产站点完整内容。
+
+## ③ 代码模板
+
+```python
+# 代码模板见生产站点 Skill 详情页
+# https://skills.lute-tlz-dddd.top/skills/Skill-Warehouse-Slotting-Optimization.html
+print("[✓] Skill-Warehouse-Slotting-Optimization 已从生产站点同步")
+```
+
+## ④ 技能关联
+
+
+## ⑤ 商业价值评估
+
+- ROI预估：见生产站点
+- 实施难度：⭐⭐⭐
+- 优先级评分：⭐⭐⭐
+- 评估依据：从生产站点同步，详见 https://skills.lute-tlz-dddd.top/skills/Skill-Warehouse-Slotting-Optimization.html

@@ -1,0 +1,295 @@
+{
+  "gate_id": "P0-S1",
+  "source": "/Users/pray/project/paper_to_skills/artifacts/p0-6i-a-public-surface-candidate-2026-08-14/skills.conf.candidate",
+  "source_sha256": "d624fe73f4ef4e5c39e68dcf2d0fe0002ab0a00313cde5b760cab0f15192877d",
+  "server_name": "skills.lute-tlz-dddd.top",
+  "server_includes_auth_gate": true,
+  "client_original_uri_guard_count": 1,
+  "auth_request_set_count": 0,
+  "location_count": 35,
+  "explicit_auth_off_count": 20,
+  "inherited_portal_auth_count": 15,
+  "locations": [
+    {
+      "location": "/api/agent/check-limit",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/api/agent/check-limit",
+      "uses_internal_secret_header_include": true,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/agent/record-usage",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/api/agent/record-usage",
+      "uses_internal_secret_header_include": true,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/feishu-callback",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/api/feishu-callback",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/feishu-event",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/api/feishu-event",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/feishu-data",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": "http://10.0.0.16:8765/api/feishu-data",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/feishu-data/schema",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": "http://10.0.0.16:8765/api/feishu-data/schema",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/daily-inspect",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/api/daily-inspect",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/reports",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/api/reports",
+      "uses_internal_secret_header_include": true,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/mas/",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/api/mas/",
+      "uses_internal_secret_header_include": true,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/api/v1/",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/api/v1/",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": true
+    },
+    {
+      "location": "/auth/",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765/auth/",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /build-report.json",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /api/capabilities",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /api/chat",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /api/agent",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": "http://10.0.0.16:8765",
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /index.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /diagnostic.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /agents.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /capabilities.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /privacy.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /pricing.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /ai-roadmap.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /maturity-report.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "= /chat.html",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "^~ /skills/",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "^~ /domains/",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "^~ /topics/",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "^~ /graph/",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "^~ /playbooks/",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "^~ /solutions/",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "^~ /workflows/",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "/",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "~* /assets/playbook-data\\.(js|json)$",
+      "explicit_auth_request_off": true,
+      "inherits_portal_auth": false,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    },
+    {
+      "location": "~* \\.(css|js|json|png|jpg|svg|woff2?)$",
+      "explicit_auth_request_off": false,
+      "inherits_portal_auth": true,
+      "proxy_pass": null,
+      "uses_internal_secret_header_include": false,
+      "forwards_client_authorization": false
+    }
+  ],
+  "secret_header_file_content_inspected": false
+}
