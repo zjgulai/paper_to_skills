@@ -128,12 +128,14 @@ def render_experts_index_page(
             skill_pills = "<span class='muted'>待补充专属 Skill</span>"
 
         duty_tags = " · ".join(html.escape(sk.get("name", "")) for sk in ex.get("skills", []))
+        chain_tags = _canvas_chain_tags(seat)
         chain_pills = "".join(
             f"<span class='bz-chip' style='background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.25);'>{html.escape(t)}</span>"
-            for t in _canvas_chain_tags(seat)
+            for t in chain_tags
         )
+        data_chains = html.escape("|".join(chain_tags))
         block = (
-            f"<div class='card' style='margin-bottom:14px;padding:16px;'>"
+            f"<div class='card expert-seat-card' data-chains='{data_chains}' style='margin-bottom:14px;padding:16px;'>"
             f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;'>"
             f"<div><strong><code>{html.escape(seat)}</code> {html.escape(ex.get('nickname', ''))}</strong>"
             f" — <span class='muted'>{html.escape(ex.get('title', ''))}</span></div>"
@@ -156,8 +158,31 @@ def render_experts_index_page(
         f"当前已覆盖 <b>{covered_count} / {len(experts)}</b> 位数字专家的落地 Skill（含主归属、兜底岗与卡片显式绑定）。"
         f" <a href='../roles/index.html'>查看责任节点视图 →</a></p>"
     )
+    filter_bar = (
+        "<div id='expert-chain-filters' style='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;align-items:center;'>"
+        "<button type='button' class='bz-chip expert-filter-btn' data-chain='ALL' style='cursor:pointer;font-weight:600;'>全部</button>"
+        "<button type='button' class='bz-chip expert-filter-btn' data-chain='新品链' style='cursor:pointer;'>新品链</button>"
+        "<button type='button' class='bz-chip expert-filter-btn' data-chain='持续链' style='cursor:pointer;'>持续链</button>"
+        "<button type='button' class='bz-chip expert-filter-btn' data-chain='新市场链' style='cursor:pointer;'>新市场链</button>"
+        "<button type='button' class='bz-chip expert-filter-btn' data-chain='C-010 经营治理' style='cursor:pointer;'>C-010 经营治理</button>"
+        "<button type='button' class='bz-chip expert-filter-btn' data-chain='C-011 共同能力' style='cursor:pointer;'>C-011 共同能力</button>"
+        "<span id='expert-filter-count' class='muted' style='font-size:12px;margin-left:6px;'></span>"
+        "</div>"
+        "<script>(function(){"
+        "var btns=document.querySelectorAll('.expert-filter-btn');"
+        "var cards=document.querySelectorAll('.expert-seat-card');"
+        "var cnt=document.getElementById('expert-filter-count');"
+        "function apply(ch){var shown=0;"
+        "cards.forEach(function(c){var tags=c.getAttribute('data-chains')||'';"
+        "var ok=(ch==='ALL')||(tags.indexOf(ch)!==-1);"
+        "c.style.display=ok?'':'none';if(ok)shown++;});"
+        "if(cnt)cnt.textContent='当前显示 '+shown+' / '+cards.length+' 席';}"
+        "btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-chain'));});});"
+        "apply('ALL');})();</script>"
+    )
     return (
         header
+        + filter_bar
         + "<h2>一、管理层经营治理（3 席 · 画布 C-010）</h2>"
         + "".join(mgt_cards)
         + "<h2>二、专业数字专家矩阵（50 席 · 三条价值主链与共用能力）</h2>"
