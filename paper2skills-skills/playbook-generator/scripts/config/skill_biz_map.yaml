@@ -5708,10 +5708,10 @@ skills:
   Skill-DTC-Customer-Acquisition-Attribution:
     method_domain: "06-增长模型"
     lane: "bvs"
-    biz_domain: "AD"
-    biz_primary: "AD-07"
-    biz_secondary: ["AD-05", "CO-10"]
-    role_node: "C-038"
+    biz_domain: "CO"
+    biz_primary: "CO-10"
+    biz_secondary: ["AD-07", "AD-05"]
+    role_node: "C-030"
     role_basis: "confirmed"
     chain_gate: "J-05"
     deliverable: "适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断"
@@ -21339,4 +21339,165 @@ skills:
     confidence: 0.9
     evidence_refs: ["为每个 Agent/Skill 声明细粒度工具权限清单（Read / Propose / Write_External）并叠加运行期熔断降级"]
     adjudicated_by: "会话内裁决（3+50 查漏补缺 Batch B）"
+    adjudicated_at: "2026-12-01"
+  Skill-DTC-Checkout-Funnel-Friction-Optimization:
+    method_domain: "06-增长模型"
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-10"
+    biz_secondary: ["AD-07", "AD-02"]
+    role_node: "C-030"
+    role_basis: "confirmed"
+    chain_gate: "J-04"
+    deliverable: "独立站页面、结账漏斗、追踪与迭代方案"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["按流量来源、设备端与支付方式分解独立站加购→结账→支付各步流失率，量化运费突增、表单复杂度与支付失败带来的摩擦损失"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-DTC-Subscription-Retention-Cohort-Engine:
+    method_domain: "14-用户分析"
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-10"
+    biz_secondary: ["AD-06", "CO-04"]
+    role_node: "C-030"
+    role_basis: "confirmed"
+    chain_gate: "J-04"
+    deliverable: "独立站页面、结账漏斗、追踪与迭代方案"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["按订阅周期队列（Cohort）预测流失风险并施加毛利护栏下的弹性留存激励"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-Automated-Month-End-Close-Accrual-Engine:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-07"
+    biz_secondary: ["TP-03", "TP-06"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-040"
+    chain_gate: "J-13"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["在月末关账前自动识别漏提费用、重复记账与异常手工凭证"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-Intercompany-Transfer-Pricing-Elimination:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-07"
+    biz_secondary: ["TP-08", "TP-06"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-040"
+    chain_gate: "J-13"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["校验是否落在独立交易原则（Arm's Length）合理加成区间内，并生成合并报表内部抵消分录与未实现毛利（URP）调整额"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-B2B-Credit-Limit-Dynamic-Adjustment:
+    method_domain: "19-风控反欺诈"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-02"
+    biz_secondary: ["CO-08", "TP-06"]
+    role_node: "C-036"
+    role_basis: "confirmed"
+    chain_gate: "J-11"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["定期重估 B2B 批发客户的动态授信上限并计提预期信用损失（ECL）坏账拨备"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-Pre-Dispute-Refund-Goodwill-Optimizer:
+    method_domain: "19-风控反欺诈"
+    lane: "bvs"
+    biz_domain: "OL"
+    biz_primary: "OL-05"
+    biz_secondary: ["OL-09", "OL-06"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-037"
+    chain_gate: "J-06"
+    deliverable: "核实权益与订单状态，生成补偿和争议前方案"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["结合证据可信度（含 AI 伪造瑕疵图风险）与退货逆向物流成本，比较“仅退部分补偿（Goodwill）/ 退货全额退款 / 拒赔并留证”的期望净损失"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-Batch-Lot-Recall-Traceability-Isolation:
+    method_domain: "04-供应链"
+    lane: "bvs"
+    biz_domain: "SA"
+    biz_primary: "SA-07"
+    biz_secondary: ["SA-06", "OL-05"]
+    role_node: "C-026"
+    role_basis: "confirmed"
+    chain_gate: "J-09"
+    deliverable: "带证据和适用范围的产品验证结论"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["在发现质量隐患时秒级锁定最小隔离范围与受影响客户清单，自动生成《批次隔离与召回证据包》"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-Brand-Voice-Consistency-Compliance-Scorer:
+    method_domain: "13-广告分析"
+    lane: "bvs"
+    biz_domain: "AD"
+    biz_primary: "AD-01"
+    biz_secondary: ["AD-04", "CO-02"]
+    role_node: "C-034"
+    role_basis: "confirmed"
+    chain_gate: "J-05"
+    deliverable: "带依据、适用范围与版本的定位、核心主张和表达准则"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["将内容拆解为原子宣称（Atomic Claims），对照品牌调性词库、实测证据库与母婴禁用宣称规则进行逐条核验"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-Capital-Allocation-Payback-Stress-Test:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "SP"
+    biz_primary: "SP-04"
+    biz_secondary: ["SP-02", "TP-04"]
+    role_node: "C-036"
+    role_basis: "confirmed"
+    chain_gate: "J-13"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["对“销量达成率、退货率、海运运费与汇兑波动”施加最坏情景（Entropic/Worst-Case）联合冲击，测算真实回本周期（Payback Period）与最大现金流回撤"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
+    adjudicated_at: "2026-12-01"
+  Skill-Knowledge-Card-Evidence-Drift-Detector:
+    method_domain: "16-智能体工程"
+    lane: "cvs"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-048"
+    value_stream: ["CVS-02"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["长期未复核过期”等文档债问题，直接服务"]
+    adjudicated_by: "会话内裁决（3+50 Round 2）"
     adjudicated_at: "2026-12-01"
