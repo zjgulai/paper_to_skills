@@ -103,6 +103,7 @@ def render_experts_index_page(
     mgt_cards = []
     agt_cards = []
     covered_count = 0
+    saturated_count = 0
 
     for ex in experts:
         seat = ex["seat_id"]
@@ -110,6 +111,10 @@ def render_experts_index_page(
         contrib = sorted(seat_contrib.get(seat, set()) - set(prim))
         if prim or contrib:
             covered_count += 1
+        target_duties = max(len(ex.get("skills", [])), 1)
+        is_saturated = len(prim) >= target_duties
+        if is_saturated:
+            saturated_count += 1
 
         skill_pills = "".join(
             f"<a class='bz-chip' href='{html.escape(skill_href_fn(s))}'>"
@@ -129,13 +134,28 @@ def render_experts_index_page(
 
         duty_tags = " · ".join(html.escape(sk.get("name", "")) for sk in ex.get("skills", []))
         chain_tags = _canvas_chain_tags(seat)
-        chain_pills = "".join(
+        if is_saturated:
+            sat_badge = (
+                f"<span class='bz-chip' style='background:rgba(22,163,74,0.10);border-color:rgba(22,163,74,0.35);color:#15803d;'>"
+                f"职责满配 ({len(prim)}/{target_duties})</span>"
+            )
+            sat_tag = "职责满配"
+        else:
+            sat_badge = (
+                f"<span class='bz-chip' style='background:rgba(217,119,6,0.10);border-color:rgba(217,119,6,0.35);color:#b45309;'>"
+                f"深化中 ({len(prim)}/{target_duties})</span>"
+            )
+            sat_tag = "深化中"
+        chain_pills = sat_badge + "".join(
             f"<span class='bz-chip' style='background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.25);'>{html.escape(t)}</span>"
             for t in chain_tags
         )
-        data_chains = html.escape("|".join(chain_tags))
+        data_chains = html.escape("|".join(chain_tags + [sat_tag]))
+        search_blob = html.escape(
+            " ".join([seat, ex.get("nickname", ""), ex.get("title", ""), ex.get("mission", ""), duty_tags] + prim[:20]).lower()
+        )
         block = (
-            f"<div class='card expert-seat-card' data-chains='{data_chains}' style='margin-bottom:14px;padding:16px;'>"
+            f"<div class='card expert-seat-card' data-chains='{data_chains}' data-search='{search_blob}' style='margin-bottom:14px;padding:16px;'>"
             f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;'>"
             f"<div><strong><code>{html.escape(seat)}</code> {html.escape(ex.get('nickname', ''))}</strong>"
             f" — <span class='muted'>{html.escape(ex.get('title', ''))}</span></div>"
@@ -155,30 +175,40 @@ def render_experts_index_page(
     header = (
         f"<h1>3+50 数字专家业务全景分类</h1>"
         f"<p class='page-lead'>对齐 <code>native.sagegogo.com</code> 正方形经营网络画布（<code>MGT-001..003</code> + <code>AGT-001..050</code>），"
-        f"当前已覆盖 <b>{covered_count} / {len(experts)}</b> 位数字专家的落地 Skill（含主归属、兜底岗与卡片显式绑定）。"
+        f"当前已覆盖 <b>{covered_count} / {len(experts)}</b> 位数字专家，其中职责满配席位 <b>{saturated_count} / {len(experts)}</b>。"
         f" <a href='../roles/index.html'>查看责任节点视图 →</a></p>"
     )
     filter_bar = (
         "<div id='expert-chain-filters' style='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;align-items:center;'>"
+        "<input id='expert-search-input' type='search' placeholder='搜索席位号 / 花名 / 职责 / Skill…' "
+        "style='padding:5px 10px;border:1px solid rgba(148,163,184,0.5);border-radius:6px;font-size:13px;min-width:220px;' />"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='ALL' style='cursor:pointer;font-weight:600;'>全部</button>"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='新品链' style='cursor:pointer;'>新品链</button>"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='持续链' style='cursor:pointer;'>持续链</button>"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='新市场链' style='cursor:pointer;'>新市场链</button>"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='C-010 经营治理' style='cursor:pointer;'>C-010 经营治理</button>"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='C-011 共同能力' style='cursor:pointer;'>C-011 共同能力</button>"
+        "<button type='button' class='bz-chip expert-filter-btn' data-chain='职责满配' style='cursor:pointer;'>职责满配</button>"
+        "<button type='button' class='bz-chip expert-filter-btn' data-chain='深化中' style='cursor:pointer;'>深化中</button>"
         "<span id='expert-filter-count' class='muted' style='font-size:12px;margin-left:6px;'></span>"
         "</div>"
         "<script>(function(){"
         "var btns=document.querySelectorAll('.expert-filter-btn');"
+        "var inp=document.getElementById('expert-search-input');"
         "var cards=document.querySelectorAll('.expert-seat-card');"
         "var cnt=document.getElementById('expert-filter-count');"
-        "function apply(ch){var shown=0;"
+        "var curChain='ALL';"
+        "function apply(){var shown=0;var q=(inp&&inp.value?inp.value.trim().toLowerCase():'');"
         "cards.forEach(function(c){var tags=c.getAttribute('data-chains')||'';"
-        "var ok=(ch==='ALL')||(tags.indexOf(ch)!==-1);"
+        "var sb=c.getAttribute('data-search')||'';"
+        "var okChain=(curChain==='ALL')||(tags.indexOf(curChain)!==-1);"
+        "var okQ=(!q)||(sb.indexOf(q)!==-1);"
+        "var ok=okChain&&okQ;"
         "c.style.display=ok?'':'none';if(ok)shown++;});"
         "if(cnt)cnt.textContent='当前显示 '+shown+' / '+cards.length+' 席';}"
-        "btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-chain'));});});"
-        "apply('ALL');})();</script>"
+        "btns.forEach(function(b){b.addEventListener('click',function(){curChain=b.getAttribute('data-chain');apply();});});"
+        "if(inp)inp.addEventListener('input',apply);"
+        "apply();})();</script>"
     )
     return (
         header
