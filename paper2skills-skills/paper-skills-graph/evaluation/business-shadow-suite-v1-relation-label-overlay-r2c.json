@@ -1,0 +1,74 @@
+{
+  "schema_version": "paper2skills.skill-graph-shadow-suite-relation-label-overlay.v1",
+  "overlay_id": "p2s-sg-r2c-relation-labels-1f1f66556d81d411",
+  "created_at": "2026-08-22T15:49:51+08:00",
+  "evidence_grade": "L2-local-owner-approved-label-remediation",
+  "gate_authorization": {
+    "source": "current_codex_task_user_message",
+    "scope": "P0-8D-R2-C",
+    "confirmation_text_sha256": "660bc898d4b00c613da5af91fee0f758928cb501fea3d6b7a764bd8f298ba988"
+  },
+  "base_suite_binding": {
+    "suite_id": "p0-8d-business-shadow-v1",
+    "suite_file_sha256": "e8677653abb124bf26b06efcfeb54e8175bc7a944baabe773a0d8495f9bfacc2",
+    "suite_content_sha256": "15d44d190cc0d1fae690465fb6b55629e688d088a288d814ea4ad5d0d1fd25f7"
+  },
+  "owner_decisions_binding": {
+    "decision_set_id": "p2s-sg-r2b-1f1f66556d81d411",
+    "decision_file_sha256": "a066c1488f8c45e17328b994e26f82d95109d19f5eddc5bf04c1b8730524ed03",
+    "queue_file_sha256": "1000a1eeb87f807dcddacec23e632c949fb41e03c28853130d06fad819c93a8c"
+  },
+  "changes": [
+    {
+      "review_id": "p2s-sg-relation-review-5cb459f1e31c693e",
+      "case_id": "path-demand-quantile-to-safety-stock",
+      "source_skill_id": "Skill-Demand-Quantile-Forecast",
+      "target_skill_id": "Skill-Safety-Stock-Replenishment",
+      "from_accepted_relation_types": [
+        "prerequisite"
+      ],
+      "to_accepted_relation_types": [
+        "extension"
+      ],
+      "canonical_direction": "source_to_target",
+      "canonical_relation_type": "extension"
+    },
+    {
+      "review_id": "p2s-sg-relation-review-e7bc4c5831cfa941",
+      "case_id": "path-mmm-to-budget-optimizer",
+      "source_skill_id": "Skill-Identified-Bayesian-MMM",
+      "target_skill_id": "Skill-DARA-Agentic-MMM-Optimizer",
+      "from_accepted_relation_types": [
+        "prerequisite"
+      ],
+      "to_accepted_relation_types": [
+        "extension"
+      ],
+      "canonical_direction": "source_to_target",
+      "canonical_relation_type": "extension"
+    },
+    {
+      "review_id": "p2s-sg-relation-review-1f56cb134f4a0b8d",
+      "case_id": "path-auto-tagging-to-quality-kpi",
+      "source_skill_id": "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+      "target_skill_id": "Skill-Tag-Quality-Coverage-KPI",
+      "from_accepted_relation_types": [
+        "prerequisite"
+      ],
+      "to_accepted_relation_types": [
+        "extension"
+      ],
+      "canonical_direction": "source_to_target",
+      "canonical_relation_type": "extension"
+    }
+  ],
+  "mutation_policy": {
+    "base_suite_mutated": false,
+    "allowed_field": "path_cases[].accepted_relation_types",
+    "thresholds_mutated": false,
+    "case_set_mutated": false,
+    "questions_mutated": false,
+    "rationales_mutated": false,
+    "r3_executed": false
+  }
+}

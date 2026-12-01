@@ -1,0 +1,78 @@
+{
+  "schema_version": "paper2skills.skill-graph-relation-remediation-baseline.v1",
+  "gate": "P0-8D-R2-C",
+  "evidence_grade": "L2-local-read-only-baseline",
+  "captured_at": "2026-08-22T15:41:40+08:00",
+  "scope": "pre-change parser and runtime relation baseline",
+  "source_hashes": {
+    "skills_graph_analyzer.py": "049afe0987a23545ab3735014ea4ddf0ac1c01e0ab5d442b3a9d8bc127e5a25f",
+    "skill_graph.py": "b43c5ba579dbab4613e4ce6583a61c0b672a8f3d92908d22a2fbb79b5b7a50c6",
+    "business-shadow-suite-v1.json": "e8677653abb124bf26b06efcfeb54e8175bc7a944baabe773a0d8495f9bfacc2",
+    "owner-decisions.json": "a066c1488f8c45e17328b994e26f82d95109d19f5eddc5bf04c1b8730524ed03",
+    "owner-review-queue.json": "1000a1eeb87f807dcddacec23e632c949fb41e03c28853130d06fad819c93a8c",
+    "playbook/build-report.json": "4a5f01bfb83a152272c1011f69c14e84df15bd435b1465dec046d496d8cfe823",
+    "paper2skills-services/capabilities.json": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068"
+  },
+  "graph": {
+    "canonical_skill_files": 1374,
+    "nodes": 1374,
+    "raw_edges": 16163,
+    "valid_edges": 15498,
+    "raw_edge_type_counts": {
+      "combinable": 6542,
+      "extension": 3930,
+      "prerequisite": 5691
+    },
+    "valid_edge_type_counts": {
+      "combinable": 6262,
+      "extension": 3755,
+      "prerequisite": 5481
+    },
+    "unique_raw_edge_keys": 15970,
+    "duplicate_edge_rows": 193,
+    "self_loop_rows": 24,
+    "dangling_edge_rows": 665
+  },
+  "suspicious_same_card_overlaps": {
+    "prerequisite_extension": {
+      "nodes": 820,
+      "links": 3327
+    },
+    "prerequisite_combinable": {
+      "nodes": 848,
+      "links": 2211
+    },
+    "extension_combinable": {
+      "nodes": 823,
+      "links": 2087
+    }
+  },
+  "formal_r1_path_baseline": {
+    "graph_build_id": "p2s-sg-9f821a9e25eb518d",
+    "graph_content_sha256": "9f821a9e25eb518d85df096edcc25216d120db3bd4d855d7a801e5443b699eb4",
+    "suite_content_sha256": "15d44d190cc0d1fae690465fb6b55629e688d088a288d814ea4ad5d0d1fd25f7",
+    "semantic_relation_error_rate": 0.25,
+    "cases": [
+      {"case_id": "path-demand-quantile-to-safety-stock", "accepted": "prerequisite", "selected": "extension", "semantic_ok": false},
+      {"case_id": "path-lead-time-to-safety-stock", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true},
+      {"case_id": "path-mmm-to-budget-optimizer", "accepted": "prerequisite", "selected": "extension", "semantic_ok": false},
+      {"case_id": "path-epr-to-market-matrix", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true},
+      {"case_id": "path-auto-tagging-to-quality-kpi", "accepted": "prerequisite", "selected": "extension", "semantic_ok": false},
+      {"case_id": "path-return-rate-to-returnformer", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true},
+      {"case_id": "path-black-swan-to-geopolitical-risk", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true},
+      {"case_id": "path-esg-tag-to-carbon-footprint", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true},
+      {"case_id": "path-causal-rl-to-elasticity", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true},
+      {"case_id": "path-capability-eval-to-observability", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true},
+      {"case_id": "path-fairness-to-bias-audit", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true},
+      {"case_id": "path-ticket-intelligence-to-classification", "accepted": "prerequisite", "selected": "prerequisite", "semantic_ok": true}
+    ]
+  },
+  "boundary": {
+    "current_playbook_mutated": false,
+    "capability_truth_mutated": false,
+    "r3_executed": false,
+    "p0_8e_executed": false,
+    "production_unchanged": true,
+    "external_side_effects": false
+  }
+}

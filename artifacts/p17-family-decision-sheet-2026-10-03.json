@@ -1,0 +1,363 @@
+{
+ "rule": "族级裁定草案：整族判，不要成对拍板；只有用户批准后才动卡",
+ "families": [
+  {
+   "pair": "Skill-Review-Fraud-Detection vs Skill-Fake-Review-Detection",
+   "why": "两张都是 450+ 行、都基于评论关系图（异构图 / 三元交互图+LLM），但 ① 的方法描述与 ③ 代码可能确实不同；CO-07 上已有 5 张假评论相关卡，需要先把整族摆在一起判，不能成对拍板",
+   "members": [
+    {
+     "stem": "Skill-Review-Fraud-Detection",
+     "lines": 473,
+     "code_lines": 301,
+     "algo_head": "核心思想：通过异构图神经网络（Heterogeneous GNN）识别评论网络中的异常子图结构，将虚假评论团伙的\"集体作案特征\"（账户关联、评分极端、时间聚集、文本相似）转化为图拓",
+     "code_defs": [
+      "generate_synthetic_reviews"
+     ]
+    },
+    {
+     "stem": "Skill-Fake-Review-Detection",
+     "lines": 454,
+     "code_lines": 319,
+     "algo_head": "通过构建评论者商品评论内容三元交互图，用图神经网络（GCN）捕捉异常模式，结合大语言模型进行可解释性推理，实现对刷单、竞品恶意评论的精准识别。",
+     "code_defs": [
+      "generate_sample_data"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Multi-Channel-Inventory-Pooling vs Skill-Multi-Channel-Inventory-Sync",
+   "why": "池化调拨（transshipment 优化）与库存同步（防超卖）回答的是两个问题，但 ① 开头都写「A 渠道缺货 B 渠道积压」，需读 ③ 才能分",
+   "members": [
+    {
+     "stem": "Skill-Multi-Channel-Inventory-Pooling",
+     "lines": 217,
+     "code_lines": 117,
+     "algo_head": "多个销售渠道（Amazon / 独立站 / TikTok Shop）独立备货会造成总库存冗余——A 渠道缺货的同时 B 渠道积压。库存池化通过调拨中心（transshipment ",
+     "code_defs": []
+    },
+    {
+     "stem": "Skill-Multi-Channel-Inventory-Sync",
+     "lines": 283,
+     "code_lines": 167,
+     "algo_head": "独立库存 vs 协同库存：",
+     "code_defs": [
+      "allocate_inventory_optimal",
+      "compute_reallocation_signals",
+      "run_multi_channel_demo"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Abandoned-Cart-Recovery-ML vs Skill-Abandoned-Cart-Recovery-Trigger",
+   "why": "一个交付「该不该发/发什么」的分类模型，一个交付「何时发」的触发链路，可能是同一方案的两半",
+   "members": [
+    {
+     "stem": "Skill-Abandoned-Cart-Recovery-ML",
+     "lines": 346,
+     "code_lines": 185,
+     "algo_head": "弃购挽回是一个两阶段决策问题：",
+     "code_defs": [
+      "generate_synthetic_data"
+     ]
+    },
+    {
+     "stem": "Skill-Abandoned-Cart-Recovery-Trigger",
+     "lines": 285,
+     "code_lines": 178,
+     "algo_head": "论文：Personalized Abandoned Cart Recovery via MultiChannel Reinforcement Learning | 年份：2021",
+     "code_defs": [
+      "abandoned_cart_recovery_trigger"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Causal-Supply-Chain-Attribution vs Skill-KG-Supply-Chain-Cost-Attribution / Skill-Supply-Chain-Causal-SCM-Attribution",
+   "why": "三张都在做供应链异常的因子归因，保留哪张取决于各自 ③ 实际算的是什么，需逐张读代码",
+   "members": [
+    {
+     "stem": "Skill-Causal-Supply-Chain-Attribution",
+     "lines": 250,
+     "code_lines": 170,
+     "algo_head": "核心思想：将供应链成本异常（如本月成本突增 30%）分解为多个驱动因子的因果贡献：原材料涨价、汇率波动、物流涨价、库存积压罚款、关税变化。通过 DAG（有向无环图）建模各因子的因果",
+     "code_defs": [
+      "build_dag_cost_model"
+     ]
+    },
+    {
+     "stem": "Skill-KG-Supply-Chain-Cost-Attribution",
+     "lines": 286,
+     "code_lines": 210,
+     "algo_head": "时序生产图（Temporal Production Graph, TPG） 将供应链建模为有向无环图：节点 = 供应链环节（工厂、头程、仓库、SKU），边 = 成本流量。Stanf",
+     "code_defs": []
+    },
+    {
+     "stem": "Skill-Supply-Chain-Causal-SCM-Attribution",
+     "lines": 620,
+     "code_lines": 523,
+     "algo_head": "为什么传统归因不够：瀑布式逻辑（\"缺货→往上查库存→往上查采购\"）本质上是相关性分析，无法区分\"A 导致 B\"与\"C 同时导致 A 和 B\"。实际供应链中，多因素常常通过间接路径（",
+     "code_defs": [
+      "build_baby_formula_scm",
+      "simulate_supply_chain_data",
+      "run_test"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Email-Sequence-Multiarm-Optimizer / -RL-Optimizer / Skill-Post-Purchase-Email-Sequence-Optimizer",
+   "why": "三张同一交付物（复购邮件序列优化）三种方法，成对裁定会把一族拆成两次错判，应整族处理",
+   "members": [
+    {
+     "stem": "Skill-Email-Sequence-Multiarm-Optimizer",
+     "lines": 312,
+     "code_lines": 218,
+     "algo_head": "问题：复购邮件通常有 35 个版本（不同主题行、不同促销力度、不同产品推荐逻辑），传统 A/B 测试需要等 24 周才能收敛，期间大量流量浪费在次优版本上。更麻烦的是，「最优版本」",
+     "code_defs": [
+      "run_email_multiarm_simulation"
+     ]
+    },
+    {
+     "stem": "Skill-Post-Purchase-Email-Sequence-Optimizer",
+     "lines": 290,
+     "code_lines": 133,
+     "algo_head": "核心思想：购后邮件序列（PostPurchase Email Flow）是 DTC 品牌成本最低、ROI 最高的 LTV 工具。但大多数团队发送的是时间驱动的固定序列（下单后 D+",
+     "code_defs": [
+      "decide_email"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Context-Compression / -Context-Token-Compression / -LLMLingua-Context-Compression",
+   "why": "同一交付物三种压缩技术，与上面邮件族同理：要么整族判，要么都不动",
+   "members": [
+    {
+     "stem": "Skill-Context-Compression",
+     "lines": 311,
+     "code_lines": 38,
+     "algo_head": "ACON(Agent Context Optimization) 解决长 horizon LLM Agent 的核心瓶颈:上下文随交互无界增长。Agent 在每一步要积累 obse",
+     "code_defs": [
+      "compress_observations",
+      "compress_history"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Causal-Representation-Learning vs Skill-Causal-Representation-Transfer-Learning",
+   "why": "后者是否只是前者加个迁移场景，需读 ②③",
+   "members": [
+    {
+     "stem": "Skill-Causal-Representation-Learning",
+     "lines": 179,
+     "code_lines": 108,
+     "algo_head": "深度学习模型学到的特征表示是基于相关性的（\"橙色+圆形≈橙子\"），当分布变化时（冬天橙子更甜、形状更圆），模型性能急剧下降。因果表示学习的目标是学到因果不变的特征表示——在任何干预",
+     "code_defs": [
+      "causal_rep_learning"
+     ]
+    },
+    {
+     "stem": "Skill-Causal-Representation-Transfer-Learning",
+     "lines": 350,
+     "code_lines": 257,
+     "algo_head": "反直觉洞察：在跨境电商场景中，我们常常面临\"源域数据丰富、目标域数据稀缺\"的问题——美国站积累了3年数据，但新开拓的日本站只有3个月数据，如何把美国站的预测模型迁移到日本站？传统迁",
+     "code_defs": [
+      "generate_multi_domain_data",
+      "run_transfer_learning_demo"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Long-Tail-Keyword-Discovery-LLM vs Skill-Long-Tail-Keyword-Mining",
+   "why": "前者 76 行明显偏薄，但方法不同（LLM 扩写 vs YAKE 统计），先判是否补厚而非合并",
+   "members": [
+    {
+     "stem": "Skill-Long-Tail-Keyword-Discovery-LLM",
+     "lines": 76,
+     "code_lines": 28,
+     "algo_head": "LLM 长尾词发现可理解为条件扩写：$K^=\\arg\\max_K P(K\\mid s,c)$，其中 $s$ 是核心词，$c$ 是品类、月龄、痛点、国家语境。它本来用于信息检索扩展查",
+     "code_defs": [
+      "expand_keywords",
+      "main"
+     ]
+    },
+    {
+     "stem": "Skill-Long-Tail-Keyword-Mining",
+     "lines": 192,
+     "code_lines": 121,
+     "algo_head": "论文：YAKE! Keyword Extraction from Single Documents using Multiple Local Features | 年份：2020",
+     "code_defs": [
+      "tokenize",
+      "extract_ngrams",
+      "compute_tfidf"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Product-Category-Opportunity-Scoring vs Skill-Product-Opportunity-Scoring",
+   "why": "品类级 vs 单品级，可能确实是两层，但名字只差一个词，线上易被误认为同一物",
+   "members": [
+    {
+     "stem": "Skill-Product-Category-Opportunity-Scoring",
+     "lines": 165,
+     "code_lines": 110,
+     "algo_head": "品类机会评分 将选品从\"凭感觉\"转化为数据驱动的\"可量化决策\"。三个核心维度：",
+     "code_defs": [
+      "score_market_size",
+      "score_competition",
+      "score_operability"
+     ]
+    },
+    {
+     "stem": "Skill-Product-Opportunity-Scoring",
+     "lines": 134,
+     "code_lines": 19,
+     "algo_head": "多维度加权评分卡，综合评估新品机会：",
+     "code_defs": [
+      "opportunity_score",
+      "classify"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-FX-Hedging-Strategy vs Skill-FX-Natural-Hedging-Strategy",
+   "why": "自然对冲是否已含在敞口策略卡里，需读 ③ 的敞口口径",
+   "members": [
+    {
+     "stem": "Skill-FX-Hedging-Strategy",
+     "lines": 271,
+     "code_lines": 151,
+     "algo_head": "收入: 美元/欧元/英镑 (Seller Central 结算)",
+     "code_defs": [
+      "estimate_fx_risk",
+      "evaluate_hedging_strategies",
+      "run_fx_hedging_demo"
+     ]
+    },
+    {
+     "stem": "Skill-FX-Natural-Hedging-Strategy",
+     "lines": 288,
+     "code_lines": 210,
+     "algo_head": "自然对冲（Natural Hedging）通过匹配外币收入与外币成本来降低净敞口，无需购买金融衍生品，是零额外成本的风险管理手段。",
+     "code_defs": [
+      "calculate_hedge_ratio",
+      "var_reduction_analysis",
+      "optimize_natural_hedge"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Agent-Memory-KV-Store vs Skill-Online-Feature-Store-SC-Realtime",
+   "why": "旧分诊当年判这张存根「已被实卡覆盖」，但批 6-11 仍把它重建成了实卡。现在两张都是实卡，且改名扫描器抓不到（名字 token 重合低于 0.6，语义重合靠人读）。需要判：是真分叉（该并）还是覆盖源当年就判错（各自成立）",
+   "members": [
+    {
+     "stem": "Skill-Agent-Memory-KV-Store",
+     "lines": 186,
+     "code_lines": 81,
+     "algo_head": "1) 作用域(scope)是主键的一部分：user:cn 的记忆绝不能出现在 user:de 的会话里",
+     "code_defs": [
+      "run_demo"
+     ]
+    },
+    {
+     "stem": "Skill-Online-Feature-Store-SC-Realtime",
+     "lines": 363,
+     "code_lines": 235,
+     "algo_head": "特征存储是 Agent 实时决策的\"弹药库\"：LLM/ML 模型做出决策需要大量上下文特征（当前库存/近7日销量/竞品价格/促销状态/供应商可用性），如果每次决策都实时计算，延迟 ",
+     "code_defs": [
+      "run_test"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-IP-Infringement-Risk-Scan vs Skill-Patent-Prior-Art-Risk-Scan",
+   "why": "旧分诊当年判这张存根「已被实卡覆盖」，但批 6-11 仍把它重建成了实卡。现在两张都是实卡，且改名扫描器抓不到（名字 token 重合低于 0.6，语义重合靠人读）。需要判：是真分叉（该并）还是覆盖源当年就判错（各自成立）",
+   "members": [
+    {
+     "stem": "Skill-IP-Infringement-Risk-Scan",
+     "lines": 359,
+     "code_lines": 242,
+     "algo_head": "三条轨道，各自的判据不是相似度",
+     "code_defs": [
+      "_norm",
+      "similarity",
+      "trademark_track"
+     ]
+    },
+    {
+     "stem": "Skill-Patent-Prior-Art-Risk-Scan",
+     "lines": 343,
+     "code_lines": 255,
+     "algo_head": "新品上市前专利风险扫描通过文本相似度计算将商品技术描述与专利文本进行对比，实现低成本、快速的侵权风险预筛查，帮助运营团队在聘请专利律师进行精确分析前完成初步风险排序。",
+     "code_defs": [
+      "tokenize",
+      "build_tfidf",
+      "cosine_similarity"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Multi-Market-Ad-Copy-Compliance vs Skill-Multi-Market-Compliance-Matrix-Ontology",
+   "why": "旧分诊当年判这张存根「已被实卡覆盖」，但批 6-11 仍把它重建成了实卡。现在两张都是实卡，且改名扫描器抓不到（名字 token 重合低于 0.6，语义重合靠人读）。需要判：是真分叉（该并）还是覆盖源当年就判错（各自成立）",
+   "members": [
+    {
+     "stem": "Skill-Multi-Market-Ad-Copy-Compliance",
+     "lines": 197,
+     "code_lines": 85,
+     "algo_head": "三层判定 + 两个 failclosed",
+     "code_defs": [
+      "check_copy",
+      "verdict",
+      "matrix_check"
+     ]
+    },
+    {
+     "stem": "Skill-Multi-Market-Compliance-Matrix-Ontology",
+     "lines": 325,
+     "code_lines": 233,
+     "algo_head": "多市场合规矩阵（Compliance Matrix Ontology） 用一张结构化矩阵解答：\"这个SKU在哪些市场是合规的，在哪些市场还缺什么？\"",
+     "code_defs": [
+      "build_demo_skus"
+     ]
+    }
+   ]
+  },
+  {
+   "pair": "Skill-Tag-Fairness-Bias-Audit vs Skill-AI-Ethics-Fairness-Audit",
+   "why": "旧分诊当年判这张存根「已被实卡覆盖」，但批 6-11 仍把它重建成了实卡。现在两张都是实卡，且改名扫描器抓不到（名字 token 重合低于 0.6，语义重合靠人读）。需要判：是真分叉（该并）还是覆盖源当年就判错（各自成立）",
+   "members": [
+    {
+     "stem": "Skill-Tag-Fairness-Bias-Audit",
+     "lines": 230,
+     "code_lines": 131,
+     "algo_head": "审计流程（先测差，再看能不能测）",
+     "code_defs": [
+      "group_rates",
+      "disparity",
+      "four_fifths"
+     ]
+    },
+    {
+     "stem": "Skill-AI-Ethics-Fairness-Audit",
+     "lines": 291,
+     "code_lines": 204,
+     "algo_head": "核心思想：对 AI 系统（推荐/定价/广告）进行公平性审计，量化模型在不同用户群体（性别/地区/价格段）间的差异性，用 Equal Opportunity 和 Demographi",
+     "code_defs": [
+      "demographic_parity_diff",
+      "equal_opportunity_diff",
+      "bias_attribution_by_feature"
+     ]
+    }
+   ]
+  }
+ ]
+}

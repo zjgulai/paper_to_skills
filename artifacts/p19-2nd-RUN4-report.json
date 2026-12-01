@@ -1,0 +1,83 @@
+{
+  "tag": "RUN4",
+  "ruler": "python3 -u /tmp/verify_v2.py archive/p19-2nd-RUN4/before RUN4",
+  "ruler_verdict": "[RUN4] 共 7 张：通过且结构完整 7 / 未真正改动 0 []",
+  "cards": [
+    {
+      "card": "Skill-Personalized-Promotion-Targeting",
+      "path": "paper2skills-vault/14-用户分析/Skill-Personalized-Promotion-Targeting.md",
+      "cause": "实现错",
+      "what_changed": "象限判据与预算过滤用两套互补比较（segment_type 用 < 0.02、allocate 用 >= 0.02），而夹具里 0.80-0.78 的二进制结果是 0.020000000000000018，S2 既被判成 Low ROI Persuadables 又进了投放队列，两条断言同时失效。改为单一口径：新增模块常量 NEGLIGIBLE_LIFT / BASELINE_SURE / LIFT_EPS，UserSegment.lift_is_negligible 与 PromotionAllocator.is_eligible 写成互补两支（阈值本身判给不投），并加断言逐条核对 5 个分群两支互斥。① 补进实测：ROI/$ 5.00/3.00/2.96、投放 3000 人、成本 $80,000、增量 LTV $340,000、整体 ROI 4.25x，并写明贪心解让 4-5月龄换购拿到 0 人。",
+      "final_last_line": "[✓] Personalized Promotion Targeting 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Long-Tail-Opportunity-Auto-Capture",
+      "path": "paper2skills-vault/25-搜索流量工程/Skill-Long-Tail-Opportunity-Auto-Capture.md",
+      "cause": "实现错",
+      "what_changed": "档位写成「机会分 >= 80」，但权重要求周搜量 5000 才给满 30 分、增速 200% 才给满 40 分，① 点名的两条高机会词实测只有 76.0 / 66.9 分，bamboo diaper 被压成 MEDIUM → 断言失败。改为按 ① 的三条硬条件（月搜量>1000、增速>80%、竞品<3）判档，分数只用于同档排序；condition_competition 原先算了却不参与判定，补进触发门并把 NOT_TRIGGERED 的 reason 改为逐条列出未满足项；HIGH 档偷偷 daily_budget*1.5 与 ①/② 的「每日预算 $20」及 ⑤ 的「探索期 $560」矛盾，统一为 $20。新增反证用例（竞品 8 个即 NOT_TRIGGERED）。① 补实测：建组 2 / 高机会 2 / 分数 76.0 与 66.9 / 日预算 $40 → 14 天 $560。",
+      "final_last_line": "[✓] Long Tail Opportunity Auto Capture 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Data-Collection-Causal-Debiasing",
+      "path": "paper2skills-vault/22-数据采集工程/Skill-Data-Collection-Causal-Debiasing.md",
+      "cause": "实现错",
+      "what_changed": "三处：(1) test_truncation 返回 numpy.bool_（p_value < threshold），而 numpy.bool_ 不是 bool 子类 → isinstance 断言失败；三个字段显式转 float/bool。(2) 检验对象写错：先 np.random.lognormal(mu,sigma,10000) 再 np.log1p(theoretical) 与已 log1p 的样本相比，双重压缩、形状不对应且白耗 RNG，改为对拟合对数正态做单样本 kstest；截断点原返回 p95，判为截断时改为天花板值。(3) 该检验对「与对数正态不符」一律显著（对照样本 p=7.8e-04 也显著），has_truncation 恒真，新增 spike_at_ceiling 与 min_ceiling_spike=0.05 联合判据；测试3 现断言 堆积0.20→True / 未截断0.005→False，测试5 断言 demo 的 clip（堆积0.001）判 False。另：测试4 的注释写「修正后偏差应小于原始」却没有任何断言，实测 0.010→0.018 与该说法相反（该夹具 T⊥X 无混淆可修），改为只断言两者都 <0.05 并把方向性检验挪到有混淆的 demo（naive 0.1299 > IPW 0.1229 > DR 0.1220 vs 真值 0.09）。① 补全部实测并把 ① 原表的论文口径与 ③ 实测分开。",
+      "final_last_line": "[✓] Data Collection Causal De 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Privacy-Preserving-Federated-Collection",
+      "path": "paper2skills-vault/22-数据采集工程/Skill-Privacy-Preserving-Federated-Collection.md",
+      "cause": "实现错",
+      "what_changed": "崩溃根因：run_federated_training 从未调用 initialize_global_model()，update_global_model 执行 None - 数组 → TypeError，现补初始化与显式前置 RuntimeError。噪声机制由装饰改为按公式：新增 laplace_scale(Δf₁/ε)、gaussian_scale(Δ₂·sqrt(2ln(1.25/δ))/ε)、clip_l2，释放前先裁剪到 CLIP_L2 再抽 scipy.stats 噪声并返回尺度；anonymize_user_features 的敏感度改为实测行 L1 上界（9.1205）而不是写死 1.0。预算原语 allocate_budget 只按平台切、没算轮数（真实 ε 是自报的 5 倍）且 consume_budget 从未被调用（利用率恒 0%），改为按 平台份额÷轮数 逐次扣减 + can_consume/BudgetExhausted 拒发。训练侧原来每轮只做一步梯度且评分是 uniform(1,5) 纯噪声、各平台真值因子彼此独立 → 什么都不可能在学；改为共享真实因子 + 平台扰动、每轮 LOCAL_STEPS 本地 SGD、上传参数增量（FedAvg）。新增 6 项断言与对照：无噪 RMSE 2.3594→0.8185；ε_total=1.0 下单次 σ=726.72、噪声范数 16569.0 = 信号范数 26.1952 的 633 倍、写回后 RMSE 487778.8；反解需 ε_total≥1110；噪声/评分 std 比 307.0x —— ① 的「ε_total≤1.0 精度损失<3%」与「噪声不超过数据方差15%」两条均不成立，已如实写进 ①。平台偏移用 hash(str) 会随 PYTHONHASHSEED 变（破坏两遍一致），改 sum(ord())。",
+      "final_last_line": "[✓] Skill-Privacy-Preserving-Federated-Collection 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Marketing-Mix-Modeling",
+      "path": "paper2skills-vault/15-营销投放分析/Skill-Marketing-Mix-Modeling.md",
+      "cause": "实现错",
+      "what_changed": "崩溃根因：AdstockTransformer(decay=...) 与形参 decay_rate 不符 → TypeError，整段从未跑通。③ 自称支持 Bayesian 回归却只是 np.linalg.lstsq，改为闭式高斯先验后验（β=(XᵀX+σ²/τ²I)⁻¹Xᵀy，截距平坦先验）并输出后验标准差；calculate_marginal_roas 原样 return self.coef[ch]（注释写着「实际应该用导数」），改为 Hill 解析导数 × 稳态 adstock 乘数 1/(1-λ)；optimize_budget 原来是线性目标配单纯形约束（最优解必然落 bounds 角点，与饱和曲线无关），改为走真实 Hill 稳态预测；Hill 归一化原除 spend.max() 使 x 达 1.7、固定 K=0.5 对所有渠道都已近饱和，改除 adstock.max()。DGP 补上与模型一致的 Hill 饱和（原为线性 DGP 配 Hill 模型，错设）。只用 numpy/pandas/scipy，不引入 statsmodels/econml/Meridian/Robyn。新增 7 项断言并给出实测：R²=0.905、σ=12.9、自然基线 101.4；系数相对误差 facebook 63%/tiktok 45%/google 34%/kol 9% 且排名与真值不一致（最饱和的 facebook 最认不出）；12→104 周后验 sd 全部收窄；边际排名 tiktok>kol>google>facebook 与平均贡献排名不同；10 万预算 322.4→349.3(+8.3%)，tiktok 45701 加价最多、facebook 13560 削减最多。",
+      "final_last_line": "[✓] Marketing Mix Modeling 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Channel-Budget-Reallocation-Trigger",
+      "path": "paper2skills-vault/15-营销投放分析/Skill-Channel-Budget-Reallocation-Trigger.md",
+      "cause": "实现错",
+      "what_changed": "崩溃根因：比例重分配把 Pinterest 按权重应得的 1411.76 截到 ±30% 上限 900 后，被截断的 511.76 直接丢弃，池子 2000 只落地 1488.24，漂移 2.05% > 1% 容差 → budget_balanced 断言失败，① 第 4 条「总预算恒等式」不成立。改为两轮派放（第二轮按饱和度越低越优先）+ 新增 unallocated 显式留池与 identity_holds；新增入口前置校验（各渠道预算之和必须等于 total_budget，否则 ValueError）、空历史/短历史不再被 all([]) 误判成超载、未映射州拒绝而不是 fillna('NY') 静默塞 NY。断言扩到 12 条：主用例 Facebook -2000 / Pinterest +900(at_cap) / TikTok +1100、漂移 0.000000%、留池 0；压力用例 池 4000 → 落地 330 + 留池 3670 仍精确闭合；单期尖峰 [0.75,0.85] 不触发。① 补全部实测。",
+      "final_last_line": "[✓] Channel Budget Reallocation Trigger决策触发器测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Predictive-Batch-Returns-Routing",
+      "path": "paper2skills-vault/18-物流履约/Skill-Predictive-Batch-Returns-Routing.md",
+      "cause": "夹具矛盾",
+      "what_changed": "崩溃根因属实现错：np.random.choice 给 5 个州配 10 个概率 → ValueError: 'a' and 'p' must have same size；改为 8 个与 region_mapping 对齐的州 + weighted_choice 入口自检（长度不符或概率不归一即 ValueError）。两处正文与代码口径矛盾按 ② 类处理并注明依据：(a) ① 的阈值分层是 0.6/0.3，代码默认 threshold=0.4 → 改为 TIER_PRE_ALLOCATE=0.60/TIER_STANDBY=0.30 并输出 standby/normal 计数；(b) 原标签公式概率上限只有 ~0.5，P>0.6 这档在夹具上永远到不了（实测 1000 条仅 6 条），补进 ② 场景A 点名的组合（婴儿车×尺码变体 +0.25、历史退货率>0.35 +0.15），现预调 17 / 预备 133 / 正常 850。另把 ① 明写却从不参与的 capacity 约束真正实现（FALLBACK_POINTS 溢出 + CAPACITY_EXCEEDED 拒收），删除未使用的 linprog，改为 RandomState 注入。实测：整体退货率 16.8%（① 的 15-25% 区间）、吸奶器 21.0%（② 写 22%）、AUC 0.7155、LA8/NY5/TX4 全在容量内、节省 $202/周→$9,710/年，压力用例 8/5/3 得 溢出1+拒收1；⑤ 的年化 $24 万与 ③ 不同规模，已在 ① 注明不可混引。",
+      "final_last_line": "[✓] 退货批量逆向路由预测系统测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    }
+  ],
+  "duplicate_pair_suspected": [
+    "Skill-Privacy-Preserving-Federated-Collection(22) 与 Skill-Federated-Learning-Privacy(12) 主题重叠（联邦+隐私），但论文来源与交付物不同（后者讲横向/纵向 FL 范式与合成数据，arXiv 2404.03299 / 2606.01607），按本库「一方法一卡」惯例判为非改名重复 —— 仅作软提示，未动任何一张。",
+    "Skill-Channel-Budget-Reallocation-Trigger(15) 与 Skill-MMM-Budget-Reallocation-Executor(15) 是触发器/执行器分工，且 ④ 已互为引用，不是重复。"
+  ],
+  "errors_i_made": [
+    "第一次给卡片4写 ① 时把 clean 对照的 p 值手写成 3.2e-17（那是我另一次 n=2000 探针的结果），本卡 n=200 实测是 7.8e-04 —— 回读实测后改正。",
+    "卡片7 我先按「吸奶器 22%」给整体退货率写了 assert(actual≈0.22)，实测整体是 12.8%，这条断言是我自己造的假前提；改为分别断言整体率在 ① 的 15-25% 区间、吸奶器与 ② 的 22% 对齐。",
+    "卡片5 的第一版收敛判据用了含 L2 正则项的 avg_loss（因子变大后它反而上升），把「在学」读成「在退」；改为逐轮 pooled RMSE。",
+    "卡片4 我用 hash(platform_name) 做平台偏移种子，PYTHONHASHSEED 逐进程加盐会破坏「两遍末行一致」，改为 sum(ord(c))。",
+    "卡片4 一次整块 Write 只替换了旧块的头 9 行，导致旧实现体在文件里残留约 400 行（重复类定义），按行界切除并回读确认。",
+    "卡片5 首版 optimize_budget 打印「被削减最多」时取升序列表的 [-1]，与「加价最多」打成同一个渠道；改为 [0]。"
+  ],
+  "not_touched": "config/、playbook/、AGENTS.md 均未改；未跑 build_playbook.py 或 validate_taxonomy_assets.py。"
+}

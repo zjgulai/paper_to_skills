@@ -1,0 +1,163 @@
+{
+  "receipt_version": "paper2skills.p0-6i-b6.post-expiry-l3.v1",
+  "gate": "P0-6I-B6",
+  "decision": "pass_with_l3_label",
+  "evidence_grade": "L3-production-read-only",
+  "authorization": {
+    "authorized_by": "user",
+    "authorized_at": null,
+    "authorization_time_note": "The exact user-message timestamp is not exposed; explicit authorization preceded the 2026-08-15T23:10:24+08:00 SSH connectivity receipt.",
+    "scope": "P0-6I-B6 post-expiry production read-only inspection only",
+    "allowed": [
+      "use configured repository-external SSH identity",
+      "perform GET and read-only system/file/database metadata checks",
+      "collect a redacted L3 receipt"
+    ],
+    "forbidden": [
+      "write remote files",
+      "restart services",
+      "deploy",
+      "change roles or grants",
+      "read or retain secret values"
+    ]
+  },
+  "connection": {
+    "ssh_alias": "tencent-lighthouse",
+    "batch_mode": true,
+    "strict_host_key_checking": true,
+    "identities_only": true,
+    "identity_path_recorded": false,
+    "identity_material_recorded": false,
+    "remote_user_id": 1000,
+    "remote_host": "VM-0-16-ubuntu"
+  },
+  "existing_observation_ledger": {
+    "remote_path_recorded": false,
+    "sample_count_before": 48,
+    "sample_count_after": 48,
+    "pre_expiry_sample_count": 48,
+    "post_expiry_sample_count": 0,
+    "first_observed_at": "2026-08-14T11:19:08.896539+00:00",
+    "last_observed_at": "2026-08-15T10:20:17.931839+00:00",
+    "all_samples_passed": true,
+    "first_delay_from_grant_seconds": 2506,
+    "last_lead_before_expiry_seconds": 1025,
+    "coverage_span_seconds": 82869,
+    "interval_min_seconds": 247,
+    "interval_median_seconds": 1800,
+    "interval_max_seconds": 1858,
+    "intervals_over_2100_seconds": 0,
+    "bytes_before": 86775,
+    "bytes_after": 86775,
+    "sha256_before": "345aae3abd561e12dd6e6c7e25bd25a2d98b43253d6087caff22729620f05fbc",
+    "sha256_after": "345aae3abd561e12dd6e6c7e25bd25a2d98b43253d6087caff22729620f05fbc",
+    "unchanged_by_probe": true
+  },
+  "post_expiry_probe": {
+    "observed_at": "2026-08-15T15:12:44.066187+00:00",
+    "observed_at_asia_shanghai": "2026-08-15T23:12:44.066187+08:00",
+    "observed_epoch": 1786806763,
+    "grant_started_at": 1786703839,
+    "grant_expires_at": 1786790239,
+    "grant_expires_at_asia_shanghai": "2026-08-15T18:37:19+08:00",
+    "phase": "post_expiry",
+    "grant_version": 2,
+    "grant_active_flag": true,
+    "account_count": 1,
+    "account_or_subject_recorded": false,
+    "enterprise_pilot_grant_count": 0,
+    "public": {
+      "anonymous": [
+        200,
+        "visitor",
+        false
+      ],
+      "expired_canary": [
+        200,
+        "visitor",
+        false
+      ]
+    },
+    "identity": {
+      "status": 204,
+      "assertion_present": false,
+      "assertion_consumed": false
+    },
+    "health": {
+      "portal": "healthy",
+      "portal_restart_count": 0,
+      "nginx": "healthy",
+      "nginx_restart_count": 0,
+      "p2s_active": "active",
+      "p2s_nrestarts": 0
+    },
+    "http_since_grant": {
+      "status_counts": {
+        "200": 299
+      },
+      "5xx": 0,
+      "last_pre_expiry_sample_200_count": 297,
+      "count_growth_since_last_pre_expiry_sample": 2,
+      "growth_attribution": "Not claimed exclusively for this probe; normal read-only GET requests are expected to enter access logs."
+    },
+    "hashes": {
+      "portal_source": "86313d5edeb7ad46a9a9d774d024eb5faed955ac9400f1cc5941b94804b75d04",
+      "p2s_app": "226e241f42dce9454a1ac3bf007c6f8dde019b600b4a7bf471e382df238f057e",
+      "skills_host": "30bdc564a21cc3fde04a461d272fccf0eb3155178767ad70e7ac940ed8d24492",
+      "skills_container": "30bdc564a21cc3fde04a461d272fccf0eb3155178767ad70e7ac940ed8d24492",
+      "reports_db_before": "ee30d5153b00094731e37e98859e0407b3b10838d0b71a2dd55715618382b466",
+      "reports_db_after": "ee30d5153b00094731e37e98859e0407b3b10838d0b71a2dd55715618382b466"
+    },
+    "replay_db_before": {
+      "present": true,
+      "integrity": "ok",
+      "row_count": 2,
+      "row_content_read": false
+    },
+    "replay_db_after": {
+      "present": true,
+      "integrity": "ok",
+      "row_count": 2,
+      "row_content_read": false
+    },
+    "checks": {
+      "clock_post_expiry": true,
+      "grant_record_expired": true,
+      "anonymous_visitor": true,
+      "expired_canary_visitor": true,
+      "identity_endpoint_no_assertion": true,
+      "role_directories_equal": true,
+      "portal_source_exact": true,
+      "p2s_app_exact": true,
+      "skills_exact": true,
+      "reports_db_exact_and_unchanged": true,
+      "replay_db_unchanged": true,
+      "services_healthy_no_restarts": true,
+      "no_p2s_5xx_since_grant": true,
+      "enterprise_pilot_absent": true
+    },
+    "result": "pass",
+    "explicit_remote_business_configuration_database_or_receipt_write": false,
+    "normal_access_logging_possible": true,
+    "replay_assertion_consumed": false,
+    "cookie_assertion_secret_or_row_content_recorded": false
+  },
+  "supported_claims": [
+    "At the observation instant, the configured grant was past expires_at.",
+    "A freshly minted valid canary session resolved to visitor and authenticated=false after grant expiry.",
+    "The Portal identity endpoint returned 204 without issuing an identity assertion after expiry.",
+    "The three target services were healthy or active with zero recorded restarts, and no p2s 5xx was found since grant start.",
+    "The expected source/configuration/database hashes matched, and reports.db plus replay DB remained unchanged during the probe.",
+    "The B6 natural-expiry visitor-downgrade condition is confirmed at L3-production-read-only."
+  ],
+  "forbidden_claims": [
+    "The role-directory active flag was changed or revoked; it remains true and runtime expiry is the observed control.",
+    "The service has proven uninterrupted availability or an SLA.",
+    "General availability or enterprise_pilot is authorized.",
+    "A deployment, restart, role mutation, credential readout, or authorized live side effect occurred.",
+    "No remote state changed at all; ordinary access and journal logging is inherent to production GET probes."
+  ],
+  "remote_business_configuration_or_database_mutation": false,
+  "ordinary_access_logging_disclosed": true,
+  "secret_material_retained": false
+}

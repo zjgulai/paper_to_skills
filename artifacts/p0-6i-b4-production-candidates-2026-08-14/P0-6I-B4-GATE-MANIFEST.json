@@ -1,0 +1,64 @@
+{
+  "gate": "P0-6I-B4",
+  "status": "PASS_STAGE_ONLY_PRODUCTION_NO_GO",
+  "captured_at": "2026-08-14T07:39:54Z",
+  "evidence_grade": {
+    "local": "L2",
+    "production_baseline": "L3-read-only",
+    "remote_candidate_runtime": "L4-authorized-live-stage-only"
+  },
+  "candidates": {
+    "portal": {
+      "baseline_source_sha256": "d5ba39a919c51d0bbc92289c27cd51951f8c290ae8416e4d6b293d170e449f2c",
+      "candidate_source_sha256": "86313d5edeb7ad46a9a9d774d024eb5faed955ac9400f1cc5941b94804b75d04",
+      "offline_context_package_sha256": "a1ea62445ae76b246a2ae09dec4847e5683a20617ba26e96dbd02ba6f5a0769d",
+      "verified_temporary_image_id": "sha256:4447654dbe4334c2d0b5ce6aa96dcd0eb3f53b459cc053f28e34774e3b81c16e",
+      "cryptography": "50.0.0",
+      "fastapi_runtime_required": false,
+      "reproducible_package": true
+    },
+    "p2s": {
+      "package_sha256": "fd2099e18286a2cf36485b0a9ee73102c39bab82204b371c2e97bcbd81dc18cb",
+      "member_count": 9,
+      "runtime_requirement_exact_match": true,
+      "reproducible_package": true
+    },
+    "skills": {
+      "baseline_sha256": "d624fe73f4ef4e5c39e68dcf2d0fe0002ab0a00313cde5b760cab0f15192877d",
+      "candidate_sha256": "64f8560205330269eb10698cdace210fa9ad4c1047f6aa53dcda9b892b8f57b6",
+      "nginx_syntax_pass": true,
+      "managed_scope_reversible": true
+    }
+  },
+  "verification": {
+    "local_tests": "88/88",
+    "portal_password_session": true,
+    "subject_rotation_cases": [
+      "dual-active-preferred",
+      "transition-only",
+      "active-only",
+      "conflict-fails-closed"
+    ],
+    "client_forgery_status": 400,
+    "same_jti_replay": "1 authenticated / 11 visitor across 2 workers",
+    "legacy_consumers_unchanged": 4,
+    "rollback_unit_preflight": "3/3",
+    "zero_drift": true,
+    "temporary_resources_removed": true
+  },
+  "production": {
+    "identity_mode": "visitor_only",
+    "activated": false,
+    "portal_restarted": false,
+    "nginx_restarted_or_reloaded": false,
+    "p2s_restarted": false
+  },
+  "remaining_blockers": [
+    "production key custody and external key files are not provisioned",
+    "production role directory and grant-revoke approval workflow are not provisioned",
+    "exact activation backups required by all three rollback units are not materialized",
+    "real-account canary and rollback drill are not authorized or executed",
+    "temporary candidate image was intentionally removed after verification"
+  ],
+  "next_gate": "P0-6I-B5 production key-role custody plus three-unit backup materialization and one-account canary activation"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "p2s-role-directory.v1",
+  "evidence_label": "L2-local-candidate-only",
+  "audience": "paper2skills",
+  "updated_at": "2026-08-14T00:00:00Z",
+  "roles": {
+    "visitor": {
+      "label": "访客",
+      "authenticated": false
+    },
+    "feishu_user": {
+      "label": "普通登录用户",
+      "authenticated": true
+    },
+    "enterprise_pilot": {
+      "label": "企业试点用户",
+      "authenticated": true
+    }
+  },
+  "subjects": {
+    "psn_0000000000000001": {
+      "role": "visitor",
+      "tenant": "tnt_public",
+      "active": true,
+      "grant_version": 1,
+      "expires_at": 1893456000
+    },
+    "psn_0000000000000002": {
+      "role": "feishu_user",
+      "tenant": "tnt_demo_member",
+      "active": true,
+      "grant_version": 1,
+      "expires_at": 1893456000
+    },
+    "psn_0000000000000003": {
+      "role": "enterprise_pilot",
+      "tenant": "tnt_demo_pilot",
+      "active": true,
+      "grant_version": 1,
+      "expires_at": 1893456000
+    }
+  },
+  "audit_events": [
+    {
+      "event_id": "evt_candidate_visitor_grant_v1",
+      "subject": "psn_0000000000000001",
+      "action": "grant",
+      "role": "visitor",
+      "grant_version": 1,
+      "actor_ref": "local_candidate_fixture",
+      "occurred_at": "2026-08-14T00:00:00Z"
+    },
+    {
+      "event_id": "evt_candidate_member_grant_v1",
+      "subject": "psn_0000000000000002",
+      "action": "grant",
+      "role": "feishu_user",
+      "grant_version": 1,
+      "actor_ref": "local_candidate_fixture",
+      "occurred_at": "2026-08-14T00:00:00Z"
+    },
+    {
+      "event_id": "evt_candidate_pilot_grant_v1",
+      "subject": "psn_0000000000000003",
+      "action": "grant",
+      "role": "enterprise_pilot",
+      "grant_version": 1,
+      "actor_ref": "local_candidate_fixture",
+      "occurred_at": "2026-08-14T00:00:00Z"
+    }
+  ]
+}

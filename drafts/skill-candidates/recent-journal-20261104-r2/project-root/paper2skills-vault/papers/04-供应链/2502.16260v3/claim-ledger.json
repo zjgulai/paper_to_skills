@@ -1,0 +1,346 @@
+{
+  "schema_version": "paper2skills.claim-ledger.v1",
+  "candidate_id": "recent-journal-20261104-r2",
+  "material_claims_complete": true,
+  "claims": [
+    {
+      "claim_id": "r2-model-definition",
+      "statement": "论文把购物篮表示为二元向量，用二元 Ising 模型给出在售集合 S 上的篮子概率：p_θ(x|S) = exp(Σ_{i∈S}θ_ii x_i + Σ_{i≠j}x_iθ_ij x_j − A_θ(S))，A_θ(S) 为对数配分函数；θ_ii 是单品吸引力，θ_ij 是成对需求依赖（互补为正、替代为负）。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "Ising 购物篮选择模型的定义"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§3.2 Ising Model as a Multi-Purchase Choice Model，式 (3a)(3b)；冻结提取文本 char 30786-31180"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-profit-objective",
+      "statement": "随机顾客在组合 S 下的期望毛利为 R(S)=Σ_{x∈X(S)} p_θ(x|S)·Σ_{j∈S} r_j x_j，r_j 为单件毛利；组合优化问题是 max_{S⊆N} R(S)。目标函数乘正数不改变最优解，因此不需要顾客数。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "组合优化的目标函数"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§5.1 Problem Definition，式 (9) 及其前一段；冻结提取文本 char 57900-58160"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-complementarity-motivation",
+      "statement": "论文的出发点是：从组合中移除一个商品，如果它是其他商品的互补品，会造成总需求严重下滑，因此组合决策必须计入互补效应。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "研究动机"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "Abstract；冻结提取文本 char 1801-2100"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-np-hard",
+      "statement": "Ising 模型下的组合优化问题是 NP-hard（Theorem 1）；加入容量约束后仍是 NP-hard（Remark 1）。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "计算复杂度结论"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§5.1 Theorem 1 与 Remark 1；冻结提取文本 char 58807-58900"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-sa-algorithm",
+      "statement": "论文用模拟退火求解：邻域为「增删一个商品」，每个温度一次迭代，候选解更优则接受，否则以 exp((R_can−R_cur)/T) 接受；温度按 T ← −d_obj/log(p_max+(p_min−p_max)·i/k_temps) 随迭代线性下降，初值 T=−d_obj/log(p_max)。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "Algorithm 3 的模拟退火设计"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§5.3 与 Algorithm 3；冻结提取文本 char 92530-93900"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-sa-parameters",
+      "statement": "§6.1 的模拟退火参数为 p_min=0.001、p_max=0.999、k_temps=10,000、d_obj=0.25、S_start=N，每次候选估值用 10,000 次采样。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "数值实验中的算法参数"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§6.1；冻结提取文本 char 102802-102900"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-benchmarks",
+      "statement": "论文设三个基准启发式：先给商品赋权再扫前缀取最优 k。Revenue 权重 w_j=r_j（即 revenue-ordered），Parameter 权重 w_j=r_j·exp(θ_jj+Σ_{i≠j}θ_ij)，Katz 权重 w_j=r_j·C_Katz(j)。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "对照启发式的定义"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§5.3；冻结提取文本 char 96620-97000"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-simulation-setup",
+      "statement": "启发式对比在合成实例上进行：商品数 n=50、100 个随机实例，θ_ii∈[2,4]，成对边以 p_edge=0.2 生成，|θ_ij|∈[1,2] 并以 p_neg=0.8 取负，r_j∈[0.01,1]。论文明确说明用模拟而非真实数据是为了在大量实例上得到稳健比较。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "§6.1 的实例生成过程"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§6.1 Performance of Heuristic Algorithms for the Ising Model；冻结提取文本 char 101300-101900"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-simulation-gains",
+      "statement": "在合成实例上，模拟退火的平均毛利提升为 14.9%，Revenue Weights 9.5%，Katz Weights 9.1%，Parameter Weights 2.8%；平均组合规模分别为 31.8、38.8、39.5、40.5 个单品。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "启发式算法的相对表现"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§6.1 与 Figure 7/8 的正文说明；冻结提取文本 char 104372-104900"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-bakery-fit",
+      "statement": "在 Bakery 数据集上，Ising 模型相对可分离模型（各商品需求独立）的测试集似然比为：DC 估计 e^{LL_DC−LL_BM}=1.93、稀疏 MLE（ρ=0.015）2.09、近似 MLE（ρ=0）2.64，约合平均对数似然提高 0.66／0.74／0.97。这是拟合优度，不是利润改进。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "§4.3 的真实数据拟合结果"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§4.3 Empirical Performance of the Ising Model；冻结提取文本 char 53069-55600"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-mle-intractable",
+      "statement": "论文指出：由于配分函数不可算，对本模型使用标准极大似然即使在很小的问题实例上也不可行，因此提出稀疏近似 MLE 与 DC 两种估计方法。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "参数估计的计算约束"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§4.3；冻结提取文本 char 54352-54500"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-estimation-pipeline",
+      "statement": "论文的参数估计流程是：先在自旋 Ising 模型上、用全组合 N 下观测到的销售数据拟合，再用 Proposition 1 的参数变换转到 0/1 参数。",
+      "evidence_type": "PAPER_RESULT",
+      "evidence_grade": "L1-public-or-runtime",
+      "scope": {
+        "environment": "paper-or-public-source",
+        "subject": "估计与参数变换的衔接"
+      },
+      "supports_candidate_verification": true,
+      "source": {
+        "citation": "Vasilyev, Maier & Seifert (2026), \"Assortment Optimization Given Basket Shopping Behavior Using the Ising Model\", Production and Operations Management, DOI 10.1177/10591478261502217；本卡依据 arXiv:2502.16260v3 提取文本。",
+        "locator": "§5.1 开头；冻结提取文本 char 57300-57560"
+      },
+      "fidelity_limit": "locator 基于 arXiv v3 的第三方抽取文本；POM 出版版、在线附录与作者代码未取得，公式符号与版面未与出版版核对。"
+    },
+    {
+      "claim_id": "r2-published-version",
+      "statement": "POM 出版版 PDF 未取得，本卡的全部论文引述来自 arXiv:2502.16260v3。",
+      "evidence_type": "UNKNOWN",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "unknown",
+        "subject": "POM 出版版可获取性"
+      },
+      "supports_candidate_verification": false,
+      "blocker": "出版商页面与 PDF 均需订阅，直连返回 403；无法确认出版版与 arXiv v3 的差异。",
+      "next_evidence": "取得机构订阅后核对出版版的公式编号、附录与图表，若与 v3 有差异则更新 notes.md 与台账。"
+    },
+    {
+      "claim_id": "r2-appendix",
+      "statement": "在线附录与复现包未取得，附录中的额外数值实验无法复核。",
+      "evidence_type": "UNKNOWN",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "unknown",
+        "subject": "在线附录与补充材料"
+      },
+      "supports_candidate_verification": false,
+      "blocker": "附录托管在出版商站点，未随 arXiv 版本提供。",
+      "next_evidence": "取得附录后核对是否有额外的真实数据实验与敏感性分析，并据此修正卡片的适用边界。"
+    },
+    {
+      "claim_id": "r2-author-code",
+      "statement": "未定位到作者公开实现，因此本卡代码是独立实现而非复现。",
+      "evidence_type": "UNKNOWN",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "unknown",
+        "subject": "作者代码可用性"
+      },
+      "supports_candidate_verification": false,
+      "blocker": "arXiv 页面、DOI 元数据与有限搜索均无代码链接；不能断言代码不存在。",
+      "next_evidence": "若出现官方实现，逐函数比对并更新本卡的独立实现声明。"
+    },
+    {
+      "claim_id": "r2-estimator-scope",
+      "statement": "本卡未实现论文的稀疏近似 MLE 与 DC 估计，只提供 ≤10 个商品的精确 MLE；因此参数估计能力弱于论文，优化器可以直接使用外部估好的 θ。",
+      "evidence_type": "UNKNOWN",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "unknown",
+        "subject": "本卡估计器的能力边界"
+      },
+      "supports_candidate_verification": false,
+      "blocker": "DC 的闭式公式在提取文本中符号有歧义，转写风险高于收益；稀疏 MLE 需要 ℓ₁ 调参，超出本卡范围。",
+      "next_evidence": "取得出版版公式后用合成数据对照 DC 与精确 MLE 的估计误差，再决定是否纳入。"
+    },
+    {
+      "claim_id": "r2-unit-tests",
+      "statement": "本卡实现（精确枚举、Gibbs 采样、模拟退火、精确 MLE、毛利排序基准）在本地 47 项单元测试下通过，仅依赖标准库。",
+      "evidence_type": "LOCAL_REPRO",
+      "evidence_grade": "L2-fixture-or-dry-run",
+      "scope": {
+        "environment": "local",
+        "subject": "paper2skills-code/supply_chain/ising_basket_assortment_optimization"
+      },
+      "supports_candidate_verification": true,
+      "receipt": {
+        "path": "receipts/local-repro-unit-tests.json",
+        "observed_at": "2026-11-05T01:51:53+00:00",
+        "mode": "local"
+      },
+      "boundary": "本地测试通过只证明实现自洽，不证明论文结论、真实数据或生产可用。"
+    },
+    {
+      "claim_id": "r2-parameter-recovery",
+      "statement": "在由已知 θ 生成的 20,000 个合成购物篮上，精确 MLE 估回的参数与真值差距在 0.03 以内（θ_(0,1)=+1.00 → +1.02，θ_(0,2)=−1.40 → −1.41）。",
+      "evidence_type": "SIMULATION",
+      "evidence_grade": "LO-S-synthetic",
+      "scope": {
+        "environment": "synthetic",
+        "subject": "example.py 生成的 4 商品、20,000 篮合成数据"
+      },
+      "supports_candidate_verification": false,
+      "assumptions": [
+        "购物篮由参数已知的 Ising 模型直接抽样，不是论文数据，也不是真实交易数据",
+        "商品数为 3，落在精确 MLE 的适用范围内；商品更多时本实现不给估计",
+        "估计器在 0/1 参数上直接拟合，未使用论文 Proposition 1 的自旋↔二元变换",
+        "样本量 20,000 远大于实际小类一个月的订单量，真实数据的估计误差会更大"
+      ],
+      "receipt": {
+        "path": "receipts/simulation-parameter-recovery.json",
+        "observed_at": "2026-11-05T01:51:53+00:00",
+        "mode": "synthetic"
+      }
+    },
+    {
+      "claim_id": "r2-optimum-vs-benchmark",
+      "statement": "在 3 商品合成实例上，模拟退火命中穷举最优 {A,B}（9.248 元/顾客），高于全上架 8.795；毛利排序基准（扫前缀）落在全上架。互补品 B 的边际贡献 +2.850，高于其自身毛利 1.0；替代品 C 的边际贡献 −0.454，低于其自身毛利 2.0。",
+      "evidence_type": "SIMULATION",
+      "evidence_grade": "LO-S-synthetic",
+      "scope": {
+        "environment": "synthetic",
+        "subject": "example.py 的 3 商品示例（毛利 9/1/2 元）"
+      },
+      "supports_candidate_verification": false,
+      "assumptions": [
+        "θ 与毛利均为手工设定，用于构造「互补品低毛利、替代品正毛利」的情形，不代表任何真实小类",
+        "比较口径是每次到店决策的期望毛利，不含流量、库存与合规成本",
+        "穷举最优在 3 个商品上可得，样本外不保证模拟退火仍命中全局最优"
+      ],
+      "receipt": {
+        "path": "receipts/simulation-parameter-recovery.json",
+        "observed_at": "2026-11-05T01:51:53+00:00",
+        "mode": "synthetic"
+      }
+    },
+    {
+      "claim_id": "r2-roi-assumption",
+      "statement": "若该小类月访问 60,000 次，示例中 +0.454 元/顾客的期望毛利差约合 +27,200 元/月；这是毛利不是净利润。",
+      "evidence_type": "BUSINESS_ASSUMPTION",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "business-hypothesis",
+        "subject": "母婴跨境小类的收益假设"
+      },
+      "supports_candidate_verification": false,
+      "assumptions": [
+        "月访问 60,000 次与单件毛利 9/1/2 元均为假设值，每次访问视为一次篮子决策",
+        "θ 取自合成示例，未用真实购物篮数据估计",
+        "未扣流量成本、固定费用、下架 SKU 的库存清理与 listing 权重损失",
+        "假设顾客行为在观察期内稳定，未考虑季节性与竞品变化"
+      ],
+      "next_evidence": "用自家订单级购物篮数据重估 θ 与毛利，做 2–4 周的下架前后对照后再确认收益。"
+    },
+    {
+      "claim_id": "r2-implementation-cost",
+      "statement": "卡片估计一次性数据准备与建模约 3–5 人日、每月重估 θ 约 0.5 人日。",
+      "evidence_type": "BUSINESS_ASSUMPTION",
+      "evidence_grade": "L0-unverified",
+      "scope": {
+        "environment": "business-hypothesis",
+        "subject": "本卡的落地人力成本"
+      },
+      "supports_candidate_verification": false,
+      "assumptions": [
+        "按 1 名数据/算法工程师的投入估算，不含业务方对齐与数据治理的等待时间",
+        "假设订单级购物篮数据已存在且可导出，不需要新建埋点或数仓链路",
+        "每月重估只做参数更新，不重做数据清洗与验证"
+      ],
+      "next_evidence": "实际执行一次完整落地，记录数据准备、建模、复核与上线观察的真实人日。"
+    }
+  ]
+}

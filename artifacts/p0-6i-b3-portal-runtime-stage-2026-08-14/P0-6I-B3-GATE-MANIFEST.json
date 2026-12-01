@@ -1,0 +1,49 @@
+{
+  "gate_id": "P0-6I-B3",
+  "completed_at": "2026-08-14T06:59:55Z",
+  "evidence_grades": [
+    "L4-authorized-live-stage-only",
+    "L3-production-read-only"
+  ],
+  "stage_result": "PASS",
+  "production_activation_result": "NO-GO",
+  "remote_stage_root": "/opt/paper2skills/staging/p0-6i-b3-20260814T065121Z",
+  "key_artifacts_sha256": {
+    "ATTEMPT_LOG.json": "e6a7723e6acd8710b3d8e8e9dd1856f4b1ae645cb9cd40c9b49a171609a8b0f6",
+    "CHANGE_SCOPE.json": "d85c936a49c76a95766820b9b3d6ad3ff8f633e2b36e1ae641c344443618c049",
+    "LOCAL_TEST_REPORT.json": "bc79c338ff2516d7a4c86244aa7e761328ef66122d8b0a921b9c0ee331c72971",
+    "PUBLIC_POSTFLIGHT.json": "f91f12a912a11a1e66da8bac6f65d872eeac644ea7310044ff1f671ae42706db",
+    "RUNTIME_DEPENDENCY_MATRIX.json": "b65f2ee2f36c78e61b26d32d053cbe0143189b52423c957dc1143800542b3cd3",
+    "remote-receipts/REMOTE_FILE_HASHES.txt": "6526a9823df922f5bd5f983bd511a0b715b928c9d84840b87b8c149eb30b6786",
+    "remote-receipts/ZERO_DRIFT.json": "daeada1db7ff99e0098b10a9ced1eef8e5aaccede75f789acc864d3ac601b035",
+    "remote-receipts/cleanup.txt": "35236041d7db40a5f60cf02e403861501a5184aa33aa4accad2a6f3fdace5473",
+    "remote-receipts/nginx-syntax.txt": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618",
+    "remote-receipts/replay-store.json": "42d4f3cd570d5313002a27f3d6f0eed655b016412271d22d49de5e478da50b96",
+    "remote-receipts/runtime-matrix.json": "b3a7fd45076ff5ac490cf024d6f7a3cd5af4c77a18d39076a76d4c6eae59d107",
+    "remote-receipts/service-preflight.json": "7191008e153875f70512e10f9788df58355d5d87757d1bae7f9a3b4e4ecca7cb"
+  },
+  "passed": [
+    "exact Portal source snapshot and extension-point audit",
+    "real Portal HTTP 204 assertion response",
+    "real isolated Nginx syntax and auth_request_set runtime",
+    "p2s two-worker role and replay matrix",
+    "client assertion rejection and Portal failure degradation",
+    "four-host legacy boolean-session compatibility harness",
+    "temporary secret and runtime cleanup",
+    "active production zero-drift comparison",
+    "80 local tests"
+  ],
+  "blockers": [
+    "Portal production image lacks cryptography",
+    "candidate cryptography pin 46.0.4 differs from target 50.0.0",
+    "real production sessions and role-bearing accounts not tested",
+    "subject-key rotation and role-directory migration not designed",
+    "production key custody and role approval governance not established",
+    "stage Nginx is a compatibility harness rather than the exact active main configuration",
+    "cross-host replay remains outside SQLite scope"
+  ],
+  "temporary_runtime_removed": true,
+  "active_production_mutation": false,
+  "production_authorized": false,
+  "production_applied": false
+}

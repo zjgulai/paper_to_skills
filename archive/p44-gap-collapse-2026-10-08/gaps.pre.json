@@ -1,0 +1,100 @@
+{
+ "artifact": "p2s.hr7_declared_step_gaps",
+ "date": "2026-10-08",
+ "meaning": "playbook 链路明写需要、但 vault 里尚无对应 Skill 卡的缺口。棘轮：清单内=已登记（不判缺陷）；清单外新出现的坏引用=构建门变红",
+ "how_created": "2026-10-08 #43 ③前半：16 条里 8 处（7 个 ID）经逐条读 step 的 why 与候选卡 ① 判定为「手册写的是旧 ID、实卡早已存在」，已在 playbooks_data.py 重指向；剩余 8 条为真缺。名字相似度在此不可用——它把 A9 销量速度问题指向了 A10 意图匹配卡、把账号风险评分指向了供应商 GNN 卡、把「合规文件独立」指向了 HTS 归类卡，三条都错。",
+ "gaps": [
+  {
+   "playbook": "pb-asin-traffic-diagnosis",
+   "step": 1,
+   "missing_skill_id": "Skill-Search-Keyword-Rank-Tracking",
+   "why": "追踪核心关键词排名变化：哪些词排名跌落了，跌了多少位"
+  },
+  {
+   "playbook": "pb-asin-traffic-diagnosis",
+   "step": 3,
+   "missing_skill_id": "Skill-Amazon-Index-Health-Monitor",
+   "why": "确认关键词是否被索引、Listing是否被降权、变体是否被强制合并"
+  },
+  {
+   "playbook": "pb-asin-traffic-diagnosis",
+   "step": 6,
+   "missing_skill_id": "Skill-Search-Index-Health-Keyword-Recovery",
+   "why": "针对排名跌落词快速恢复策略：提升相关性分（Listing优化）+ 销量速度（促销）"
+  },
+  {
+   "playbook": "pb-multi-account-risk-defense",
+   "step": 2,
+   "missing_skill_id": "Skill-Device-Fingerprint-Isolation",
+   "why": "识别Amazon可检测的设备特征：浏览器指纹/Canvas指纹/字体列表/时区，以及对应的隔离方案"
+  },
+  {
+   "playbook": "pb-multi-account-risk-defense",
+   "step": 2,
+   "missing_skill_id": "Skill-Network-Topology-Risk-Mapping",
+   "why": "分析网络拓扑风险：同一机房IP/同一ISP/住宅IP vs 数据中心IP的风险差异"
+  },
+  {
+   "playbook": "pb-multi-account-risk-defense",
+   "step": 3,
+   "missing_skill_id": "Skill-Behavioral-Pattern-Divergence",
+   "why": "让不同账号的运营行为模式产生可信差异：定价策略/促销节奏/客服话术/广告投放时间"
+  },
+  {
+   "playbook": "pb-multi-account-risk-defense",
+   "step": 4,
+   "missing_skill_id": "Skill-Multi-Account-Financial-Firewall",
+   "why": "构建账号间的财务防火墙：独立银行账户/不同支付主体/资金提现节奏设计"
+  },
+  {
+   "playbook": "pb-multi-account-risk-defense",
+   "step": 5,
+   "missing_skill_id": "Skill-CPSC-HTS-Code-Risk-Classifier",
+   "why": "如果涉及品类合规，确保不同账号的合规文件独立，避免文件关联带来账号关联"
+  }
+ ],
+ "retargeted": [
+  {
+   "from": "Skill-Amazon-Traffic-Funnel-Attribution",
+   "to": "Skill-Search-Funnel-Attribution",
+   "occurrences": 2,
+   "why": "五层漏斗（搜索→展示→点击→加购→购买）+ 分层转化 + 流失归因，正是 step 要的断层定位"
+  },
+  {
+   "from": "Skill-Amazon-A9-Algorithm-Traffic-Prediction",
+   "to": "Skill-A9-Algorithm-Sales-Velocity-Optimization",
+   "occurrences": 1,
+   "why": "A9 表现信号 + 销量速度 EWMA 累积，即「销量速度下降→排名被惩罚」的机制本体（名字相近的 A10 卡讲的是意图匹配，不是这个）"
+  },
+  {
+   "from": "Skill-Search-Traffic-Funnel-Attribution",
+   "to": "Skill-Sponsored-Organic-Rank-Synergy",
+   "occurrences": 1,
+   "why": "step 要的是「保住排名支撑型词、再优化纯 ROI 词」的预算角色划分，属广告-自然位协同；同名的漏斗卡交的是归因不是预算分配"
+  },
+  {
+   "from": "Skill-Amazon-Category-Trend-Forecasting",
+   "to": "Skill-Category-Trend-Forecasting",
+   "occurrences": 1,
+   "why": "前缀漂移，P0 已按同一判断重指向过 risk_events 的同对"
+  },
+  {
+   "from": "Skill-Brand-Search-Volume-Tracker",
+   "to": "Skill-Cross-Platform-Brand-Search-Volume",
+   "occurrences": 1,
+   "why": "品牌词搜索量趋势追踪（BSV 24-48h 响应），同一交付物"
+  },
+  {
+   "from": "Skill-Account-Risk-Profile-Scoring",
+   "to": "Skill-Account-Fingerprint-Risk-Scorer",
+   "occurrences": 1,
+   "why": "五类指纹特征 + SimilarityScore 就是「每账号风险评分」；GNN 供应商评分与合规 ML 评分都不是这个对象"
+  },
+  {
+   "from": "Skill-Multi-Account-Association-Detection",
+   "to": "Skill-Account-Association-Risk-Detection",
+   "occurrences": 1,
+   "why": "账号关联检测（含设备/IP/银行卡硬关联）；跨平台部分另有 Skill-Cross-Platform-Account-Linkage-Risk"
+  }
+ ]
+}

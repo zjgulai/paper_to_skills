@@ -1,0 +1,49 @@
+{
+  "gate": "P0-6I-B5",
+  "date": "2026-08-14",
+  "evidence_grade": "L2-local-plus-L4-authorized-production-canary",
+  "result": "single-account-canary-pass-general-availability-no-go",
+  "local_contract_tests": {
+    "passed": 88,
+    "failed": 0
+  },
+  "production": {
+    "identity_mode": "portal_assertion_v2",
+    "anonymous_role": "visitor",
+    "canary_role": "feishu_user",
+    "canary_account_count": 1,
+    "enterprise_pilot_grants": 0,
+    "grant_expires_at_asia_shanghai": "2026-08-15T18:37:19+08:00",
+    "portal_image_id": "sha256:9bf798e8875e36fc332f427f16d36ac415a5b072a190058afc28f64b2a72c28a",
+    "portal_source_sha256": "86313d5edeb7ad46a9a9d774d024eb5faed955ac9400f1cc5941b94804b75d04",
+    "p2s_app_sha256": "226e241f42dce9454a1ac3bf007c6f8dde019b600b4a7bf471e382df238f057e",
+    "skills_host_and_container_sha256": "30bdc564a21cc3fde04a461d272fccf0eb3155178767ad70e7ac940ed8d24492",
+    "reports_db_unchanged": true,
+    "retention_mutation_enabled": false
+  },
+  "rollback": {
+    "backup_root": "/opt/paper2skills/backups/p0-6i-b5-20260814T102750Z",
+    "independent_units": 3,
+    "checksums_passed": true,
+    "live_rollback_drill_executed": false
+  },
+  "security": {
+    "account_identifier_recorded": false,
+    "password_recorded_or_reset": false,
+    "cookie_assertion_or_secret_recorded": false,
+    "client_forgery_status": 400,
+    "replay_fails_closed": true,
+    "internal_identity_uri_status": 404,
+    "temporary_key_copy_removed": true
+  },
+  "limitations": [
+    "password_login_uat_not_executed",
+    "canary_observation_window_not_complete",
+    "live_rollback_drill_not_executed",
+    "enterprise_pilot_not_granted",
+    "general_availability_not_claimed"
+  ],
+  "primary_receipt": "docs/receipts/P0-6I-B5_PRODUCTION_SINGLE_ACCOUNT_CANARY_RECEIPT.md",
+  "production_matrix": "artifacts/p0-6i-b5-production-canary-2026-08-14/remote-receipts/public-canary-matrix.json",
+  "state_after": "artifacts/p0-6i-b5-production-canary-2026-08-14/remote-receipts/STATE_AFTER.json"
+}

@@ -1,0 +1,98 @@
+{
+  "tag": "LHEAVY",
+  "date": "2026-10-03",
+  "goal": "5 张卡的 ③ 只依赖 stdlib/numpy/pandas/scipy/scikit-learn/networkx/torch；移除 xgboost / torch_geometric / torchvision（本机未装且 requirements.txt 未声明）",
+  "backup_dir": "archive/batch24-LHEAVY/before/",
+  "baseline_failures": {
+    "Skill-Feature-Selection": "ModuleNotFoundError: No module named 'xgboost'",
+    "Skill-Short-Video-Commerce-Attribution": "ModuleNotFoundError: No module named 'xgboost'",
+    "Skill-Port-Congestion-ETA-Prediction": "ModuleNotFoundError: No module named 'xgboost'",
+    "Skill-HGNN-Cross-Device-Matching": "ModuleNotFoundError: No module named 'torch_geometric'",
+    "Skill-Returns-Quality-Grading-Engine": "ModuleNotFoundError: No module named 'torchvision'"
+  },
+  "acceptance_command": "python3 -u paper2skills-skills/playbook-generator/scripts/verify_reproducibility.py Skill-Feature-Selection Skill-Short-Video-Commerce-Attribution Skill-Port-Congestion-ETA-Prediction Skill-HGNN-Cross-Device-Matching Skill-Returns-Quality-Grading-Engine",
+  "acceptance_result": "通过 5 / 共 5（站点抽取的 ③ 首块 + 合法 Python + rc 0 + stdout 含 [✓] + 3 个 PYTHONHASHSEED 逐字节一致）",
+  "cards": [
+    {
+      "card": "paper2skills-vault/12-ML基础/Skill-Feature-Selection.md",
+      "dependency_removed": "xgboost",
+      "method_preserved": "梯度提升（GBDT）",
+      "changes": [
+        "import: `from xgboost import XGBClassifier` → `from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier`",
+        "shap_feature_importance: 去掉 `try: import shap / except ImportError` 分支；XGBClassifier → GradientBoostingClassifier(n_estimators=100, learning_rate=0.1, max_depth=3, random_state=42)，改用 model.feature_importances_（同为基于树分裂 impurity reduction 的嵌入法归因）",
+        "采样改用 RandomState(42) 播种（原为未播种全局 np.random）"
+      ],
+      "assertions_untouched": true,
+      "status": "通过"
+    },
+    {
+      "card": "paper2skills-vault/13-广告分析/Skill-Short-Video-Commerce-Attribution.md",
+      "dependency_removed": "xgboost + shap",
+      "method_preserved": "梯度提升分类 + 树模型特征归因",
+      "changes": [
+        "import: `from xgboost import XGBClassifier` → `from sklearn.ensemble import GradientBoostingClassifier`；删除 `import shap`",
+        "train_attribution_model: XGBClassifier(n_estimators/max_depth/learning_rate/subsample/colsample_bytree/scale_pos_weight/eval_metric/verbosity) → GradientBoostingClassifier(n_estimators/max_depth/learning_rate/subsample/max_features/random_state)；4 个同名超参保留，colsample_bytree→max_features，scale_pos_weight→按类别频率反比的 sample_weight（保留类别不平衡处理）；去掉 eval_set/verbose",
+        "shap_attribution: 去掉 shap.TreeExplainer/shap_values；重要性改用 model.feature_importances_，方向由特征与预测概率的相关性符号判定；列名 SHAP重要性→归因重要性（main 打印同步）",
+        "extract_winning_formula 形参类型 XGBClassifier→GradientBoostingClassifier；main 打印文案 XGBoost→梯度提升(GradientBoosting)"
+      ],
+      "assertions_untouched": true,
+      "status": "通过"
+    },
+    {
+      "card": "paper2skills-vault/18-物流履约/Skill-Port-Congestion-ETA-Prediction.md",
+      "dependency_removed": "xgboost",
+      "method_preserved": "梯度提升回归 + 残差置信区间",
+      "changes": [
+        "import: `import xgboost as xgb` → `from sklearn.ensemble import GradientBoostingRegressor`",
+        "训练: xgb.DMatrix/xgb.train(params, num_boost_round=100) → GradientBoostingRegressor(n_estimators=100, max_depth=6, learning_rate=0.1, subsample=0.8, max_features=0.8, random_state=42).fit(X_train, y_train)（num_boost_round→n_estimators，colsample_bytree→max_features，objective 默认平方误差）",
+        "预测: model.predict(dtest) → model.predict(X_test)",
+        "特征重要性: model.get_score(importance_type='weight') → list(zip(feature_cols, model.feature_importances_))"
+      ],
+      "assertions_untouched": true,
+      "status": "通过"
+    },
+    {
+      "card": "paper2skills-vault/13-广告分析/Skill-HGNN-Cross-Device-Matching.md",
+      "dependency_removed": "torch_geometric + torch_scatter",
+      "method_preserved": "层次图神经网络（Fine GRU 消息传递 + Coarse-Fine 注意力 + Cross-Attention 匹配），层数与聚合方式不变",
+      "changes": [
+        "import: 删除 torch_geometric(data.HeteroData/Batch, nn.MessagePassing/HeteroConv) 与运行时 `from torch_scatter import scatter_mean`",
+        "新增 DeviceGraph 轻量容器替代 HeteroData（字段与原键一一对应：fine_ids/n_fine/n_coarse/ff_edge/cf_edge/fc_edge）",
+        "新增 normalized_adjacency(): 手写行归一化邻接矩阵 A_norm（含自环）",
+        "新增 scatter_mean(): 用 index_add_ 手写 scatter 均值（替代 torch_scatter）",
+        "FineGRUConv: 由 MessagePassing(propagate) 改为 nn.Module，手写 `agg = a_norm @ x`（A_norm @ H @ W，W 在 GRUCell 内），保留 GRU 聚合 + 均值更新 (x+gru(agg,x))/2",
+        "CoarseFineAttention: 两处 scatter_mean 改调用本卡手写实现，并修正 fc_edge 索引方向（fc=[fine,coarse]）",
+        "HGNNCrossDeviceModel.encode_device/forward: graph 类型 HeteroData→DeviceGraph，预计算 A_norm 后逐层传播",
+        "main: 加 torch.manual_seed(42)（保证模型初始化与 Dropout 跨进程可复现）",
+        "文档/运行说明: 依赖与结构表由 torch_geometric/torch_scatter/HeteroData 改为 torch/numpy/scikit-learn 与 DeviceGraph"
+      ],
+      "pre_existing_bugs_found_and_fixed": [
+        "CrossAttentionMatcher 特征过滤 β_v = self.W4(torch.tanh(self.W5(Xv.T).T))：原写法维度不匹配（Xv.T 为 [d,m]，W5 期望 d 维），该卡 ③ 从未真正跑过 → 改为逐节点 β = sigmoid(W4(tanh(W5(X)))，保留特征过滤方法",
+        "run_business_demo 用 url_vocab_size=500 建模型，但演示 URL id 最大到 510 → embedding 索引越界 → 改为 url_vocab_size=1000"
+      ],
+      "assertions_untouched": true,
+      "status": "通过"
+    },
+    {
+      "card": "paper2skills-vault/18-物流履约/Skill-Returns-Quality-Grading-Engine.md",
+      "dependency_removed": "torchvision + PIL",
+      "method_preserved": "ResNet 骨干迁移学习 + 多尺度特征融合 + 贝叶斯处置路径决策",
+      "changes": [
+        "import: 删除 `from torchvision import models, transforms` 与 `from PIL import Image`；新增 `import torch.nn.functional as F`",
+        "ReturnImageProcessor: torchvision.transforms.Compose(Resize/ToTensor/Normalize)+PIL.Image.open → 手写 torch 实现。新增 process_one()：HWC→CHW→F.interpolate(224) Resize→按 ImageNet mean/std Normalize；输入支持 torch.Tensor 或 numpy 数组；process_multi_view 改为对图像列表 stack",
+        "新增 BasicBlock：手写 ResNet 残差块（conv3x3-BN-ReLU-conv3x3-BN + downsample 短接）",
+        "新增 ResNetBackbone：手写 ResNet 主干（stem + 4 个残差 stage + 全局平均池化，末段输出 2048 通道，与 ResNet-50 layer4 对齐，可直接加载 ImageNet 预训练权重）",
+        "ReturnsQualityGrader: `self.backbone = models.resnet50(pretrained=True)` → ResNetBackbone()；forward 主干特征提取改为 self.backbone(x)（[N,2048]），保留 fc_features 融合 + 分类头 + 置信度校准"
+      ],
+      "assertions_untouched": true,
+      "status": "通过"
+    }
+  ],
+  "constraints_honored": {
+    "no_try_except_ImportError": true,
+    "no_assertion_deleted_or_threshold_lowered": true,
+    "no_assert_True": true,
+    "only_5_cards_modified": true,
+    "touched_config_playbook_agents_gate_build": false
+  }
+}

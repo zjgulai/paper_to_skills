@@ -1,0 +1,38 @@
+# P0-8E-A exact local activation for candidate p2s-sg-local-f59d2a4db1734c8d.
+# Project-scoped only. Public Web, MAS, model-service, Playbook, and production
+# capabilities remain unchanged and unavailable.
+[mcp_servers.paper2skills-skill-graph]
+command = "/usr/bin/env"
+args = [
+  "-i",
+  "PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+  "LANG=en_US.UTF-8",
+  "PYTHONPATH=/Users/pray/project/paper_to_skills",
+  "PYTHONUNBUFFERED=1",
+  "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+  "-m",
+  "mas.skills.mcp_servers.skill_graph_mcp_stdio",
+  "--capability-mode",
+  "local_readonly",
+  "--asset-root",
+  "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/candidate-assets",
+  "--graph",
+  "skill-graph-runtime.json",
+  "--expected-graph-build-id",
+  "p2s-sg-4f69e8ecba20bffe",
+  "--max-calls",
+  "50",
+  "--timeout-ms",
+  "1000",
+]
+cwd = "/Users/pray/project/paper_to_skills"
+enabled = true
+required = true
+enabled_tools = [
+  "skill_graph_search",
+  "skill_graph_neighbors",
+  "skill_graph_path",
+  "skill_graph_context",
+]
+startup_timeout_sec = 10
+tool_timeout_sec = 60

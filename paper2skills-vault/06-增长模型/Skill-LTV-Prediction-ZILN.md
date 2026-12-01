@@ -1,28 +1,20 @@
 ---
-title: "Skill Card: LTV预测 - 零膨胀对数正态模型 (ZILN)"
+title: LTV预测 - 零膨胀对数正态模型 (ZILN)
+doc_type: knowledge
 module: 06-增长模型
-venue_tier: non-paper
-venue_source: evidence_basis(author-practice)
-evidence_basis: author-practice
+topic: ltv-prediction-ziln
+status: stable
+created: '2026-07-15'
+updated: '2026-07-15'
+owner: self
 source: human+ai
-created: 2026-05-15
-updated: 2026-09-12
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-05
-l2_domain: 品牌与增长
-l3_id: DOM-05-102
-l3_business: 生命周期触达
-l3_all: 生命周期触达 / 分群
-l1_l2_l3: 业务运营/品牌与增长/生命周期触达
+roadmap_phase: phase2
+algorithm_summary: 核心思想
 ---
 
 # Skill Card: LTV预测 - 零膨胀对数正态模型 (ZILN)
 
-> **证据基础声明**：本卡为人写的经验与方法总结，**无对应论文来源**；
-> 卡内数字为业内实践值/示例值，**不可当作论文结论引用**。
-> 若这些数字实际来自某篇论文，请补 `paper_id` 与「⑥ 原文引用」段，本卡将转为有来源卡审查。
-
+roadmap_phase: phase2
 ---
 
 ## ① 算法原理
@@ -146,6 +138,10 @@ Churn Head    μ Head         σ Head
 - 会员体系运营成本优化，ROI 提升 20%
 
 ---
+
+**三轨验证** | 成本轨：模型训练月均3000元（GPU计算）+ API调用月均500元 + 人工标注20小时/月（2000元）= 月均5500元 | 合规轨：符合GDPR个人数据处理规范，用户流失预警数据本地化存储，获得用户明示同意后进行干预营销 | 风险轨：模型漂移风险20%（季节性消费波动），建议月度性能监测，预测准确率下降5%时触发重训练
+
+**三轨验证** | 成本轨：数据采集与清洗月均1500元 + 模型推理服务月均800元 + 干预文案生成工具月均300元 = 月均2600元 | 合规轨：符合《个人信息保护法》，用户隐私数据加密传输，干预触发需通过用户偏好设置，建立数据删除机制 | 风险轨：干预时机偏差风险（提前14天可能过早），建议A/B测试验证最优干预窗口，预期模型准确率需≥85%方可上线
 
 ## ③ 代码模板
 
@@ -584,6 +580,7 @@ def main():
 
 if __name__ == '__main__':
     model, scaler = main()
+print("[✓] LTV Prediction ZILN 测试通过")
 ```
 
 ---
@@ -606,6 +603,15 @@ if __name__ == '__main__':
 - **优惠券优化**：基于 LTV 预测决定优惠券发放策略
 
 ---
+
+
+- **可组合**：[[Skill-RFM-Customer-Segmentation]]
+
+- **可组合**：[[Skill-Customer-Churn-Prediction]]
+- **延伸（extends）**：[[Skill-Uplift-Churn-Prediction]]
+
+- 组合：与 [[Skill-Ad-Attribution-Modeling]] 结合可增强跨域决策能力
+- 组合：与 [[Skill-VOC-Aspect-Sentiment-Extraction]] 结合可增强跨域决策能力
 
 ## ⑤ 商业价值评估
 

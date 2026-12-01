@@ -1,0 +1,99 @@
+{
+  "tag": "CONTRA3",
+  "date": "2026-10-03",
+  "backup_dir": "archive/batch25-CONTRA3/before/",
+  "scope": "只改三张卡片；未动 config/ playbook/ AGENTS.md 门禁脚本；未跑 build",
+  "acceptance": {
+    "command": "python3 -u paper2skills-skills/playbook-generator/scripts/verify_reproducibility.py Skill-AlphaFold-Bin-Packing,Skill-Commodity-Futures-Cost-Baseline,Skill-Cross-Cultural-AI-Bias-Correction",
+    "result": "通过 3 / 共 3",
+    "detail": "三张均 rc=0、stdout 含 [✓]、PYTHONHASHSEED=1/7/42 逐字节一致"
+  },
+  "cards": [
+    {
+      "id": "Skill-AlphaFold-Bin-Packing",
+      "path": "paper2skills-vault/04-供应链/Skill-AlphaFold-Bin-Packing.md",
+      "judgment_category": "② 夹具与正文矛盾（规模错配）+ ③ 静默跳过缺口（if best_placement 无 else 分支）",
+      "measured": {
+        "container_volume_cm3": 32719050,
+        "container_dims_cm": "585x235x238",
+        "goods_total_volume_cm3": 1743000,
+        "total_pieces": 27,
+        "placed": 27,
+        "skipped": 0,
+        "utilization_percent": 5.3272,
+        "goods_over_container_percent": 5.3272,
+        "conclusion": "利用率等于 货物总体积/整柜体积，即已到该夹具理论上限；无静默跳过，纯规模错配（小批量货填不满 40HQ）"
+      },
+      "changed": {
+        "code": "pack_items 增加 self.skipped_items 计数 + else 分支显式登记跳过件（原静默丢弃）；visualize_result 打印跳过数与理论上限；main 计算 goods_volume/total_pieces",
+        "section_1": "75–80% 归给论文/满柜生产条件，并给出本演示实测口径（1.743 m³ / 32.72 m³ = 5.33% 上限）；对‘③ 演示了提升’加删除线",
+        "section_2": "78%→94% 标注属满柜场景，本演示复现不了",
+        "section_5": "更新为‘不是算法失效、是夹具货量太小’；未验证项补记 ③ 为贪心近似而非 ① 描述的 MCTS（已知实现差距）"
+      },
+      "assertions": [
+        "新增 assert len(skipped_items)==0 且 len(result)==total_pieces",
+        "新增 assert abs(util - goods_volume/container_volume*100) < 1e-9（利用率未达货量上限即证明有件被丢弃）"
+      ],
+      "assertion_can_fail_proof": "注入 700x300x300 超大件 → skipped=['超大件'] → AssertionError（已实测）",
+      "final_measured": "27/27 件全部放置、跳过 0、利用率 5.3272%（= 货量上限）"
+    },
+    {
+      "id": "Skill-Commodity-Futures-Cost-Baseline",
+      "path": "paper2skills-vault/04-供应链/Skill-Commodity-Futures-Cost-Baseline.md",
+      "judgment_category": "③ 检验前提错位（时滞错配：声明 90 天领先却用 lag=3 检验）+ ② 夹具缺陷（np.roll 首尾回绕 + 180 天样本装不下 90 阶滞后）",
+      "measured": {
+        "original_p": 0.964,
+        "old_fixture_roll_n180_lag3": 0.9639922394,
+        "new_fixture_n180_lag3": 0.9103540806,
+        "new_fixture_n400_lag3": 0.0397,
+        "fixed_p_n400_lag90": 1.488e-14,
+        "fixed_fstat_n400_lag90": 3.549,
+        "robustness": "n=400 时 lag=90 在 seed 42/1/7/2024 下 p 均 ~0"
+      },
+      "changed": {
+        "code": "generate_synthetic_data 改用 burn-in（n_total=n+max_lag 后切片），消除 np.roll 回绕；显式声明 DGP（cost=0.35*Futures(t-90)+0.12*BDI(t-60)+2.5*CNY(t)+eps）",
+        "granger": "滞后矩阵改切片构造（去 wraparound）；默认 lag=self.lag_days；fit 以 lag=90 检验‘期货→竞品售价’（仍是 ① 声明的对象）",
+        "sample": "n_samples 180→400（90 阶滞后需足够自由度，180 天时 n-2lag-1<0 不可行）",
+        "section_1": "新增‘时滞对齐·检验口径’bullet，说明 lag 必须对齐 90 天领先",
+        "section_2": "数据要求 6 个月 → ≥13 个月并说明原因",
+        "section_5": "更新为 p=1.49e-14 显著；未验证项保留‘合成随机游走、伪回归风险、真实数据待测’"
+      },
+      "assertions": [
+        "新增 assert model.granger_pvalue < 0.05（若声明领先关系则检验必须显著）"
+      ],
+      "assertion_can_fail_proof": "在原始卡 ③ 末尾注入同一断言并运行 → AssertionError: 声明90天领先但检验未支持 p=0.9640（已实测）",
+      "final_measured": "F=3.55, p=1.488e-14；售价 $561.74、估计成本 $597.39、毛利率 −6.3%、撑持 1 周"
+    },
+    {
+      "id": "Skill-Cross-Cultural-AI-Bias-Correction",
+      "path": "paper2skills-vault/11-AI人文/Skill-Cross-Cultural-AI-Bias-Correction.md",
+      "judgment_category": "① 目标错位：corrector 的优化目标（对抗+公平正则，按文化维度下调 F×Household）≠ 被度量的量（|P(household|F)-P(household|M)|）",
+      "measured": {
+        "old_weights_avg_reduction_percent": -6.44,
+        "old_weights_per_region_degrades": {"Vietnam": -122.48, "Saudi_Arabia": -51.90},
+        "why": "Saudi f=0.2159<m=0.2578、Vietnam f=0.2515≈m=0.2455 → 下调 F×Household 权重反而拉大差距",
+        "fixed_original_avg_bias": 0.0485,
+        "fixed_corrected_avg_bias": 0.0,
+        "fixed_avg_reduction_percent": 100.0
+      },
+      "changed": {
+        "code": "compute_sample_weights 改为标准按组重加权：地区内 (gender g, is_household) 单元权重取 target/p_g 或 (1-target)/(1-p_g)，使加权后 P(household|F)=P(household|M)=target",
+        "fit_and_correct": "移除 5 轮 no-op 循环（每轮重算同一权重的伪迭代）",
+        "main": "修正前/后改为量同一个量（各地区偏见指数均值），不再拿 China 单项对比全局公平损失",
+        "section_1": "新增‘实现口径修正’：reweighting 目标须与被度量偏见一致",
+        "section_5": "ROI 更新为 0.0485→0.0000 / 100.00%；对旧读数 −6.44% 加删除线并归因；未验证项补记‘100% 是占比拉平的数学结果、未回灌推荐模型’"
+      },
+      "assertions": [
+        "新增 assert 逐地区 corrected_bias <= original_bias + 1e-12（修正不得放大被度量偏见）",
+        "新增 assert corrected_avg_bias < original_avg_bias（总体必须下降）"
+      ],
+      "assertion_can_fail_proof": "用旧启发式权重重算 → 逐区非恶化=False、avg −6.44% → 断言失败（已实测）",
+      "final_measured": "平均性别偏见指数 0.0485 → 0.0000，平均偏见减少比例 100.00%"
+    }
+  ],
+  "constraints_honored": [
+    "未靠删断言/降阈值凑绿：每张新增的是更严的断言，阈值朝‘声明成立’方向收紧",
+    "未使用 try/except 掩盖错误",
+    "删除了两处伪实现（card3 的 5 轮 no-op 循环）而非保留装饰"
+  ]
+}

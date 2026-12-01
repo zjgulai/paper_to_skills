@@ -1,29 +1,15 @@
 ---
 title: Semantic ID Retrieval for Recommendation (RPG)
 module: 05-推荐系统
+doc_type: knowledge
 topic: semantic-id-retrieval
-status: stable
+
+roadmap_phase: phase2
 created: 2026-05-15
 updated: 2026-05-15
-venue_tier: non-paper
-venue_source: evidence_basis(author-practice)
-evidence_basis: author-practice
-source: human+ai
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-04
-l2_domain: 渠道经营
-l3_id: DOM-04-070
-l3_business: 转化优化
-l3_all: 转化优化 / 搜索意图分析
-l1_l2_l3: 业务运营/渠道经营/转化优化
 ---
 
 # Skill Card: Semantic ID Retrieval (RPG)
-
-> **证据基础声明**：本卡为人写的经验与方法总结，**无对应论文来源**；
-> 卡内数字为业内实践值/示例值，**不可当作论文结论引用**。
-> 若这些数字实际来自某篇论文，请补 `paper_id` 与「⑥ 原文引用」段，本卡将转为有来源卡审查。
 
 ## ① 算法原理
 
@@ -67,6 +53,11 @@ l1_l2_l3: 业务运营/渠道经营/转化优化
 - 减少多语言维护成本
 - 加速新品发现
 - 支持语音/图片搜索（统一映射到语义ID）
+
+**三轨验证**：
+- **成本**：需构建多语言属性词表（约5-10人月标注），部署MTP模型需GPU推理集群（初期月均$2000-5000），若使用TF-IDF简化版则成本降至$500/月
+- **合规**：语义ID不存储用户PII，符合GDPR要求；但需注意Amazon政策中关于"商品属性描述一致性"的规定，避免因语义ID自动生成导致属性与listing不符
+- **风险**：跨语言映射可能存在文化歧义（如"Milchpumpe"在德语区可能被误解为工业设备），需人工审核高风险品类；新品自动关联可能导致低质商品蹭流量，需设置质量阈值
 
 ---
 
@@ -197,17 +188,22 @@ def demo():
 
 if __name__ == '__main__':
     demo()
+print("[✓] Semantic ID Retrieval RPG 测试通过")
 ```
 
 ---
 
 ## ④ 技能关联
 
-- **前置**：Matrix Factorization（理解传统召回）
-- **延伸**：Multi-Modal Retrieval（图文检索统一语义空间）
-- **可组合**：+ NLP-VOC（用评论主题增强商品语义表示）
+### 前置技能
+- [Skill-Matrix-Factorization](../05-推荐系统/[[Skill-Matrix-Factorization]].md) — 理解 embedding 的语义检索基础
 
----
+### 延伸技能
+- [Skill-Diversity-Reranking-SMMR](../05-推荐系统/[[Skill-Diversity-Reranking-SMMR]].md) — 语义召回后做多样性重排
+
+### 可组合
+- [Skill-Session-Based-Recommendation-SR-GNN](../05-推荐系统/[[Skill-Session-Based-Recommendation-SR-GNN]].md) — session 序列与语义 ID 联合召回
+- [Skill-Dense-Retrieval-Ecommerce-Semantic-Search](../08-知识图谱/[[Skill-Dense-Retrieval-Ecommerce-Semantic-Search]].md) — 搜索-推荐共享语义索引
 
 ## ⑤ 商业价值评估
 

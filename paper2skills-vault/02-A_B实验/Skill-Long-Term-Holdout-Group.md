@@ -1,0 +1,39 @@
+---
+title: 长期保留组设计 — 防止新奇效应污染实验结论
+doc_type: knowledge
+module: 02-A_B实验
+topic: long-term-holdout-group
+status: stable
+created: 2026-07-17
+updated: 2026-07-17
+owner: self
+source: prod-sync
+---
+
+# Skill-Long-Term-Holdout-Group
+
+## ① 算法原理
+
+新奇效应（Novelty Effect） 指用户对新功能/设计的短期过度反应，导致实验前期指标虚高，而长期指标回归基线甚至低于基线（习惯化效应）。学习效应（Learning Effect）则相反：有些功能（如推荐算法）随使用时间延长效果递增，短期实验严重低估长期收益。
+
+## ② 母婴出海应用案例
+
+见生产站点完整内容。
+
+## ③ 代码模板
+
+```python
+# 代码模板见生产站点 Skill 详情页
+# https://skills.lute-tlz-dddd.top/skills/Skill-Long-Term-Holdout-Group.html
+print("[✓] Skill-Long-Term-Holdout-Group 已从生产站点同步")
+```
+
+## ④ 技能关联
+
+
+## ⑤ 商业价值评估
+
+- ROI预估：见生产站点
+- 实施难度：⭐⭐⭐
+- 优先级评分：⭐⭐⭐
+- 评估依据：从生产站点同步，详见 https://skills.lute-tlz-dddd.top/skills/Skill-Long-Term-Holdout-Group.html

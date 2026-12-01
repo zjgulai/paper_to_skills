@@ -1,0 +1,2168 @@
+{
+  "_README": "P4 配额驱动的一轮候选队列。由 build_quota_queue.py 从 p4-quota-2026-10-01.json + 关键词库.md 生成；decision=pending 的条目会被 search_pending_candidates.py 送去 arXiv。",
+  "generated_at": "2026-10-01T23:18:56",
+  "summary": {
+    "nodes": [
+      "CO-01",
+      "CO-08",
+      "SP-02",
+      "SP-03"
+    ],
+    "candidates": 25,
+    "quota_total": 33,
+    "nodes_without_keyword_pack": [],
+    "routed_off_arxiv": [
+      {
+        "node": "CO-10",
+        "source": "非 arXiv（KDD/WWW/NeurIPS 应用赛道 + Shopify/行业工程博客；arXiv 实测 4 条查询 3 条空、最高分那条是货架商品检测）",
+        "papers": 4
+      },
+      {
+        "node": "TP-07",
+        "source": "非 arXiv（关账/内控对口文献在会计与审计期刊、IIA/Big4 实务指南；arXiv 命中的 audit 全是代码/合约审计）",
+        "papers": 3
+      }
+    ],
+    "hr5_excluded": [
+      "IO-04",
+      "IO-05",
+      "OL-07"
+    ]
+  },
+  "candidates": [
+    {
+      "topic_id": "P4-CO-01-01",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-01",
+      "biz_node_name": "渠道店铺与交易模式接入",
+      "node_deliver": "核对主体、支付、税务配置、渠道准入和交易模式",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-01",
+        "name": "渠道店铺与交易模式接入",
+        "effective_primary": 0,
+        "secondary": 0,
+        "proposed_papers": 8
+      },
+      "topic": "CO-01 渠道店铺与交易模式接入 — marketplace seller onboarding automation",
+      "keywords": "marketplace seller onboarding automation",
+      "query_context": "(all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon)",
+      "query_categories": [
+        "cs.CY",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-01 建议 8 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:seller AND all:onboarding AND all:automation AND all:marketplace AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:seller AND all:onboarding AND all:automation AND all:marketplace AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+          "all:seller AND all:onboarding AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": []
+      }
+    },
+    {
+      "topic_id": "P4-CO-01-02",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-01",
+      "biz_node_name": "渠道店铺与交易模式接入",
+      "node_deliver": "核对主体、支付、税务配置、渠道准入和交易模式",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-01",
+        "name": "渠道店铺与交易模式接入",
+        "effective_primary": 0,
+        "secondary": 0,
+        "proposed_papers": 8
+      },
+      "topic": "CO-01 渠道店铺与交易模式接入 — seller account eligibility prediction",
+      "keywords": "seller account eligibility prediction",
+      "query_context": "(all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon)",
+      "query_categories": [
+        "cs.CY",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-01 建议 8 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:seller AND all:account AND all:eligibility AND all:prediction AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:seller AND all:account AND all:eligibility AND all:prediction AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+          "all:seller AND all:account AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2609.01628",
+            "title": "Marginal Expected Revenue for Jointly Ranking Auction and Fixed-Price Listings in E-Commerce Sponsored Search",
+            "url": "https://arxiv.org/abs/2609.01628v1",
+            "published": "2026-08-08T17:15:34Z",
+            "search_score": 65,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=3",
+              "business_hits=2",
+              "business_fit_hits=2",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2604.12138",
+            "title": "Retrieval-Augmented Generation Must Move Beyond Factual Grounding to Represent Diverse Opinions",
+            "url": "https://arxiv.org/abs/2604.12138v3",
+            "published": "2026-04-13T23:39:39Z",
+            "search_score": 50,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=4",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "low_value_penalty=3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-CO-01-03",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-01",
+      "biz_node_name": "渠道店铺与交易模式接入",
+      "node_deliver": "核对主体、支付、税务配置、渠道准入和交易模式",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-01",
+        "name": "渠道店铺与交易模式接入",
+        "effective_primary": 0,
+        "secondary": 0,
+        "proposed_papers": 8
+      },
+      "topic": "CO-01 渠道店铺与交易模式接入 — payment method availability classification",
+      "keywords": "payment method availability classification",
+      "query_context": "(all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon)",
+      "query_categories": [
+        "cs.CY",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-01 建议 8 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:payment AND all:method AND all:availability AND all:classification AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:payment AND all:method AND all:availability AND all:classification AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+          "all:payment AND all:method AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2502.19952",
+            "title": "Towards Collaborative Anti-Money Laundering Among Financial Institutions",
+            "url": "https://arxiv.org/abs/2502.19952v3",
+            "published": "2025-02-27T10:22:55Z",
+            "search_score": 70,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=3",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2201.01004",
+            "title": "Modeling Users' Behavior Sequences with Hierarchical Explainable Network for Cross-domain Fraud Detection",
+            "url": "https://arxiv.org/abs/2201.01004v1",
+            "published": "2022-01-04T06:37:16Z",
+            "search_score": 61,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=5",
+              "experiment_hits=2",
+              "implementation_hits=2",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2601.18644",
+            "title": "Digital Euro: Frequently Asked Questions Revisited",
+            "url": "https://arxiv.org/abs/2601.18644v2",
+            "published": "2026-01-26T16:14:26Z",
+            "search_score": 58,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1"
+            ]
+          },
+          {
+            "arxiv_id": "2401.07682",
+            "title": "Cash and Card Acceptance in Retail Payments: Motivations and Factors",
+            "url": "https://arxiv.org/abs/2401.07682v1",
+            "published": "2024-01-15T13:48:58Z",
+            "search_score": 57,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=10",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1"
+            ]
+          },
+          {
+            "arxiv_id": "2307.08616",
+            "title": "Temporal and Geographical Analysis of Real Economic Activities in the Bitcoin Blockchain",
+            "url": "https://arxiv.org/abs/2307.08616v1",
+            "published": "2023-07-17T16:30:56Z",
+            "search_score": 54,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=5",
+              "experiment_hits=1",
+              "implementation_hits=1",
+              "business_hits=2",
+              "business_fit_hits=2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-CO-01-04",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-01",
+      "biz_node_name": "渠道店铺与交易模式接入",
+      "node_deliver": "核对主体、支付、税务配置、渠道准入和交易模式",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-01",
+        "name": "渠道店铺与交易模式接入",
+        "effective_primary": 0,
+        "secondary": 0,
+        "proposed_papers": 8
+      },
+      "topic": "CO-01 渠道店铺与交易模式接入 — marketplace tax registration compliance model",
+      "keywords": "marketplace tax registration compliance model",
+      "query_context": "(all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon)",
+      "query_categories": [
+        "cs.CY",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-01 建议 8 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:tax AND all:registration AND all:compliance AND all:model AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:tax AND all:registration AND all:compliance AND all:model AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+          "all:tax AND all:registration AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": []
+      }
+    },
+    {
+      "topic_id": "P4-CO-01-05",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-01",
+      "biz_node_name": "渠道店铺与交易模式接入",
+      "node_deliver": "核对主体、支付、税务配置、渠道准入和交易模式",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-01",
+        "name": "渠道店铺与交易模式接入",
+        "effective_primary": 0,
+        "secondary": 0,
+        "proposed_papers": 8
+      },
+      "topic": "CO-01 渠道店铺与交易模式接入 — channel entry mode decision model",
+      "keywords": "channel entry mode decision model",
+      "query_context": "(all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon)",
+      "query_categories": [
+        "cs.CY",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-01 建议 8 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:channel AND all:entry AND all:mode AND all:decision AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:channel AND all:entry AND all:mode AND all:decision AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+          "all:channel AND all:entry AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2608.24034",
+            "title": "TAGR: Temporally Adaptive Generative Recommendation for Industrial Live-Streaming Advertising",
+            "url": "https://arxiv.org/abs/2608.24034v1",
+            "published": "2026-08-25T03:47:52Z",
+            "search_score": 78,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=4",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=3",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2608.18952",
+            "title": "rEDMRec: Distilling Large Language Model Reasoning into an Editable Experience Memory for Recommendation",
+            "url": "https://arxiv.org/abs/2608.18952v1",
+            "published": "2026-08-19T14:17:34Z",
+            "search_score": 73,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=3",
+              "title_hits=2",
+              "recency_bonus=15",
+              "experiment_hits=1",
+              "implementation_hits=0",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-CO-01-06",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-01",
+      "biz_node_name": "渠道店铺与交易模式接入",
+      "node_deliver": "核对主体、支付、税务配置、渠道准入和交易模式",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-01",
+        "name": "渠道店铺与交易模式接入",
+        "effective_primary": 0,
+        "secondary": 0,
+        "proposed_papers": 8
+      },
+      "topic": "CO-01 渠道店铺与交易模式接入 — marketplace fee structure optimization",
+      "keywords": "marketplace fee structure optimization",
+      "query_context": "(all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon)",
+      "query_categories": [
+        "cs.CY",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-01 建议 8 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:fee AND all:structure AND all:optimization AND all:marketplace AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:fee AND all:structure AND all:optimization AND all:marketplace AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+          "all:fee AND all:structure AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2607.25010",
+            "title": "The AI Wave and the Reinvention of Game Discovery: Oversupply, Structural Correction, and Agentic Player-Game Matching",
+            "url": "https://arxiv.org/abs/2607.25010v1",
+            "published": "2026-07-27T19:07:58Z",
+            "search_score": 69,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=3",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=2",
+              "implementation_hits=0",
+              "business_hits=1",
+              "business_fit_hits=0",
+              "ambiguous_without_anchor=1",
+              "no_business_anchor",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "2401.07682",
+            "title": "Cash and Card Acceptance in Retail Payments: Motivations and Factors",
+            "url": "https://arxiv.org/abs/2401.07682v1",
+            "published": "2024-01-15T13:48:58Z",
+            "search_score": 53,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=10",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-CO-01-07",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-01",
+      "biz_node_name": "渠道店铺与交易模式接入",
+      "node_deliver": "核对主体、支付、税务配置、渠道准入和交易模式",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-01",
+        "name": "渠道店铺与交易模式接入",
+        "effective_primary": 0,
+        "secondary": 0,
+        "proposed_papers": 8
+      },
+      "topic": "CO-01 渠道店铺与交易模式接入 — new marketplace demand ramp forecasting",
+      "keywords": "new marketplace demand ramp forecasting",
+      "query_context": "(all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon)",
+      "query_categories": [
+        "cs.CY",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-01 建议 8 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:new AND all:demand AND all:ramp AND all:forecasting AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:new AND all:demand AND all:ramp AND all:forecasting AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)",
+          "all:new AND all:demand AND (all:ecommerce OR all:\"e-commerce\" OR all:marketplace OR all:retail OR all:Amazon) AND (cat:cs.CY OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2503.09223",
+            "title": "LREF: A Novel LLM-based Relevance Framework for E-commerce",
+            "url": "https://arxiv.org/abs/2503.09223v1",
+            "published": "2025-03-12T10:10:30Z",
+            "search_score": 75,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=3",
+              "implementation_hits=2",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2602.11518",
+            "title": "KuaiSearch: An E-Commerce Search Dataset with Authentic Queries and Product Texts for Recall, Ranking, and Relevance",
+            "url": "https://arxiv.org/abs/2602.11518v3",
+            "published": "2026-02-12T03:22:05Z",
+            "search_score": 70,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=5",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2504.15440",
+            "title": "Demand for LLMs: Descriptive Evidence on Substitution, Market Expansion, and Multihoming",
+            "url": "https://arxiv.org/abs/2504.15440v1",
+            "published": "2025-04-21T21:12:28Z",
+            "search_score": 65,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=3",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=1",
+              "business_fit_hits=0",
+              "ambiguous_without_anchor=1",
+              "no_business_anchor",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "2502.09806",
+            "title": "Two-Sided Prioritized Ranking: A Coherency-Preserving Design for Marketplace Experiments",
+            "url": "https://arxiv.org/abs/2502.09806v2",
+            "published": "2025-02-13T22:48:09Z",
+            "search_score": 61,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=1",
+              "implementation_hits=0",
+              "business_hits=1",
+              "business_fit_hits=0",
+              "ambiguous_without_anchor=1",
+              "no_business_anchor",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "2011.10690",
+            "title": "Adaptive Risk Mitigation in Demand Learning",
+            "url": "https://arxiv.org/abs/2011.10690v2",
+            "published": "2020-11-21T01:15:54Z",
+            "search_score": 55,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=0",
+              "experiment_hits=2",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-CO-08-01",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-08",
+      "biz_node_name": "企业客户批发分销报价到订单",
+      "node_deliver": "资格判断、报价、合同、分销计划和订单转换",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-08",
+        "name": "企业客户批发分销报价到订单",
+        "effective_primary": 0,
+        "secondary": 1,
+        "proposed_papers": 6
+      },
+      "topic": "CO-08 企业客户批发分销报价到订单 — B2B quote optimization",
+      "keywords": "B2B quote optimization",
+      "query_context": "(all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\")",
+      "query_categories": [
+        "econ.GN",
+        "cs.GT",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-08 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:b2b AND all:quote AND all:optimization AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:b2b AND all:quote AND all:optimization AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+          "all:b2b AND all:quote AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": []
+      }
+    },
+    {
+      "topic_id": "P4-CO-08-02",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-08",
+      "biz_node_name": "企业客户批发分销报价到订单",
+      "node_deliver": "资格判断、报价、合同、分销计划和订单转换",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-08",
+        "name": "企业客户批发分销报价到订单",
+        "effective_primary": 0,
+        "secondary": 1,
+        "proposed_papers": 6
+      },
+      "topic": "CO-08 企业客户批发分销报价到订单 — trade credit scoring",
+      "keywords": "trade credit scoring",
+      "query_context": "(all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\")",
+      "query_categories": [
+        "econ.GN",
+        "cs.GT",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-08 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:trade AND all:credit AND all:scoring AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:trade AND all:credit AND all:scoring AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+          "all:trade AND all:credit AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2303.04223",
+            "title": "Financing Costs, Per-Shipment Costs and Shipping Frequency: Firm-Level Evidence from Bangladesh",
+            "url": "https://arxiv.org/abs/2303.04223v1",
+            "published": "2023-03-07T20:32:49Z",
+            "search_score": 41,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=5",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-CO-08-03",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-08",
+      "biz_node_name": "企业客户批发分销报价到订单",
+      "node_deliver": "资格判断、报价、合同、分销计划和订单转换",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-08",
+        "name": "企业客户批发分销报价到订单",
+        "effective_primary": 0,
+        "secondary": 1,
+        "proposed_papers": 6
+      },
+      "topic": "CO-08 企业客户批发分销报价到订单 — deal-desk discount machine learning",
+      "keywords": "deal-desk discount machine learning",
+      "query_context": "(all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\")",
+      "query_categories": [
+        "econ.GN",
+        "cs.GT",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-08 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:deal AND all:desk AND all:discount AND all:machine AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:deal AND all:desk AND all:discount AND all:machine AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+          "all:deal AND all:desk AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": []
+      }
+    },
+    {
+      "topic_id": "P4-CO-08-04",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-08",
+      "biz_node_name": "企业客户批发分销报价到订单",
+      "node_deliver": "资格判断、报价、合同、分销计划和订单转换",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-08",
+        "name": "企业客户批发分销报价到订单",
+        "effective_primary": 0,
+        "secondary": 1,
+        "proposed_papers": 6
+      },
+      "topic": "CO-08 企业客户批发分销报价到订单 — wholesale demand aggregation",
+      "keywords": "wholesale demand aggregation",
+      "query_context": "(all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\")",
+      "query_categories": [
+        "econ.GN",
+        "cs.GT",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-08 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:wholesale AND all:demand AND all:aggregation AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:wholesale AND all:demand AND all:aggregation AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2605.30720",
+            "title": "Kalimati Vegetable Price Index Forecasting with a Momentum Corrected Online Stacking Ensemble",
+            "url": "https://arxiv.org/abs/2605.30720v1",
+            "published": "2026-05-29T01:25:32Z",
+            "search_score": 60,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=1",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "ambiguous_without_anchor=1",
+              "no_business_anchor",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "1707.02631",
+            "title": "Aggregation-Based Datacenter Energy Management in Wholesale Electricity Markets",
+            "url": "https://arxiv.org/abs/1707.02631v2",
+            "published": "2017-07-09T20:15:19Z",
+            "search_score": 60,
+            "recommendation": "candidate",
+            "score_reasons": [
+              "keyword_hits=3",
+              "title_hits=2",
+              "recency_bonus=0",
+              "experiment_hits=2",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=2"
+            ]
+          },
+          {
+            "arxiv_id": "2608.13871",
+            "title": "Financial Technologies, Labor Markets, and Wage Inequality: Evidence from Instant Payment Systems",
+            "url": "https://arxiv.org/abs/2608.13871v1",
+            "published": "2026-08-14T01:46:59Z",
+            "search_score": 58,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1"
+            ]
+          },
+          {
+            "arxiv_id": "1805.05431",
+            "title": "Comparison of Classical and Nonlinear Models for Short-Term Electricity Price Prediction",
+            "url": "https://arxiv.org/abs/1805.05431v1",
+            "published": "2018-05-02T20:15:36Z",
+            "search_score": 45,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=0",
+              "experiment_hits=1",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "ambiguous_without_anchor=1",
+              "no_business_anchor"
+            ]
+          },
+          {
+            "arxiv_id": "1712.05841",
+            "title": "Novel paradigms for advanced distribution grid energy management",
+            "url": "https://arxiv.org/abs/1712.05841v1",
+            "published": "2017-12-11T08:12:04Z",
+            "search_score": 41,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=0",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "ambiguous_without_anchor=1",
+              "no_business_anchor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-CO-08-05",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-08",
+      "biz_node_name": "企业客户批发分销报价到订单",
+      "node_deliver": "资格判断、报价、合同、分销计划和订单转换",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-08",
+        "name": "企业客户批发分销报价到订单",
+        "effective_primary": 0,
+        "secondary": 1,
+        "proposed_papers": 6
+      },
+      "topic": "CO-08 企业客户批发分销报价到订单 — distributor order conversion prediction",
+      "keywords": "distributor order conversion prediction",
+      "query_context": "(all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\")",
+      "query_categories": [
+        "econ.GN",
+        "cs.GT",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-08 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:distributor AND all:order AND all:conversion AND all:prediction AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:distributor AND all:order AND all:conversion AND all:prediction AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+          "all:distributor AND all:order AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2307.11065",
+            "title": "Profit allocation in agricultural supply chains: exploring the nexus of cooperation and compensation",
+            "url": "https://arxiv.org/abs/2307.11065v1",
+            "published": "2023-07-20T17:44:41Z",
+            "search_score": 41,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=5",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-CO-08-06",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "CO-08",
+      "biz_node_name": "企业客户批发分销报价到订单",
+      "node_deliver": "资格判断、报价、合同、分销计划和订单转换",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "CO-08",
+        "name": "企业客户批发分销报价到订单",
+        "effective_primary": 0,
+        "secondary": 1,
+        "proposed_papers": 6
+      },
+      "topic": "CO-08 企业客户批发分销报价到订单 — rfq win-rate modeling",
+      "keywords": "rfq win-rate modeling",
+      "query_context": "(all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\")",
+      "query_categories": [
+        "econ.GN",
+        "cs.GT",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 CO-08 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:rfq AND all:win AND all:rate AND all:modeling AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:rfq AND all:win AND all:rate AND all:modeling AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)",
+          "all:rfq AND all:win AND (all:\"B2B\" OR all:wholesale OR all:distributor OR all:procurement OR all:\"request for quote\") AND (cat:econ.GN OR cat:cs.GT OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": []
+      }
+    },
+    {
+      "topic_id": "P4-SP-02-01",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-02",
+      "biz_node_name": "品牌、产品线与渠道组合设计",
+      "node_deliver": "识别重叠客群、价格冲突与资源挤占，形成可比较的组合配置与取舍说明。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-02",
+        "name": "品牌、产品线与渠道组合设计",
+        "effective_primary": 0,
+        "secondary": 3,
+        "proposed_papers": 6
+      },
+      "topic": "SP-02 品牌、产品线与渠道组合设计 — product portfolio cannibalization estimation",
+      "keywords": "product portfolio cannibalization estimation",
+      "query_context": "(all:brand OR all:assortment OR all:product OR all:retail OR all:marketing)",
+      "query_categories": [
+        "econ.GN",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-02 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:product AND all:portfolio AND all:cannibalization AND all:estimation AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:product AND all:portfolio AND all:cannibalization AND all:estimation AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+          "all:product AND all:portfolio AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2503.08750",
+            "title": "Exposing Product Bias in LLM Investment Recommendation",
+            "url": "https://arxiv.org/abs/2503.08750v1",
+            "published": "2025-03-11T13:10:00Z",
+            "search_score": 66,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=1",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "no_business_anchor",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2607.23733",
+            "title": "AI Strategy: How to Choose What AI Product to Implement",
+            "url": "https://arxiv.org/abs/2607.23733v1",
+            "published": "2026-07-26T16:05:39Z",
+            "search_score": 62,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "no_business_anchor",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2606.18684",
+            "title": "How firms export: product assignment, export platforms, and hybrid firms",
+            "url": "https://arxiv.org/abs/2606.18684v3",
+            "published": "2026-06-17T04:51:33Z",
+            "search_score": 55,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "no_business_anchor"
+            ]
+          },
+          {
+            "arxiv_id": "2307.12695",
+            "title": "Propagation of a carbon price in a credit portfolio through macroeconomic factors",
+            "url": "https://arxiv.org/abs/2307.12695v3",
+            "published": "2023-07-24T11:21:06Z",
+            "search_score": 45,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=5",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "no_business_anchor"
+            ]
+          },
+          {
+            "arxiv_id": "2106.02917",
+            "title": "On the Stratification of Product Portfolios",
+            "url": "https://arxiv.org/abs/2106.02917v1",
+            "published": "2021-06-05T15:13:55Z",
+            "search_score": 44,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=2",
+              "recency_bonus=0",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-02-02",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-02",
+      "biz_node_name": "品牌、产品线与渠道组合设计",
+      "node_deliver": "识别重叠客群、价格冲突与资源挤占，形成可比较的组合配置与取舍说明。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-02",
+        "name": "品牌、产品线与渠道组合设计",
+        "effective_primary": 0,
+        "secondary": 3,
+        "proposed_papers": 6
+      },
+      "topic": "SP-02 品牌、产品线与渠道组合设计 — brand channel conflict detection",
+      "keywords": "brand channel conflict detection",
+      "query_context": "(all:brand OR all:assortment OR all:product OR all:retail OR all:marketing)",
+      "query_categories": [
+        "econ.GN",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-02 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:brand AND all:channel AND all:conflict AND all:detection AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:brand AND all:channel AND all:conflict AND all:detection AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+          "all:brand AND all:channel AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2510.12325",
+            "title": "Causal Inspired Multi Modal Recommendation",
+            "url": "https://arxiv.org/abs/2510.12325v1",
+            "published": "2025-10-14T09:29:07Z",
+            "search_score": 79,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=3",
+              "implementation_hits=3",
+              "business_hits=3",
+              "business_fit_hits=2",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2508.06824",
+            "title": "The impact of brand equity on vertical integration in franchise systems",
+            "url": "https://arxiv.org/abs/2508.06824v1",
+            "published": "2025-08-09T04:45:28Z",
+            "search_score": 62,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=2",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2405.09023",
+            "title": "The Rise of Recommerce: Ownership and Sustainability with Overlapping Generations",
+            "url": "https://arxiv.org/abs/2405.09023v1",
+            "published": "2024-05-15T01:27:42Z",
+            "search_score": 52,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=10",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=3",
+              "business_fit_hits=2"
+            ]
+          },
+          {
+            "arxiv_id": "2508.11807",
+            "title": "Conformity: Resolving the Trade-Off Between Performance and Synchrony in Multi-Unit Organizations",
+            "url": "https://arxiv.org/abs/2508.11807v1",
+            "published": "2025-08-15T21:27:43Z",
+            "search_score": 51,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=2",
+              "no_business_anchor"
+            ]
+          },
+          {
+            "arxiv_id": "2302.00651",
+            "title": "Ngram-LSTM Open Rate Prediction Model (NLORP) and Error_accuracy@C metric: Simple effective, and easy to implement approach to predict open rates for marketing email",
+            "url": "https://arxiv.org/abs/2302.00651v2",
+            "published": "2023-01-25T06:48:07Z",
+            "search_score": 45,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=5",
+              "experiment_hits=1",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-02-03",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-02",
+      "biz_node_name": "品牌、产品线与渠道组合设计",
+      "node_deliver": "识别重叠客群、价格冲突与资源挤占，形成可比较的组合配置与取舍说明。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-02",
+        "name": "品牌、产品线与渠道组合设计",
+        "effective_primary": 0,
+        "secondary": 3,
+        "proposed_papers": 6
+      },
+      "topic": "SP-02 品牌、产品线与渠道组合设计 — assortment overlap clustering",
+      "keywords": "assortment overlap clustering",
+      "query_context": "(all:brand OR all:assortment OR all:product OR all:retail OR all:marketing)",
+      "query_categories": [
+        "econ.GN",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-02 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:assortment AND all:overlap AND all:clustering AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:assortment AND all:overlap AND all:clustering AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2003.02343",
+            "title": "Bow-tie structure and community identification of global supply chain network",
+            "url": "https://arxiv.org/abs/2003.02343v1",
+            "published": "2020-03-04T21:56:12Z",
+            "search_score": 36,
+            "recommendation": "skip",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=0",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-02-04",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-02",
+      "biz_node_name": "品牌、产品线与渠道组合设计",
+      "node_deliver": "识别重叠客群、价格冲突与资源挤占，形成可比较的组合配置与取舍说明。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-02",
+        "name": "品牌、产品线与渠道组合设计",
+        "effective_primary": 0,
+        "secondary": 3,
+        "proposed_papers": 6
+      },
+      "topic": "SP-02 品牌、产品线与渠道组合设计 — portfolio trade-off optimization",
+      "keywords": "portfolio trade-off optimization",
+      "query_context": "(all:brand OR all:assortment OR all:product OR all:retail OR all:marketing)",
+      "query_categories": [
+        "econ.GN",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-02 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:portfolio AND all:trade AND all:off AND all:optimization AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:portfolio AND all:trade AND all:off AND all:optimization AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2607.16194",
+            "title": "Reinforcement Learning-Guided NSGA-II Enhanced with Gray Relational Coefficient for Multi-Objective Optimization: Application to NASDAQ Portfolio Optimization",
+            "url": "https://arxiv.org/abs/2607.16194v1",
+            "published": "2026-04-12T11:58:43Z",
+            "search_score": 84,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=4",
+              "title_hits=2",
+              "recency_bonus=15",
+              "experiment_hits=1",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "no_business_anchor",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "2303.14802",
+            "title": "Economics-Inspired Neural Networks with Stabilizing Homotopies",
+            "url": "https://arxiv.org/abs/2303.14802v1",
+            "published": "2023-03-26T19:42:16Z",
+            "search_score": 54,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=3",
+              "title_hits=0",
+              "recency_bonus=5",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0"
+            ]
+          },
+          {
+            "arxiv_id": "1705.03423",
+            "title": "Wright meets Markowitz: How standard portfolio theory changes when assets are technologies following experience curves",
+            "url": "https://arxiv.org/abs/1705.03423v3",
+            "published": "2017-05-09T16:53:34Z",
+            "search_score": 53,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=3",
+              "title_hits=1",
+              "recency_bonus=0",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "no_business_anchor"
+            ]
+          },
+          {
+            "arxiv_id": "2508.08152",
+            "title": "Optimal Fees for Liquidity Provision in Automated Market Makers",
+            "url": "https://arxiv.org/abs/2508.08152v1",
+            "published": "2025-08-11T16:30:02Z",
+            "search_score": 51,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "no_business_anchor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-02-05",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-02",
+      "biz_node_name": "品牌、产品线与渠道组合设计",
+      "node_deliver": "识别重叠客群、价格冲突与资源挤占，形成可比较的组合配置与取舍说明。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-02",
+        "name": "品牌、产品线与渠道组合设计",
+        "effective_primary": 0,
+        "secondary": 3,
+        "proposed_papers": 6
+      },
+      "topic": "SP-02 品牌、产品线与渠道组合设计 — price architecture consistency check",
+      "keywords": "price architecture consistency check",
+      "query_context": "(all:brand OR all:assortment OR all:product OR all:retail OR all:marketing)",
+      "query_categories": [
+        "econ.GN",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-02 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:price AND all:architecture AND all:consistency AND all:check AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:price AND all:architecture AND all:consistency AND all:check AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+          "all:price AND all:architecture AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2609.01030",
+            "title": "Web Price Extraction: State of the Art and an Adaptive Browserless Implementation",
+            "url": "https://arxiv.org/abs/2609.01030v1",
+            "published": "2026-09-01T10:28:11Z",
+            "search_score": 67,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=2",
+              "business_hits=1",
+              "business_fit_hits=0",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "2604.26634",
+            "title": "Electricity price forecasting across Norway's five bidding zones in the post-crisis era",
+            "url": "https://arxiv.org/abs/2604.26634v2",
+            "published": "2026-04-29T13:02:02Z",
+            "search_score": 67,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=4",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "2605.30720",
+            "title": "Kalimati Vegetable Price Index Forecasting with a Momentum Corrected Online Stacking Ensemble",
+            "url": "https://arxiv.org/abs/2605.30720v1",
+            "published": "2026-05-29T01:25:32Z",
+            "search_score": 64,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=1",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "no_business_anchor",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "2603.27116",
+            "title": "The Price of Meaning: Why Every Semantic Memory System Forgets",
+            "url": "https://arxiv.org/abs/2603.27116v1",
+            "published": "2026-03-28T04:01:59Z",
+            "search_score": 60,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "no_business_anchor",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2204.05555",
+            "title": "Solving Price Per Unit Problem Around the World: Formulating Fact Extraction as Question Answering",
+            "url": "https://arxiv.org/abs/2204.05555v1",
+            "published": "2022-04-12T06:43:48Z",
+            "search_score": 47,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=5",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=1",
+              "business_fit_hits=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-02-06",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-02",
+      "biz_node_name": "品牌、产品线与渠道组合设计",
+      "node_deliver": "识别重叠客群、价格冲突与资源挤占，形成可比较的组合配置与取舍说明。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-02",
+        "name": "品牌、产品线与渠道组合设计",
+        "effective_primary": 0,
+        "secondary": 3,
+        "proposed_papers": 6
+      },
+      "topic": "SP-02 品牌、产品线与渠道组合设计 — line extension success prediction",
+      "keywords": "line extension success prediction",
+      "query_context": "(all:brand OR all:assortment OR all:product OR all:retail OR all:marketing)",
+      "query_categories": [
+        "econ.GN",
+        "cs.IR"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-02 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:line AND all:extension AND all:success AND all:prediction AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+        "attempted_queries": [
+          "all:line AND all:extension AND all:success AND all:prediction AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)",
+          "all:line AND all:extension AND (all:brand OR all:assortment OR all:product OR all:retail OR all:marketing) AND (cat:econ.GN OR cat:cs.IR)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2511.11646",
+            "title": "What-If Decision Support for Product Line Extension Using Conditional Deep Generative Models",
+            "url": "https://arxiv.org/abs/2511.11646v2",
+            "published": "2025-11-10T08:50:03Z",
+            "search_score": 69,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=2",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=3",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2405.07580",
+            "title": "DynLLM: When Large Language Models Meet Dynamic Graph Recommendation",
+            "url": "https://arxiv.org/abs/2405.07580v1",
+            "published": "2024-05-13T09:36:17Z",
+            "search_score": 60,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=1",
+              "title_hits=0",
+              "recency_bonus=10",
+              "experiment_hits=2",
+              "implementation_hits=2",
+              "business_hits=2",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2509.07987",
+            "title": "Automated Trading System for Straddle-Option Based on Deep Q-Learning",
+            "url": "https://arxiv.org/abs/2509.07987v2",
+            "published": "2025-08-01T16:20:19Z",
+            "search_score": 56,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=1",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=2",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "no_business_anchor"
+            ]
+          },
+          {
+            "arxiv_id": "2302.00651",
+            "title": "Ngram-LSTM Open Rate Prediction Model (NLORP) and Error_accuracy@C metric: Simple effective, and easy to implement approach to predict open rates for marketing email",
+            "url": "https://arxiv.org/abs/2302.00651v2",
+            "published": "2023-01-25T06:48:07Z",
+            "search_score": 49,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=5",
+              "experiment_hits=1",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=3"
+            ]
+          },
+          {
+            "arxiv_id": "1809.05822",
+            "title": "Aesthetic-based Clothing Recommendation",
+            "url": "https://arxiv.org/abs/1809.05822v1",
+            "published": "2018-09-16T06:20:36Z",
+            "search_score": 47,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=1",
+              "title_hits=0",
+              "recency_bonus=0",
+              "experiment_hits=3",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-03-01",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-03",
+      "biz_node_name": "年度季度战略与目标体系",
+      "node_deliver": "把目标、责任、资源承诺与复盘节奏关联到市场、商品和指标版本。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-03",
+        "name": "年度季度战略与目标体系",
+        "effective_primary": 0,
+        "secondary": 2,
+        "proposed_papers": 6
+      },
+      "topic": "SP-03 年度季度战略与目标体系 — OKR goal alignment modeling",
+      "keywords": "OKR goal alignment modeling",
+      "query_context": "(all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR)",
+      "query_categories": [
+        "econ.GN",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-03 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:okr AND all:goal AND all:alignment AND all:modeling AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:okr AND all:goal AND all:alignment AND all:modeling AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+          "all:okr AND all:goal AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": []
+      }
+    },
+    {
+      "topic_id": "P4-SP-03-02",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-03",
+      "biz_node_name": "年度季度战略与目标体系",
+      "node_deliver": "把目标、责任、资源承诺与复盘节奏关联到市场、商品和指标版本。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-03",
+        "name": "年度季度战略与目标体系",
+        "effective_primary": 0,
+        "secondary": 2,
+        "proposed_papers": 6
+      },
+      "topic": "SP-03 年度季度战略与目标体系 — resource allocation under uncertainty planning",
+      "keywords": "resource allocation under uncertainty planning",
+      "query_context": "(all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR)",
+      "query_categories": [
+        "econ.GN",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-03 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:resource AND all:allocation AND all:under AND all:uncertainty AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:resource AND all:allocation AND all:under AND all:uncertainty AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2603.02640",
+            "title": "Credibility Governance: A Social Mechanism for Collective Self-Correction under Weak Truth Signals",
+            "url": "https://arxiv.org/abs/2603.02640v1",
+            "published": "2026-03-03T06:10:13Z",
+            "search_score": 81,
+            "recommendation": "candidate",
+            "score_reasons": [
+              "keyword_hits=3",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=2",
+              "implementation_hits=2",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "no_business_anchor"
+            ]
+          },
+          {
+            "arxiv_id": "2506.19083",
+            "title": "A Principled Approach to Randomized Selection under Uncertainty: Applications to Peer Review and Grant Funding",
+            "url": "https://arxiv.org/abs/2506.19083v3",
+            "published": "2025-06-23T19:59:30Z",
+            "search_score": 78,
+            "recommendation": "candidate",
+            "score_reasons": [
+              "keyword_hits=4",
+              "title_hits=2",
+              "recency_bonus=15",
+              "experiment_hits=2",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "low_value_penalty=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-03-03",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-03",
+      "biz_node_name": "年度季度战略与目标体系",
+      "node_deliver": "把目标、责任、资源承诺与复盘节奏关联到市场、商品和指标版本。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-03",
+        "name": "年度季度战略与目标体系",
+        "effective_primary": 0,
+        "secondary": 2,
+        "proposed_papers": 6
+      },
+      "topic": "SP-03 年度季度战略与目标体系 — strategic portfolio review analytics",
+      "keywords": "strategic portfolio review analytics",
+      "query_context": "(all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR)",
+      "query_categories": [
+        "econ.GN",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-03 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:strategic AND all:portfolio AND all:review AND all:analytics AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:strategic AND all:portfolio AND all:review AND all:analytics AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+          "all:strategic AND all:portfolio AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2609.15755",
+            "title": "Extended Version: Storage-Based Strategic Manipulation of Constraint-Binding Patterns in Power Networks",
+            "url": "https://arxiv.org/abs/2609.15755v2",
+            "published": "2026-09-14T15:40:58Z",
+            "search_score": 65,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=2",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2604.03643",
+            "title": "Internet-Mediated Digital Informal Learning Portfolios in STEM Higher Education: A Computational Grounded Theory Study of Online Peer Advice Communities",
+            "url": "https://arxiv.org/abs/2604.03643v1",
+            "published": "2026-04-04T08:41:14Z",
+            "search_score": 65,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=2",
+              "business_hits=0",
+              "business_fit_hits=2",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2401.12323",
+            "title": "Bank Business Models, Size, and Profitability",
+            "url": "https://arxiv.org/abs/2401.12323v1",
+            "published": "2024-01-22T19:32:48Z",
+            "search_score": 53,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=10",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=1",
+              "business_fit_hits=1"
+            ]
+          },
+          {
+            "arxiv_id": "2303.01909",
+            "title": "Finding the Optimal Currency Composition of Foreign Exchange Reserves with a Quantum Computer",
+            "url": "https://arxiv.org/abs/2303.01909v1",
+            "published": "2023-03-03T13:19:07Z",
+            "search_score": 41,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=5",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "no_business_anchor"
+            ]
+          },
+          {
+            "arxiv_id": "2106.02917",
+            "title": "On the Stratification of Product Portfolios",
+            "url": "https://arxiv.org/abs/2106.02917v1",
+            "published": "2021-06-05T15:13:55Z",
+            "search_score": 40,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=1",
+              "recency_bonus=0",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-03-04",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-03",
+      "biz_node_name": "年度季度战略与目标体系",
+      "node_deliver": "把目标、责任、资源承诺与复盘节奏关联到市场、商品和指标版本。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-03",
+        "name": "年度季度战略与目标体系",
+        "effective_primary": 0,
+        "secondary": 2,
+        "proposed_papers": 6
+      },
+      "topic": "SP-03 年度季度战略与目标体系 — target cascading simulation",
+      "keywords": "target cascading simulation",
+      "query_context": "(all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR)",
+      "query_categories": [
+        "econ.GN",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-03 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:target AND all:cascading AND all:simulation AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:target AND all:cascading AND all:simulation AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+          "all:target AND all:cascading AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2504.12955",
+            "title": "Systemic risk mitigation in supply chains through network rewiring",
+            "url": "https://arxiv.org/abs/2504.12955v2",
+            "published": "2025-04-17T13:59:01Z",
+            "search_score": 56,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-03-05",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-03",
+      "biz_node_name": "年度季度战略与目标体系",
+      "node_deliver": "把目标、责任、资源承诺与复盘节奏关联到市场、商品和指标版本。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-03",
+        "name": "年度季度战略与目标体系",
+        "effective_primary": 0,
+        "secondary": 2,
+        "proposed_papers": 6
+      },
+      "topic": "SP-03 年度季度战略与目标体系 — scenario-based financial planning optimization",
+      "keywords": "scenario-based financial planning optimization",
+      "query_context": "(all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR)",
+      "query_categories": [
+        "econ.GN",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-03 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:scenario AND all:based AND all:financial AND all:planning AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:scenario AND all:based AND all:financial AND all:planning AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2601.02405",
+            "title": "Modeling Policy and Resource Dynamics in the Construction Sector of Developing Countries: A System Dynamics Approach Using Sudan as a Case Study",
+            "url": "https://arxiv.org/abs/2601.02405v1",
+            "published": "2026-01-01T14:31:59Z",
+            "search_score": 79,
+            "recommendation": "candidate",
+            "score_reasons": [
+              "keyword_hits=4",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=2",
+              "business_hits=1",
+              "business_fit_hits=1",
+              "no_business_anchor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "topic_id": "P4-SP-03-06",
+      "source": "p4_quota",
+      "quota_ref": "artifacts/p4-quota-2026-10-01.json",
+      "biz_node": "SP-03",
+      "biz_node_name": "年度季度战略与目标体系",
+      "node_deliver": "把目标、责任、资源承诺与复盘节奏关联到市场、商品和指标版本。",
+      "tier": "P0 硬缺口",
+      "consolidate_first": false,
+      "domain": "",
+      "target_domain": null,
+      "gap_type": "missing_node",
+      "gap_ref": {
+        "node": "SP-03",
+        "name": "年度季度战略与目标体系",
+        "effective_primary": 0,
+        "secondary": 2,
+        "proposed_papers": 6
+      },
+      "topic": "SP-03 年度季度战略与目标体系 — objective drift detection",
+      "keywords": "objective drift detection",
+      "query_context": "(all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR)",
+      "query_categories": [
+        "econ.GN",
+        "cs.CY"
+      ],
+      "decision": "pending",
+      "reason": "配额表 SP-03 建议 6 篇（档位 P0 硬缺口，现有有效主归属 0 条）",
+      "paper_search": {
+        "last_run_id": "20261001T151905Z",
+        "source": "arxiv",
+        "search_query": "all:objective AND all:drift AND all:detection AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+        "attempted_queries": [
+          "all:objective AND all:drift AND all:detection AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)",
+          "all:objective AND all:drift AND (all:enterprise OR all:strategic OR all:objective OR all:company OR all:OKR) AND (cat:econ.GN OR cat:cs.CY)"
+        ],
+        "error": null,
+        "top_papers": [
+          {
+            "arxiv_id": "2607.28230",
+            "title": "Boundary-Induced Apparent Risk Aversion in Nonergodic Multiplicative Growth",
+            "url": "https://arxiv.org/abs/2607.28230v3",
+            "published": "2026-07-30T14:00:40Z",
+            "search_score": 60,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=1",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "broadened_query_capped"
+            ]
+          },
+          {
+            "arxiv_id": "2509.02655",
+            "title": "BioBlue: Systematic runaway-optimiser-like LLM failure modes on biologically and economically aligned AI safety benchmarks for LLMs with simplified observation format",
+            "url": "https://arxiv.org/abs/2509.02655v3",
+            "published": "2025-09-02T15:13:14Z",
+            "search_score": 60,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=1",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "ambiguous_without_anchor=1",
+              "no_business_anchor",
+              "no_business_fit"
+            ]
+          },
+          {
+            "arxiv_id": "2509.17999",
+            "title": "The Narcissus Hypothesis: Descending to the Rung of Illusion",
+            "url": "https://arxiv.org/abs/2509.17999v4",
+            "published": "2025-09-22T16:39:22Z",
+            "search_score": 51,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=1"
+            ]
+          },
+          {
+            "arxiv_id": "2607.24391",
+            "title": "Regulating for AI Legitimacy",
+            "url": "https://arxiv.org/abs/2607.24391v1",
+            "published": "2026-07-27T13:06:38Z",
+            "search_score": 46,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=2",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=1",
+              "business_hits=0",
+              "business_fit_hits=0",
+              "ambiguous_without_anchor=1",
+              "no_business_anchor",
+              "low_value_penalty=1"
+            ]
+          },
+          {
+            "arxiv_id": "2512.04047",
+            "title": "Polarization by Design: How Elites Could Shape Mass Preferences as AI Reduces Persuasion Costs",
+            "url": "https://arxiv.org/abs/2512.04047v1",
+            "published": "2025-12-03T18:33:26Z",
+            "search_score": 43,
+            "recommendation": "watchlist",
+            "score_reasons": [
+              "keyword_hits=1",
+              "title_hits=0",
+              "recency_bonus=15",
+              "experiment_hits=0",
+              "implementation_hits=0",
+              "business_hits=0",
+              "business_fit_hits=1",
+              "no_business_anchor"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

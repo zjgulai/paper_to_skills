@@ -1,0 +1,39 @@
+{
+  "gate_id": "P0-6I-B3",
+  "observed_at": "2026-08-14",
+  "evidence_grade": "L3-production-read-only plus L4-authorized-live-stage-only",
+  "portal_production_runtime": {
+    "container": "lute_portal_auth",
+    "image": "lighthouse-portal_auth",
+    "source_sha256": "d5ba39a919c51d0bbc92289c27cd51951f8c290ae8416e4d6b293d170e449f2c",
+    "python": "3.12.13",
+    "passlib": "1.7.4",
+    "cryptography_available": false,
+    "fastapi_available": false,
+    "http_runtime": "ThreadingHTTPServer"
+  },
+  "p2s_host_runtime": {
+    "python": "3.10.12",
+    "fastapi": "0.138.0",
+    "starlette": "1.3.1",
+    "uvicorn": "0.49.0",
+    "requests": "2.34.2",
+    "cryptography": "50.0.0"
+  },
+  "candidate_requirements": {
+    "cryptography": "46.0.4"
+  },
+  "stage_execution": {
+    "ed25519_runtime": "p2s host cryptography 50.0.0",
+    "portal_password_dependency": "fail-closed stage stub; /portal/session not exercised",
+    "exact_requirement_match": false,
+    "runtime_api_contract_passed": true
+  },
+  "decision": "runtime bridge contract passed in stage; production package remains blocked",
+  "blockers": [
+    "Portal production image lacks cryptography",
+    "candidate pin 46.0.4 differs from observed host 50.0.0",
+    "Portal password login path was not part of the stage matrix",
+    "Portal image and p2s package dependency locks require one reviewed version policy"
+  ]
+}

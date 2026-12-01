@@ -1,0 +1,331 @@
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name skills.lute-tlz-dddd.top;
+
+    ssl_certificate /etc/letsencrypt/live/lute-tlz-dddd.top/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/lute-tlz-dddd.top/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+        # Reject client-controlled auth bypass input before auth_request.
+        if ($http_x_original_uri != "") { return 400; }
+        include /etc/nginx/auth_gate.conf;
+
+    root /var/www/skills;
+    index index.html;
+
+
+    location /api/agent/check-limit {
+        proxy_pass http://10.0.0.16:8765/api/agent/check-limit;
+        proxy_set_header Host $host;
+        include /etc/nginx/skills-secret-headers.conf;
+        proxy_set_header X-P2S-Internal-Token $p2s_internal_token;
+        add_header Access-Control-Allow-Origin "https://skills.lute-tlz-dddd.top";
+        add_header Access-Control-Allow-Methods "POST, OPTIONS";
+        add_header Access-Control-Allow-Headers "Content-Type";
+        if ($request_method = OPTIONS) { return 204; }
+    }
+
+    location /api/agent/record-usage {
+        proxy_pass http://10.0.0.16:8765/api/agent/record-usage;
+        proxy_set_header Host $host;
+        include /etc/nginx/skills-secret-headers.conf;
+        proxy_set_header X-P2S-Internal-Token $p2s_internal_token;
+        add_header Access-Control-Allow-Origin "https://skills.lute-tlz-dddd.top";
+        add_header Access-Control-Allow-Methods "POST, OPTIONS";
+        add_header Access-Control-Allow-Headers "Content-Type";
+        if ($request_method = OPTIONS) { return 204; }
+    }
+
+
+    location /api/feishu-callback {
+        proxy_pass http://10.0.0.16:8765/api/feishu-callback;
+        proxy_set_header Host $host;
+        add_header Access-Control-Allow-Origin "*";
+        add_header Access-Control-Allow-Methods "POST, OPTIONS";
+        add_header Access-Control-Allow-Headers "Content-Type";
+        if ($request_method = OPTIONS) { return 204; }
+    }
+
+    location /api/feishu-event {
+        proxy_pass http://10.0.0.16:8765/api/feishu-event;
+        proxy_set_header Host $host;
+    }
+
+    location /api/feishu-data {
+        auth_request off;
+        proxy_pass http://10.0.0.16:8765/api/feishu-data;
+        proxy_set_header Host $host;
+        add_header Access-Control-Allow-Origin "https://skills.lute-tlz-dddd.top";
+        add_header Access-Control-Allow-Methods "GET, OPTIONS";
+        add_header Access-Control-Allow-Headers "Content-Type, Authorization";
+        if ($request_method = OPTIONS) { return 204; }
+    }
+
+    location /api/feishu-data/schema {
+        auth_request off;
+        proxy_pass http://10.0.0.16:8765/api/feishu-data/schema;
+        proxy_set_header Host $host;
+        add_header Access-Control-Allow-Origin "https://skills.lute-tlz-dddd.top";
+        add_header Access-Control-Allow-Methods "GET, OPTIONS";
+        add_header Access-Control-Allow-Headers "Content-Type";
+        if ($request_method = OPTIONS) { return 204; }
+    }
+
+    location /api/daily-inspect {
+        proxy_pass http://10.0.0.16:8765/api/daily-inspect;
+        proxy_set_header Host $host;
+    }
+
+    location /api/reports {
+        proxy_pass http://10.0.0.16:8765/api/reports;
+        proxy_set_header Host $host;
+        include /etc/nginx/skills-secret-headers.conf;
+        proxy_set_header X-P2S-Internal-Token $p2s_internal_token;
+        add_header Access-Control-Allow-Origin "https://skills.lute-tlz-dddd.top";
+        add_header Access-Control-Allow-Methods "GET, POST, DELETE, OPTIONS";
+        add_header Access-Control-Allow-Headers "Content-Type";
+        if ($request_method = OPTIONS) { return 204; }
+    }
+
+    location /api/mas/ {
+        proxy_pass http://10.0.0.16:8765/api/mas/;
+        proxy_set_header Host $host;
+        include /etc/nginx/skills-secret-headers.conf;
+        proxy_set_header X-P2S-Internal-Token $p2s_internal_token;
+        add_header Access-Control-Allow-Origin "https://skills.lute-tlz-dddd.top";
+        add_header Access-Control-Allow-Methods "GET, POST, OPTIONS";
+        add_header Access-Control-Allow-Headers "Content-Type";
+        if ($request_method = OPTIONS) { return 204; }
+    }
+
+
+    location /api/v1/ {
+        proxy_pass http://10.0.0.16:8765/api/v1/;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization $http_authorization;
+        add_header Access-Control-Allow-Origin "*";
+        add_header Access-Control-Allow-Methods "GET, OPTIONS";
+        add_header Access-Control-Allow-Headers "Content-Type, Authorization";
+        if ($request_method = OPTIONS) { return 204; }
+    }
+
+    location /auth/ {
+        proxy_pass http://10.0.0.16:8765/auth/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location = /build-report.json {
+        add_header Cache-Control "no-cache, must-revalidate";
+        add_header Access-Control-Allow-Origin "*";
+    }
+
+    # P0-6I-B2 OPTIONAL IDENTITY BRIDGE SERVER BEGIN
+    # Reject client-supplied identity before any optional auth subrequest.
+    if ($http_x_p2s_identity_assertion != "") { return 400; }
+
+    # Keep the auth-only location unreachable as a top-level request.
+    if ($request_uri ~ "^/_portal_identity_optional(?:[?].*)?$") { return 404; }
+
+    location = /_portal_identity_optional {
+        internal;
+        auth_request off;
+        proxy_pass http://portal_auth/portal/identity;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Cookie $http_cookie;
+        proxy_set_header X-P2S-Original-Method $request_method;
+        proxy_set_header X-P2S-Original-URI $request_uri;
+        proxy_set_header X-P2S-Identity-Assertion "";
+        proxy_intercept_errors on;
+        error_page 301 302 303 307 308 400 401 403 404 500 502 503 504 = @p2s_identity_anonymous;
+    }
+
+    location @p2s_identity_anonymous {
+        internal;
+        return 204;
+    }
+    # P0-6I-B2 OPTIONAL IDENTITY BRIDGE SERVER END
+
+    # P0-6C: paper2skills capability truth / fail-closed model route
+    location = /api/capabilities {
+        # P0-6I-B2 CAPABILITY IDENTITY CAPTURE BEGIN
+        auth_request /_portal_identity_optional;
+        auth_request_set $p2s_identity_assertion $upstream_http_x_p2s_identity_assertion;
+        proxy_set_header X-P2S-Identity-Assertion $p2s_identity_assertion;
+        # P0-6I-B2 CAPABILITY IDENTITY CAPTURE END
+        proxy_pass http://10.0.0.16:8765;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 15s;
+    }
+
+    # P0-6C: paper2skills capability truth / fail-closed model route
+    location = /api/chat {
+        proxy_pass http://10.0.0.16:8765;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+
+    # P0-6C: paper2skills capability truth / fail-closed model route
+    location = /api/agent {
+        proxy_pass http://10.0.0.16:8765;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+
+    # P0-6I-A PUBLIC VALUE SURFACE BEGIN
+    location = / {
+        auth_request off;
+        try_files /index.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /index.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /diagnostic.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /agents.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /capabilities.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /privacy.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /pricing.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /ai-roadmap.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /maturity-report.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /chat.html {
+        auth_request off;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location ^~ /skills/ {
+        auth_request off;
+        try_files $uri $uri/ $uri.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location ^~ /domains/ {
+        auth_request off;
+        try_files $uri $uri/ $uri.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location ^~ /topics/ {
+        auth_request off;
+        try_files $uri $uri/ $uri.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location ^~ /graph/ {
+        auth_request off;
+        try_files $uri $uri/ $uri.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location ^~ /playbooks/ {
+        auth_request off;
+        try_files $uri $uri/ $uri.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location ^~ /solutions/ {
+        auth_request off;
+        try_files $uri $uri/ $uri.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location ^~ /workflows/ {
+        auth_request off;
+        try_files $uri $uri/ $uri.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    # P0-6I-A PUBLIC VALUE SURFACE END
+
+    location / {
+        try_files $uri $uri/ $uri.html =404;
+        add_header Cache-Control "public, max-age=3600";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location ~* /assets/playbook-data\.(js|json)$ {
+        # P0-6I-A: anonymous value pages require this generated read-only data asset.
+        auth_request off;
+        add_header Cache-Control "no-cache, must-revalidate";
+        add_header Pragma "no-cache";
+    }
+
+    location ~* \.(css|js|json|png|jpg|svg|woff2?)$ {
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800";
+    }
+
+    add_header X-Frame-Options SAMEORIGIN;
+    add_header Referrer-Policy strict-origin-when-cross-origin;
+    access_log /var/log/nginx/skills_access.log;
+    error_log  /var/log/nginx/skills_error.log;
+}

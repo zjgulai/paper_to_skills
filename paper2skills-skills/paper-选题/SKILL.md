@@ -26,16 +26,60 @@ version: 0.1.0
 
 ### 领域选择
 
-根据业务需求选择以下领域之一：
+**领域清单以 `paper2skills-vault/` 下的方法域目录为准**（当前 25 个含卡片的域；`00-项目管理`、`07-资源库`
+是指令/资产目录，不含 Skill 卡片，因此**不是**选题领域）。本文件不维护第二份清单——
+历史上这里写死过 8 个领域，与实际的 25 个方法域脱节，导致配额表根本进不来。
+需要清单时列目录即可：
 
-1. **因果推断** - 广告归因、促销效果评估、用户分层运营
-2. **A/B实验** - 转化率测试、定价策略验证、UI改版效果
-3. **时间序列** - 销量预测、需求预测、库存计划
-4. **供应链** - 选品决策、备货策略、物流调度
-5. **推荐系统** - 复购推荐、搜索排序、首页推荐
-6. **增长模型** - 拉新、促活、留存、变现
-7. **NLP消费者舆情分析(VOC)** - 评价分析、舆情监控、用户反馈挖掘
-8. **NPS净推荐值** - 客户满意度分析、推荐意愿预测
+```bash
+ls -d paper2skills-vault/*/ | grep -E '/[0-9]{2}-' | grep -v '00-项目管理\|07-资源库'
+```
+
+选题时**不必**先决定领域：优先按下一节「按业务缺口配额选题」走，领域只是落盘位置。
+
+### 按业务缺口配额选题（优先于自由选题）
+
+配额表由脚本实测生成，**不要手工估配额**：
+
+```bash
+python3 paper2skills-skills/playbook-generator/scripts/p4_quota.py \
+  --json-out artifacts/p4-quota-$(date +%F).json
+```
+
+三份需求池（**互不合并**，合并会造出假精确）：
+
+| 池 | 来源 | 强度 | 用法 |
+|---|---|---|---|
+| **B 手册侧硬需求** | `artifacts/hr7-declared-step-gaps-*.json`（37 份场景手册明写要用、库里却没有的卡） | **最硬**：已有交付场景在等 | 优先按 `missing_skill_id` + `why` 原文构造检索词 |
+| **A 供给侧缺口** | `skill_biz_map.yaml` 各业务节点的**有效**主归属数（空壳单列，按 HR-8 不算覆盖） | 中 | 按 `tier` 投基础配额；`consolidate_first=true` 的节点**先收拢已有卡**（主 0 但辅标签 ≥10），配额已自动减半 |
+| **C 卡片侧声明未建** | `artifacts/p1-harvest-*/dangling-links.json` 的悬空 `[[wikilink]]`，按被引次数加权 | 中 | 被引 ≥3 次的优先 |
+
+硬性约束：
+
+- **HR-5**：`scope_status=retrieval_out_of_scope` 的节点（当前 IO-04 / IO-05 / OL-07）**不得出现在任何检索配额里**；
+  `p4_quota.py` 内置自检，违规直接 exit 1。
+- 表里的 `candidate_nodes` 只是**词表线索，不是裁决**。新卡萃取出来后仍要走阶段 2 逐条裁决，
+  并接受 `[MAP-GOLD]` 金标准门禁纠偏。
+- 一次投多少篇由表的 `proposed_papers` 给，不自己加数。
+
+### 已存档去重（自动，但要看计数）
+
+`paper2skills_common/paper_search.py` 的 `archived_arxiv_ids()` 会扫
+`paper2skills-vault/papers/<方法域>/<arxiv_id>/`（**两级布局**），命中的检索结果被标成
+`recommendation="already_archived"` 并排到末尾——**不静默丢弃**，审计里能看到为什么没进候选。
+
+跑完一轮必须看 `run.summary`：
+
+- `archived_index_size`：索引到的存档 id 数（当前实测 711）；
+- `already_archived_papers`：本轮被挡掉的重复数；
+- `archived_unresolved_dirs`：**目录名不是 arXiv id 且正文里也取不到 id** 的存档数（当前 17，
+  多为 `<slug>_<年份>` 命名的非 arXiv 来源）。这些**无法自动去重**，清单在
+  `archived_unresolved_list` 里，检索结果若标题相近要人工判，不要当成"没做过"直接萃取。
+
+### 关键词参考
+
+参考关键词库：`paper2skills-vault/07-资源库/关键词库.md`（仓库相对路径；
+此处原先写死过 `/Users/lute/...` 的绝对路径，在别的机器上是失效引用）。
 
 ### 论文评估标准
 
@@ -75,10 +119,6 @@ version: 0.1.0
 **评分 >= 7分** 的论文才推荐萃取。低于7分的论文建议：
 - 暂不萃取
 - 或标记为"待观察"，等待更合适的版本
-
-### 关键词参考
-
-参考关键词库：`<REPO_ROOT>/paper2skills-vault/07-资源库/关键词库.md`
 
 ### AI方法与6大专题结合
 

@@ -1,0 +1,46 @@
+{
+  "gate_id": "P0-6F",
+  "generated_at": "2026-08-14T02:33:26Z",
+  "authorization": "P0-6F shared ingress controlled switch only",
+  "authorized_mutations": [
+    "create one exact backup of /opt/ai-video/deploy/lighthouse/skills.conf",
+    "replace that file in place with the reviewed candidate",
+    "run nginx -t",
+    "reload ai_video_nginx only after syntax passes",
+    "automatically restore the exact backup and reload on failure"
+  ],
+  "forbidden_mutations": [
+    "static site publish",
+    "p2s-service restart or source mutation",
+    "docker restart, recreate, compose up, or image mutation",
+    "other nginx configuration mutation",
+    "database or report deletion",
+    "secret inspection or export"
+  ],
+  "production_baseline": {
+    "active_skills_conf_sha256": "bd91937c8aaf8e814d6f27405d0c5d4753d289e979a7a1664bee0582159c5a62",
+    "nginx_started_at": "2026-08-11T02:06:49.371229405Z",
+    "static_build_sha256": "0724df27cd0bc7c29790394f6d4d375befced09d966a500fbaae5bc9e22e56a1",
+    "p2s_service_capabilities_http": 200
+  },
+  "candidate": {
+    "file": "skills.conf.candidate",
+    "sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162",
+    "rejects_client_x_original_uri": true,
+    "direct_deepseek_absent": true,
+    "truth_routes": [
+      "/api/capabilities",
+      "/api/chat",
+      "/api/agent"
+    ],
+    "truth_upstream": "http://10.0.0.16:8765"
+  },
+  "files": {
+    "HARDENED_CANDIDATE_RECEIPT.json": "f1cac3db840bd36af80c9067a2c51f0d42e7e47cb9afd85ab34bbea57bec4bd9",
+    "activate_ingress.sh": "5aff379aa8072f4b4c19273fea7f297ecc795c68175c2a8448b418861ecba51e",
+    "p0_6f_public_smoke.py": "a1aa5c0f012564ebdf1449d4d69eec65563baa0499ff84608b002e9039107c11",
+    "prepare_ingress_backup.sh": "53b8022da6f78e83f11381dd201ed458832d6ef9f67cf8580c80ccaf546f7fea",
+    "rollback_ingress.sh": "e6b3d42c950ab29e85f75db26ffc2305b3a75925232223d946564ebfc569004a",
+    "skills.conf.candidate": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162"
+  }
+}

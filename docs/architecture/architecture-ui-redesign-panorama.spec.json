@@ -1,0 +1,226 @@
+{
+  "lang": "zh-CN",
+  "width": 1280,
+  "pageTitle": "paper2skills 网站 UI/UX 重构架构全景图",
+  "title": "paper2skills · 上线前网站 {am:UI/UX 全面重构} 架构全景图",
+  "subtitle": "来源：paper2skills-skills/playbook-generator/ + playbook/ (1,636 HTML) · 暖粉色品牌系统 (Warm Rose Editorial) × Impeccable 五维治理",
+  "layers": [
+    { "id": "source", "label": "知识与证据源 (Vault & Config)", "color": "blue" },
+    { "id": "token", "label": "暖粉色设计系统 (Warm Rose Tokens)", "color": "amber" },
+    { "id": "engine", "label": "构建与门禁引擎 (Builder & Gate)", "color": "cyan" },
+    { "id": "surface", "label": "四大模式页面矩阵 (21 类页面模板)", "color": "green" },
+    { "id": "runtime", "label": "前端交互与数据契约 (Runtime)", "color": "purple" }
+  ],
+  "flows": [
+    { "id": "data", "label": "数据与契约注入", "color": "blue" },
+    { "id": "style", "label": "设计 Token 与排版约束", "color": "amber" },
+    { "id": "render", "label": "静态生成与门禁校验", "color": "cyan" },
+    { "id": "interact", "label": "用户路径与 API 调用", "color": "purple", "dash": true }
+  ],
+  "groups": [
+    {
+      "id": "g-design",
+      "label": "层 1 · 暖粉色品牌视觉系统 (Warm Rose Editorial) · 零 Emoji · 零 AI 套路",
+      "color": "amber",
+      "solid": true,
+      "x": 16,
+      "y": 156,
+      "w": 1248,
+      "h": 184
+    },
+    {
+      "id": "g-build",
+      "label": "层 2 · 构建管线与 Impeccable 质量门禁",
+      "color": "cyan",
+      "x": 16,
+      "y": 416,
+      "w": 1248,
+      "h": 160
+    },
+    {
+      "id": "g-pages",
+      "label": "层 3 · 四大模式页面",
+      "color": "green",
+      "solid": true,
+      "x": 16,
+      "y": 656,
+      "w": 1248,
+      "h": 188
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tokens",
+      "layer": "token",
+      "x": 32,
+      "y": 184,
+      "w": 384,
+      "title": "色彩系统 · Warm Rose",
+      "sub": "builders/css_builder.py (:root)",
+      "rows": [
+        { "id": "t-pri", "name": "Primary", "ref": "#B85D6F", "desc": "暖蔷薇主色", "color": "amber", "bright": true },
+        { "id": "t-bg", "name": "Surface", "ref": "#FAF6F5", "desc": "暖白与砂粉背景", "color": "text" },
+        { "id": "t-ink", "name": "Ink", "ref": "#23191B", "desc": "暖炭正文 ≥4.5:1", "color": "text" }
+      ]
+    },
+    {
+      "id": "typeset",
+      "layer": "token",
+      "x": 448,
+      "y": 184,
+      "w": 384,
+      "title": "排版与空间节奏",
+      "sub": "字阶 ≥12px · 8pt 间距韵律",
+      "rows": [
+        { "id": "ty-font", "name": "Font", "ref": "Editorial", "desc": "衬线标题+人文无衬线", "color": "amber", "bright": true },
+        { "id": "ty-scale", "name": "Floor", "ref": "≥12px", "desc": "清零 8,156 处微字", "color": "text" },
+        { "id": "ty-card", "name": "Layout", "ref": "Flat DOM", "desc": "禁套娃卡片与左粗边", "color": "text" }
+      ]
+    },
+    {
+      "id": "bans",
+      "layer": "token",
+      "x": 864,
+      "y": 184,
+      "w": 384,
+      "title": "上线红线 · Distill",
+      "sub": "全站硬性清除项",
+      "rows": [
+        { "id": "b-emoji", "name": "Emoji", "ref": "0 残留", "desc": "全量替换 Phosphor SVG", "color": "amber", "bright": true },
+        { "id": "b-indigo", "name": "Indigo", "ref": "0 蓝紫", "desc": "清除 #6366f1/#1C2B3A", "color": "text" },
+        { "id": "b-eyebrow", "name": "Kicker", "ref": "0 眉题", "desc": "删除胶囊眉题与伪指标", "color": "text" }
+      ]
+    },
+    {
+      "id": "vault",
+      "layer": "source",
+      "x": 32,
+      "y": 444,
+      "w": 352,
+      "title": "知识库与业务配置",
+      "sub": "vault/ + scripts/config/",
+      "rows": [
+        { "id": "v-skill", "name": "Skills", "ref": "302 卡", "desc": "25 域 + 论文锚点", "color": "blue", "bright": true },
+        { "id": "v-biz", "name": "Config", "ref": "60 节点", "desc": "业务轴与 Agent 定义", "color": "blue" }
+      ]
+    },
+    {
+      "id": "builder",
+      "layer": "engine",
+      "x": 456,
+      "y": 444,
+      "w": 368,
+      "title": "生成器 · build_playbook.py",
+      "sub": "统一 Shell + 模块化 Builders",
+      "rows": [
+        { "id": "b-shell", "name": "Shell", "ref": "Warm Nav", "desc": "统一暖白顶栏与侧栏", "color": "cyan", "bright": true },
+        { "id": "b-axis", "name": "Builders", "ref": "4 模块", "desc": "css · biz · graph · sol", "color": "cyan" }
+      ]
+    },
+    {
+      "id": "gate",
+      "layer": "engine",
+      "x": 904,
+      "y": 444,
+      "w": 344,
+      "title": "质量门禁 · Impeccable",
+      "sub": "构建后自动化拦截",
+      "rows": [
+        { "id": "g-imp", "name": "Detect", "ref": "Exit 0", "desc": "对比度与字阶扫描", "color": "cyan", "bright": true },
+        { "id": "g-emj", "name": "Audit", "ref": "0 Hit", "desc": "零 Emoji 与契约核验", "color": "cyan" }
+      ]
+    },
+    {
+      "id": "m-persuade",
+      "layer": "surface",
+      "x": 32,
+      "y": 684,
+      "w": 288,
+      "title": "Persuade · 品牌转化面",
+      "sub": "叙事留白 · 证据信任",
+      "rows": [
+        { "id": "p-home", "name": "首页", "ref": "index", "desc": "左输入右契约预览", "color": "green", "bright": true },
+        { "id": "p-price", "name": "试点", "ref": "pricing", "desc": "三栏对比与边界", "color": "green" },
+        { "id": "p-road", "name": "战略", "ref": "roadmap", "desc": "路线图与成熟度", "color": "green" }
+      ]
+    },
+    {
+      "id": "m-operate",
+      "layer": "surface",
+      "x": 340,
+      "y": 684,
+      "w": 292,
+      "title": "Operate · 诊断与智能体",
+      "sub": "高信噪比 · 线性工作台",
+      "rows": [
+        { "id": "p-diag", "name": "诊断", "ref": "diagnostic", "desc": "分栏诊断与证据树", "color": "green", "bright": true },
+        { "id": "p-ag", "name": "智能体", "ref": "agents", "desc": "列表+抽屉工作台", "color": "green", "bright": true },
+        { "id": "p-rep", "name": "控制台", "ref": "reports", "desc": "报告/问答/设置/权限", "color": "green" }
+      ]
+    },
+    {
+      "id": "m-read",
+      "layer": "surface",
+      "x": 652,
+      "y": 684,
+      "w": 292,
+      "title": "Read · 知识与业务网络",
+      "sub": "65ch 阅读宽 · 渐进披露",
+      "rows": [
+        { "id": "p-skill", "name": "技能", "ref": "skills", "desc": "分域检索+五模块页", "color": "green", "bright": true },
+        { "id": "p-pb", "name": "手册", "ref": "playbooks", "desc": "39 手册+20 方案页", "color": "green" },
+        { "id": "p-biz", "name": "网络", "ref": "biz-axis", "desc": "业务/岗位/价值流/域", "color": "green" }
+      ]
+    },
+    {
+      "id": "m-exp",
+      "layer": "surface",
+      "x": 964,
+      "y": 684,
+      "w": 284,
+      "title": "Experience · 图谱探索",
+      "sub": "画布主导 · 暖调谱系",
+      "rows": [
+        { "id": "p-graph", "name": "全景", "ref": "overview", "desc": "302 节点 D3 图谱", "color": "green", "bright": true },
+        { "id": "p-ego", "name": "邻域", "ref": "ego-graph", "desc": "1-hop 关联子图", "color": "green" },
+        { "id": "p-priv", "name": "合规", "ref": "privacy", "desc": "数据与隐私说明页", "color": "green" }
+      ]
+    },
+    {
+      "id": "runtime",
+      "layer": "runtime",
+      "x": 32,
+      "y": 916,
+      "w": 1216,
+      "title": "前端运行时与后端契约服务 · Runtime & Evidence Contract",
+      "sub": "assets/{search.js, capability-gate.js, graph.js, chat-page.js} ↔ paper2skills-services/app.py",
+      "pipeline": [
+        "1. 症状/参数输入",
+        "2. capability-gate 能力校验",
+        "3. /api/diagnosis & /api/agent 契约调用",
+        "4. 证据声明卡片 (Fact / Inferred)",
+        "5. 人工复核确认执行"
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "tokens.b@0.85", "to": "builder.t@0.25", "flow": "style", "label": "CSS 变量", "mid": 376, "labelPos": [380, 366] },
+    { "from": "typeset.b", "to": "builder.t@0.5", "flow": "style", "label": "排版规范", "mid": 376, "labelPos": [640, 366] },
+    { "from": "bans.b", "to": "gate.t", "flow": "style", "label": "红线规则", "mid": 376, "labelPos": [1076, 366] },
+    { "from": "vault.r", "to": "builder.l", "flow": "data", "label": "MD/YAML", "labelPos": [420, 488] },
+    { "from": "builder.r", "to": "gate.l", "flow": "render", "label": "HTML", "labelPos": [864, 488] },
+    { "from": "builder.b@0.2", "to": "m-persuade.t@0.9", "flow": "render", "label": "Persuade", "mid": 606, "labelPos": [380, 596] },
+    { "from": "builder.b@0.4", "to": "m-operate.t@0.5", "flow": "render", "label": "Operate", "mid": 626, "labelPos": [556, 616] },
+    { "from": "builder.b@0.6", "to": "m-read.t@0.5", "flow": "render", "label": "Read", "mid": 626, "labelPos": [730, 616] },
+    { "from": "builder.b@0.8", "to": "m-exp.t@0.5", "flow": "render", "label": "Experience", "mid": 606, "labelPos": [940, 596] },
+    { "from": "m-persuade.b", "to": "runtime.t@0.15", "flow": "interact", "label": "诊断提交", "mid": 880, "labelPos": [176, 870] },
+    { "from": "m-operate.b", "to": "runtime.t@0.4", "flow": "interact", "label": "Agent调用", "mid": 880, "labelPos": [486, 870] },
+    { "from": "m-read.b", "to": "runtime.t@0.65", "flow": "interact", "label": "检索/ROI", "mid": 880, "labelPos": [798, 870] },
+    { "from": "m-exp.b", "to": "runtime.t@0.88", "flow": "interact", "label": "图谱渲染", "mid": 880, "labelPos": [1106, 870] }
+  ],
+  "footer": {
+    "cwd": "~/project/paper_to_skills",
+    "cmd": "python3 paper2skills-skills/playbook-generator/scripts/build_playbook.py --root . --vault paper2skills-vault --out playbook",
+    "note": "架构全景图：展示暖粉色品牌视觉系统、静态构建引擎、Impeccable 门禁与四大体验模式页面的完整映射关系"
+  }
+}

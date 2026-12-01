@@ -1,0 +1,65 @@
+{
+  "gate_id": "P0-7E",
+  "recorded_at": "2026-08-16T09:00:09+08:00",
+  "status": "BLOCKED_OWNER_WHITELIST_AND_REPRODUCIBLE_EVIDENCE_REQUIRED",
+  "parent_gate_status": "IN_PROGRESS_PENDING_REPRODUCIBLE_COMMERCIAL_EVIDENCE",
+  "scope": "local commercial-evidence admission preflight only",
+  "decision": "blocked",
+  "supported_evidence_grade": "L2-fixture-or-dry-run",
+  "supported_claims": [
+    "The local generator evidence contracts pass their existing 34-test baseline.",
+    "The controlled commercial evidence registry contains zero entries.",
+    "No commercial claim was promoted during this gate."
+  ],
+  "forbidden_claims": [
+    "Synthetic or local fixture output proves commercial ROI or customer outcomes.",
+    "P0-7E is complete.",
+    "Any commercial metric is verified with owner evidence."
+  ],
+  "admission": {
+    "owner_whitelist_entries": 0,
+    "controlled_registry_entries": 0,
+    "eligible_reproducible_evidence_bundles": 0,
+    "claims_promoted": 0,
+    "synthetic_candidate_bundles_rejected_as_commercial_proof": 1
+  },
+  "required_owner_input": [
+    "exact claim_id whitelist",
+    "content or business owner approval",
+    "sample",
+    "baseline",
+    "time_window",
+    "currency",
+    "method",
+    "evidence_source",
+    "confirmation that the evidence is sanitized and contains no secrets or customer PII"
+  ],
+  "validation": {
+    "generator_baseline": "34 passed",
+    "commercial_evidence_registry_schema": "paper2skills.commercial-claim-evidence.v1",
+    "commercial_evidence_registry_entries": 0,
+    "claim_bearing_artifact_files_examined": 4,
+    "eligible_owner_evidence_bundles_found": 0,
+    "owner_mapping_search_result": "only the P0-7E TODO and P0-7D receipt state that owner input is missing",
+    "candidate_receipt_reviewed": "artifacts/paper2skill-2608.02163-2026-08-15/synthetic-fixture-receipt.json",
+    "candidate_boundary": "synthetic evidence only; cannot substantiate production performance, ROI, or authorization",
+    "new_markdown_links_checked": 3,
+    "new_markdown_links_missing": 0,
+    "pre_existing_todo_links_missing": 6
+  },
+  "boundaries": {
+    "commercial_status_change": false,
+    "registry_write": false,
+    "deployment": false,
+    "production_access": false,
+    "customer_data_read": false,
+    "ssh": false,
+    "secret_read": false,
+    "database_write": false,
+    "role_change": false,
+    "ga_activation": false,
+    "feishu_send": false,
+    "provider_call": false,
+    "network_access": false
+  }
+}

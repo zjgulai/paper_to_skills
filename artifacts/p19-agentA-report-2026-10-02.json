@@ -1,0 +1,162 @@
+{
+ "batch": "p19-agentA",
+ "date": "2026-10-02",
+ "invariants": {
+  "I1": "全文以行首 ``` 开始的围栏总数为偶数",
+  "I2": "按 CommonMark 逐行扫描（块内含 info string 的 ``` 只是内容）到文件末尾不处于块内",
+  "I3": "## ①..⑤ 五个模块标题都出现在任何代码块之外",
+  "I4": "第一个 ```python 块内部不含任何 ^## 行"
+ },
+ "run_contract": "抽出第一个 ```python 块，在仓库根目录以 PYTHONPATH=仓库根用 python3 执行，退出码 0 且 stdout 含 [✓]",
+ "backup": "archive/p19-agentA-2026-10-02/before/<卡名>.md.orig（10 份，写入前逐份 cp -p 并核对 sha256）",
+ "summary": {
+  "cards_assigned": 10,
+  "fully_clean_4_invariants": 9,
+  "code_runs_pass": 10,
+  "need_human": 1,
+  "rolled_back": 0
+ },
+ "naming_note": "清单里的 Card-API-Serving 对应的实际文件是 16-智能体工程/Skill-Skill-Card-API-Serving.md（双 Skill- 前缀），其 frontmatter topic=skill-card-api-serving、H1 为「Skill Card API Serving」，按此认定为分配对象。",
+ "cross_check": {
+  "validate_taxonomy_assets": "exit 0 PASS（改后实跑）",
+  "validate_taxonomy_assets_self_test": "26/26 类注入违规全被抓",
+  "card_structure_scan_card": "10 张卡修前/修后逐项判定完全相同（该检查只看标题层级与 frontmatter，不看围栏配对——正是这类缺陷一直没被发现的原因）",
+  "determinism": "对 7 张含随机性的卡跨 PYTHONHASHSEED=0/1/12345 各跑两次比对掩掉时钟后的输出，全部一致；修前 Skill-AI-Humanities-Healing-Cards 与 Skill-Domain-Agnostic-Context-Engine 不一致（已修）"
+ },
+ "cards": [
+  {
+   "card": "Skill-Commodity-Futures-Cost-Baseline",
+   "path": "paper2skills-vault/04-供应链/Skill-Commodity-Futures-Cost-Baseline.md",
+   "修前不变式违规": [
+    "I1: line-start ``` count is 1 (odd)",
+    "I2: opened at line 35 (info='python') never closed",
+    "I3: heading ## ④ only inside code block (lines [200])",
+    "I3: heading ## ⑤ absent",
+    "I4: first python block (starts line 35) contains ^## at lines [200]"
+   ],
+   "修后违规": [
+    "I3: heading ## ⑤ absent"
+   ],
+   "代码是否跑通": true,
+   "你做了什么": "在 ③ 末尾补上缺失的闭栏；把 docstring 里嵌套 ASCII 双引号（「失血速杀期」）改为中文引号修掉 SyntaxError；按 ① 自己声明的成本函数重写 fit 的特征矩阵（期货 t-90／BDI t-60／汇率当期，共 3 列），使 fit 与 predict 的特征数对齐——原实现造了 7 列且用 np.roll 造成首尾回绕。【需人工】修后仍剩 I3：整张卡完全没有 ⑤ 商业价值评估模块，它已在 artifacts/p5-module-gaps-2026-10-02.json 登记为缺模块棘轮项，补它要新造 ROI／实施难度／优先级判断，不属围栏缺陷，未动。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-Semantic-Chunking-Strategy",
+   "path": "paper2skills-vault/08-知识图谱/Skill-Semantic-Chunking-Strategy.md",
+   "修前不变式违规": [
+    "I4: first python block (starts line 142) contains ^## at lines [572, 578]"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "把 ③ 内含顶格「##」标题的政策夹具改为字符串拼接（已脚本证明与原三引号串逐字节相同）；修 count_tokens 的 CJK 盲区（原 len(text.split()) 把整段中文数成 1 个 token，文档再长也不超 max_tokens，递归分块对中文永远只出 1 块）；按 ② 场景二自述的「## 标题 → 空行 → 句子」层级，让章节标题跟随其后正文而非并入上一块（原实现把「## 欧盟航空规定」接在美国块尾巴上，直接违反本卡断言「不同国家政策不混块」）；再补「本级分隔符切不动时必须降到下一级」的递归，否则整块输出超限 chunk。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-Context-Engine-Architecture",
+   "path": "paper2skills-vault/10-MAS/Skill-Context-Engine-Architecture.md",
+   "修前不变式违规": [
+    "I4: first python block (starts line 97) contains ^## at lines [310, 315, 320]"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "③ 的报告模板由三引号整块改为相邻字符串拼接，使模板里的 Markdown 二级标题不再顶格（已证逐字等价，134 字符全等）；该卡代码原本即可跑通，未改逻辑。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-Domain-Agnostic-Context-Engine",
+   "path": "paper2skills-vault/10-MAS/Skill-Domain-Agnostic-Context-Engine.md",
+   "修前不变式违规": [
+    "I1: line-start ``` count is 7 (odd)",
+    "I2: opened at line 194 (info='python') never closed",
+    "I3: heading ## ④ only inside code block (lines [609])",
+    "I3: heading ## ⑤ only inside code block (lines [615])",
+    "I4: first python block (starts line 194) contains ^## at lines [609, 615]"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "③ 的代码在 `audit` 处被截断、无闭栏、且全卡没有调用 main()——按 Response 的真实字段（result/domain/confidence/sources/execution_time_ms/policy_applied）补完「零代码扩展」演示：为新域补样本知识库文档（原 create_sample_kb 对新域返回空列表，embeddings 形状 (0,) 会让 process 直接 ValueError，即本卡的核心卖点在它自己的代码里跑不通），并加两条断言（新域已进注册表、新域请求确被执行）；补闭栏；另把 get_stats 的 list(set(domains)) 改为 sorted(set(...))，消除 PYTHONHASHSEED 导致的输出顺序漂移。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-Dual-RAG-Context-Engine",
+   "path": "paper2skills-vault/10-MAS/Skill-Dual-RAG-Context-Engine.md",
+   "修前不变式违规": [
+    "I4: first python block (starts line 116) contains ^## at lines [322]"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "同 Context-Engine-Architecture：③ 的 merged 上下文模板由三引号改相邻字符串拼接（已证逐字等价），使「## 知识背景（Context）」不再顶格落在代码块内；代码原本即可跑通。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-MAS-Testing-Verification",
+   "path": "paper2skills-vault/10-MAS/Skill-MAS-Testing-Verification.md",
+   "修前不变式违规": [
+    "I2: opened at line 145 (info='') never closed",
+    "I3: heading ## ② only inside code block (lines [98])",
+    "I3: heading ## ③ only inside code block (lines [151])",
+    "I3: heading ## ④ only inside code block (lines [567])",
+    "I3: heading ## ⑤ only inside code block (lines [575])"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "删掉 ① 接口草图后多出来的一行闭栏——它让之后每一对围栏的配对整体错位，把 ②③④⑤ 四个模块标题全部吞进块内；把误留在 ① 伪代码里的 `[✓]` 标记移回 ③ 末尾（按仓库既有裁定：标记必须在被执行的那段）；① 的接口草图去掉 python 语言标注（它引用 MASConfig 等未定义类型、根本不可运行，却占据「第一个 python 块」的位置导致抽出来必崩）。③ 自带的 6 个真测试全部通过。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-AI-Carbon-Footprint-Optimizer",
+   "path": "paper2skills-vault/11-AI人文/Skill-AI-Carbon-Footprint-Optimizer.md",
+   "修前不变式违规": [
+    "I3: heading ## ④ only inside code block (lines [280])",
+    "I3: heading ## ⑤ only inside code block (lines [286])",
+    "I4: first python block (starts line 65) contains ^## at lines [280, 286]"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "③ 的代码在 `opt.carbon_label_rating(` 处被截断（括号未闭合），而闭栏却被放在 ⑤ 之后——补完多地域对比循环与结果打印，把闭栏移回代码末尾，并将在 ④⑤ 之后的 `[✓]` 收回代码内。修后四条不变式全清、代码跑通。【遗留观察，未动】该卡输出的年排放量达 2.0e9 吨量级，属卡片自身单位口径问题，早于本次修改存在且无断言支撑。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-AI-Humanities-Healing-Cards",
+   "path": "paper2skills-vault/11-AI人文/Skill-AI-Humanities-Healing-Cards.md",
+   "修前不变式违规": [
+    "I3: heading ## ④ only inside code block (lines [582])",
+    "I3: heading ## ⑤ only inside code block (lines [588])",
+    "I4: first python block (starts line 361) contains ^## at lines [582, 588]"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "③ 的代码在 `print(f\"[消` 处被截断，且全卡没有 main() 调用——补完交互明细、用户记忆指标汇总与 `if __name__` 入口，把漂在 ⑤ 之后的 `[✓]` 收回代码末尾并补闭栏；另修一条真缺陷：`np.random.seed(hash(message) % 2**32)` 中 str 的 hash 带进程级随机盐，同一条育儿消息在两次运行里被判成「营养」与「教育」两种焦虑类型（即该卡的核心判定输出不可复现），改为 md5 摘要取种子。已在 3 组 PYTHONHASHSEED 下验证判定输出完全一致。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-Skill-Card-API-Serving",
+   "path": "paper2skills-vault/16-智能体工程/Skill-Skill-Card-API-Serving.md",
+   "修前不变式违规": [
+    "I2: opened at line 552 (info='') never closed",
+    "I3: heading ## ④ only inside code block (lines [556])",
+    "I3: heading ## ⑤ only inside code block (lines [578])"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "根因是 ③ 的示例 Skill.md 夹具自带一对 3 反引号代码块，按 CommonMark 会把外层 ③ 块在其内层闭栏处提前闭合，于是文件末尾那行真闭栏反向变成开栏、吞掉 ④⑤——外层改用 4 反引号（围栏内容零改动，且站点抽取器 `startswith('```')` 的开闭切换与 re 搜索均向后兼容）；另修沙箱 `__builtins__` 白名单缺 `round`——被服务的示例 Skill 调 round() 触发 NameError 却被 except 吞成 success=False，导致该卡演示的 3 次调用里 2 次「注册成功但调不通」；补一条断言把「endpoint 真能调通」这个核心交付钉住，修后 3/3 成功。",
+   "是否回滚": false
+  },
+  {
+   "card": "Skill-Counterfactual-Price-Elasticity",
+   "path": "paper2skills-vault/17-价格优化/Skill-Counterfactual-Price-Elasticity.md",
+   "修前不变式违规": [
+    "I1: line-start ``` count is 1 (odd)",
+    "I2: opened at line 45 (info='python') never closed",
+    "I3: heading ## ④ only inside code block (lines [152])",
+    "I3: heading ## ⑤ only inside code block (lines [146])",
+    "I4: first python block (starts line 45) contains ^## at lines [146, 152]"
+   ],
+   "修后违规": [],
+   "代码是否跑通": true,
+   "你做了什么": "③ 完全没有闭栏（全文件 `^`` 围栏数 = 1），使 ④⑤ 整段落在块内；同时两行 ④ 的组合条目被遗留在代码块里、且 ⑤ 排在 ④ 之前。补闭栏、把孤儿条目归回 ④、恢复 ④ 在 ⑤ 前（已确认 build_playbook 的 section_map 按标题取首个匹配，与顺序无关）；代码 DML 估计本已跑通（已播种），未改逻辑。",
+   "是否回滚": false
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+  "batch": "batch24-LSLOW",
+  "date": "2026-10-03",
+  "goal": "把 7 张「③ 能跑但超过 60s」卡片压到单跑 < 30s，并同步 ①/② 中涉及规模的数字；不改方法/结论，不削弱断言。",
+  "backup_dir": "archive/batch24-LSLOW/before/",
+  "acceptance": {
+    "command": "cd /Users/pray/project/paper_to_skills && time python3 -u paper2skills-skills/playbook-generator/scripts/verify_reproducibility.py Skill-ML-AB-Randomization-Test Skill-Two-Echelon-Inventory-DRL Skill-SDPM-Semantic-Chunking Skill-Early-Stopping-Regularization Skill-Latent-Class-Demand-Segmentation Skill-Willingness-to-Pay-Estimation Skill-HS-Code-Auto-Classification",
+    "result": "通过 7 / 共 7",
+    "detail": "每张 rc=0、stdout 含 [✓]、3 个 PYTHONHASHSEED(1/7/42) 逐字节一致；整批 3 seed 共 175.7s (2:55.72)。",
+    "per_card_single_run_target": "< 30s",
+    "per_card_single_run_all_ok": true
+  },
+  "environment_note": "本机对 huggingface.co 连接超时（curl 15s 超时、http=000）。HF 缓存中 all-MiniLM-L6-v2 与 bert-base-chinese 均只有 config/tokenizer、无权重文件（blob 为 *.incomplete），故原卡在离线时会长时间阻塞至超时；这是 SDPM / HS-Code 两张「超时」的真实来源，非演示规模。BAAI/bge-m3 权重完整但为 4.3GB，不适用。",
+  "path_corrections": [
+    "任务给出的 Skill-Latent-Class-Demand-Segmentation 相对路径 03-时间序列 不存在，实际在 14-用户分析/",
+    "任务给出的 Skill-Willingness-to-Pay-Estimation 相对路径 06-增长模型 不存在，实际在 17-价格优化/",
+    "任务给出的 Skill-HS-Code-Auto-Classification 相对路径 22-数据采集工程 不存在，实际在 18-物流履约/"
+  ],
+  "cards": [
+    {
+      "id": "Skill-ML-AB-Randomization-Test",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/02-A_B实验/Skill-ML-AB-Randomization-Test.md",
+      "before_seconds": 100.31,
+      "after_seconds": 19.13,
+      "bottleneck": "ML 置换检验：GBM 交叉验证被调用约 603 次（全局 200 次置换 + 2 个子群各 200 次），每次 2 模型 × 5 折 = 10 次 GBM 拟合。",
+      "reduced": [
+        "置换次数 200 → 100（全局与 HTE 两处调用）",
+        "交叉验证折数 n_folds 5 → 3",
+        "GBM n_estimators 50 → 30"
+      ],
+      "assertions_weakened": false,
+      "assertions_note": "该卡原脚本无 assert，仅打印；未新增或删除任何断言。",
+      "synced_1_2": true,
+      "synced_1_2_detail": "① 新增「5. 演示规模（与 ③ 一致）」：600 样本 / 100 次置换 / 3 折 CV / 30 棵树，并说明生产建议 ≥1000 次置换与 5 折以上；② 未含演示规模数字（其中『2 小时/次、<10 美元』为生产估计，保持不变）。",
+      "verify": "通过"
+    },
+    {
+      "id": "Skill-Two-Echelon-Inventory-DRL",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/04-供应链/Skill-Two-Echelon-Inventory-DRL.md",
+      "before_seconds": 25.97,
+      "after_seconds": 14.51,
+      "bottleneck": "PPO 训练 200 轮 × 每轮 365 步仿真，批量 32 更新、每次更新 10 个 epoch（约 2281 次更新 × 10 × 2 网络）。",
+      "reduced": [
+        "训练轮数 n_episodes 200 → 100（环境单轮步数 365 与批量 32 保持不变）"
+      ],
+      "preserved_recent_fixes": [
+        "三源播种（torch/numpy/random + SEED=42）",
+        "log_std clamp(-5.0, 2.0)（select_action 与 update 两处）",
+        "优势归一化 advantages=(adv-mean)/(std+1e-8)",
+        "梯度裁剪 clip_grad_norm_(…, 1.0)（actor 与 critic）",
+        "[✓] 仍位于第一个代码块末尾（print 在 __main__ 调用之后、模块级顶格）"
+      ],
+      "assertions_weakened": false,
+      "synced_1_2": true,
+      "synced_1_2_detail": "① 新增「### 演示规模（与 ③ 一致）」：PPO 训练 100 轮、三随机源 SEED=42，并说明生产建议 500-2000 轮 + 多随机种子；② 未含训练轮数（库存周转/缺货率等为生产叙事，保持）。",
+      "verify": "通过"
+    },
+    {
+      "id": "Skill-SDPM-Semantic-Chunking",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/08-知识图谱/Skill-SDPM-Semantic-Chunking.md",
+      "before_seconds": ">300 (timeout；SentenceTransformer('all-MiniLM-L6-v2') 权重未缓存，联网下载被封)",
+      "after_seconds": 1.06,
+      "bottleneck": "类初始化即 SentenceTransformer(model_name)，需下载约 90MB 模型权重；本机离线 → 长时间阻塞至超时。",
+      "reduced": [
+        "把 SentenceTransformer 替换为离线确定性的轻量编码器 LocalTextEmbedder（字符词频向量 + L2 归一化；词表按 sorted() 构建，不依赖 set 迭代顺序 → 跨进程逐字节一致）",
+        "演示 Token 预算 80 → 5（短文本按空白分词，预算≈分块句数上限）以展示多块切分"
+      ],
+      "assertions_weakened": false,
+      "synced_1_2": true,
+      "synced_1_2_detail": "① 新增「演示规模（与 ③ 一致）」：说明用离线轻量字符向量编码器替代 all-MiniLM-L6-v2、B=5，生产替换回真实句向量模型（all-MiniLM-L6-v2 / BGE-M3）并按 B=512；② 未含演示规模数字，保持不变。方法（相邻句余弦相似度合并 + Token 预算精修）与结论不变，编码器为可替换实现细节。",
+      "verify": "通过"
+    },
+    {
+      "id": "Skill-Early-Stopping-Regularization",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/12-ML基础/Skill-Early-Stopping-Regularization.md",
+      "before_seconds": "240.01 (cap；未跑完)",
+      "after_seconds": 3.88,
+      "bottleneck": "cProfile 定位：11 次 GBM 拟合占 20.8s（早停候选循环 10 次 + 对照组 1 次），每拟合约 1.9s；ElasticNetCV / Lasso 为次要。",
+      "reduced": [
+        "样本量/特征数 2000×150 → 500×60",
+        "早停候选循环步长 10 → 20、n_estimators_max 200 → 120（候选 10-120 棵）",
+        "对照过拟合 GBM n_estimators 300(初改 200) → 120",
+        "ElasticNetCV cv 5 → 3"
+      ],
+      "assertions_weakened": false,
+      "synced_1_2": true,
+      "synced_1_2_detail": "① 新增「演示规模（与 ③ 一致）」：500×60、候选 10-120 棵（步长 20）、ElasticNetCV 3 折、对照 120 棵树，并说明生产建议 n_estimators_max 500-1000、CV 5-10 折、200+ 特征；② 的『200+ 特征 / 精简至 40-60』为生产叙事，保持不变。③ 内联打印『过拟合 GBM (120棵, depth=8)』已同步。",
+      "verify": "通过"
+    },
+    {
+      "id": "Skill-Latent-Class-Demand-Segmentation",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/14-用户分析/Skill-Latent-Class-Demand-Segmentation.md",
+      "before_seconds": "239.78 (cap；未跑完)",
+      "after_seconds": 12.55,
+      "bottleneck": "EM 的 M 步：每个迭代对 3 个类别各跑一次 L-BFGS-B（数值梯度、每步在全部 session 上循环），EM 迭代 50 轮 × L-BFGS-B 30 步。",
+      "reduced": [
+        "N_USERS 300 → 80、N_SESSIONS 8 → 4",
+        "EM 迭代 n_iter 50(默认) → 10（显式传参）",
+        "M 步 L-BFGS-B maxiter 30 → 6"
+      ],
+      "assertions_weakened": false,
+      "synced_1_2": true,
+      "synced_1_2_detail": "① 新增「演示规模（与 ③ 一致）」：80 名用户 × 4 次选择、EM 10 轮、M 步上限 6，并说明生产建议 300+ 用户 × 8 次、n_iter 50+；② 未含演示规模数字，保持不变。",
+      "verify": "通过"
+    },
+    {
+      "id": "Skill-Willingness-to-Pay-Estimation",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/17-价格优化/Skill-Willingness-to-Pay-Estimation.md",
+      "before_seconds": "240.00 (cap；未跑完)",
+      "after_seconds": 4.52,
+      "bottleneck": "cProfile 定位：41 次 minimize（1 次主拟合 + 40 次 Bootstrap）约占 50.6s，其中 scipy.logsumexp 被调用 281,200 次（逐 session 调用）是主要开销。",
+      "reduced": [
+        "N_RESPONDENTS 400 → 80、N_SESSIONS_PER 6 → 3（会话数 2400 → 240）",
+        "Bootstrap 次数 N_BOOTSTRAP 200(初改 60/40) → 24",
+        "Bootstrap L-BFGS-B maxiter 100(初改 60/40) → 30",
+        "主拟合 maxiter 300 → 100"
+      ],
+      "assertions_weakened": false,
+      "synced_1_2": true,
+      "synced_1_2_detail": "① 新增「演示规模（与 ③ 一致）」：80 名消费者 × 3 次会话、24 次 Bootstrap，生产建议 400+ 名与 ≥500 次 Bootstrap；② 的『Bootstrap 约需 CPU 2-4 小时』『CBC 200+ 消费者』为生产叙事，保持不变。",
+      "verify": "通过"
+    },
+    {
+      "id": "Skill-HS-Code-Auto-Classification",
+      "path": "/Users/pray/project/paper_to_skills/paper2skills-vault/18-物流履约/Skill-HS-Code-Auto-Classification.md",
+      "before_seconds": "175.74 (rc=1；BertModel.from_pretrained('bert-base-chinese') 权重未缓存、联网下载被封，且随后撞上行内 bug 而失败)",
+      "after_seconds": 2.28,
+      "bottleneck": "初始化即 BertTokenizer/BertModel.from_pretrained('bert-base-chinese')（约 400MB 权重，本机离线 → 阻塞至失败）。",
+      "reduced": [
+        "把 BERT 编码器替换为离线确定性 OfflineTextEncoder（字符 2-gram 经 hashlib.md5 哈希到 64 维并 L2 归一化；不用内建 hash()，无 PYTHONHASHSEED 依赖）",
+        "补上原示例缺失的分类头拟合 fit(training_data)（5 条样本 × 300 步 Adam，秒级；用训练样本让两阶段管线产出真实分类）",
+        "predict 内加 classifier.eval() 关闭 Dropout，保证同一输入跨进程给出相同概率"
+      ],
+      "bugfix": {
+        "issue": "原 ③ 用 self.CONFIDENCE_THRESHOLD，但该常量是模块级定义，实例上不存在 → AttributeError，这段代码从未成功运行过。",
+        "fix": "self.CONFIDENCE_THRESHOLD → CONFIDENCE_THRESHOLD"
+      },
+      "assertions_weakened": false,
+      "synced_1_2": true,
+      "synced_1_2_detail": "① 新增「演示规模（与 ③ 一致）」：离线轻量编码器（64 维字符 2-gram 哈希）替代 bert-base-chinese、5 条样本 × 300 步拟合分类头，生产用 bert-base-chinese [CLS] 全量微调；② 未含演示规模数字，保持不变。两阶段方法（多标签打分 + 层次约束解码 + 置信度阈值转人工）与结论不变。",
+      "verify": "通过"
+    }
+  ],
+  "notes": [
+    "只改这 7 张卡；未改 config/、playbook/、AGENTS.md、门禁脚本；未跑 build / 门禁。",
+    "改前备份在 archive/batch24-LSLOW/before/（7 个 .md）。",
+    "SDPM 与 HS-Code 的『超时』根因是本机 HF 模型权重缺失 + 联网被封（Download 阻塞），换成离线确定性编码器后同时满足 <30s 与跨进程可复现；二者编码器均遵循仓库已有惯例（见 08-知识图谱/Skill-Semantic-Chunking-Strategy 的 mock_embed、12-ML基础/Skill-Embedding-Fundamentals 的 hashlib 去 hash 方案）。",
+    "③ 的 [✓] 标记在 7 张卡中仍全部位于站点抽取到的第一个代码块内（其中 DRL 的 [✓] 明确保持在第一个块的末尾）。"
+  ]
+}

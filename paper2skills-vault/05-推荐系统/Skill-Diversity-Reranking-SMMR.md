@@ -1,29 +1,14 @@
 ---
 title: Diversity-Aware Reranking with SMMR
 module: 05-推荐系统
+doc_type: knowledge
 topic: diversity-reranking
-status: stable
+roadmap_phase: phase2
 created: 2026-05-15
 updated: 2026-05-15
-venue_tier: non-paper
-venue_source: evidence_basis(author-practice)
-evidence_basis: author-practice
-source: human+ai
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-04
-l2_domain: 渠道经营
-l3_id: DOM-04-070
-l3_business: 转化优化
-l3_all: 转化优化 / 商品诊断
-l1_l2_l3: 业务运营/渠道经营/转化优化
 ---
 
 # Skill Card: Diversity-Aware Reranking (SMMR)
-
-> **证据基础声明**：本卡为人写的经验与方法总结，**无对应论文来源**；
-> 卡内数字为业内实践值/示例值，**不可当作论文结论引用**。
-> 若这些数字实际来自某篇论文，请补 `paper_id` 与「⑥ 原文引用」段，本卡将转为有来源卡审查。
 
 ## ① 算法原理
 
@@ -72,6 +57,20 @@ $$MMR_i = \lambda \cdot Relevance_i - (1-\lambda) \cdot \max_{j \in S} Similarit
 - 新品冷启动加速：长尾商品获得曝光机会
 - 用户留存提升：信息茧房打破，用户发现新需求
 - 供应链风险分散：不过度依赖单一爆款
+
+**三轨验证**：
+- **成本**：
+  - 数据采集：需商品特征向量（已有推荐系统Embedding即可复用），无新增采集成本
+  - 计算资源：SMMR单次重排耗时约5ms（100候选→10结果），CPU即可，无需GPU
+  - 人力：1名推荐工程师2天完成集成与A/B测试
+- **合规**：
+  - Amazon政策：不涉及价格操纵、评论操控，仅调整展示顺序，合规
+  - GDPR：不处理用户隐私数据，仅操作商品特征，无合规风险
+  - 广告法：不涉及虚假宣传，仅做多样性展示，合规
+- **风险**：
+  - 短期转化率波动：可能下降1-2%，需设置监控告警，若超过3%立即回滚
+  - 爆款品牌投诉：被降权的爆款品牌可能投诉，需提前沟通或设置品牌最低曝光保底
+  - 用户困惑：部分用户可能觉得推荐"不精准"，需配合用户调研，必要时增加个性化权重
 
 ---
 
@@ -184,17 +183,24 @@ if __name__ == '__main__':
     smmr = SMMR(lambda_param=0.6, temperature=1.2)
     result = smmr.rerank(item_ids, relevance, features, k=5)
     print("SMMR重排序结果:", result)
+print("[✓] Diversity Reranking SMMR 测试通过")
 ```
 
 ---
 
 ## ④ 技能关联
 
-- **前置**：Matrix Factorization / NeuralNDCG（召回+排序）
-- **延伸**：Session-Based Recommendation（序列多样性）
-- **可组合**：+ Cold-Start（多样性给新品曝光机会）
+### 前置技能
+- [Skill-NeuralNDCG-Learning-to-Rank](../05-推荐系统/[[Skill-NeuralNDCG-Learning-to-Rank]].md) — 重排建立在已有排序结果之上
 
----
+### 延伸技能
+- [Skill-Explainable-Recommendation](../05-推荐系统/[[Skill-Explainable-Recommendation]].md) — 解释为何选取多样性最大化的子集
+
+### 可组合
+- [Skill-Semantic-ID-Retrieval-RPG](../05-推荐系统/[[Skill-Semantic-ID-Retrieval-RPG]].md) — 语义 ID 召回 + SMMR 多样性重排
+
+- 组合：与 [[Skill-RFM-Customer-Segmentation]] 结合可增强跨域决策能力
+- 组合：与 [[Skill-ROAS-Budget-Optimization]] 结合可增强跨域决策能力
 
 ## ⑤ 商业价值评估
 

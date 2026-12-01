@@ -1,0 +1,73 @@
+{
+  "gate_id": "P0-6I-B2",
+  "checked_at": "2026-08-14T06:24:11Z",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "result": "PASS",
+  "runtime": {
+    "python": "3.12.13",
+    "cryptography": "46.0.4",
+    "nginx_executable_available": false,
+    "openresty_executable_available": false
+  },
+  "test_runs": [
+    {
+      "phase": "portal_identity_bridge_adversarial_contract",
+      "runner": "/opt/homebrew/opt/python@3.12/libexec/bin/python3 -m unittest tests/test_portal_identity_bridge_contract.py",
+      "result": "13/13 PASS"
+    },
+    {
+      "phase": "post_change_full_service_suite",
+      "runner": "PATH=/opt/homebrew/opt/python@3.12/libexec/bin:$PATH /opt/homebrew/opt/python@3.12/libexec/bin/python3 -m unittest discover -s tests -p test_*.py",
+      "result": "77/77 PASS"
+    },
+    {
+      "phase": "environment_probe_before_path_correction",
+      "runner": "full unittest suite with subprocess resolving to /usr/bin/python3",
+      "result": "75 PASS + 2 environment errors: system Python lacked PyYAML; no product assertion failed"
+    },
+    {
+      "phase": "nginx_candidate_static_contract",
+      "runner": "exact SHA transformer + structural parser + reversible/idempotent tests",
+      "result": "PASS; runtime nginx -t NOT RUN"
+    },
+    {
+      "phase": "service_package_reproducibility",
+      "runner": "two independent reproducible builds + diff -rq",
+      "result": "PASS"
+    },
+    {
+      "phase": "rollback_script_syntax",
+      "runner": "bash -n",
+      "result": "PASS"
+    },
+    {
+      "phase": "python_ast_json_and_secret_material_scan",
+      "runner": "bounded local static validation",
+      "result": "PASS"
+    }
+  ],
+  "adversarial_coverage": [
+    "anonymous visitor fallback",
+    "feishu_user and enterprise_pilot capability resolution",
+    "Ed25519 tamper rejection",
+    "private and public key separation",
+    "active and verify-only public key rotation",
+    "current role directory revocation",
+    "public key and role directory integrity permissions",
+    "cross-process atomic replay",
+    "replay persistence",
+    "insecure replay parent failure",
+    "absolute URI and unknown subject rejection",
+    "client assertion rejection and trusted header replacement",
+    "Portal redirect, auth failure and outage anonymous degradation",
+    "exact reversible Nginx candidate",
+    "P0 guard drift rejection",
+    "four-consumer source-scope compatibility",
+    "visitor-only production default",
+    "Agent, Chat and execution capabilities remain unavailable"
+  ],
+  "network_access": false,
+  "production_snapshot_refreshed": false,
+  "production_mutation": false,
+  "production_activation_claimed": false
+}

@@ -1,0 +1,100 @@
+{
+  "tag": "RUN2",
+  "date": "2026-10-03",
+  "ruler": "python3 -u /tmp/verify_v2.py archive/p19-2nd-RUN2/before RUN2",
+  "ruler_output": "[RUN2] 共 7 张：通过且结构完整 7 / 未真正改动 0 []",
+  "backup_dir": "archive/p19-2nd-RUN2/before/",
+  "cards": [
+    {
+      "card": "Skill-Listing-AB-Testing-Automation",
+      "path": "paper2skills-vault/13-广告分析/Skill-Listing-AB-Testing-Automation.md",
+      "cause": "实现错",
+      "original_error": "KeyError: 'main_image_type'",
+      "what_changed": "结果字典的键是 main_image，打印却取 r['main_image_type'] → KeyError，改回 main_image。同一段的扰动项用内置 hash(persona+variant_id)，Python 对 str 的 hash 按进程加盐（PYTHONHASHSEED），同一张卡两次运行给出不同的推荐winner——改为 zlib.crc32 确定性扰动。奖牌逻辑原来是 `r == results[0]` 比字典，改为按名次取。补 7 组断言：扰动有非常数且不越 0~0.9；medical 规则增量恰为 +1.5（同 variant_id 换主图不换扰动）；价格规则增量 = 1.5×price_sensitivity = 1.05；85.00 阈值边界恰不触发（+0.0）；输出按 revenue_index 降序且 CTR/CVR 不越上限；persona 权重和为 1 时加权样本量 = 500；全链路两次运行逐字段相同。",
+      "measured": "三变体预测分 6.64 / 6.38 / 5.48，胜出 B_lifestyle，领先第二名 0.5 个收入指数点",
+      "final_last_line": "[✓] Listing AB Testing Automation 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-QUBO-Ad-Budget-Allocation",
+      "path": "paper2skills-vault/13-广告分析/Skill-QUBO-Ad-Budget-Allocation.md",
+      "cause": "夹具矛盾",
+      "original_error": "ValueError: The truth value of an array with more than one element is ambiguous",
+      "what_changed": "崩溃点：`sum(x[i*u:(i+1)*u] for i ...)` 对切片求和得到的是 (20,) 数组而非标量，再进 if 即歧义。改为按渠道 offsets 统计单位数，并同时检查**总量上限与每渠道下限**（原实现只查上限，允许某渠道拿 0 预算还自称可行解）。夹具补 ② 早已写明却从未建模的**渠道容量天花板**（8/6/5/5）：原模型只有 15% 的边际递减，追不上 6.25 vs 2.70 的 ROI 落差，解退化成「全投 ROAS 最高的一家」，恰好是 ② 声称要打破的局部最优。求解器两处实现错：T_init=10 相对目标量级过高（前两千步是纯随机漫步）；且把随机游走的落脚点当最优返回，实测输给「按 ROI 灌满」这条直觉解（79.231 < 79.664）—— 改为 best-so-far 跟踪 + T_init=0.6，命中穷举最优。不可行输入显式拒判 `INFEASIBLE_MIN_UNITS`（4×6=24 > 20）并给出原因；容量装不下预算时报 `CAPACITY_LEFTOVER` 与**未投放余额 $5,000**，不虚报已分配。补 8 组断言含：穷举各渠道单位数求真最优（利用同渠道内边际单调下降 ⇒ 枚举单位数即覆盖全空间）、2 渠道 6 变量实例对 itertools 全穷举、X/T 基线对照、同 seed 两次运行一致。⑤/④ 顺序原本颠倒已纠正。正文原写「亚马逊砍 20% → 转投 Google + TikTok」被自家实测推翻（Google 只拿 1 单位；LTV 项仅占对角线 0.19%，不足以翻转排序），①②⑤ 均按实测改写。",
+      "measured": "退火利润 79.664 = 穷举最优；按 GMV 份额 78.505（差 1.5%）；按 ROI 灌满 79.664（并列）；LTV 占对角线 0.19%；未投放余额 $5,000",
+      "final_last_line": "[✓] Skill-QUBO-Ad-Budget-Allocation 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Subscription-Renewal-Intervention-Gate",
+      "path": "paper2skills-vault/06-增长模型/Skill-Subscription-Renewal-Intervention-Gate.md",
+      "cause": "夹具矛盾",
+      "original_error": "AssertionError（result[\"interventions_triggered\"] == 3）",
+      "what_changed": "夹具日期与 ① 的分层阈值互相打脸：SUB001 沉默 52 天注释写「重度」，但 ① 的重度是 >60 天 → 实判中度；SUB002 沉默 28 天写「中度」，① 的中度是 >30 天 → 实判轻度。且原夹具根本没有落在 14-30 天轻度档的用户，而 LIGHT_REMINDER（活跃用户）不计入干预数，所以 ==3 这条断言在正确语义下永远凑不出来。改夹具为 82/43/7/21 天四档齐备并补 SUB006。阈值方向按 ① 的「14-30 / >30 / >60」从 >= 改为 >（一档之差就是 0% 还是 10% 折扣）。已过期（days<0）原先与「还没到窗口」共用 NOT_IN_WINDOW，拆出独立 EXPIRED 分支。统计键 light_active 词义相反（统计的是沉默 14-30 天，不是活跃用户），改名 light_silent 并补 light_reminder。① 原写「3 封邮件间隔 3/7/12 天」与 ② 的 T+0h/3day/7day 和代码都不符，按实现改为 0/3/7。补 6 组断言：档位边界逐天钉死（13/14/30/31/60/61）、窗口边界 14/15/已过期、折扣与档位绑定、序列节奏与时间戳递增、改参数后文案随之变化。",
+      "measured": "6 条订阅 → 触发挽回 3（重度1/中度1/轻度1）、仅提醒 1、窗口外 1、自动续订跳过 1，风险 ARR $3,800/月",
+      "final_last_line": "[✓] Subscription Renewal Intervention Gate 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Uplift-Churn-Prediction",
+      "path": "paper2skills-vault/06-增长模型/Skill-Uplift-Churn-Prediction.md",
+      "cause": "实现错",
+      "original_error": "ValueError: Unknown label type: continuous（LogisticRegression.fit 拟合连续的 D）",
+      "what_changed": "① 明写阶段三「用回归模型预测 ITE」，代码却用 LogisticRegression 拟合连续残差 → 崩溃；且拟合完的 tau_model **一次都没被调用**，ITE 全部退回 T-Learner，「本卡用 X-Learner」在实现层面是空的。改为 RandomForestRegressor 两臂各一 + 倾向评分 g(x) 按 Künzel 原版融合。四象限四条布尔式各自独立取条件，实测 700 人里 322 人（46%）谁都不属于——「分为四类」是个漏框；改为按优先级判定成完备互斥划分并断言全覆盖。原效应式恒 ≤ 0，数据里不存在发券反而增流失的人，Sleeping Dogs 天生缺格，而这一格正是 uplift 相对普通响应模型的全部增量所在。第一版修好后又踩一针：效应写成疏离度的函数，而疏离度同时是流失风险主驱动 ⇒ uplift 定向与「凡是高危都发」是同一批人（59.37 vs 59.48，**定向零增益**），② 的「响应 ≠ 风险」在自家夹具里不成立 ⇒ 改夹具让 τ 取决于客单价与高频×高CLV杀熟感，与风险驱动项正交。清理正文里游离的 YAML 片段。补 9 组断言：四象限完备互斥、每格非空、X-Learner 不等于 T-Learner 的复制、与真值相关 >0.30、定向优于等量高危排序、象限判定与真值方向一致、发放量降幅。真值只用于评估、不参与决策（已在注释与 ① 写明）。② 的「成本降低 30-40%」按实测下调为 24.2%。",
+      "measured": "X-Learner 与真值相关 0.656 / RMSE 0.1253，T-Learner 0.603 / 0.1379；四象限 207/400/32/61，漏框 0；同发 207 张券净挽回 39.67 vs 高危排序 30.87（+28.5%）；相对全部高危少发 24.2%",
+      "final_last_line": "[✓] Skill-Uplift-Churn-Prediction 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-STATE-Robust-Variance-Reduction",
+      "path": "paper2skills-vault/02-A_B实验/Skill-STATE-Robust-Variance-Reduction.md",
+      "cause": "断言前提不成立",
+      "original_error": "AssertionError: STATE 方差应不大于 CUPED 方差（允许10%误差）——实测方差缩减 -1099.2%",
+      "what_changed": "方差公式实现错：`Σ w_i r_i² / ((Σw_i)²/n)` 的分子应为 **Σ w_i² r_i²**（加权均值的方差），且点估计用未加权均值、方差却用加权，口径打架；重尾上把方差推到 raw_var 的 12 倍，于是输出「STATE 需要 562650 人、跑 226 天、speedup 0.08」这种看似精确的荒谬结论。ν 的更新目标函数写的是 Σ(log w − w)，那不是 t 分布的似然（注释还声称 Newton-Raphson，实际是 grid search）→ 改为对精确边际对数似然做网格坐标上升。点估计原用「权重依赖残差」的加权均值 = 另一个有偏估计量（GMV 残差右偏，robust 均值 ≠ 均值），改回与 CUPED 同一个残差均值差，STATE 的增益只体现在参考分布的 df 上——这才是能在重复抽样里验证的东西。_weighted_linear_adjust 原来显式构造 n×n 的 np.diag(weights)，改为 sqrt(w) 预乘。样本量换算对负缩减率照算不误 → 显式 raise ValueError 拒判。断言前提本身不成立：「STATE 方差 ≤ CUPED」两个口径无必然大小关系，修好后恒等于 1.0，已换成可测命题（校准比、区间命中率、ν 能否分离高斯与重尾、模型方差低估样本方差）。仿真原把两群用户按索引前后拼接、靠排列顺序维持 X↔Y 对应，改为逐用户尺度 mix。新增 R=120 重复抽样作为方法的真正证据，并显式报出主算例单抽偏低 -1.96 个 SE（不作方法结论）。",
+      "measured": "方差缩减 87.1%（协变量功劳，CUPED 同为 87.1%，STATE 相对 CUPED 额外 0.0%）；重复抽样经验方差 172.41、估计均值 153.80、校准比 0.892、偏差 -0.745；命中率 CUPED 0.925 → STATE 0.983，区间宽 1.42 倍；ν̂ 高斯 53.0 / 硬尺度混合 2.5；t 模型方差/样本方差 = 0.469（故不可用于推断）；样本量 50259→6501 每组，21→3 天",
+      "final_last_line": "[✓] STATE 测试全部通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Promo-Inventory-Pulse-Auto-Trigger",
+      "path": "paper2skills-vault/04-供应链/Skill-Promo-Inventory-Pulse-Auto-Trigger.md",
+      "cause": "夹具矛盾",
+      "original_error": "AssertionError: Expected airfreight mode",
+      "what_changed": "原规则 `mode = airfreight if days_to_promo <= 10 else expedited_sea` 只比干线时效，不算到港后的入库上架：14 天窗口内只要剩 11-14 天就一律指派海运，而海运 12 天干线 + 7 天上架 = 19 天 > 窗口，即**窗口内这批紧急采购单一定在大促开始后才可售**（静默不可行）。改为「干线 + receiving_buffer ≤ 剩余窗口」，在来得及的方式里取最便宜的（原阈值方向也没道理：窗口越宽越被派更贵的空运）；全都赶不上则显式返回 NO_FEASIBLE_MODE、下单件数 0 并给出 escalate，而不是假装已补货。写死的 `+20 件缓冲` 提为 buffer_units 参数。恢复条件原挂在「补货到达」上，补货不可行时该事件永不发生 ⇒ 出价被静默锁死在降速档，改为按剩余可售天数给出可兑现口径。补货不可行时即使覆盖率尚可也升 CRITICAL（已无等货退路）。断言另钉：幻影在途（ETA 20 天 > 剩余 13 天的 600 件不得计入可用）、原夹具连一个 NOT_IN_WINDOW 用例都没有（已补）、总缺口 > 总下单（不可行项缺口仍须计入，否则需求被下单量吃掉）、同输入两次运行全等。② 逐数校正：实际窗口是 13 天不是 14、目标 423、缺口 193、下单 213（原文 194 漏了缓冲）、$2.20→$1.32 与代码一致。",
+      "measured": "6 SKU → 告警 3 / 充足 2 / 窗口外 1；STROLLER T-13 覆盖 54% 空运 213 件；FORMULA 覆盖 23% 空运 352 件（在途 600 件被判赶不上）；HARNESS T-1 NO_FEASIBLE_MODE 0 件并升 CRITICAL；总缺口 905 > 总下单 565",
+      "final_last_line": "[✓] Promo Inventory Pulse Auto Trigger 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Expiry-Date-Aging-Baby-Products-KPI",
+      "path": "paper2skills-vault/04-供应链/Skill-Expiry-Date-Aging-Baby-Products-KPI.md",
+      "cause": "实现错",
+      "original_error": "TypeError: unsupported type for timedelta days component: numpy.int64",
+      "what_changed": "numpy 2.4 下 np.random.choice 返回的 np.int64 不能直接进 timedelta，需显式 int()。顺带查出两个潜伏缺陷：① 三档生产日期的上界写死 randint(550, shelf_life+30)，保质期 365 天的辅食会算出 randint(550, 395) → low >= high 当场 ValueError（第一次崩溃掩盖了它），改为按各品 shelf_life 折算三档；② 参考日取 datetime.now()，同一份数据每天都会给出不同的临期占比，KPI 无因变动，钉住 AS_OF=2026-06-16。FIFO 执行率原实现是 `int(n_shipments * 0.12)` 硬编码——函数收了 df 却完全不用，那个 88% 不是测出来的；改为按「仓库×品」批次队列模拟拣选，p_disorder 是输入、违规率是输出，并断言 p_disorder=0 时违规必须为 0、违规 ≤ 混乱次数、混乱率升高则执行率下降（rng.choice 对元组键会返回不可哈希的 list，已改按位置索引）。预警清单原 4 档漏掉「临期但剩余 ≥90 天」的长保质期批次——实测静默漏 7 批 / ¥39.0 万，补第 5 档并断言不重不漏覆盖应预警全集。KPI 总额里 FBA 不可售货值用 $ 而其余用 ¥，统一为 ¥。阈值判定抽成 classify_status 以便验边界（1/3 是 ≤ 不是 <）。补 7 组断言：日期恒等式（到期-生产=保质期、剩余与参考日自洽）、同 seed 两次逐行相同、效期分层金额占比闭合到 100%、两处临期占比口径一致、损失量化口径。",
+      "measured": "80 批：临期占比 22.16%（目标≤5%）、过期损失率 0.22%、FIFO 执行率 90.8%（500 单中混乱拣选 70 次、违规 46 次、24 次碰巧仍取到最早批次）、效期总成本 ¥12.0 万、ROI 2.4×；预警覆盖 15/15 批，其中 7 批属新增的 ≥90 天长保质档",
+      "final_last_line": "[✓] 效期管理KPI体系 测试通过",
+      "runs_identical": true,
+      "verdict": "通过"
+    }
+  ],
+  "notes": {
+    "duplicate_pair_suspected": [],
+    "out_of_scope_left_untouched": [
+      "STATE 卡 ② 场景二与三轨验证段落仍含论文口径的收益宣称，未逐条核对",
+      "QUBO 卡 ① 顶部「非共识与跨学科迁移」段仍保留论文口吻的乐观表述，实测反驳已写在其下方同节内"
+    ],
+    "own_mistakes_this_run": [
+      "QUBO 第一版把「渠道切片求和」改成标量后仍让退火返回随机游走落脚点，断言 2 如实报红（79.231 < 79.664）才暴露 best-so-far 缺失",
+      "Uplift 第一版让干预效应与流失风险共线，断言 e 报红（59.37 vs 59.48）才暴露「定向零增益」",
+      "STATE 第一版把 t 模型理论方差拿来定方差数值，校准比 0.385 报红；随后又把单观测尺度的 var_model_t 与 ATE 尺度的 variance 直接相除，得到 234.562 这个量纲错位的数才补 var_model_ate",
+      "两次把断言写错位置/写成恒真（QUBO 的 `assert ... if False else True`、expiry 的 `violations <= int(500*0.12)` 并非成立不变量），均在自检时改判为真不变量（violations ≤ disorder_draws）或删除",
+      "promo 卡第一版断言 total_order_units > total_shortage_units 不成立（不可行项贡献缺口不贡献下单量），改为分别核算两个口径"
+    ]
+  }
+}

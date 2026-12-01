@@ -1,0 +1,53 @@
+{
+ "artifact": "paper2skills.b15-stub-guard",
+ "generated_at": "2026-10-07",
+ "pool_measurement": {
+  "已裁空壳": 47,
+  "未裁": 12,
+  "①≥70 字候选": 37,
+  "禁令后 OPEN": 6
+ },
+ "method": "先套四份历史禁令（存根双胞胎 / covered_by_real_card / b13 守卫 / b14 判不建），再对剩余逐条读 ① 与最近邻 ok 卡主题核；① 均 ≥70 字，char-3gram 仍不可用（b13/b14 已两次记过）",
+ "allowed_to_build": [
+  "Skill-Short-Video-Thumbnail-CTR-Predictor",
+  "Skill-Label-Smoothing-Regularization",
+  "Skill-CodeRAG-Repository-Level-Retrieval",
+  "Skill-Survival-Causal-Effect",
+  "Skill-Long-Term-Holdout-Group-Design",
+  "Skill-LLM-Experiment-Hypothesis-Generation"
+ ],
+ "banned": {
+  "Skill-Causal-Forest-HTE-Experiments": "存根双胞胎（↔-Experiment）且 covered_by Skill-Intelligent-Attribution-Causal-Forest(ok)",
+  "Skill-Causal-Forest-HTE-Experiment": "存根双胞胎，且 covered_by Skill-Causal-Forest-User-Segmentation-Precision-Operations(ok)",
+  "Skill-Bayesian-Hyperparameter-Optimization": "covered_by Skill-Hyperparameter-Optimization(ok)",
+  "Skill-NOTEARS-Causal-Discovery": "covered_by Skill-Automated-Causal-Discovery(ok)",
+  "Skill-Cross-Platform-User-Identity-Resolution": "存根双胞胎，且 covered_by Skill-Cross-Platform-User-Transfer(ok)",
+  "Skill-Cross-Platform-User-Identity": "存根双胞胎，且身份合并已由 Skill-Privacy-Safe-Identity-Resolution / Skill-Identity-Fragmentation-Debiasing(ok)交付",
+  "Skill-Ranking-Interleaving-AB": "存根双胞胎（↔Interleaving-Ranking-AB-Test），主题已被 Skill-Interleaving-Experiment-Design / -Recommendation(ok)覆盖",
+  "Skill-Interleaving-Ranking-AB-Test": "存根双胞胎，同上（两张都不建）",
+  "Skill-Long-Term-Holdout-Group": "存根双胞胎——本批只建 -Design 一张",
+  "Skill-LLM-Experiment-Hypothesis": "存根双胞胎——本批只建 -Generation 一张",
+  "Skill-Privacy-Compliant-Data-Collection-GDPR-CCPA": "存根双胞胎且 b14 已判该对不建（合规采集已由 Skill-Privacy-COPPA-Compliance / Federated-Learning-Privacy(ok)覆盖）",
+  "Skill-Network-Interference-Causal": "存根双胞胎且 b14 已判该对不建（SUTVA 违反已由 Skill-Interference-Spillover-Correction / Network-Effect-Experiments(ok)覆盖）",
+  "Skill-Time-Series-Pretraining-Foundation": "covered_by Skill-Time-Series-Foundation-Model(ok)",
+  "Skill-Inventory-Positioning-Multi-DC": "covered_by Skill-Multi-Echelon-Inventory(ok)",
+  "Skill-Logistics-SLA-Causal-Impact": "b13 守卫：与 b10 新建 Skill-AB-Test-Logistics-SLA 同题",
+  "Skill-Budget-Reforecast-Rolling": "改名扫描 1.00 ≡ Skill-Procurement-Budget-Rolling-Reforecast(ok)",
+  "Skill-Counterfeit-Detection-Supply-Chain": "改名扫描 1.00 ≡ Skill-Supply-Chain-Counterfeit-Detection(ok)",
+  "Skill-Feature-Store-Architecture": "b13 守卫 + covered_by Skill-Online-Feature-Store-SC-Realtime(ok)",
+  "Skill-Doubly-Robust-Cross-Fitting": "b13 守卫：与既有 DR / Double-Debiased 卡重叠，待裁定",
+  "Skill-Warehouse-Slotting-Optimization": "存根双胞胎，且 covered_by Skill-Warehouse-Slotting-Optimization-Tag(ok) 1.00",
+  "Skill-Warehouse-Slotting-AI-Optimization": "存根双胞胎，同上（两张都不建）",
+  "Skill-KOL-Video-ROI-Attribution": "covered_by Skill-Video-ROI-Attribution(ok) 1.00",
+  "Skill-ML-Pipeline-Observability": "改名扫描 1.00 ≡ Skill-Observability-ML-Pipelines(ok)",
+  "Skill-Cross-Platform-Transfer-Rec": "covered_by Skill-Cross-Platform-User-Transfer(ok)",
+  "Skill-Causal-VOC-Sentiment-Attribution": "改名扫描 1.00 ≡ Skill-Causal-Sentiment-Attribution(ok)",
+  "Skill-Live-Stream-Conversion-Predictor": "本批新判主题核：与 Skill-TikTok-Live-Real-Time-CVR-Prediction(ok) 同一交付物（弹幕情绪+在线人数滑窗→实时 CVR）",
+  "Skill-OpenRE-LLM-Knowledge-Extraction": "本批新判：无预设 schema 的关系发现已由 Skill-iText2KG-Schema-Free-KG-Induction / Skill-DIAL-KG-Schema-Free-Incremental(ok)覆盖",
+  "Skill-Bundle-Recommendation-Complementary": "本批新判：互补关系建模的交付物（该一起买的组合）已由 Skill-Cross-Sell-LLM-GNN / Topological-Data-Analysis-Cross-Sell(ok)覆盖；该卡有 4 条既有 ④ 出边，保持存根即保留边",
+  "Skill-Lifecycle-Stage-Aware-Rec": "本批新判：≡ Skill-Baby-Age-Aware-Recommendation(ok)（月龄阶段驱动的推荐），另有 Skill-Product-Lifecycle-Stage(ok)；4 条既有出边保留",
+  "Skill-StreamingRAG-Realtime-Knowledge": "本批新判：知识库增量更新的交付已被 Skill-KG-Incremental-Update / Skill-TG-RAG-Temporal-Knowledge-Graph / Skill-HNSW-ANN-Vector-Index-Engineering(ok)三面覆盖；4 条既有出边保留",
+  "Skill-RAG-vs-Finetuning-Decision-Framework": "token 匹配判 covered_by Tool-Call-Decision-Framework 为**误报**，但逐张读主题后改判保留原因：该题（RAG vs 微调选型）无 ok 卡覆盖 → 列入下一批可用候选，本批未取"
+ },
+ "note": "Skill-RAG-vs-Finetuning-Decision-Framework 的 covered_by 是 token 误报，实际可用，留下一批"
+}

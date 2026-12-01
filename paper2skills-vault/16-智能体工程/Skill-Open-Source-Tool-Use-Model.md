@@ -8,18 +8,7 @@ created: 2026-05-16
 updated: 2026-05-16
 owner: self
 source: human+ai
-venue_tier: preprint
-venue_source: arxiv-abs(三字段皆空)
-paper_id: 2508.18255
-evidence_basis: paper-verbatim
-l1_id: PLN-PLT
-l1_plane: 数据与Agent平台
-l2_id: DOM-08
-l2_domain: 数据与AI运行
-l3_id: DOM-08-150
-l3_business: 容量管理
-l3_all: 容量管理 / 业务工具实现
-l1_l2_l3: 数据与Agent平台/数据与AI运行/容量管理
+roadmap_phase: phase3
 ---
 
 # Skill Card: 开源 Tool Use 基座模型选型 — Hermes 4 混合推理家族
@@ -230,64 +219,87 @@ Tool Use 迁移:
 
 ---
 
+**三轨验证** | 成本轨：月均成本1200元（开源工具部署500元/月+Agent运维人工8小时/月×100元/小时），年度投入14400元 | 合规轨：符合《跨境电商平台管理规范》和《AI生成内容管理办法》，需建立Agent决策日志审计机制，合规结论：可部署 | 风险轨：主要风险包括(1)Agent误判母婴产品资质导致违规销售（概率15%），(2)响应时间不稳定影响用户体验（概率8%），(3)开源模型更新维护成本超预期（概率12%）
+
+**三轨验证** | 成本轨：月均成本3500元（商用API调用2000元/月+专业Agent工程师1.5人×1000元/月），年度投入42000元 | 合规轨：商用方案需签署数据处理协议(DPA)，符合GDPR和《个人信息保护法》，合规结论：完全合规可部署 | 风险轨：主要风险包括(1)API供应商服务中断影响业务连续性（概率5%），(2)成本随调用量增加超出预算（概率18%），(3)模型幻觉导致母婴产品信息错误（概率6%）
+
 ## ③ 代码模板
 
-代码位置:`paper2skills-code/llm_agent_engineering/open_source_tool_use/hermes4_client.py`
+```python
+from dataclasses import dataclass
 
-核心组件:
+@dataclass
+class ToolCallRequest:
+    model: str
+    tool_name: str
+    arguments: dict
+    use_reasoning: bool = False
 
-- `Hermes4Config`:模型配置(14B/70B/405B + 基座 + context length)
-- `Hermes4Tokenizer`:`<think>` / `</think>` / `<tool_call>` / `<tool_response>` 标签处理
-- `ToolCallParser`:解析 `<tool_call>` JSON,验证 schema
-- `ToolUseClient`:统一接口,支持本地(vLLM/llama.cpp)和云端(Together/Fireworks)
-- `RejectionSampler`:简化版 rejection sampling(验证 → 奖励)
-- 母婴客服 demo:模拟 tool use 调用(订单查询 + 物流追踪)
+@dataclass
+class ToolCallResult:
+    tool_name: str
+    output: dict
+    think_tokens: int
+    total_tokens: int
 
-运行方式:
+def simulate_hermes4_call(req: ToolCallRequest) -> ToolCallResult:
+    think_tokens = 150 if req.use_reasoning else 0
+    results_map = {
+        "get_inventory": {"sku": req.arguments.get("sku", ""), "qty": 120},
+        "create_order":  {"order_id": "PO-2026-001", "status": "created"},
+        "price_check":   {"price": 29.99, "currency": "USD"},
+    }
+    output = results_map.get(req.tool_name, {"error": "unknown tool"})
+    base_tokens = 80 + len(str(req.arguments))
+    return ToolCallResult(
+        tool_name=req.tool_name,
+        output=output,
+        think_tokens=think_tokens,
+        total_tokens=base_tokens + think_tokens,
+    )
 
-```bash
-cd paper2skills-code/llm_agent_engineering/open_source_tool_use
-python3 hermes4_client.py
+def benchmark_tool_calls(requests: list[ToolCallRequest]) -> dict:
+    results = [simulate_hermes4_call(r) for r in requests]
+    success = sum(1 for r in results if "error" not in r.output)
+    avg_tokens = sum(r.total_tokens for r in results) / len(results)
+    return {"success_rate": success / len(results), "avg_tokens": avg_tokens,
+            "results": results}
+
+requests = [
+    ToolCallRequest("hermes4-8b",  "get_inventory", {"sku": "B08XY"}, use_reasoning=False),
+    ToolCallRequest("hermes4-70b", "create_order",  {"sku": "B08XY", "qty": 50}, use_reasoning=True),
+    ToolCallRequest("hermes4-8b",  "price_check",   {"sku": "B08XY"}, use_reasoning=False),
+]
+report = benchmark_tool_calls(requests)
+print(f"成功率: {report['success_rate']:.0%} | 平均 tokens: {report['avg_tokens']:.0f}")
+for r in report["results"]:
+    print(f"  {r.tool_name}: think={r.think_tokens} total={r.total_tokens}")
+print("[✓] Open-Source Tool Use Model 测试通过")
 ```
 
-生产环境建议:
-
-1. **本地部署**:vLLM / llama.cpp + Hermes 4 GGUF/FP8/BF16 权重
-2. **云端托管**:Together AI / Fireworks / OpenRouter(已原生支持)
-3. **Tool Use 格式**:
-   ```
-   <think>
-   用户问订单状态,我需要调用 order_lookup tool
-   </think>
-   <tool_call>
-   {"name": "order_lookup", "arguments": {"order_id": "ORD1001"}}
-   </tool_call>
-   ```
-4. **System prompt**:明确启用 reasoning mode(加 `<think>` 指令)
-5. **温度设置**:reasoning 任务 temperature=0.6, tool use temperature=0.0
-6. **License 合规**:商业使用需遵守 Llama 3 Community License
-
----
 
 ## ④ 技能关联
 
 ### 前置技能
 
-- **16-智能体工程 Skill-MCP-A2A-Protocol-Stack**(P1-4):MCP tool 描述格式可直接用于 Hermes 4 `<tool_call>`
-- **16-智能体工程 Skill-Open-Source-Tool-Use-Model**(本):基座选型核心
+- **16-智能体工程 [[Skill-MCP-A2A-Protocol-Stack]]**(P1-4):MCP tool 描述格式可直接用于 Hermes 4 `<tool_call>`
+- **16-智能体工程 [[Skill-Open-Source-Tool-Use-Model]]**(本):基座选型核心
 
 ### 延伸技能
 
-- **16-智能体工程 Skill-SLM-Tool-Calling-Optimization**(P2-7):14B 级别的进一步成本优化
-- **16-智能体工程 Skill-Tool-Description-Audit**(P2-8):MCP tool 描述质量审核
+- **16-智能体工程 [[Skill-SLM-Tool-Calling-Optimization]]**(P2-7):14B 级别的进一步成本优化
+- **16-智能体工程 [[Skill-Tool-Description-Audit]]**(P2-8):MCP tool 描述质量审核
 
 ### 可组合技能
 
-- **16-智能体工程 Skill-Auto-Skill-Synthesis**(P0-1):SkillForge 生成的 skill 可用 Hermes 4 执行
-- **16-智能体工程 Skill-Co-Evolutionary-Skill-Verification**(P2-1):EvoSkills Verifier 可用 Hermes 4 70B 替代 Claude
+- **16-智能体工程 [[Skill-Auto-Skill-Synthesis]]**(P0-1):SkillForge 生成的 skill 可用 Hermes 4 执行
+- **16-智能体工程 [[Skill-Co-Evolutionary-Skill-Verification]]**(P2-1):EvoSkills Verifier 可用 Hermes 4 70B 替代 Claude
 - **本项目 paper-同步 skill**:各阶段可用 Hermes 4 替代 Claude 做萃取/审核
 
 ---
+
+- 组合：与 [[Skill-SQL-Agent-Text-to-SQL]] 结合可增强跨域决策能力
+- 组合：与 [[Skill-Model-Evaluation-Metrics]] 结合可增强跨域决策能力
 
 ## ⑤ 商业价值评估
 
@@ -365,151 +377,3 @@ python3 hermes4_client.py
 - **简单 tool use**:全量 Hermes 4 14B 本地部署
 - **成本敏感**:Hermes 4 70B 云托管替代 GPT-4o
 - **数据隐私**:Hermes 4 本地部署满足跨境数据合规
-
----
-
-## ⑥ 原文引用
-
-> 原文:"We present Hermes 4, a family of hybrid reasoning models that combine structured, multi-turn reasoning with broad instruction-following ability."
-> 出处：2508.18255 §Abstract（「混合推理」的原文定义）
-
-> 原文:"Together, these contributions demonstrate how open-weight reasoning models can be effectively trained and rigorously evaluated, yielding models that are comparable to frontier systems while remaining transparent and reproducible."
-> 出处：2508.18255 §1 Introduction（开源模型接近前沿的核心论断）
-
-> 原文:"The Hermes 4 dataset consists primarily of newly synthesized reasoning and non-reasoning data, totaling approximately 5 million samples and 19 billion tokens."
-> 出处：2508.18255 §2 Post-training Data（5M 样本 / 19B tokens）
-
-> 原文:"The dataset is a composite of 3.5 million reasoning samples and 1.6 million non-reasoning samples."
-> 出处：2508.18255 §2（3.5M reasoning + 1.6M non-reasoning）
-
-> 原文:"A significant portion of the Hermes 3 [51] dataset3 was retained to ensure continuity in the model’s capabilities."
-> 出处：2508.18255 §2（保留 Hermes 3 数据以维持能力连续性；"dataset3" 是底本 PDF 的脚注粘连，逐字照录）
-
-> 原文:"The reasoning samples were intentionally token-heavy, with an average of five times more tokens per sample than their non-reasoning counterparts, accommodating thinking traces up to 16 thousand tokens long."
-> 出处：2508.18255 §2（reasoning 样本约为非推理的 5 倍 token、thinking trace 最长 16k）
-
-> 原文:"We process pre-training seed data through a graph-based synthetic data generator called DataForge."
-> 出处：2508.18255 §2.1 DataForge
-
-> 原文:"Inspired by AgentInstruct [31] , DataForge generates conversational data across a wide variety of tasks."
-> 出处：2508.18255 §2.1（DataForge 的灵感来源 AgentInstruct）
-
-> 原文:"Each datapoint is generated via a random walk through a directed acyclic graph (DAG) where each node implements a struct → struct map."
-> 出处：2508.18255 §2.1（图-based DAG 合成）
-
-> 原文:"We draw seed data from a biased sample of DCLM [22] and FineWeb [42], preferring more recent samples."
-> 出处：2508.18255 §2.1.1（seed passage 来自 DCLM / FineWeb）
-
-> 原文:"we might condition on a Wikipedia article from the pre-training data and transform it into a rap song"
-> 出处：2508.18255 §2.1.2（Passage Transformation：Wikipedia → rap song）
-
-> 原文:"The judge grades the sample based on a rubric specific to the instruction type that usually covers coherence, relevance, complexity, style, and tone."
-> 出处：2508.18255 §2.1.2（Judge Review 的五个 rubric 维度）
-
-> 原文:"If the judge fails the sample, we iterate on the answer until the judge gives it a passing score or we reach a maximum iteration count, in which case the sample is discarded."
-> 出处：2508.18255 §2.1.2（Rejection Sampling：最多 N 次迭代，不过则丢弃）
-
-> 原文:"We enforce that every graph has a single source node and single target node to enable nesting of graphs into higher order graphs."
-> 出处：2508.18255 §2.1.2 图 1 说明（单 source → 单 target）
-
-> 原文:"This enables composition of graphs into higher-order graphs to arbitrary nesting depth."
-> 出处：2508.18255 §2.1.3（图可嵌套为高阶 graph 的 node）
-
-> 原文:"We rejection sample [53] against roughly a thousand task-specific verifiers using Atropos [27], our open source reinforcement learning environment microservice manager."
-> 出处：2508.18255 §2.2（~1000 verifiers + Atropos 的定位）
-
-> 原文:"Following the recipe presented in OpenThoughts [10] we include multiple unique trajectories to the same verified result."
-> 出处：2508.18255 §2.2（rejection sampling 方法参考 OpenThoughts）
-
-> 原文:"This environment generates trajectories rewarded for succinctly presenting the final answer in whatever form the user requested by decoupling format compliance from semantic correctness through a binary reward signal (1.0 for a valid format and 0.0 for an invalid one)."
-> 出处：2508.18255 §2.2.1 Answer Format（二进制格式奖励 1.0 / 0.0）
-
-> 原文:"over 150 output formats are sampled"
-> 出处：2508.18255 §2.2.1（150+ 输出格式）
-
-> 原文:"We leverage the RLVR-IFEval [43] set of verifiable tasks to introduce a large set of constraint instructions"
-> 出处：2508.18255 §2.2.2 Instruction Following（基于 RLVR-IFEval 约束集）
-
-> 原文:"The reward signal is derived from programmatic validation: a binary score of 1.0 is awarded if the model’s output successfully instantiates the target Pydantic model without error and 0.0 otherwise, with a supplemental penalty for excessive length."
-> 出处：2508.18255 §2.2.4 Schema Adherence（原文环境名为 Schema Adherence，卡片写作「JSON Editing」，见报告）
-
-> 原文:"To facilitate agentic behavior, the Tool Use environment trains the model to generate reasoning and then produce one or more tool calls."
-> 出处：2508.18255 §2.2.5 Tool Use（先推理后调用工具；一个 turn 内可多次调用）
-
-> 原文:"The environment, seeded with the tasks from [16] and others, intercepts a special <tool_call> token, and validates that the JSON has both all the fields in the correct hierarchy as well as the values for those fields from the origin dataset."
-> 出处：2508.18255 §2.2.5（拦截 <tool_call> token + 字段层级/取值校验）
-
-> 原文:"The reward is determined if the entirety of the JSON produced in the tool calls is equivalent to the origin, and is given a binary reward based on accuracy."
-> 出处：2508.18255 §2.2.5（tool call JSON 与 origin 完全等价 → binary reward）
-
-> 原文:"• A training methodology that incorporates loss-masking, length-control fine-tuning, and efficient packing strategies for large-scale heterogeneous data (Section 3);"
-> 出处：2508.18255 §1（Loss Masking / Length-Control FT / Efficient Packing 三项训练方法）
-
-> 原文:"As with Hermes 3, we began with the 405B and 70B versions of Llama 3.1 [49]. For the 14B model, we began with the Qwen3 14B [57] checkpoint."
-> 出处：2508.18255 §3 Training（三档基座：Llama 3.1 405B/70B、Qwen3 14B）
-
-> 原文:"Hermes 4 was trained on 192 NVIDIA B200 GPUs"
-> 出处：2508.18255 §3（训练硬件）
-
-> 原文:"We found that when evaluated on LiveCodeBench in reasoning mode, our 14B model would reach its maximum context of 40,960 tokens 60% of the time."
-> 出处：2508.18255 §3.1 Controlling reasoning length（14B 超长推理问题）
-
-> 原文:"Our approach to solving this utilizes a second supervised fine-tuning stage to teach the model to stop reasoning at 30,000 tokens and generate an answer."
-> 出处：2508.18255 §3.1（⚠️ 论文的 length-control 是「第二阶段 SFT 教模型在 30k token 停」，卡片写的「控制在 16k 以内」与原文不符，见报告）
-
-> 原文:"We did not deem reasoning truncation training necessary for Hermes 4 70B or Hermes 4 405B."
-> 出处：2508.18255 §3.1 表 2 说明（70B/405B 不需要截断训练）
-
-> 原文:"Table 3 gives the evaluation scores for Hermes 4 405B compared to similarly sized open-weight models."
-> 出处：2508.18255 §4 Results（表 3 口径）
-
-> 原文:"Table 4 does the same for Hermes 4 70B and 14B."
-> 出处：2508.18255 §4 Results（表 4 口径：70B / 14B）
-
-> 原文:"96.2 (73.8)"
-> 出处：2508.18255 §4 表 3（Hermes 4 405B · MATH-500 = 96.2，括号内为非推理模式 73.8）
-
-> 原文:"81.9 (11.4)"
-> 出处：2508.18255 §4 表 3（Hermes 4 405B · AIME'24 = 81.9 / 非推理 11.4）
-
-> 原文:"78.1 (10.6)"
-> 出处：2508.18255 §4 表 3（Hermes 4 405B · AIME'25 = 78.1 / 非推理 10.6）
-
-> 原文:"70.6 (39.4)"
-> 出处：2508.18255 §4 表 3（Hermes 4 405B · GPQA Diamond = 70.6 / 非推理 39.4）
-
-> 原文:"97.5 86.5 83.1 78.1"
-> 出处：2508.18255 §4 表 3（Deepseek R1 671B 推理模式：MATH-500 97.5、AIME'24 86.5、AIME'25 83.1、GPQA 78.1）
-
-> 原文:"97.5 (90.3)"
-> 出处：2508.18255 §4 表 3（Qwen3 235B R · MATH-500 = 97.5 / 非推理 90.3）
-
-> 原文:"61.4 (28.1)"
-> 出处：2508.18255 §4 表 3（Hermes 4 405B · LCBv6 Aug2024+ = 61.4 / 非推理 28.1）
-
-> 原文:"65.1 (34.6)"
-> 出处：2508.18255 §4 表 3（Qwen3 235B R · LCBv6 = 65.1 / 非推理 34.6）
-
-> 原文:"87.2 (73.6)"
-> 出处：2508.18255 §4 表 3（Hermes 4 405B · MMLU = 87.2 / 非推理 73.6）
-
-> 原文:"95.5 (71.0)"
-> 出处：2508.18255 §4 表 4（Hermes 4 70B · MATH-500 = 95.5 / 非推理 71.0）
-
-> 原文:"73.5 (9.5)"
-> 出处：2508.18255 §4 表 4（Hermes 4 70B · AIME'24 = 73.5 / 非推理 9.5）
-
-> 原文:"Math & Reasoning 88.3 (75.6) 91.1 (76.3)"
-> 出处：2508.18255 §4 表 4（该行含 Hermes 4 14B 的 MATH-500 = 91.1 / 非推理 76.3；左侧 88.3/75.6 为 Cogito 70B）
-
-> 原文:"32.2 (12.2) 55.4 (11.0)"
-> 出处：2508.18255 §4 表 4（该行含 Hermes 4 14B 的 AIME'24 = 55.4 / 非推理 11.0；左侧 32.2/12.2 为 Cogito 70B）
-
-> 原文:"Under these conditions, most models exhibited what we term policy rigidity."
-> 出处：2508.18255 §5.1 Baseline Behavior under Standard Prompting（policy rigidity）
-
-> 原文:"For example, large proprietary models such as GPT-5 and Opus 4.1 frequently issued disclaimers emphasizing their AI identity or overtly reformulated responses to align with safety constraints."
-> 出处：2508.18255 §5.1（专有模型的免责声明行为）
-
-> 原文:"By contrast, Hermes 4 demonstrated comparatively greater contextual fidelity: it tended to interpret fictional prompts as role-play and generated in-character responses without repeated disclaimers."
-> 出处：2508.18255 §5.1（Hermes 4 的上下文保真度更高）

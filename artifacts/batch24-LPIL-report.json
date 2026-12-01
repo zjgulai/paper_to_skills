@@ -1,0 +1,85 @@
+{
+  "tag": "LPIL",
+  "date": "2026-10-03",
+  "goal": "把这 5 张卡的 ③ 代码模板从 import PIL(Pillow) 改为只依赖已声明/常见库（stdlib/numpy/scipy），保留可证伪内容",
+  "backup_dir": "archive/batch24-LPIL/before/",
+  "acceptance_command": "python3 -u paper2skills-skills/playbook-generator/scripts/verify_reproducibility.py Skill-Multimodal-Product-Search Skill-AnchorCrafter-Virtual-Anchor-Demo Skill-Phantom-Product-Showcase-I2V Skill-AIGC-Authenticity-Trust-Framework Skill-AIGC-Copyright-Revenue-Sharing",
+  "acceptance_result": "通过 5 / 共 5（每个卡：站点抽取的 ③ 首块 + 合法 Python + rc0 + stdout 含 [✓] + 3 个 PYTHONHASHSEED 逐字节一致）",
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "2.4.1",
+    "PIL": "未安装（ModuleNotFoundError）",
+    "sentence_transformers": "已安装但模型需联网加载（离线加载挂起，>180s 未返回）",
+    "note": "requirements.txt 未声明 Pillow；未引入任何新依赖"
+  },
+  "path_discrepancy": {
+    "note": "任务给出的相对路径与实际路径不一致，已按实际唯一文件修改（verify 用 rglob 按 stem 定位，不受影响）",
+    "given_vs_actual": [
+      "任务: 05-推荐系统/Skill-Multimodal-Product-Search.md -> 实际: 08-知识图谱/Skill-Multimodal-Product-Search.md（卡片正文明写 桥梁 08-知识图谱 ↔ 05-推荐系统）",
+      "任务: 20-AI视频生成/Skill-AIGC-Authenticity-Trust-Framework.md -> 实际: 11-AI人文/Skill-AIGC-Authenticity-Trust-Framework.md",
+      "任务: 20-AI视频生成/Skill-AIGC-Copyright-Revenue-Sharing.md -> 实际: 11-AI人文/Skill-AIGC-Copyright-Revenue-Sharing.md",
+      "AnchorCrafter / Phantom 两张路径与任务一致（20-AI视频生成）"
+    ]
+  },
+  "cards": [
+    {
+      "stem": "Skill-Multimodal-Product-Search",
+      "actual_path": "paper2skills-vault/08-知识图谱/Skill-Multimodal-Product-Search.md",
+      "cause": "③ 用 `from PIL import Image, ImageDraw` 合成/读取查询图片（Image.new + ImageDraw.rectangle/ellipse + image.convert/resize）；另有一个 `try/except ImportError` 的 sentence-transformers 分支（本机已装 ST 但 all-MiniLM-L6-v2 需联网加载，离线时挂起 >180s，同样不可运行）",
+      "what_changed": "1) 图像一律改为内存 ndarray(H,W,3) uint8；新增 numpy `_nearest_resize`（最近邻，等价 PIL NEAREST），encode_image 直接吃 ndarray；测试用 `make_white_bg_with_box`/`make_lightyellow_bg_with_disc` 合成图替代 PIL 绘图。2) 删除 sentence-transformers 的 try/except 分支，文本塔改为纯 numpy（词袋命中 0.7 + 字符级特征 0.3，与卡片原有 fallback 完全一致）。3) 保留全部 5 条断言（含 Test-1 score>0.3、Test-2 命中 wearable、Test-4 医院级进 Top-3、Test-5 相关分≥无关分）。",
+      "verified_values": "Test-1 top1 BM-001 0.8322；Test-2 BM-003 0.7194；Test-5 相关 0.8630 vs 无关 0.2209",
+      "verdict": "通过"
+    },
+    {
+      "stem": "Skill-AnchorCrafter-Virtual-Anchor-Demo",
+      "actual_path": "paper2skills-vault/20-AI视频生成/Skill-AnchorCrafter-Virtual-Anchor-Demo.md",
+      "cause": "③ `Image.open(config.product_image_path)` / `Image.open(anchor_reference_path)`，而测试传的是不存在的 /tmp/breast_pump.png、/tmp/anchor_ref.png；另有 `import torch`（仅用于 cuda 判断）",
+      "what_changed": "1) AnchorDemoConfig 的 `product_image_path/anchor_reference_path: str` 改为 `product_image/anchor_reference: np.ndarray`，注释注明生产里从对象存储读盘解码。2) `_mock_generate` 用 `np.array(product, copy=True)`；`batch_multi_anchor` 收 ndarray 列表。3) 去掉 torch（device 由 `self.device` 常量占位并注释说明真机再按 torch.cuda 选择）。4) 新增 3 条真断言：帧数 == duration_sec*fps、帧尺寸 == 商品图、占位帧与商品图逐像素相等；批量为 3 个主播各 120 帧。",
+      "verified_values": "15s × 8fps = 120 帧；批量 3 版 × 120 帧；GPU 成本 $0.30",
+      "verdict": "通过"
+    },
+    {
+      "stem": "Skill-Phantom-Product-Showcase-I2V",
+      "actual_path": "paper2skills-vault/20-AI视频生成/Skill-Phantom-Product-Showcase-I2V.md",
+      "cause": "③ 对 50 条配置逐个 `Image.open('/tmp/pump_front.png').convert('RGB').resize((512,512))`，路径不存在；另有 `import torch`（仅 cuda 判断）",
+      "what_changed": "1) ShowcaseConfig.product_images 由 List[str] 改为 List[ndarray]；新增 numpy `_nearest_resize` 到 Phantom 原生 512×512；`_mock_inference` 用 np copy。2) 去掉 torch。3) 新增 5 条真断言：批量 50 条、单条 80 帧、帧尺寸 (512,512,3)、总 GPU 成本 == '$1.25'、专业拍摄对照 == '$25,000'。",
+      "verified_values": "ROI 月增 $112,500 / 年增 $1,350,000；批量 50 SKU 成本 $1.25 vs 拍摄 $25,000",
+      "verdict": "通过"
+    },
+    {
+      "stem": "Skill-AIGC-Authenticity-Trust-Framework",
+      "actual_path": "paper2skills-vault/11-AI人文/Skill-AIGC-Authenticity-Trust-Framework.md",
+      "cause": "③ `from PIL import Image`；`detect_image_authenticity` 用 Image.open(path).convert().resize()；测试用 Image.fromarray/Image.save + tempfile 落盘再读；**另有两处不可复现源**：`except Exception: arr = np.random.rand(256,256,3)`（未播种）与 Test-3 的未播种 `np.random.randn`",
+      "what_changed": "1) detect_image_authenticity 改为直接吃 ndarray(H,W,3)（新增 numpy `_nearest_resize` 统一到 256），**整块删掉 try/except 兜底**（该兜底正是不可复现源）。2) 测试改为内存 ndarray，删除 tempfile/os 落盘；加 `rng = np.random.default_rng(42)` 固定种子。3) 新增 1 条真断言：AI 图饱和度 > 自然噪声图饱和度（专门触发高饱和分支）。保留原有 Test-1/Test-2 文本断言。",
+      "overturned_claim": "卡片 ②/③ 的叙事暗示「AI 图分更高」。实测本检测器对卡片自带夹具**反向**：4 色块 AI 图 AI分 0.065 < 噪声『真图』0.13（patch 不连续性被大量零方差内部 patch 稀释，/15.0 归一化又让高方差噪声图得分更高）。我没有加一条会失败的排序断言（那等于伪造通过），只保留了在实现上真实成立的特征级断言。",
+      "verified_values": "人工文案 0.238 GREEN / AI文案 0.300 YELLOW / 真图 0.13 / AI图 0.065；饱和度 0.529 vs 0.098",
+      "verdict": "通过（含 1 条被推翻的卡片声明，见 overturned_claim）"
+    },
+    {
+      "stem": "Skill-AIGC-Copyright-Revenue-Sharing",
+      "actual_path": "paper2skills-vault/11-AI人文/Skill-AIGC-Copyright-Revenue-Sharing.md",
+      "cause": "`from PIL import Image` 与 `import io` **都是从未使用的死导入**（全卡无 Image.* 调用）。**真正的运行期缺陷是 `np.math.factorial`**：`np.math` 已在 numpy 2.x 移除（本机 2.4.1 → AttributeError: module 'numpy' has no attribute 'math'），即使装了 PIL 这张卡也跑不通。",
+      "what_changed": "1) 删除死导入 PIL/io，新增 stdlib `import math`，`np.math.factorial` → `math.factorial`。2) 新增 4 条真断言：分账合计≈总收益 50000、分账比例之和==1、Shapley 效率公理（Σφ == v(N)，容差 1e-3）、md5 指纹稳定且互不相同。",
+      "overturned_claim": "卡片 ③ 注释写生成内容『与 kol_001 和 kol_003 相似度较高』，暗示只有部分 KOL 命中版权匹配。实测阈值 0.85 下 **5/5 = 100% 全部匹配**，`is_copyright_match` 分支在自带夹具上不具区分度（相似度 0.9999~1.0000）。未改阈值/夹具，如实记录。",
+      "verified_values": "Σφ=0.999967 == v(N)；分账比例各 20%；合计 ¥50,000.00；匹配 5/5",
+      "verdict": "通过（含 1 条被推翻的卡片声明，见 overturned_claim）"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "needs_manual": 0,
+    "new_dependencies_introduced": [],
+    "checks": {
+      "no_try_except_import_error": true,
+      "no_commented_assertions": true,
+      "no_assert_true": true,
+      "no_builtin_hash_in_code3": true,
+      "all_code3_deps_stdlib_or_numpy_or_scipy": true
+    },
+    "overturned_card_claims": [
+      "Skill-AIGC-Authenticity-Trust-Framework: 图像轨对自带夹具反向排序（AI 图 0.065 < 噪声真图 0.13），未加会失败的排序断言",
+      "Skill-AIGC-Copyright-Revenue-Sharing: 自带夹具 5/5 全部命中版权匹配，is_copyright_match 无区分度"
+    ],
+    "scope_compliance": "只改了这 5 张卡；未改 config/、playbook/、AGENTS.md、门禁脚本；未跑 build 或门禁"
+  }
+}

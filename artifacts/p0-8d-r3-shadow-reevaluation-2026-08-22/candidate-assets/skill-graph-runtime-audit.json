@@ -1,0 +1,3129 @@
+{
+  "schema_version": "paper2skills.skill-graph-runtime-audit.v1",
+  "graph_build_id": "p2s-sg-4f69e8ecba20bffe",
+  "result": "pass_with_quarantine",
+  "quality": {
+    "input_edge_rows": 10188,
+    "exposed_edge_count": 6783,
+    "duplicate_edge_rows": 2890,
+    "self_loop_rows": 21,
+    "dangling_edge_rows": 494,
+    "unknown_relation_rows": 0
+  },
+  "source_diagnostics": {
+    "canonical_skill_files": 1374,
+    "ignored_nested_skill_files": 18,
+    "ignored_nested_paths": [
+      "07-NLP-VOC/00-知识库-Skill卡片/Skill-BERT-SRL-Event-Frame-Extraction.md",
+      "07-NLP-VOC/00-知识库-Skill卡片/Skill-InstructUIE-Unified-Information-Extraction.md",
+      "07-NLP-VOC/00-知识库-Skill卡片/Skill-NLP-Text-Classification.md",
+      "07-NLP-VOC/00-知识库-Skill卡片/Skill-Semantic-Blueprint-Compiler.md",
+      "07-NLP-VOC/00-知识库-Skill卡片/Skill-VOC-Aspect-Sentiment-Extraction.md",
+      "07-NLP-VOC/00-知识库-Skill卡片/Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-Agent-Memory-Learning.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-AutoGen-Multi-Agent-Conversation.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-CAMEL-Role-Playing-Agents.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-MAS-Orchestrator.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-MetaGPT-SOP-Driven-Collaboration.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-Multi-Agent-Debate.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-ReAct-Reasoning-Acting.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-Reflexion-Self-Improvement.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-Self-Improving-Agent-Feedback-Loop.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-Skill-Registry-Dynamic-Loading.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-Subagent-Decomposition.md",
+      "10-MAS/00-知识库-Skill卡片/Skill-Tree-of-Thoughts-Planning.md"
+    ]
+  },
+  "quarantined_edges": [
+    {
+      "source": "Skill-Causal-Discovery-PC-Algorithm",
+      "target": "Skill-Correlation-Causation-Distinction",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Causal-Discovery-PC-Algorithm",
+      "target": "Skill-Causal-Forest-Effect-Estimation",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Causal-Discovery-PC-Algorithm",
+      "target": "Skill-Doubly-Robust-Estimation",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Causal-Forest-User-Segmentation-Precision-Operations",
+      "target": "Skill-Agent-AB-Testing",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Agent-AB-Testing",
+      "target": "Skill-Causal-Forest-User-Segmentation-Precision-Operations",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-ClusterSC-Synthetic-Control",
+      "target": "Skill-MMM-Marketing-Mix-Modeling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-MMM-Marketing-Mix-Modeling",
+      "target": "Skill-ClusterSC-Synthetic-Control",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-因果推断基础",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-A/B测试设计",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-Staggered-DiD与异质性处理效应",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-合成控制法（Synthetic Control）",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-事件研究法（Event Study）",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-DiD",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD",
+      "target": "Skill-DiD-Difference-in-Differences",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-机器学习因果森林",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-机器学习因果森林",
+      "target": "Skill-DiD-Difference-in-Differences",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-时间序列预测",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-时间序列预测",
+      "target": "Skill-DiD-Difference-in-Differences",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DiD-Difference-in-Differences",
+      "target": "Skill-贝叶斯统计",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-贝叶斯统计",
+      "target": "Skill-DiD-Difference-in-Differences",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Uplift-Modeling",
+      "target": "Skill-因果推断基础",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Uplift-Modeling",
+      "target": "Skill-A/B测试设计与分析",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Uplift-Modeling",
+      "target": "Skill-异质性处理效应估计",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Uplift-Modeling",
+      "target": "Skill-营销归因模型",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Uplift-Modeling",
+      "target": "Skill-Uplift-Modeling",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Uplift-Modeling",
+      "target": "Skill-Uplift-Modeling",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Uplift-Modeling",
+      "target": "Skill-动态定价策略",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-动态定价策略",
+      "target": "Skill-Uplift-Modeling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Uplift-Modeling",
+      "target": "Skill-客户生命周期价值预测",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-客户生命周期价值预测",
+      "target": "Skill-Uplift-Modeling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CUPED-Variance-Reduction",
+      "target": "Skill-A/B实验基础设计",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CUPED-Variance-Reduction",
+      "target": "Skill-用户行为数据建模",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CUPED-Variance-Reduction",
+      "target": "Skill-多臂老虎机算法",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CUPED-Variance-Reduction",
+      "target": "Skill-贝叶斯 A/B 实验",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CUPED-Variance-Reduction",
+      "target": "Skill-因果推断与倾向得分",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Contextual-Bandit-Dynamic-Pricing-Experiment",
+      "target": "Skill-Agent-AB-Testing",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Contextual-Bandit-Dynamic-Pricing-Experiment",
+      "target": "Skill-Dynamic-Pricing",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLM-Assisted-CUPED-Covariate-Selection",
+      "target": "Skill-Agent-AB-Testing",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-ML-AB-Randomization-Test",
+      "target": "Skill-AB-Testing-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit-AB-Hybrid",
+      "target": "Skill-AB-Testing-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit-AB-Hybrid",
+      "target": "Skill-Contextual-Bandit",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit-AB-Hybrid",
+      "target": "Skill-Real-Time-Personalization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Real-Time-Personalization",
+      "target": "Skill-Multi-Armed-Bandit-AB-Hybrid",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit-AB-Hybrid",
+      "target": "Skill-Dynamic-Pricing",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Pricing",
+      "target": "Skill-Multi-Armed-Bandit-AB-Hybrid",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit",
+      "target": "Skill-Bayesian-Statistics-for-E-commerce",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit",
+      "target": "Skill-A-B-Testing-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit",
+      "target": "Skill-Contextual-Bandit-for-Personalization",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit",
+      "target": "Skill-Reinforcement-Learning-for-Dynamic-Pricing",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit",
+      "target": "Skill-Real-time-Experimentation-Pipeline",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit",
+      "target": "Skill-Conversion-Rate-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Conversion-Rate-Optimization",
+      "target": "Skill-Multi-Armed-Bandit",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit",
+      "target": "Skill-Inventory-Management",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Inventory-Management",
+      "target": "Skill-Multi-Armed-Bandit",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit",
+      "target": "Skill-Attribution-Modeling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Attribution-Modeling",
+      "target": "Skill-Multi-Armed-Bandit",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Network-Effect-Experiments",
+      "target": "Skill-Causal-Inference-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Network-Effect-Experiments",
+      "target": "Skill-Interference-Robust-Estimation",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Network-Effect-Experiments",
+      "target": "Skill-Heterogeneous-Treatment-Effects",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Thompson-Sampling-MAB",
+      "target": "Skill-Contextual-Bandit-Personalization",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Thompson-Sampling-MAB",
+      "target": "Skill-Ad-Creative-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ad-Creative-Optimization",
+      "target": "Skill-Thompson-Sampling-MAB",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multivariate-Cointegration",
+      "target": "Skill-Stationarity-Testing",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multivariate-Cointegration",
+      "target": "Skill-Time-Series-Decomposition",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multivariate-Cointegration",
+      "target": "Skill-Granger-Causality",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multivariate-Cointegration",
+      "target": "Skill-Multivariate-GARCH",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multivariate-Cointegration",
+      "target": "Skill-Multivariate-Cointegration",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Multivariate-Cointegration",
+      "target": "Skill-Multivariate-Cointegration",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Multivariate-Cointegration",
+      "target": "Skill-Anomaly-Detection",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Anomaly-Detection",
+      "target": "Skill-Multivariate-Cointegration",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multivariate-Cointegration",
+      "target": "Skill-Seasonal-Decomposition",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Seasonal-Decomposition",
+      "target": "Skill-Multivariate-Cointegration",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Temporal-Fusion-Transformer",
+      "target": "Skill-Time-Series-Basics",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Temporal-Fusion-Transformer",
+      "target": "Skill-Feature-Engineering-for-ML",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Temporal-Fusion-Transformer",
+      "target": "Skill-Attention-Mechanism-Interpretability",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Temporal-Fusion-Transformer",
+      "target": "Skill-Quantile-Regression-for-Uncertainty",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Temporal-Fusion-Transformer",
+      "target": "Skill-Dynamic-Pricing-Strategy",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Pricing-Strategy",
+      "target": "Skill-Temporal-Fusion-Transformer",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Temporal-Fusion-Transformer",
+      "target": "Skill-Marketing-Campaign-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Marketing-Campaign-Optimization",
+      "target": "Skill-Temporal-Fusion-Transformer",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Time-Series-Forecasting",
+      "target": "Skill-数据清洗与特征工程",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Time-Series-Forecasting",
+      "target": "Skill-库存优化与补货策略",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Time-Series-Forecasting",
+      "target": "Skill-定价策略优化",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Time-Series-Forecasting",
+      "target": "Skill-时间序列预测",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-时间序列预测",
+      "target": "Skill-Time-Series-Forecasting",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Time-Series-Forecasting",
+      "target": "Skill-促销效果评估",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-促销效果评估",
+      "target": "Skill-Time-Series-Forecasting",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Time-Series-Forecasting",
+      "target": "Skill-供应链风险预警",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-供应链风险预警",
+      "target": "Skill-Time-Series-Forecasting",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-TimeCMA-LLM-Forecasting",
+      "target": "Skill-Dial-In-LLM（`09-DataAgent-LLM/`）",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-TimesFM-Cross-Category-Demand-Transfer",
+      "target": "Skill-TimeCMA-LLM",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-BOM-Cost-Rollup-Tag-Engine",
+      "target": "Skill-Production-Quality-Tag-Writeback",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Production-Quality-Tag-Writeback",
+      "target": "Skill-BOM-Cost-Rollup-Tag-Engine",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-GNN-Supplier-Risk-Scoring",
+      "target": "Skill-Supply-Chain-KG",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-InPromo-Realtime-Decision-KPI",
+      "target": "Skill-Promo-Demand-Forecast-Accuracy",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-InPromo-Realtime-Decision-KPI",
+      "target": "Skill-Cross-Border-FBA-Stockout-Rate-Optimization",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-InPromo-Realtime-Decision-KPI",
+      "target": "Skill-Dynamic-Ad-Bidding-Strategy",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Ad-Bidding-Strategy",
+      "target": "Skill-InPromo-Realtime-Decision-KPI",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-InPromo-Realtime-Decision-KPI",
+      "target": "Skill-InPromo-Realtime-Decision-KPI",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-InPromo-Realtime-Decision-KPI",
+      "target": "Skill-InPromo-Realtime-Decision-KPI",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Markdown-Schedule-Auto-Trigger",
+      "target": "Skill-FBA-Inventory-Rebalancing",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Carbon-Risk-GCN",
+      "target": "Skill-Supply-Chain-Risk-Disruption",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Carbon-Risk-GCN",
+      "target": "Skill-Graph-Neural-Network-Basics",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Carbon-Risk-GCN",
+      "target": "Skill-SC-Resilience-Robustness",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Carbon-Risk-GCN",
+      "target": "Skill-Supplier-Qualification-Multi-Criteria",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supplier-Qualification-Multi-Criteria",
+      "target": "Skill-Supply-Chain-Carbon-Risk-GCN",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Carbon-Risk-GCN",
+      "target": "Skill-Supply-Chain-Visibility-Digital-Twin",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Visibility-Digital-Twin",
+      "target": "Skill-Supply-Chain-Carbon-Risk-GCN",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-InstructRec-Instruction-Tuned-Personalized-Recommendation",
+      "target": "Skill-Debiased-Rec",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-InstructRec-Instruction-Tuned-Personalized-Recommendation",
+      "target": "Skill-Debiased-Rec",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Debiased-Rec",
+      "target": "Skill-InstructRec-Instruction-Tuned-Personalized-Recommendation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matrix-Factorization",
+      "target": "Skill-Collaborative-Filtering-Basics",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matrix-Factorization",
+      "target": "Skill-Sparse-Matrix-Optimization",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matrix-Factorization",
+      "target": "Skill-Deep-Learning-Recommendation",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matrix-Factorization",
+      "target": "Skill-Real-Time-Recommendation-Pipeline",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matrix-Factorization",
+      "target": "Skill-Temporal-Dynamics-Recommendation",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matrix-Factorization",
+      "target": "Skill-Content-Based-Filtering",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Content-Based-Filtering",
+      "target": "Skill-Matrix-Factorization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matrix-Factorization",
+      "target": "Skill-User-Segmentation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-User-Segmentation",
+      "target": "Skill-Matrix-Factorization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matrix-Factorization",
+      "target": "Skill-A-B-Testing-Framework",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-A-B-Testing-Framework",
+      "target": "Skill-Matrix-Factorization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CC-OR-Net-LTV-Prediction",
+      "target": "Skill-RFM-Analysis",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Sell-LLM-GNN",
+      "target": "Skill-Collaborative-Filtering-Matrix-Factorization",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Sell-LLM-GNN",
+      "target": "Skill-GNN-Heterogeneous-Graph",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Sell-LLM-GNN",
+      "target": "Skill-LTV-Customer-Lifetime-Value",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LTV-Customer-Lifetime-Value",
+      "target": "Skill-Cross-Sell-LLM-GNN",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Churn-Prediction",
+      "target": "Skill-Data-Cleaning-for-Ecommerce",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Churn-Prediction",
+      "target": "Skill-Feature-Engineering-Behavioral",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Churn-Prediction",
+      "target": "Skill-Retention-Campaign-Optimization",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Churn-Prediction",
+      "target": "Skill-Customer-Lifetime-Value-Prediction",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Churn-Prediction",
+      "target": "Skill-Churn-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Churn-Prediction",
+      "target": "Skill-Customer-Churn-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Churn-Prediction",
+      "target": "Skill-Propensity-Scoring",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Propensity-Scoring",
+      "target": "Skill-Customer-Churn-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Churn-Prediction",
+      "target": "Skill-Marketing-Attribution",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Marketing-Attribution",
+      "target": "Skill-Customer-Churn-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Journey-Prototype",
+      "target": "Skill-Recommendation-System-Collaborative-Filtering",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Deep-Learning-Churn-Prediction",
+      "target": "Skill-RFM-Segmentation-for-Maternity-Ecommerce",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Deep-Learning-Churn-Prediction",
+      "target": "Skill-Feature-Engineering-for-Behavioral-Data",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Deep-Learning-Churn-Prediction",
+      "target": "Skill-Personalized-Retention-Campaign-Optimization",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Deep-Learning-Churn-Prediction",
+      "target": "Skill-Customer-Lifetime-Value-Prediction",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Deep-Learning-Churn-Prediction",
+      "target": "Skill-RFM-Segmentation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RFM-Segmentation",
+      "target": "Skill-Deep-Learning-Churn-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Deep-Learning-Churn-Prediction",
+      "target": "Skill-Deep-Learning-Churn-Prediction",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Deep-Learning-Churn-Prediction",
+      "target": "Skill-Deep-Learning-Churn-Prediction",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Deep-Learning-Churn-Prediction",
+      "target": "Skill-Personalized-Retention-Campaign",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Personalized-Retention-Campaign",
+      "target": "Skill-Deep-Learning-Churn-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-New-Market-Entry-Readiness-Gate",
+      "target": "Skill-Ad-Creative-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ad-Creative-Optimization",
+      "target": "Skill-New-Market-Entry-Readiness-Gate",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-New-Market-Entry-Readiness-Gate",
+      "target": "Skill-RFM-User-Segmentation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RFM-User-Segmentation",
+      "target": "Skill-New-Market-Entry-Readiness-Gate",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Push-Notification-Decision-Transformer",
+      "target": "Skill-User-Engagement-Prediction",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Push-Notification-Decision-Transformer",
+      "target": "Skill-Reinforcement-Learning-Bidding",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Social-Network-Viral-Growth-Simulation",
+      "target": "Skill-Growth-Hacking-Experimentation",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Social-Network-Viral-Growth-Simulation",
+      "target": "Skill-New-Product-Launch-Prediction",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-UCB-LDP-Dynamic-Pricing",
+      "target": "Skill-MAB-Thompson-Sampling",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-UCB-LDP-Dynamic-Pricing",
+      "target": "Skill-Customer-LTV-Prediction",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "target": "Skill-Coreference-Resolution",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "target": "Skill-Temporal-Relation-Extraction",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "target": "Skill-Event-Graph-Construction",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "target": "Skill-User-Behavior-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-User-Behavior-Prediction",
+      "target": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "target": "Skill-Knowledge-Graph-Embedding",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Knowledge-Graph-Embedding",
+      "target": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "target": "Skill-Multi-Modal-Review-Analysis",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Modal-Review-Analysis",
+      "target": "Skill-BERT-SRL-Event-Frame-Extraction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "target": "Skill-消费者评论NLP预处理与分词",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "target": "Skill-跨境电商平台数据接口集成",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "target": "Skill-动态库存预测与补货决策",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "target": "Skill-用户生命周期价值(LTV)模型",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "target": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "target": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "target": "Skill-多渠道营销ROI归因模型",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-多渠道营销ROI归因模型",
+      "target": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "target": "Skill-产品迭代优先级排序算法",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-产品迭代优先级排序算法",
+      "target": "Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Adaptive-RAG-Query-Routing",
+      "target": "Skill-Query-Understanding",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Adaptive-RAG-Query-Routing",
+      "target": "Skill-Multi-Hop-Reasoning",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Adaptive-RAG-Query-Routing",
+      "target": "Skill-Query-Expansion-Contrastive",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Query-Expansion-Contrastive",
+      "target": "Skill-Adaptive-RAG-Query-Routing",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Audience-Knowledge-Graph",
+      "target": "Skill-User-Behavior-Segmentation-RFM",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Audience-Knowledge-Graph",
+      "target": "Skill-GNN-Graph-Neural-Network-Foundations",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CRAG-Comprehensive-RAG-Benchmark",
+      "target": "Skill-LLM-Confidence-Calibration",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLM-Confidence-Calibration",
+      "target": "Skill-CRAG-Comprehensive-RAG-Benchmark",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Domain-Adaptive-RAG-Ecommerce",
+      "target": "Skill-LLaMA-Index-Structured-Data-Indexing",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLaMA-Index-Structured-Data-Indexing",
+      "target": "Skill-Domain-Adaptive-RAG-Ecommerce",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-GraphRAG-KG-Augmented-Retrieval",
+      "target": "Skill-Causal-RAG",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-GraphRAG-KG-Augmented-Retrieval",
+      "target": "Skill-Supply-Chain-KG",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Knowledge-Conflict-Detection-LLM",
+      "target": "Skill-Multi-Source-Fact-Verification",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Source-Fact-Verification",
+      "target": "Skill-Knowledge-Conflict-Detection-LLM",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matryoshka-Representation-Learning",
+      "target": "Skill-Contrastive-Learning-Framework",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matryoshka-Representation-Learning",
+      "target": "Skill-Product-Quantization-Vector-Compression",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Matryoshka-Representation-Learning",
+      "target": "Skill-Mobile-Edge-Inference-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Mobile-Edge-Inference-Optimization",
+      "target": "Skill-Matryoshka-Representation-Learning",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Query2Doc-Query-Expansion",
+      "target": "Skill-Prompt-Engineering-LLM",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Query2Doc-Query-Expansion",
+      "target": "Skill-Self-Query-Metadata-Filter",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Query2Doc-Query-Expansion",
+      "target": "Skill-Reranker-Cross-Encoder",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Reranker-Cross-Encoder",
+      "target": "Skill-Query2Doc-Query-Expansion",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Query2Doc-Query-Expansion",
+      "target": "Skill-Query-Classification-Router",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Query-Classification-Router",
+      "target": "Skill-Query2Doc-Query-Expansion",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SDPM-Semantic-Chunking",
+      "target": "Skill-Sentence-Embedding-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SDPM-Semantic-Chunking",
+      "target": "Skill-Adaptive-Chunk-Size-Optimization",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SDPM-Semantic-Chunking",
+      "target": "Skill-ColBERT-Late-Interaction-Retrieval",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-ColBERT-Late-Interaction-Retrieval",
+      "target": "Skill-SDPM-Semantic-Chunking",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SPLADE-Learned-Sparse-Retrieval",
+      "target": "Skill-BERT-Masked-Language-Model",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SPLADE-Learned-Sparse-Retrieval",
+      "target": "Skill-Dense-Retrieval-Embedding",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SPLADE-Learned-Sparse-Retrieval",
+      "target": "Skill-Inverted-Index-BM25",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SPLADE-Learned-Sparse-Retrieval",
+      "target": "Skill-Hybrid-Search-Sparse-Dense-Fusion",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hybrid-Search-Sparse-Dense-Fusion",
+      "target": "Skill-SPLADE-Learned-Sparse-Retrieval",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Speculative-RAG",
+      "target": "Skill-Multi-Agent-Collaborative-RAG",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Agent-Collaborative-RAG",
+      "target": "Skill-Speculative-RAG",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Data-to-Dashboard-Multi-Agent-Visualization",
+      "target": "Skill-LLM-Agent-Reasoning-Framework",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Data-to-Dashboard-Multi-Agent-Visualization",
+      "target": "Skill-Insight-Extraction-from-Multimodal-Data",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Data-to-Dashboard-Multi-Agent-Visualization",
+      "target": "Skill-Anomaly-Detection-in-Time-Series",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Anomaly-Detection-in-Time-Series",
+      "target": "Skill-Data-to-Dashboard-Multi-Agent-Visualization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Data-to-Dashboard-Multi-Agent-Visualization",
+      "target": "Skill-Cross-Platform-Data-Integration",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Platform-Data-Integration",
+      "target": "Skill-Data-to-Dashboard-Multi-Agent-Visualization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RAG-Enhanced-Data-Analysis",
+      "target": "Skill-Vector-Embedding-Text-Encoding",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RAG-Enhanced-Data-Analysis",
+      "target": "Skill-Semantic-Similarity-Retrieval",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RAG-Enhanced-Data-Analysis",
+      "target": "Skill-Causal-Inference-Root-Cause-Analysis",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RAG-Enhanced-Data-Analysis",
+      "target": "Skill-LLM-Agent-Autonomous-Decision-Making",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RAG-Enhanced-Data-Analysis",
+      "target": "Skill-NL2Dashboard-Automated-Reporting",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-NL2Dashboard-Automated-Reporting",
+      "target": "Skill-RAG-Enhanced-Data-Analysis",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Step-Back-Prompting",
+      "target": "Skill-Few-Shot-In-Context-Learning",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Few-Shot-In-Context-Learning",
+      "target": "Skill-Step-Back-Prompting",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Agent-Production-Engineering",
+      "target": "Skill-MCP-Protocol-Stack",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Agent-Production-Engineering",
+      "target": "Skill-Context-Compression-Engine",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Agent-Production-Engineering",
+      "target": "Skill-Agent-Observability-Monitoring",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Agent-Production-Engineering",
+      "target": "Skill-Dynamic-Pricing-Agent",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Pricing-Agent",
+      "target": "Skill-Agent-Production-Engineering",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Agent-Production-Engineering",
+      "target": "Skill-Supply-Chain-Risk-Agent",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Risk-Agent",
+      "target": "Skill-Agent-Production-Engineering",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-DAG-Orchestration",
+      "target": "Skill-Context-Aware-Agent-Routing",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-EvoSC-Self-Consolidation",
+      "target": "Skill-Ad-Creative-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ad-Creative-Optimization",
+      "target": "Skill-EvoSC-Self-Consolidation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-EvoSC-Self-Consolidation",
+      "target": "Skill-RFM-User-Segmentation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RFM-User-Segmentation",
+      "target": "Skill-EvoSC-Self-Consolidation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-MAS-Compliance-Multi-Market-Orchestrator",
+      "target": "Skill-Compliance-Decision-Matrix",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-MAS-Pricing-Coalition-Stability",
+      "target": "Skill-Dynamic-Pricing-RL-Controller",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Humanities-Healing-Cards",
+      "target": "Skill-Aspect-Sentiment-Analysis",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Humanities-Healing-Cards",
+      "target": "Skill-Emotion-Aware-LTV-Prediction",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Humanities-Healing-Cards",
+      "target": "Skill-NPS-Prediction-Sentiment",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Humanities-Healing-Cards",
+      "target": "Skill-Personalized-Push-Notification",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Personalized-Push-Notification",
+      "target": "Skill-AI-Humanities-Healing-Cards",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Social-Impact-Measurement",
+      "target": "Skill-Data-Privacy-Compliance",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Social-Impact-Measurement",
+      "target": "Skill-Responsible-AI-Governance",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Social-Impact-Measurement",
+      "target": "Skill-AI-Bias-Detection",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Bias-Detection",
+      "target": "Skill-AI-Social-Impact-Measurement",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AI-Social-Impact-Measurement",
+      "target": "Skill-AI-Social-Impact-Measurement",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-AI-Social-Impact-Measurement",
+      "target": "Skill-AI-Social-Impact-Measurement",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-AIGC-Copyright-Revenue-Sharing",
+      "target": "Skill-Feature-Extraction-For-Content",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AIGC-Copyright-Revenue-Sharing",
+      "target": "Skill-Copyright-Infringement-Detection",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AIGC-Copyright-Revenue-Sharing",
+      "target": "Skill-Dynamic-Pricing-For-UGC-Content",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Pricing-For-UGC-Content",
+      "target": "Skill-AIGC-Copyright-Revenue-Sharing",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AIGC-Copyright-Revenue-Sharing",
+      "target": "Skill-Multi-Platform-Content-Sync",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Platform-Content-Sync",
+      "target": "Skill-AIGC-Copyright-Revenue-Sharing",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Affective-Computing-Maternal-Anxiety",
+      "target": "Skill-Aspect-Sentiment-Analysis",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Affective-Computing-Maternal-Anxiety",
+      "target": "Skill-User-Segmentation-RFM",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-User-Segmentation-RFM",
+      "target": "Skill-Affective-Computing-Maternal-Anxiety",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Affective-Computing-Maternal-Anxiety",
+      "target": "Skill-Real-time-Recommendation-Engine",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Real-time-Recommendation-Engine",
+      "target": "Skill-Affective-Computing-Maternal-Anxiety",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Affective-Computing-Maternal-Anxiety",
+      "target": "Skill-Churn-Prediction-Maternal",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Churn-Prediction-Maternal",
+      "target": "Skill-Affective-Computing-Maternal-Anxiety",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cognitive-Load-UX-Optimizer",
+      "target": "Skill-User-Behavior-Analytics",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cognitive-Load-UX-Optimizer",
+      "target": "Skill-Personalization-Engine-Maternity",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cognitive-Load-UX-Optimizer",
+      "target": "Skill-A-B-Testing-Framework",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-A-B-Testing-Framework",
+      "target": "Skill-Cognitive-Load-UX-Optimizer",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cognitive-Load-UX-Optimizer",
+      "target": "Skill-Emotion-Recognition-AI",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Emotion-Recognition-AI",
+      "target": "Skill-Cognitive-Load-UX-Optimizer",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Cultural-AI-Bias-Correction",
+      "target": "Skill-User-Segmentation-Global-Markets",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Cultural-AI-Bias-Correction",
+      "target": "Skill-Fairness-Aware-Ranking",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Cultural-AI-Bias-Correction",
+      "target": "Skill-Multilingual-Content-Moderation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multilingual-Content-Moderation",
+      "target": "Skill-Cross-Cultural-AI-Bias-Correction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Cultural-AI-Bias-Correction",
+      "target": "Skill-Dynamic-Pricing-Cultural-Sensitivity",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Pricing-Cultural-Sensitivity",
+      "target": "Skill-Cross-Cultural-AI-Bias-Correction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Differential-Privacy-Recommendation",
+      "target": "Skill-GDPR-Compliance-Architecture",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Differential-Privacy-Recommendation",
+      "target": "Skill-Federated-Learning-Cross-Border",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Differential-Privacy-Recommendation",
+      "target": "Skill-Homomorphic-Encryption-Recommendation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Homomorphic-Encryption-Recommendation",
+      "target": "Skill-Differential-Privacy-Recommendation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Differential-Privacy-Recommendation",
+      "target": "Skill-Multi-Armed-Bandit-Privacy",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Armed-Bandit-Privacy",
+      "target": "Skill-Differential-Privacy-Recommendation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-EU-AI-Act-Compliance-Framework",
+      "target": "Skill-GDPR-Data-Protection-Framework",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-EU-AI-Act-Compliance-Framework",
+      "target": "Skill-Algorithm-Bias-Detection",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-EU-AI-Act-Compliance-Framework",
+      "target": "Skill-Amazon-A9-Algorithm-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Amazon-A9-Algorithm-Optimization",
+      "target": "Skill-EU-AI-Act-Compliance-Framework",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-EU-AI-Act-Compliance-Framework",
+      "target": "Skill-Cross-Border-Risk-Management",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Border-Risk-Management",
+      "target": "Skill-EU-AI-Act-Compliance-Framework",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Human-AI-Calibrated-Trust",
+      "target": "Skill-AI-Confidence-Calibration",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Human-AI-Calibrated-Trust",
+      "target": "Skill-Human-in-the-Loop-Design",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Human-AI-Calibrated-Trust",
+      "target": "Skill-Automation-Bias-Detection",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Human-AI-Calibrated-Trust",
+      "target": "Skill-Demand-Forecasting-MotherBaby",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Demand-Forecasting-MotherBaby",
+      "target": "Skill-Human-AI-Calibrated-Trust",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Human-AI-Calibrated-Trust",
+      "target": "Skill-Dynamic-Pricing-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Pricing-Optimization",
+      "target": "Skill-Human-AI-Calibrated-Trust",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Human-AI-Calibrated-Trust",
+      "target": "Skill-Inventory-Management-AI",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Inventory-Management-AI",
+      "target": "Skill-Human-AI-Calibrated-Trust",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ensemble-Methods",
+      "target": "Skill-Supervised-Learning-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ensemble-Methods",
+      "target": "Skill-Cross-Validation-Techniques",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ensemble-Methods",
+      "target": "Skill-Hyperparameter-Tuning",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ensemble-Methods",
+      "target": "Skill-Feature-Engineering-for-Ecommerce",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ensemble-Methods",
+      "target": "Skill-Anomaly-Detection",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Anomaly-Detection",
+      "target": "Skill-Ensemble-Methods",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hyperparameter-Optimization",
+      "target": "Skill-Model-Selection",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hyperparameter-Optimization",
+      "target": "Skill-Ensemble-Learning",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hyperparameter-Optimization",
+      "target": "Skill-AutoML",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hyperparameter-Optimization",
+      "target": "Skill-Hyperparameter-Optimization",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Hyperparameter-Optimization",
+      "target": "Skill-Hyperparameter-Optimization",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Hyperparameter-Optimization",
+      "target": "Skill-Cross-Validation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Validation",
+      "target": "Skill-Hyperparameter-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hyperparameter-Optimization",
+      "target": "Skill-Business-Metric-Design",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Business-Metric-Design",
+      "target": "Skill-Hyperparameter-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Imbalanced-Data-Handling",
+      "target": "Skill-Data-Preprocessing-and-Cleaning",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Imbalanced-Data-Handling",
+      "target": "Skill-Classification-Model-Evaluation",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Imbalanced-Data-Handling",
+      "target": "Skill-Cost-Sensitive-Learning",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Imbalanced-Data-Handling",
+      "target": "Skill-Ensemble-Methods-for-Imbalanced-Data",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Imbalanced-Data-Handling",
+      "target": "Skill-Hyperparameter-Tuning",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hyperparameter-Tuning",
+      "target": "Skill-Imbalanced-Data-Handling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Imbalanced-Data-Handling",
+      "target": "Skill-Cross-Validation-Strategy",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cross-Validation-Strategy",
+      "target": "Skill-Imbalanced-Data-Handling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Model-Evaluation-Metrics",
+      "target": "Skill-Binary-Classification-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Model-Evaluation-Metrics",
+      "target": "Skill-Data-Preprocessing-for-ML",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Model-Evaluation-Metrics",
+      "target": "Skill-Production-Model-Monitoring",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Model-Evaluation-Metrics",
+      "target": "Skill-Hyperparameter-Tuning",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hyperparameter-Tuning",
+      "target": "Skill-Model-Evaluation-Metrics",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Model-Evaluation-Metrics",
+      "target": "Skill-Model-Evaluation-Metrics",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Model-Evaluation-Metrics",
+      "target": "Skill-Model-Evaluation-Metrics",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Model-Evaluation-Metrics",
+      "target": "Skill-AB-Testing-Design",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AB-Testing-Design",
+      "target": "Skill-Model-Evaluation-Metrics",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Model-Evaluation-Metrics",
+      "target": "Skill-Model-Selection",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Model-Selection",
+      "target": "Skill-Model-Evaluation-Metrics",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-ML-Features",
+      "target": "Skill-Ad-Creative-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Ad-Creative-Optimization",
+      "target": "Skill-Supply-Chain-ML-Features",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-ML-Features",
+      "target": "Skill-RFM-User-Segmentation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RFM-User-Segmentation",
+      "target": "Skill-Supply-Chain-ML-Features",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-TabPFN-v2-Zero-Training-Tabular-Classification",
+      "target": "Skill-Debiased-Rec",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-TabPFN-v2-Zero-Training-Tabular-Classification",
+      "target": "Skill-New-Product-Sales-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-New-Product-Sales-Prediction",
+      "target": "Skill-TabPFN-v2-Zero-Training-Tabular-Classification",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CABB-Cross-Category-Attribution",
+      "target": "Skill-Ad-Attribution-Modeling (Shapley)",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Generative-Bidding-MoE",
+      "target": "Skill-Reinforcement-Learning-Bidding",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Generative-Bidding-MoE",
+      "target": "Skill-Keyword-Bidding-Optimization",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Generative-Bidding-MoE",
+      "target": "Skill-Multi-Objective-Auto-Bidding",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Listing-AI-Copywriting",
+      "target": "Skill-Competitor-ASIN-Reverse-Analysis",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Listing-AI-Copywriting",
+      "target": "Skill-Amazon-A-B-Testing-Framework",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Listing-AI-Copywriting",
+      "target": "Skill-Competitor-ASIN-Reverse-Analysis",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Competitor-ASIN-Reverse-Analysis",
+      "target": "Skill-Listing-AI-Copywriting",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Listing-AI-Copywriting",
+      "target": "Skill-Amazon-A-B-Testing-Framework",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Amazon-A-B-Testing-Framework",
+      "target": "Skill-Listing-AI-Copywriting",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Privacy-Preserving-Ad-Measurement",
+      "target": "Skill-Differential-Privacy-Basics",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Privacy-Preserving-Ad-Measurement",
+      "target": "Skill-Multi-Touch-Attribution",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Privacy-Preserving-Ad-Measurement",
+      "target": "Skill-Federated-Learning-Ad",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Federated-Learning-Ad",
+      "target": "Skill-Privacy-Preserving-Ad-Measurement",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RELATE-RL-Ad-Text-Generation",
+      "target": "Skill-CTR-Ad-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CTR-Ad-Prediction",
+      "target": "Skill-RELATE-RL-Ad-Text-Generation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RL-Autobidding-Agent-Multi-Platform",
+      "target": "Skill-Dynamic-Pricing",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RL-Autobidding-Agent-Multi-Platform",
+      "target": "Skill-Agent-AB-Testing",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Agent-AB-Testing",
+      "target": "Skill-RL-Autobidding-Agent-Multi-Platform",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-CASE-Cadence-Aware-Repurchase-Prediction",
+      "target": "Skill-Promotional-Demand-Planning",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Promotional-Demand-Planning",
+      "target": "Skill-CASE-Cadence-Aware-Repurchase-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Source-User-Identity-Unification",
+      "target": "Skill-Real-Time-CDP-Feature-Store",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-NonItem-Page-Path-Modeling",
+      "target": "Skill-SR-GNN-Session-Recommendation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SR-GNN-Session-Recommendation",
+      "target": "Skill-NonItem-Page-Path-Modeling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-NonItem-Page-Path-Modeling",
+      "target": "Skill-Hierarchical-Product-KG",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hierarchical-Product-KG",
+      "target": "Skill-NonItem-Page-Path-Modeling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Nonlinear-Multi-Touch-Attribution",
+      "target": "Skill-Funnel-Analysis",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Nonlinear-Multi-Touch-Attribution",
+      "target": "Skill-Causal-Inference-Fundamentals",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Causal-Inference-Fundamentals",
+      "target": "Skill-Nonlinear-Multi-Touch-Attribution",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Post-Purchase-Review-Request-Dispatcher",
+      "target": "Skill-VOC-Sentiment-Dispatcher",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-VOC-Sentiment-Dispatcher",
+      "target": "Skill-Post-Purchase-Review-Request-Dispatcher",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-RFM-Segment-Campaign-Dispatcher",
+      "target": "Skill-Email-Personalization-Engine",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Shopify-Landing-Page-CRO",
+      "target": "Skill-AB-Testing-Statistical-Power",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Traffic-Source-Analysis",
+      "target": "Skill-PVM-Attribution-Window",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Traffic-Source-Analysis",
+      "target": "Skill-Hierarchical-Search-Intent",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Hierarchical-Search-Intent",
+      "target": "Skill-Traffic-Source-Analysis",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Uplift-Intervention-Priority-Queue",
+      "target": "Skill-AB-Test-Sequential-Design",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Bayesian-MMM-Scenario-Action-Plan",
+      "target": "Skill-MMM-Incrementality-Test",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Bayesian-MMM-Scenario-Action-Plan",
+      "target": "Skill-Attribution-Budget-Optimizer",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Attribution-Budget-Optimizer",
+      "target": "Skill-Bayesian-MMM-Scenario-Action-Plan",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-TikTok-Trending-Product-Signal",
+      "target": "Skill-Demand-Forecast-Causal-Model",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Demand-Forecast-Causal-Model",
+      "target": "Skill-TikTok-Trending-Product-Signal",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Agent-Fault-Tolerance",
+      "target": "Skill-Multi-Model-Fallback-Strategy",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Model-Fallback-Strategy",
+      "target": "Skill-Agent-Fault-Tolerance",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-AutoCopy-LLM-Ad-Copy-AB-Generator",
+      "target": "Skill-Agent-AB-Testing",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cost-Aware-Agent-Scheduling",
+      "target": "Skill-Agent-Task-Classification",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cost-Aware-Agent-Scheduling",
+      "target": "Skill-LLM-Token-Optimization",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cost-Aware-Agent-Scheduling",
+      "target": "Skill-Multi-Model-Orchestration",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cost-Aware-Agent-Scheduling",
+      "target": "Skill-Agent-Performance-Monitoring",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Cost-Aware-Agent-Scheduling",
+      "target": "Skill-DAG-Task-Decomposition",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-DAG-Task-Decomposition",
+      "target": "Skill-Cost-Aware-Agent-Scheduling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLMLingua-Context-Compression",
+      "target": "Skill-Token-Importance-Scoring",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLMLingua-Context-Compression",
+      "target": "Skill-Semantic-Preservation-Verification",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLMLingua-Context-Compression",
+      "target": "Skill-Multi-Agent-Context-Sharing",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Agent-Context-Sharing",
+      "target": "Skill-LLMLingua-Context-Compression",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Open-Source-Tool-Use-Model",
+      "target": "Skill-Open-Source-Tool-Use-Model",
+      "relation_type": "prerequisite",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Skill-Card-API-Serving",
+      "target": "Skill-Function-Signature-Parsing",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Skill-Card-API-Serving",
+      "target": "Skill-Sandbox-Code-Execution",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Skill-Card-API-Serving",
+      "target": "Skill-OpenAPI-Documentation-Generation",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Skill-Card-API-Serving",
+      "target": "Skill-API-Rate-Limiting-and-Quota",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Skill-Card-API-Serving",
+      "target": "Skill-Skill-Versioning-and-Rollback",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Skill-Card-API-Serving",
+      "target": "Skill-LLM-Agent-Tool-Calling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLM-Agent-Tool-Calling",
+      "target": "Skill-Skill-Card-API-Serving",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Skill-Card-API-Serving",
+      "target": "Skill-Distributed-Skill-Caching",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Distributed-Skill-Caching",
+      "target": "Skill-Skill-Card-API-Serving",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supplier-Negotiation-LLM-Agent",
+      "target": "Skill-Competitive-Price-Intelligence",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Competitive-Price-Intelligence",
+      "target": "Skill-Supplier-Negotiation-LLM-Agent",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Task-Adaptive-Topology",
+      "target": "Skill-Task-Adaptive-Topology",
+      "relation_type": "extension",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Verifiable-Diagnosis-DAG",
+      "target": "Skill-Dependency-Path-Planner]]",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dependency-Path-Planner]]",
+      "target": "Skill-Verifiable-Diagnosis-DAG",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Bonded-Warehouse-Inventory-Intelligence",
+      "target": "Skill-Demand-Forecasting-ARIMA-Prophet",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Bonded-Warehouse-Inventory-Intelligence",
+      "target": "Skill-Multi-Warehouse-Network-Design",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Bonded-Warehouse-Inventory-Intelligence",
+      "target": "Skill-Dynamic-Pricing-Clearance-Strategy",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Pricing-Clearance-Strategy",
+      "target": "Skill-Bonded-Warehouse-Inventory-Intelligence",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Bonded-Warehouse-Inventory-Intelligence",
+      "target": "Skill-Supply-Chain-Finance-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Finance-Optimization",
+      "target": "Skill-Bonded-Warehouse-Inventory-Intelligence",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Crowdsourced-Last-Mile-AI-Dispatch",
+      "target": "Skill-Demand-Forecasting-LSTM",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Demand-Forecasting-LSTM",
+      "target": "Skill-Crowdsourced-Last-Mile-AI-Dispatch",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Crowdsourced-Last-Mile-AI-Dispatch",
+      "target": "Skill-Rider-Reputation-System",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Rider-Reputation-System",
+      "target": "Skill-Crowdsourced-Last-Mile-AI-Dispatch",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-HS-Code-Auto-Classification",
+      "target": "Skill-Real-Time-Tariff-Calculator",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Real-Time-Tariff-Calculator",
+      "target": "Skill-HS-Code-Auto-Classification",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-HS-Code-Auto-Classification",
+      "target": "Skill-Customs-Document-OCR",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customs-Document-OCR",
+      "target": "Skill-HS-Code-Auto-Classification",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Last-Mile-Delivery-Prediction",
+      "target": "Skill-Dynamic-Pricing-Logistics-Cost",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Last-Mile-Delivery-Prediction",
+      "target": "Skill-Inventory-Positioning-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Inventory-Positioning-Optimization",
+      "target": "Skill-Last-Mile-Delivery-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Logistics-Carbon-Scope3-Tracker",
+      "target": "Skill-Supply-Chain-Visibility",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Visibility",
+      "target": "Skill-Logistics-Carbon-Scope3-Tracker",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Logistics-Carbon-Scope3-Tracker",
+      "target": "Skill-ESG-Compliance-Engine",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-ESG-Compliance-Engine",
+      "target": "Skill-Logistics-Carbon-Scope3-Tracker",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Logistics-Carbon-Scope3-Tracker",
+      "target": "Skill-Consumer-Carbon-Preference",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Consumer-Carbon-Preference",
+      "target": "Skill-Logistics-Carbon-Scope3-Tracker",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multicarrier-Parcel-Tracking-Fusion",
+      "target": "Skill-Cross-Border-Logistics-Data-Integration",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multicarrier-Parcel-Tracking-Fusion",
+      "target": "Skill-Customer-Complaint-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Customer-Complaint-Prediction",
+      "target": "Skill-Multicarrier-Parcel-Tracking-Fusion",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multicarrier-Parcel-Tracking-Fusion",
+      "target": "Skill-Inventory-Allocation-Across-Warehouses",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Inventory-Allocation-Across-Warehouses",
+      "target": "Skill-Multicarrier-Parcel-Tracking-Fusion",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Port-Congestion-ETA-Prediction",
+      "target": "Skill-Demand-Forecasting-Mother-Infant",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Demand-Forecasting-Mother-Infant",
+      "target": "Skill-Port-Congestion-ETA-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Port-Congestion-ETA-Prediction",
+      "target": "Skill-FBA-Inventory-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-FBA-Inventory-Optimization",
+      "target": "Skill-Port-Congestion-ETA-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Port-Congestion-ETA-Prediction",
+      "target": "Skill-Regional-Warehouse-Allocation",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Regional-Warehouse-Allocation",
+      "target": "Skill-Port-Congestion-ETA-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Returns-Quality-Grading-Engine",
+      "target": "Skill-Dynamic-Pricing-Engine",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Pricing-Engine",
+      "target": "Skill-Returns-Quality-Grading-Engine",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Returns-Quality-Grading-Engine",
+      "target": "Skill-Inventory-Demand-Forecasting",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Inventory-Demand-Forecasting",
+      "target": "Skill-Returns-Quality-Grading-Engine",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Returns-Quality-Grading-Engine",
+      "target": "Skill-Supplier-Quality-Scorecard",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supplier-Quality-Scorecard",
+      "target": "Skill-Returns-Quality-Grading-Engine",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Smart-Packaging-Optimizer",
+      "target": "Skill-Supply-Chain-Cost-Analysis",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Smart-Packaging-Optimizer",
+      "target": "Skill-Reverse-Logistics-Damage-Prediction",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Smart-Packaging-Optimizer",
+      "target": "Skill-Demand-Forecasting-By-Destination",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Demand-Forecasting-By-Destination",
+      "target": "Skill-Smart-Packaging-Optimizer",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Smart-Packaging-Optimizer",
+      "target": "Skill-Supplier-Selection-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supplier-Selection-Optimization",
+      "target": "Skill-Smart-Packaging-Optimizer",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Resilience-Stress-Test",
+      "target": "Skill-Supplier-Credit-Assessment",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Resilience-Stress-Test",
+      "target": "Skill-Dynamic-Pricing-Demand-Shock",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Resilience-Stress-Test",
+      "target": "Skill-Inventory-Optimization-Safety-Stock",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Inventory-Optimization-Safety-Stock",
+      "target": "Skill-Supply-Chain-Resilience-Stress-Test",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Supply-Chain-Resilience-Stress-Test",
+      "target": "Skill-Geopolitical-Risk-NLP-Monitor",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Geopolitical-Risk-NLP-Monitor",
+      "target": "Skill-Supply-Chain-Resilience-Stress-Test",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-ATO-Spatio-Temporal-Graph",
+      "target": "Skill-Anomaly-Detection-Unsupervised",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-ATO-Spatio-Temporal-Graph",
+      "target": "Skill-Graph-Neural-Network-Basics",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Explainable-Review-Adjudication",
+      "target": "Skill-BM25-Text-Retrieval",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Explainable-Review-Adjudication",
+      "target": "Skill-VOC-Mining-Aspect-Sentiment",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLM-Review-Manipulation-Detection",
+      "target": "Skill-Graph-Neural-Network-Basics",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLM-Review-Manipulation-Detection",
+      "target": "Skill-Text-Classification-Transformer",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLM-Review-Manipulation-Detection",
+      "target": "Skill-VOC-Mining-Aspect-Sentiment",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-VOC-Mining-Aspect-Sentiment",
+      "target": "Skill-LLM-Review-Manipulation-Detection",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Review-Fraud-Detection",
+      "target": "Skill-Feature-Engineering-For-Ecommerce",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Review-Fraud-Detection",
+      "target": "Skill-Graph-Neural-Network-Fundamentals",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Review-Fraud-Detection",
+      "target": "Skill-Anomaly-Detection-Ensemble",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Review-Fraud-Detection",
+      "target": "Skill-LLM-Review-Sentiment-Classification",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLM-Review-Sentiment-Classification",
+      "target": "Skill-Review-Fraud-Detection",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Review-Fraud-Detection",
+      "target": "Skill-Seller-Credit-Score-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Seller-Credit-Score-Prediction",
+      "target": "Skill-Review-Fraud-Detection",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Brand-Safety-Video-Content-Filter",
+      "target": "Skill-品牌合规卫士",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Creator-Economy-ROI-Model",
+      "target": "Skill-Creator-Economy-ROI-Model",
+      "relation_type": "extension",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Patent-Prior-Art-Risk-Scan",
+      "target": "Skill-Product-Regulatory-Compliance-Classification",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Product-Regulatory-Compliance-Classification",
+      "target": "Skill-Patent-Prior-Art-Risk-Scan",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Adaptive-Crawl-Scheduling",
+      "target": "Skill-Real-Time-Inventory-Sync",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Adaptive-Crawl-Scheduling",
+      "target": "Skill-API-Rate-Limit-Optimization",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-API-Rate-Limit-Optimization",
+      "target": "Skill-Adaptive-Crawl-Scheduling",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Advertising-API-Unified-Schema",
+      "target": "Skill-Advertising-Attribution-Model",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Advertising-Attribution-Model",
+      "target": "Skill-Advertising-API-Unified-Schema",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Clickstream-Persona-Pipeline",
+      "target": "Skill-Feature-Engineering-For-Clickstream",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Continuous-NLP-SEO-Morphing",
+      "target": "Skill-Streaming-VOC-Mining",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Continuous-NLP-SEO-Morphing",
+      "target": "Skill-Zero-Bid-Traffic-Hijacking",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Data-Provenance-Lineage",
+      "target": "Skill-Data-Collection-Pipeline",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Data-Provenance-Lineage",
+      "target": "Skill-Model-Explainability-LIME-SHAP",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Data-Provenance-Lineage",
+      "target": "Skill-Compliance-Audit-Framework",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Data-Provenance-Lineage",
+      "target": "Skill-Feature-Store-Management",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Feature-Store-Management",
+      "target": "Skill-Data-Provenance-Lineage",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Fake-Review-Detection",
+      "target": "Skill-Review-Data-Standardization",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Fake-Review-Detection",
+      "target": "Skill-VOC-Analysis-Pipeline",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Fake-Review-Detection",
+      "target": "Skill-Review-Sentiment-Classification",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Privacy-Preserving-Federated-Collection",
+      "target": "Skill-Differential-Privacy-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Privacy-Preserving-Federated-Collection",
+      "target": "Skill-Federated-Learning-Architecture",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Privacy-Safe-Identity-Resolution",
+      "target": "Skill-Encrypted-Data-Matching-Fundamentals",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Privacy-Safe-Identity-Resolution",
+      "target": "Skill-Differential-Privacy-Mechanisms",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Privacy-Safe-Identity-Resolution",
+      "target": "Skill-Multi-Touch-Attribution-with-Privacy",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Multi-Touch-Attribution-with-Privacy",
+      "target": "Skill-Privacy-Safe-Identity-Resolution",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Procurement-Email-Extraction",
+      "target": "Skill-NLP-Entity-Extraction",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-SemanticDQ-Data-Quality-Monitoring",
+      "target": "Skill-ProRCA",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-ProRCA",
+      "target": "Skill-SemanticDQ-Data-Quality-Monitoring",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Web-Page-Change-Detection",
+      "target": "Skill-Real-Time-Price-Monitoring",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Web-Page-Change-Detection",
+      "target": "Skill-Web-Page-Change-Detection",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Web-Page-Change-Detection",
+      "target": "Skill-Web-Page-Change-Detection",
+      "relation_type": "combinable",
+      "reason": "self_loop"
+    },
+    {
+      "source": "Skill-Web-Page-Change-Detection",
+      "target": "Skill-Inventory-Prediction",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Inventory-Prediction",
+      "target": "Skill-Web-Page-Change-Detection",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-LLM-Financial-Anomaly-Root-Cause-Analysis",
+      "target": "Skill-ProRCA",
+      "relation_type": "prerequisite",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Counterfactual-SC-Scenario-Sim",
+      "target": "Skill-Multi-Objective-Constrained-Planning",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Decision-Outcome-Closed-Loop-Learning",
+      "target": "Skill-Supply-Chain-RLHF-Preference-Align",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Dynamic-Carrier-Selection-Tag-Driven",
+      "target": "Skill-Proactive-Delivery-Exception-Handling",
+      "relation_type": "extension",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Tag-Schema-Engineering-Lifecycle",
+      "target": "Skill-Auto-Tagging-Pipeline-LLM",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    },
+    {
+      "source": "Skill-Auto-Tagging-Pipeline-LLM",
+      "target": "Skill-Tag-Schema-Engineering-Lifecycle",
+      "relation_type": "combinable",
+      "reason": "dangling_endpoint"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "authorization": {
+    "authorized_scope_sha256": "623b7e06ef8d3d267f57d2a88b628a11fc1b37d85e1a34efaf06e9fa0179c65b",
+    "confirmation_text_sha256": "8efd2bd13c9b52b40e98facb0c63c7f1104e5ab0acb52c8fa43015dc841a398b",
+    "forward_port_authorized": false,
+    "production_access_authorized": false,
+    "target_creation_authorized": false
+  },
+  "blocking_reason_codes": [
+    "DISK_FREE_BELOW_TARGET_ESTABLISHMENT_GUARD",
+    "WORKTREE_LOCATION_NOT_AUTHORIZED",
+    "TARGET_CREATION_NOT_AUTHORIZED"
+  ],
+  "canonical": {
+    "branch": "main",
+    "clean": true,
+    "normal_checkout": true,
+    "object_format": "sha1",
+    "remote_count": 1,
+    "submodule": false,
+    "upstream_present": true
+  },
+  "capacity": {
+    "canonical_worktree_bytes": 2502873088,
+    "checkout_overhead_ratio_basis_points": 11500,
+    "eligible_external_volume_count": 0,
+    "estimated_checkout_bytes": 2878304052,
+    "estimated_free_after_checkout_bytes": 1113886924,
+    "guard_passed": false,
+    "observed_free_bytes": 3992190976,
+    "required_free_before_bytes": 9320754996,
+    "shortfall_bytes": 5328564020,
+    "test_and_rollback_reserve_bytes": 6442450944,
+    "tracked_files": 6086,
+    "tracked_logical_bytes": 2488044931,
+    "volume_used_percent": 99.19
+  },
+  "content_sha256": "214b2b46d9587decb010c62a4a844734453099ed17c16a0a94136f8ee8df6427",
+  "evidence_grade": "L2-local-read-only-planning-readiness",
+  "future_command_plan": {
+    "base_head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "branch": "codex/p0-8e-b1-forward-port-91ac6c77",
+    "location_policy": "repository_external_sibling",
+    "operation": "git_worktree_add_new_branch_from_exact_head",
+    "rollback": "clean_non_force_worktree_remove_then_branch_delete",
+    "status": "not_executed_not_authorized"
+  },
+  "generated_at": "2026-08-23T23:15:00+08:00",
+  "mutation_policy": {
+    "branch_created": false,
+    "checkout_performed": false,
+    "commit_performed": false,
+    "dependency_installed": false,
+    "directory_created": false,
+    "external_side_effects": false,
+    "forward_port_performed": false,
+    "git_config_mutated": false,
+    "gitignore_mutated": false,
+    "host_configuration_mutated": false,
+    "migration_performed": false,
+    "production_accessed": false,
+    "ref_created": false,
+    "remote_mutated": false,
+    "source_files_mutated": false,
+    "target_created": false,
+    "worktree_created": false
+  },
+  "next_gate": {
+    "name": "project-scoped disk capacity remediation and worktree location owner decision",
+    "requires_separate_authorization": true,
+    "status": "not_executed_not_authorized"
+  },
+  "overall_status": "NO_GO_PENDING_DISK_CAPACITY_AND_WORKTREE_LOCATION_AUTHORIZATION",
+  "readiness_checks": [
+    {
+      "blocking_code": "",
+      "check_id": "canonical_exact_clean",
+      "observed": "head=dc4912a065b42eadd36303e9b865de78dba2a47c;tree=8e8820a8f3e5b7e1fa91b112e9cfa1035a416247;clean=true",
+      "required": "exact_head_tree_and_clean",
+      "status": "pass"
+    },
+    {
+      "blocking_code": "",
+      "check_id": "worktree_registry_clean",
+      "observed": "count=1;prunable=0;dry_run_findings=0",
+      "required": "no_locked_prunable_or_stale_target",
+      "status": "pass"
+    },
+    {
+      "blocking_code": "",
+      "check_id": "ref_and_path_collision_free",
+      "observed": "local_ref=false;remote_ref=false;target_exists=false",
+      "required": "all_false",
+      "status": "pass"
+    },
+    {
+      "blocking_code": "DISK_FREE_BELOW_TARGET_ESTABLISHMENT_GUARD",
+      "check_id": "disk_capacity_guard",
+      "observed": "free_bytes=3992190976;shortfall_bytes=5328564020",
+      "required": "free_bytes>=9320754996",
+      "status": "blocked"
+    },
+    {
+      "blocking_code": "WORKTREE_LOCATION_NOT_AUTHORIZED",
+      "check_id": "worktree_location_authorized",
+      "observed": "repository_external_sibling_recommended;owner_decision=pending",
+      "required": "explicit_owner_choice",
+      "status": "blocked"
+    },
+    {
+      "blocking_code": "TARGET_CREATION_NOT_AUTHORIZED",
+      "check_id": "target_creation_authorized",
+      "observed": "false",
+      "required": "separate_authorization",
+      "status": "blocked"
+    }
+  ],
+  "readiness_id": "p2s-git-target-readiness-7eb2e215687e9e56",
+  "readiness_stats": {
+    "blocked": 3,
+    "checks": 6,
+    "execution_ready": false,
+    "passed": 3
+  },
+  "result": "PASS_L2_LOCAL_ISOLATED_GIT_TARGET_READINESS_ASSESSED",
+  "schema_version": "paper2skills.git-provenance-isolated-target-readiness.v1",
+  "source_binding": {
+    "canonical_head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "canonical_tree": "8e8820a8f3e5b7e1fa91b112e9cfa1035a416247",
+    "decision_artifact_file_sha256": "67424cfbbc721116a035a8ba06a3761422b408ca1dfd2e16d55b922ffef9e631",
+    "decision_artifact_path": "artifacts/p0-8e-b1-b2-delta-provenance-decisions-2026-08-23/candidate/b1-b2-delta-owner-decisions.json",
+    "decision_content_sha256": "515327714b868ac58b61f71395890cdd59376b9474cd63397888aebced8c51e0",
+    "decision_set_id": "p2s-git-b1-b2-delta-decisions-91ac6c777d8295d5"
+  },
+  "target_proposal": {
+    "branch": "codex/p0-8e-b1-forward-port-91ac6c77",
+    "branch_exists": false,
+    "creation_authorized": false,
+    "location_authorized": false,
+    "location_policy": "repository_external_sibling",
+    "native_worktree_tool_available": false,
+    "parent_exists": true,
+    "project_local_worktree_root_exists": false,
+    "project_local_worktree_root_ignored": false,
+    "remote_tracking_ref_exists": false,
+    "target_basename": "paper_to_skills-p0-8e-b1-forward-port-91ac6c77",
+    "target_exists": false,
+    "target_path_sha256": "e022886edac19c4aa51eaa10488ea354e50c701073cbf6eae6722c3682620f18"
+  },
+  "worktree_registry": {
+    "count": 1,
+    "detached": 0,
+    "dry_run_prune_findings": 0,
+    "locked": 0,
+    "prunable": 0
+  }
+}

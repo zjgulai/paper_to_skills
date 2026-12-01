@@ -1,0 +1,167 @@
+{
+ "rule": "这 12 项不是缺陷：跨域/多域覆盖本身合法，工具按设计不自动改。本表给建议归属（按 HR-9 交付物口径），供将来决定是否引入 primary_domain 字段；未获批前不改 risk_events_ontology.yaml / agents_data.py。",
+ "basis": "artifacts/… 由 derive_biz_fields.py --index risk_events --index agents_data 现算（成员主节点的并集）",
+ "items": [
+  {
+   "kind": "risk_event",
+   "name": "asin-traffic-drop",
+   "domains": {
+    "CO": 4,
+    "AD": 5,
+    "IO": 1,
+    "SP": 1
+   },
+   "current_share": 0.364,
+   "suggested_primary": "CO",
+   "why": "流量下跌的首个交付物是「渠道侧的流量诊断与恢复动作」，广告只是其中一路来源（AD 5 与 CO 4 仅差 1）"
+  },
+  {
+   "kind": "risk_event",
+   "name": "tariff-fx-risk",
+   "domains": {
+    "SA": 3,
+    "TP": 2,
+    "CO": 3,
+    "IO": 1
+   },
+   "current_share": 0.222,
+   "suggested_primary": "TP",
+   "why": "关税/汇率的交付物是成本与现金影响测算，落「交易到利润与现金」（SA 3 与 CO 3 并列，但交付物属财务口径）"
+  },
+  {
+   "kind": "risk_event",
+   "name": "dtc-seo-geo-visibility",
+   "domains": {
+    "CO": 4,
+    "AD": 3
+   },
+   "current_share": 0.571,
+   "suggested_primary": "CO",
+   "why": "DTC 站内可见性的交付物是渠道内的曝光与转化改善，广告投放是配合手段"
+  },
+  {
+   "kind": "risk_event",
+   "name": "fba-storage-fee-surge",
+   "domains": {
+    "TP": 4,
+    "SA": 4
+   },
+   "current_share": 0.5,
+   "suggested_primary": "TP",
+   "why": "仓储费飙升的交付物是费用归因与利润影响（TP 4 与 SA 4 并列，但交付物属财务口径）"
+  },
+  {
+   "kind": "risk_event",
+   "name": "logistics-fulfillment-exception",
+   "domains": {
+    "SA": 5,
+    "OL": 4
+   },
+   "current_share": 0.556,
+   "suggested_primary": "SA",
+   "why": "履约异常的交付物是供给与交付侧的处置（SA 5 > OL 4），OL 侧是受影响方而非责任方"
+  },
+  {
+   "kind": "risk_event",
+   "name": "logistics-compliance-esg-risk",
+   "domains": {
+    "IO": 3,
+    "SA": 2,
+    "OL": 1
+   },
+   "current_share": 0.333,
+   "suggested_primary": "SA",
+   "why": "物流合规/ESG 的交付物是「能否合规交付」的判断，与 DG 分类、保税账册同族（SA-10）"
+  },
+  {
+   "kind": "agent",
+   "name": "agent-voc-decoder",
+   "category": "VOC 分析",
+   "domains": {
+    "IO": 8,
+    "SA": 3,
+    "OL": 5,
+    "CO": 2
+   },
+   "current_share": 0.444,
+   "suggested_primary": "IO",
+   "why": "VOC 解码的交付物是需求证据与问题地图（洞察到产品创新），category 自述即 VOC 分析"
+  },
+  {
+   "kind": "agent",
+   "name": "agent-sku-tag-scanner",
+   "category": "标签工程",
+   "domains": {
+    "IO": 5,
+    "SA": 4,
+    "CO": 2,
+    "TP": 1,
+    "OL": 2,
+    "AD": 3
+   },
+   "current_share": 0.294,
+   "suggested_primary": "IO",
+   "why": "标签质量扫描的交付物是商品资料/标签的可用性判断（IO-07）"
+  },
+  {
+   "kind": "agent",
+   "name": "agent-return-analyzer",
+   "category": "客服售后",
+   "domains": {
+    "OL": 9,
+    "SA": 2,
+    "AD": 4,
+    "IO": 3,
+    "CO": 2
+   },
+   "current_share": 0.45,
+   "suggested_primary": "OL",
+   "why": "退货根因分析的交付物是售后与忠诚侧的处置建议（OL 9 占绝对多数）"
+  },
+  {
+   "kind": "agent",
+   "name": "agent-cold-start-advisor",
+   "category": "选品增长",
+   "domains": {
+    "SA": 9,
+    "IO": 4,
+    "CO": 4,
+    "TP": 1,
+    "AD": 1
+   },
+   "current_share": 0.474,
+   "suggested_primary": "SA",
+   "why": "冷启动顾问的交付物是选品与首单供给方案（SA 9）"
+  },
+  {
+   "kind": "agent",
+   "name": "agent-video-content-mas",
+   "category": "内容营销",
+   "domains": {
+    "AD": 5,
+    "IO": 3,
+    "CO": 1,
+    "TP": 1,
+    "OL": 1
+   },
+   "current_share": 0.455,
+   "suggested_primary": "AD",
+   "why": "视频内容的交付物是渠道投放素材（AD 5）"
+  },
+  {
+   "kind": "agent",
+   "name": "agent-growth-diagnostics",
+   "category": "数据分析",
+   "domains": {
+    "AD": 5,
+    "TP": 2,
+    "SP": 2,
+    "SA": 1,
+    "IO": 1
+   },
+   "current_share": 0.455,
+   "suggested_primary": "AD",
+   "why": "增长诊断的交付物是投放与增长的诊断报告（AD 5，占 12 条中的 42%）"
+  }
+ ]
+}

@@ -1,0 +1,2664 @@
+                                           Design-Based Confidence Sequences: A General Approach to Risk
+                                                                             Mitigation in Panel Experiments
+
+                                                           Dae Woong Ham1 , Michael Lindon2 , Martin Tingley∗2 , and Iavor Bojinov3
+
+
+
+
+arXiv:2210.08639v4 [stat.ME] 20 Aug 2026
+                                              1
+                                                  Department of Statistics, Harvard University, 2 Netflix, U.S.A, 3 Harvard School of Business
+                                                                                                 August 24, 2026
+
+                                                                                                       Abstract
+
+                                                        Randomized experiments have become the standard method for companies to evaluate the perfor-
+                                                    mance of new products or services. Beyond aiding managerial decision-making, experiments mitigate
+                                                    risk by limiting the proportion of customers exposed to innovations. Since many experiments are con-
+                                                    ducted sequentially over time, an emerging strategy to further derisk the process is to allow managers to
+                                                    “peek” at the results as new data become available and stop the test if the results are statistically signif-
+                                                    icant. The class of statistical methods that allow managers to peek and still provide valid inference are
+                                                    often called anytime-valid since they maintain proper uniform type-1 error guarantees. In this paper, we
+                                                    extend existing anytime-valid approaches to accommodate the more complex yet standard settings in time
+                                                    series, switchback, and panel experiments. To achieve this, we leverage the design-based approach to fo-
+                                                    cus on assumption-light and managerial relevant finite-sample estimands defined on the study participants
+                                                    as a direct measure of the risks incurred by companies. As a special case, our (asymptotic) results also
+                                                    provide a robust method for achieving always-valid inference in A/B tests. We further provide a variance
+                                                    reduction technique incorporating modeling assumptions and covariates. Finally, we demonstrate the ef-
+                                                    fectiveness of our proposed approach through a simulation study and three real-world applications from
+                                                    Netflix. Our results show that using our confidence sequence, harmful experiments could be stopped after
+                                                    only observing a handful of units; for instance, our method would have stopped a 30,000 person Netflix
+                                                    experiment after the first 100 people.
+
+                                                 Keywords: Sequential Analysis, Anytime-valid inference, Asymptotic Confidence Sequence, A/B Test, Time
+                                           Series Experiments, Panel Experiments, Switchback Experiments, Peeking, Multi-arm Bandits, Adaptive Testing
+
+
+
+
+                                             ∗
+                                                 Currently at Microsoft. This research was conducted while employed at Netflix.
+
+
+                                                                                                           1
+1    Introduction
+Over the past decade, firms have widely adopted controlled experiments as the principled way of evaluating the perfor-
+mance of a new product or service (the treatment) relative to the current offering (the control). Researchers have found
+encouraging evidence that companies adopting control experimentation and developing a culture of experimentation
+see a boost in product innovation, identifying and scaling promising ideas, and informing strategic decision-making
+(Camuffo et al., 2020; Cohen and Levinthal, 1994; Cohen, Nelson and Walsh, 2002; Koning, Hasan and Chatterji,
+2022; Kohavi et al., 2013; Bakshy, Eckles and Bernstein, 2014; Li et al., 2015; Mao and Bojinov, 2021). For exam-
+ple, Koning, Hasan and Chatterji (2022) suggests that companies leveraging experimentation could see an increase of
+30-100% in revenue and visitation traffic after a year of initial adoption.
+    In addition to augmenting decision-making, experiments decrease the risk associated with innovation by limiting
+the initial proportion customers with access to the change (Kohavi, Tang and Xu, 2020; Bojinov and Gupta, 2022; Li,
+Mao and Bojinov, 2024). This is especially relevant for changes designed to improve operational metrics, such as page
+load time, bandwidth consumption, and CPU utilization, where the experiment is used as a quality control rather than
+learning user preferences. In such cases, companies often use phased releases or rollouts to balance the deployment
+speed with the need for risk management (Li, Mao and Bojinov, 2024; Lindon, Sanden and Shirikian, 2022). As large
+organizations often have millions of members, this small percentage still represents hundreds of thousands of users,
+providing sufficient power to detect even minor (negative) effects. However, if a treatment performs exceptionally
+poorly, prolonged exposure could lead to customer dissatisfaction and substantial revenue loss, a problem exacerbated
+by technology companies like Amazon, Netflix, and Microsoft conducting thousands of experiments on their customers
+each year (Thomke, 2020). From a manager’s perspective, it is vital to stop such negative experiments before they cause
+too much harm to the people in the study (Bojinov and Gupta, 2022). For example, in a recent experiment conducted
+at Netflix (discussed in detail in Section 7.2), the manager planned to terminate the experiment if the number of lost
+customers due to the new version exceeded a specific threshold, such as 10,000 out of 500,000 potential customers in
+the study. In order to minimize risk, it is necessary to stop harmful experiments quickly.
+    A potential solution involves allowing managers to continuously monitor and perform hypothesis tests on experi-
+mental results as new data becomes available and stopping the test if the results are significant. Although this practice
+(often known as “peeking”) is well known to invalidate the guaranteed type-1 error control (Johari, Pekelis and Walsh,
+2015), there exist methods that account for the peeking effect by widening the confidence interval, resulting in valid
+type-1 error control. This type of inference is often called “anytime-valid” inference because it allows researchers to
+sequentially test the same hypothesis at “anytime” while maintaining proper uniform type-1 error statistical guarantee
+at all times. However, a significant limitation of the existing research is the lack of methods that work beyond simple
+A/B tests and can work on time series, switchback, and panel experiments. For instance, switchback experiments are
+routinely implemented by marketplace companies, like Doordash, Lyft, and Uber, to quantify the impact of changes
+within a specific geographical area, like a city (Bojinov, Simchi-Levi and Zhao, 2020; Farronato, MacCormack and
+Mehta, 2018; Jia, Kallus and Yu, 2024; Glynn, Johari and Rasouli, 2020; Hu and Wager, 2024; Xiong, Chin and Taylor,
+
+
+
+                                                            2
+2023). In common switchback experiments, one experimental unit (as opposed to 𝑛 different individuals) is sequen-
+tially randomized to receive treatment or control for some pre-defined time, after which the outcomes are measured;
+this process is then repeated for 𝑇 periods. Time series experiments are the generalization of switchback experiments
+that allow the treatment assignment to dynamically update based on the observed data (Bojinov and Shephard, 2019).
+More generally, panel experiments — the generalization of time series experiments to multiple experimental units —
+have also grown in popularity as a way of increasing the personalization and power of experimentation (Bojinov, Ram-
+bachan and Shephard, 2021; Ni, Bojinov and Zhao, 2023). Prior work on anytime-valid inference does not directly
+apply to these settings because of the inherent intra-unit dependence that arises from the multiple observations on the
+same unit (Waudby-Smith et al., 2021; Lindon and Malek, 2022). Indeed, the problem is exacerbated whenever a unit’s
+outcome at time 𝑡 depends on prior treatments; these types of carryover effects are common and can be long-ranged.
+      In this paper, we focus on extending the current literature by proposing anytime-valid results that are also valid
+for time series and panel data experiments. Our proposed results focus on various causal estimands defined for the
+sample and are non-parameterically valid despite any non-stationarity or outcome dependencies through the design-
+based approach. A design-based approach uses the random treatment assignment as the basis of inference, which can
+equally be thought of as conditioning on the full set of (potential) outcomes, and performing inference on the sample.
+This approach has a long history dating back to Fisher and Neyman but has seen a resurgence in popularity as it allows
+us to perform inference on the realized sample and handle complicated experimental settings such as interference and
+non-stationarity with minimal assumptions (Fisher, 1935; Neyman, Iwaszkiewicz and Kolodziejczyk, 1935; Bojinov
+and Shephard, 2019; Ding, Feller and Miratrix, 2016; Zhao and Ding, 2021; Harshaw, Sävje and Wang, 2022). In our
+time series context, this approach naturally accommodates any time series dependency or carryover effects without
+additional assumptions while performing inference on the realized sample. Our estimand is managerially relevant for
+capturing risk while our results still retain all the benefits of the existing anytime-valid approaches. Moreover, our
+results are agnostic to the outcome distribution, working for continuous, count, and binary data. This is particularly
+important as most companies compute the results across thousands of business metrics that have very different distri-
+butions. Finally, our confidence sequences are practically easy to compute as they only rely on means and variances,
+which can be efficiently computed for large streaming and batched data.
+
+
+1.1     Outline
+
+In Section 2, we provide context on peeking and introduce the design-based framework for the relevant causal estimands
+and estimators in the time series setting. In Section 3, we first give a brief overview of how confidence sequences are
+constructed via martingales. Then, we propose an exact confidence sequence that is valid for general settings but
+depends on potentially unknown parameters of the data-generating process. Section 4 introduces an improved design-
+based asymptotic confidence sequence. Section 4.4 generalizes the results to the panel data setting where 𝑛 time series
+are observed. We also provide illustrative examples of using our design-based confidence sequence for each of the
+aforementioned setting. To emphasize our novel contributions, we start by presenting our results in the more complex
+time series setting. However, we still show how the simple typical A/B testing setting is a special case of our time
+
+
+                                                            3
+series setting in Section 4.3. Section 5 proposes an important variance reduction technique by incorporating prior
+information or covariates. Section 6 shows simulations that demonstrate the favorable properties of our main results
+and contrasts confidence sequences with confidence intervals to guide practitioners. In Section 7, we present three
+real world applications of our methodology to experiments that were run at Netflix. Finally, Section 8 presents our
+concluding remarks.
+
+
+
+2      Confidence sequences and time series causal inference
+
+2.1     Confidence intervals and sequences
+
+Unfortunately, performing multiple hypothesis tests (what is known informally as “peeking” at the data) invalidates the
+statistical guarantees when the experiment is designed for a single analysis at one fixed time. To formalize this, for a
+fixed 𝑡, 𝐼𝑡 is a valid confidence interval with type-1 error 𝛼 for the true treatment effect 𝜇𝑡 iff
+
+                                                    Pr(𝜇𝑡 ∈ 𝐼𝑡 ) ≥ 1 − 𝛼                                                (1)
+
+holds. Equation (1) shows that the probability of 𝐼𝑡 containing 𝜇𝑡 is at least 1 − 𝛼, where 𝛼 denotes the probability of
+failing to contain the truth (i.e., the type-1 error). Now, suppose we had a sequence of confidence intervals, {𝐼𝑡 }∞
+                                                                                                                    𝑡=1
+                                                                                                                        ;
+Equation (1) does not provide uniform type-1 error rate control. Specifically, for any 𝑆 ⊂  , even if 𝐼𝑡 satisfies (1)
+for all 𝑡 ∈ 𝑆, there is no reason to expect that Pr(∀𝑡 ∈ 𝑆, 𝜇 ∈ 𝐼𝑡 ) ≥ 1 − 𝛼. Figure 1 illustrates the inflated type-1 error
+when performing a 𝑡-test every time a new observation is observed, where each observation is independently drawn
+from a 𝑁(0, 1). For example, after 500 observations, the type-1 error is uncontrolled at 70% when 𝛼 = 0.10 as shown
+by the blue line. The issue is further exacerbated if the data come from a time series or panel experiment with adaptive
+assignment mechanism because of the additional correlation in the observations.
+      To overcome the inflated type-1 error issue, researchers have proposed using methods to compute sequences of
+confidence intervals that allow analysts to continuously monitor the experiment (Lindon and Malek, 2022; Waudby-
+Smith and Ramdas, 2020; Darling and Robbins, 1967; Wang and Ramdas, 2022; Howard et al., 2020). For example,
+many companies, such as Adobe (Waudby-Smith et al., 2021), Microsoft (Waudby-Smith et al., 2022), and Netflix
+(Lindon and Malek, 2022; Lindon, Sanden and Shirikian, 2022), have recently started incorporating the aforementioned
+methods in their experimentation platforms. Confidence sequences are sequences of confidence sets with time-uniform
+coverage guarantees, that is, the probability that all confidence sets cover the estimand is at least 1 − 𝛼. Formally, a
+sequence of intervals {𝑉𝑡 }∞
+                           𝑡=1
+                               is a 1 − 𝛼 confidence sequence for a parameter 𝜇𝑡 , e.g., time-varying ATE, if
+
+                                    Pr(∀𝑡, 𝜇𝑡 ∈ 𝑉𝑡 ) ≥ 1 − 𝛼 ⟺ Pr(∃𝑡, 𝜇𝑡 ∉ 𝑉𝑡 ) ≤ 𝛼.                                    (2)
+
+It follows that Pr(𝜇𝑇 ∉ 𝑉𝑇 ) ≤ 𝛼 for arbitrary data-dependent stopping rule 𝑇 . In words, Equation (2) allows the
+analyst to continuously monitor ongoing experiments through 𝑉𝑡 and also immediately stop the experiment whenever
+the manager desires (for example detecting a significant negative treatment effect for the Netflix sign-up page experi-
+ment) while controlling the error below the nominal threshold, as depicted by the dotted blue and red lines in Figure 1,
+
+
+                                                              4
+                                                    Inflated Type−1 Error Under Continuous Monitoring
+
+
+
+                                              0.6
+
+
+
+
+                               Type−1 Error
+                                                                                                         alpha
+                                              0.4                                                            0.05
+                                                                                                             0.1
+
+                                              0.2
+
+
+
+                                              0.0
+                                                     0          250        500         750        1000
+                                                                 Number of Observations
+
+Figure 1: The figure plots the type-1 error when an analyst performs an 𝛼 = 0.05 and 𝛼 = 0.1 level 𝑡-test every time a new observation
+arrives (𝑥-axis), when the data is independently and identically drawn from a 𝑁(0, 1) distribution. The solid red and blue lines show
+the inflated type-1 error rates as the number of observations grows for 𝛼 = 0.05 and 𝛼 = 0.10, respectively. The corresponding
+horizontal dotted lines show the expected type-1 error at 0.05 and 0.10, respectively.
+
+
+
+
+uniformly at all times.
+      Additionally, anytime-valid inference enables companies to use any data-dependent stopping rules to terminate
+experiments early while still being statistically valid through Equation (2). This further allows companies to rapidly
+and safely scale the number of experiments that are performed by automating the experiment lifecycle. For example,
+the manager can algorithmically terminate the experiment when the confidence sequence excludes zero, or when the
+confidence sequence is sufficiently small around zero indicating that any difference, if it exists, is not practically mean-
+ingful. As we show in our empirical application, this type of large-scale automation has the potential to significantly
+de-risk innovation.
+
+
+2.2     Time Series Causal Estimands
+
+In time series experiments, one unit is sequentially randomized into treatment or control at each time 𝑡 = 1, … , 𝑇 . Let
+𝑊𝑡 denote the treatment assignment at time 𝑡; we typically assume that 𝑊𝑡 is binary, with 𝑊𝑡 = 0 representing control
+and 𝑊𝑡 = 1 representing treatment. After the treatment assignment, we observe an outcome 𝑌𝑡 . Together, we observe
+two time series {𝑊𝑡 , 𝑌𝑡 }𝑇𝑡=1 . In our empirical example, the unit of interest is a customer, the treatment is sending a
+message alert at day 𝑡 (𝑊𝑡 = 1) or not (𝑊𝑡 = 0). The outcome is then a measure of engagement 𝑌𝑡 , on day 𝑡. For all
+results in this paper, 𝑇 is allowed to be an arbitrary data-dependent stopping time, e.g., stopping the experiment as soon
+as a negative or positive treatment effect is detected. In most applied settings, there are often strong carryover effects
+such that the potential outcome is not only a function of its current treatment assignment but of the whole treatment
+assignment path (Bojinov and Shephard, 2019; Bojinov, Rambachan and Shephard, 2021). For example, consider a
+ride-sharing platform that is evaluating a new surge pricing algorithm; so, at each time 𝑡, all drivers and passengers
+in a geographical area are assigned to either the new algorithm (𝑊𝑡 = 1) or the old algorithm (𝑊𝑡 = 0), thus the
+experimental unit is the entire ride-sharing algorithm as opposed to each driver and/or passenger. In this setting, high
+
+
+                                                                                 5
+prices can temporarily dissuade passengers from ordering a car at time t, which can increase demand at time 𝑡 + 1
+(Bojinov, Simchi-Levi and Zhao, 2020; Farronato, MacCormack and Mehta, 2018; Aronow et al., 2020; Toulis and
+Kao, 2013). Under the potential outcomes formulation of causal inference, we allow such carryover effects by assuming
+that at each time 𝑡, {𝑌𝑡 (𝑤1∶𝑡 )} (as opposed to 𝑌𝑡 (𝑤𝑡 )), corresponding to what would happen if the unit is assigned to a
+treatment assignment path 𝑤1∶𝑡 = (𝑤1 , … , 𝑤𝑡 ).
+    We can connect the potential outcomes to the observed outcome by noting that
+
+                                                𝑌𝑡 = 𝟏(𝑊1∶𝑡 = 𝑤𝑜𝑏𝑠 )𝑌 (𝑤𝑜𝑏𝑠
+                                                               1∶𝑡 𝑡    1∶𝑡
+                                                                            ),                                          (3)
+
+under the assumption of no non-compliance that is trivially satisfied in our experimental setup throughout the whole
+paper. For the remainder of the paper for any variable 𝑂𝑡 , we denote 𝑂1∶𝑡 = (𝑂1 , … , 𝑂𝑡 ).
+    Throughout, we treat the potential outcomes as fixed and leverages the randomization due to the experiment for
+inference. Therefore, Equation (3) shows that 𝑌𝑡 is only random through 𝑊𝑡 because the potential outcomes are fixed
+constants. This is typically referred to as a design-based approach and can equivalently be derived by conditioning on
+the full set of potential outcomes (Abadie et al., 2020; Rubin, 1974; Basse and Airoldi, 2017). To make this formal,
+we first denote the entire collection of potential outcomes up to time 𝑡 as
+
+                                              𝑌1∶𝑡 (∙) = {𝑌1 (∙), 𝑌2 (∙), … , 𝑌𝑡 (∙)},
+
+where 𝑌𝑡 (∙) = {𝑌𝑡 (𝑤1∶𝑡 ) ∶ 𝑤1∶𝑡 ∈ {0, 1}𝑡 } denotes the entire possible collection of potential outcome at time 𝑡. The
+design-based approach crucially conditions on 𝑌𝑡 (∙) for all 𝑡. Consequently, we denote 𝑡 as the sigma-algebra that
+contains 𝑌𝑡 (∙) and all observed data up to time 𝑡, {𝑊𝑗 , 𝑌𝑗 }𝑡𝑗=1 , conditional on the potential outcomes.
+    Generally, we can define the treatment effect at time 𝑡 for any arbitrary treatment paths 𝑤1∶𝑡 , 𝑤′1∶𝑡 ,
+
+                                           𝜏𝑡 (𝑤1∶𝑡 , 𝑤′1∶𝑡 ) ∶= 𝑌𝑡 (𝑤1∶𝑡 ) − 𝑌𝑡 (𝑤′1∶𝑡 ).
+
+However, as the number of potential outcomes grows exponentially with 𝑡, most 𝜏𝑡 (𝑤1∶𝑡 , 𝑤′1∶𝑡 ) cannot be estimated
+from the observed data without imposing additional assumptions (Bojinov and Shephard, 2019). To see the diffi-
+culty of the problem, consider only 𝑇 = 3 total time steps. There are 23 = 8 total assignment path combinations
+𝑌3 (1, 1, 1), 𝑌3 (0, 1, 1), … , 𝑌3 (0, 0, 0). We only observe one treatment path 𝑤𝑜𝑏𝑠
+                                                                                  1∶3
+                                                                                      , thus observing only one of the eight
+combinations. If we make no modeling assumptions on the relationships between the different potential outcomes,
+then it is not possible to make progress and estimate 𝜏𝑡 (𝑤1∶𝑡 , 𝑤′1∶𝑡 ) for any 𝑤1∶𝑡 , 𝑤′1∶𝑡 from one treatment assignment
+observation. This problem is exponentially exacerbated with larger 𝑇 .
+    To make progress, Bojinov and Shephard (2019) proposed focusing on the contemporaneous causal effect (CTE)
+that is a function of the observed treatment path.
+
+Definition 2.1 (Contemporaneous Causal Effect (Bojinov and Shephard, 2019)).
+
+                                                                                             1∑
+                                                                                                𝑡
+                      𝜏𝑡 (𝑤𝑜𝑏𝑠     ) ∶= 𝑌𝑡 (𝑤𝑜𝑏𝑠     , 1) − 𝑌𝑡 (𝑤𝑜𝑏𝑠     , 0),    𝜏̄𝑡 ∶=          𝜏 (𝑤𝑜𝑏𝑠    )
+                           1∶(𝑡−1)           1∶(𝑡−1)             1∶(𝑡−1)                     𝑡 𝑗=1 𝑗 1∶(𝑗−1)
+
+
+
+                                                                 6
+       The causal estimand 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                1∶(𝑡−1)
+                                        )1 , captures the short-term treatment effect of the unit receiving one additional
+treatment relative to control, conditional on the past. Typically, we focus on the temporal average of the CTE, 𝜏̄𝑡 . Note
+that although companies often wish to estimate the total treatment effect had they deployed the treatment for all times
+versus control, i.e., 𝜏𝑡total ∶= 𝑌𝑡 (1, 1, … , 1) − 𝑌𝑡 (0, 0, … , 0), this estimand is impossible to estimate without making
+strong (often parametric) assumptions about the outcome processes. Therefore, we focus on the CTE as a meaningful
+and attractive proxy for 𝜏𝑡total that can be non-parametrically estimated from the observed data (Bojinov and Shephard,
+2019). Note that in the special case when there are no carryover effects, the CTE reduces to the familiar average
+treatment effect (ATE), 𝑌𝑡 (1) − 𝑌𝑡 (0), and is exactly equivalent to 𝜏𝑡total .
+       Furthermore, there are several generalizations of the CTE discussed in Bojinov and Shephard (2019) that can
+reduce the dependency on the observed assignment path by taking an expectation over it, also known as the “stepping-
+approach”. Additionally, we can impose limits on the duration of the carryover effects by assuming that 𝑌𝑡 (𝑤1∶𝑡 ) only
+depends on the last 𝑝 treatment assignments, allowing us to write the potential outcomes as 𝑌𝑡 (𝑤(𝑡−𝑝+1)∶𝑡 ). Section 3 of
+(Bojinov and Shephard, 2019) details how to incorporate this assumption to estimate more general causal effects such
+as 𝜏𝑡total . For brevity, we focus on the CTE without making any assumptions on the carryover effect. However, all our
+results can be generalized to the aforementioned generalization of the CTE, making our paper practically relevant for
+most meaningful estimands.
+
+
+2.3       Estimation and Inference
+
+Although the individual treatment effect at time 𝑡, 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                         1∶(𝑡−1)
+                                                                 , 1) − 𝑌𝑖 (𝑤𝑜𝑏𝑠
+                                                                             1∶(𝑡−1)
+                                                                                     , 0), is never jointly observed, we use the
+inverse propensity score estimator (Horvitz and Thompson, 1952; Imbens and Rubin, 2015) 𝜏̂𝑡∣𝑡−1 that is unbiased for
+the individual treatment effect, where
+
+                                                           1{𝑊𝑡 = 1}𝑌𝑡        1{𝑊𝑡 = 0}𝑌𝑡
+                                              𝜏̂𝑡∣𝑡−1 ∶=                  −                                                         (4)
+                                                             𝑝𝑡∣𝑡−1 (1)         𝑝𝑡∣𝑡−1 (0)
+
+and 𝑝𝑡∣𝑡−1 (𝑤) ∶= Pr(𝑊𝑡 = 𝑤 ∣ 𝑡−1 ). We purposefully allow the treatment assignment to be fully adaptive based
+on the past data 𝑡−1 , as is the case when multi-armed bandits are used. This allows our results to accommodate
+any adaptive time series experiments, where the propensity scores themselves are changing. For example, in our
+empirical application evaluating messaging, the company used an adaptive treatment allocation to learn how individuals
+responded to these message alerts in the past and updated the assignment probabilities of sending another message or
+not at day 𝑡 accordingly. Furthermore, this also allows us to tackle the common bandit settings, where an agent is
+typically tasked to maximize reward and pull the next arm as a function of all the previous treatment assignments
+(Slivkins, 2019; Sutton and Barto, 2018).
+       To ensure that 𝜏̂𝑡 is well defined, we make the following positivity assumption.
+
+   1
+       We specifically define the causal estimand as a function of our observed treatment path to show that our causal estimand changes
+as a function of our treatment path. Furthermore, defining the treatment effect in this way is similar to focusing on the average effect
+on the treated (ATT), which is a widely accepted causal estimand that changes as a function of the data (Imbens and Rubin, 2015).
+
+
+
+                                                                     7
+Assumption 2.1 (Probabilistic Treatment Assignment). There exists an 𝜖 > 0 such that for every 𝑡 ∈ ℕ, 𝑤 ∈ {0, 1}
+the following holding almost surely
+                                                    0 + 𝜖 < 𝑝𝑡∣𝑡−1 (𝑤) < 1 − 𝜖
+
+In words, Assumption 2.1 states that the propensity scores for every individual is bounded away from zero and one
+in the limit. We require the 𝜖 parameter since our main results hold asymptotically. Assumption 2.1 states that each
+unit arriving to the sign-up page has some positive probability to see both the new or current offering. Lastly, classical
+results show that the average of 𝜏̂𝑡∣𝑡−1 is an unbiased estimator of 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                          1∶(𝑡−1)
+                                                                                  ), providing also a simple estimate of the
+(upper bound) of the variance. The variance estimate is an upper bound because the actual variance term contains the
+product 𝑌𝑖 (𝑤𝑜𝑏𝑠
+             1∶𝑡
+                 , 1)𝑌𝑖 (𝑤𝑜𝑏𝑠
+                          1∶𝑡
+                              , 0), which are never jointly observed. Thus, we use the following inequality 𝑎2 + 𝑏2 ≥ 2𝑎𝑏
+for any 𝑎, 𝑏 ∈ ℝ to obtain the following upper bound. Throughout the rest of the paper we (with a slight abuse of
+wording) use “variance estimate” or “estimated variance” to refer to an estimate of the upper-bound of the variance
+(not the exact variance).
+
+Theorem 2.1 (Mean and Variance of Inverse Propensity Score Estimator). Under Assumption 2.1,
+
+                                            1∑
+                                                𝑇
+                                                  𝐸(𝜏̂𝑡∣𝑡−1 ∣ 𝑡−1 ) = 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                            1∶(𝑡−1)
+                                                                                    ).
+                                            𝑇 𝑡=1
+
+Furthermore, the upper bound of the variance has the following unbiased estimator
+
+                                                                              1{𝑊𝑡 = 1}𝑌𝑡2        1{𝑊𝑡 = 0}𝑌𝑡2
+                  Var(𝜏̂𝑡∣𝑡−1 ∣ 𝑡−1 ) ≤ 𝐸(𝜎̂ 𝑡∣𝑡−1
+                                              2
+                                                    ∣ 𝑡−1 ),      2
+                                                                𝜎̂ 𝑡∣𝑡−1 ∶=                   +                   ,     (5)
+                                                                                𝑝𝑡∣𝑡−1 (1)2         𝑝𝑡∣𝑡−1 (0)2
+
+where all expectations throughout the rest of this paper is taken with respect to the randomness of the treatment assign-
+ment conditioning on the potential outcomes.
+
+    The proof is provided in Appendix B. Finally, we also assume the potential outcomes are bounded.
+
+Assumption 2.2 (Bounded Potential Outcomes Under Carryover Effects).
+
+                                                     lim sup |𝑌𝑡 (𝑤1∶𝑡 )| ≤ 𝑀
+                                                        𝑡
+
+for all 𝑤1∶𝑡 ∈ {0, 1}𝑡 , 𝑀 ∈ ℝ, where lim sup is taken over all time points 𝑡 = 1, 2, … , ∞.
+
+The value of 𝑀 can be chosen to be extreme, ensuring that this assumption holds. This strategy is commonly employed
+to satisfy the regularity conditions necessary for design-based inference (Bojinov and Shephard, 2019; Lei and Ding,
+2020). In the finite-population framework, it is likely implausible for any units to have infinite potential outcome.
+Furthermore, Assumption 2.2 is about the realized potential outcome. More concretely, this assumption states that
+the units allocated to the experiment have finite responses on the metrics used to evaluate the test. Therefore, we view
+Assumption 2.2 as a mild regularity condition. Although the value of 𝑀 can be extreme, we show in Section 4 the value
+of 𝑀 has consequences on our exact confidence sequence but no impact on our main proposed asymptotic confidences
+sequence.
+
+
+                                                                 8
+2.4     Design-based approach
+
+We now provide a brief overview of the design-based (also known as finite population) approach to analyzing random-
+ized experiments and explain our rational for adopting this approach over the more common super-population approach
+to sequential testing (Johari, Pekelis and Walsh, 2015; Waudby-Smith et al., 2021).
+      The fundamental difference between the finite-population and the super-population approach lies in the target
+estimand and the resulting inference assumptions (Imbens and Rubin, 2015, Chapter 6). In the super-population ap-
+proach, the experimental unit(s) are assumed to have been sampled (typically i.i.d.) from a hypothetical (infinite)
+super-population. The estimand of interest is then defined on the hypothetical super-population; for example, a standard
+estimand in this setting is the population average treatment effect. In the finite population, there are no assumptions on
+the existence of a super-population, and the causal estimand is defined on the realized sample; for example, a standard
+estimand in this setting is the sample average treatment effect.
+      Under the design-based approach, the only source of randomness comes from the assignment mechanism, as the
+potential outcomes are considered to be fixed (unknown) quantities (equivalently, this can be thought of as conditioning
+on the full set of unobserved potential outcomes). Therefore, the observed outcome, 𝑌𝑡 = 𝟏(𝑊1∶𝑡 = 𝑤𝑜𝑏𝑠 )𝑌 (𝑤𝑜𝑏𝑠
+                                                                                                   1∶𝑡 𝑡    1∶𝑡
+                                                                                                                ), is
+random only through the randomness in the treatment assignment 𝑊1∶𝑡 , which is used for inference. Conversely, the
+super-population approach focuses on the randomness induced by the random sampling of unit(s), allowing us to model
+the potential outcome, 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                            1∶𝑡
+                                ), as a random variable. The observed outcome is then random due to both the random
+treatment assignment and random potential outcome. The randomization is then only used to justify that treatment
+assignment is independent of all covariates rather than for inference.
+      Often, the super-population perspective is mathematically simpler, but the sampling assumptions can at times
+be more challenging to justify, whereas the finite-population approach makes no such assumptions but is often more
+mathematically complicated. Specifically, in the time series experiment setting, where a single unit is considered,
+there is no reasonable super-population (hypothetical or otherwise) that the inference can focus on, as was discussed
+in Bojinov and Shephard (2019). More formally, in order to achieve super-population inference, one must define what
+“population” the treatment effect generalizes to, i.e., typically in a non-time series setting we usually make an i.i.d
+assumption and state that the potential outcome (𝑌𝑖 (1), 𝑌𝑖 (0)) ∼ 𝑃 (iid across 𝑖 individuals from a superpopulation of
+infinite units) for a common distribution 𝑃 . In this setting, one can take the estimates learned from 𝑛 individuals and
+generalize that effect to a large super-population 𝑃 of infinite individuals. However, in a time series setting, where there
+are time serial correlations, we must specify the whole vector of potential outcomes (𝑌1∶𝑇 (1), 𝑌1∶𝑇 (0)) ∼ 𝐏𝑇 follows
+a time series distribution 𝐏𝑇 . More importantly, we need to specify what 𝐏𝑇 generalizes too, equivalent to what 𝑃
+generalizes to. In this case there is no easy analogy to separate out the treatment effect from the time-series outcome
+process. Theoretically, we could try to generalize the “time element” 𝑇 to represent samples from a super-population
+process. For example, if 𝑇 was a 10 day process from Dec. 15 - Dec. 25, then we could generalize 𝐏𝑇 to any 10 day
+process in the whole year, i.e., to Feb. 15 - Feb. 25. This is difficult to justify without strong parametric assumptions
+such as a weakly stationary process. To avoid this issue, most existing works on the design and analysis of time series
+experiments take the design-based approach (Bojinov, Rambachan and Shephard, 2021; Bojinov and Shephard, 2019;
+
+
+                                                             9
+Bojinov, Simchi-Levi and Zhao, 2020) and focus on finite-sample estimands like the CTE in Definition 2.1.
+      Moreover, since our paper is motivated to develop methods that can stop experiments when the risk of the study is
+deemed too large, what practically matters is the realized cost on the experimental units, not the cost on a hypothetical
+super-population. For example, managers often want to stop an experiment if the treatment is adversely impacting
+customers’ engagement, as measured on the customer in the study by the CTE. Instead, the super-population estimand,
+
+                                         𝜏 𝑠𝑝 ∶= 𝐸[𝑌𝑡 (𝑤obs
+                                                        1∶𝑡−1
+                                                              , 1) − 𝑌𝑡 (𝑤obs
+                                                                          1∶𝑡−1
+                                                                                , 0)]
+
+takes an expectation with respect to the hypothetical distribution from which the unit was sampled, the interpretation
+is then that the manager would stop the experiment as soon the population level cost was deemed to be significant.
+Practically, this is rarely the stopping criteria managers wish to apply.
+      Despite these differences, the point estimates of the treatment effect are the same as the inverse propensity score
+point estimator in Equation (4). However, the variance expressions are not only different but also require different
+assumptions to be valid for their respective estimands. In particular, estimating Var(𝑌𝑡 (𝑤1∶𝑡 )) requires accounting for
+the additional source of randomness from the potential outcomes 𝑌𝑡 (𝑤1∶𝑡 ) in the super-population approach. In a typical
+randomized experiment, to justify using the sample variance estimator requires assuming that all treatment and control
+units have the same variance (Johari, Pekelis and Walsh, 2015). In the time series setting, however, this is equivalent
+to assuming homoscedastic variance over time since there is only a single unit. This limiting assumption precludes the
+possibility of a non-stationary time series structure. If this assumption is false, the variance estimate would be invalid,
+resulting in invalid inference. Furthermore, to deal with outcome dependency, (Waudby-Smith et al., 2021) proposes
+a sample splitting approach to properly estimate the variances. On the other hand, the design-based approach bypasses
+all the aforementioned issues because 𝑌𝑡 (𝑤1∶𝑡 ) is constant, thus when estimating Var(𝑌𝑡 (𝑤1∶𝑡 )) we directly use 𝑌𝑡2 (as
+shown in the expression in 𝜎̂ 𝑡∣𝑡−1
+                              2     ) for valid inference on the realized finite sample.
+      In summary, we chose the design-based approach to appropriately tackle the time series setting. Specifically,
+the design-based approach focuses on finite-population estimands appropriate for the one-unit time series experiment.
+Consequently, it also allows us to perform inference while tackling non-stationarity and carryover effects without mak-
+ing additional assumptions on the outcome 𝑌𝑡 or time series structure. In exchange, the design-based approach does
+not make inference for an infinite/hypothetical population and formally makes valid inference for the obtained sample.
+However, we show that this in-sample estimand is also an estimand relevant for risk mitigation to managers.
+
+
+
+3      Exact design-based confidence sequences
+
+3.1     Confidence sequence construction through martingales
+
+We begin by introducing how confidence sequences are constructed through martingales. Equation (2) requires that
+the confidence sequence 𝑉𝑡 contains the target parameter uniformly, allowing managers to perform hypothesis tests at
+every time. On one hand, this can be viewed as a multiple-testing problem, where we control for type-1 error while
+performing multiple hypothesis tests. Although any naive approach such as Bonferroni correction will technically lead
+
+
+                                                             10
+to valid type-1 error guarantees, such an approach leads to uncontrolled type-2 error since 𝛼 → 0 as time grows. Thus,
+the state-of-the-art approaches have used martingale constructions that automatically give a time-uniform guarantee
+through Ville’s maximal inequality (Ville, 1939).
+
+Lemma 3.1 (Ville’s Maximal Inequality). Let 𝑄𝑛 be a non-negative supermartingale with respect to a filtration  with
+initial value 𝑄0 = 1. Then,
+                                                         (                 )
+                                                                         1
+                                                       Pr ∃𝑛 ∈ ℕ0 ∶ 𝑄𝑛 ≥     ≤ 𝛼.
+                                                                         𝛼
+Contrasting Lemma 3.1 with the desired guarantee in Equation (2), we see that Ville’s Maximal Inequality directly gives
+the desired uniform type-1 error guarantee. Thus, most constructions of confidence sequences rely on constructing a
+non-negative supermartingale and applying Lemma 3.1 to achieve the time-uniform guarantee (Lindon and Malek,
+2022; Howard et al., 2020; Waudby-Smith and Ramdas, 2020). In fact, recently (Ramdas et al., 2020) show that all
+confidence sequences rely implicitly or explicitly on a martingale construction.
+
+
+3.2     Design-based exact confidence sequence
+
+We now construct an exact (finite-sample valid) confidence sequence. Building upon existing works in (Waudby-Smith
+et al., 2022; Fan, Grama and Liu, 2015) and applying it to our time series setting, we utilize a truncated gamma mixture
+given by
+                                                                 𝛿 𝛿 𝑒−𝛿(1−𝜆) (1 − 𝜆)𝛿−1
+                                                       𝑓 (𝜆) =
+                                                                      Γ(𝛿) − Γ(𝛿, 𝛿)
+for any 𝛿 > 0, where Γ(., .) is the incomplete gamma function to help build our exact confidence sequence.
+
+Theorem 3.2 (Design-based Non-asymptotic Confidence Sequence for the CTE with Gamma Mixture). Suppose
+{𝑊𝑡 , 𝑌𝑡 }𝑇𝑡=1 are observed for arbitrary data dependent stopping time 𝑇 , where Assumptions 2.1 and 2.2 are satisfied.
+Let 𝑚 ∶= 𝑀∕𝑝𝑚𝑖𝑛 , where 𝑝𝑚𝑖𝑛 = min 𝑝𝑡∣𝑡−1 (𝑤), i.e., 𝑚 is the most extreme value our estimate 𝜏̂𝑡 can take for any 𝑡.
+                                      𝑡,𝑤
+                ∑
+Denote 𝑆𝑡∣𝑡−1 ∶= 𝑡𝑗=1 𝜎̂ 𝑗∣𝑗−1
+                         2     . Let the lower confidence sequence 𝐿𝑡 be defined as
+
+                                                                                               2
+                                             𝐿𝑡 ∶= inf {𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                             1∶(𝑡−1)
+                                                                     ) ∶ 𝑉𝑡 (𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                                  1∶(𝑡−1)
+                                                                                          )≥     },
+                                                                                               𝛼
+
+where                                              (              )(            )
+                                                      𝛿 𝛿 𝑒−𝛿             1
+                          𝑉𝑡 (𝜏𝑡 (𝑤𝑜𝑏𝑠     )) ∶=                                    𝐹 (1, 𝐵𝑡 + 𝛿 + 1, 𝐴𝑡 + 𝐵𝑡 + 𝛿)
+                                   1∶(𝑡−1)        Γ(𝛿) − Γ(𝛿, 𝛿)        𝐵𝑡 + 𝛿 1 1
+                                                   ∑𝑡                   𝑜𝑏𝑠
+                                                     𝑗=1 𝜏̂𝑡∣𝑡−1 − 𝜏𝑡 (𝑤1∶(𝑡−1) )           𝑆𝑡∣𝑡−1
+                                            𝐴𝑡 ∶=                                 , 𝐵𝑡 ∶=          .
+                                                                 𝑚                           𝑚2
+and 1 𝐹1 (., ., .) is Kummer’s confluent hypergeometric function. Similarly, define the upper confidence sequence as
+
+                                                                                                      2
+                                      𝑈𝑡 ∶= 1 − inf {1 − 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                              1∶(𝑡−1)
+                                                                      ) ∶ 𝑉𝑡 (1 − 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                                       1∶(𝑡−1)
+                                                                                               )≥       }.
+                                                                                                      𝛼
+
+Then (𝐿𝑡 , 𝑈𝑡 ) forms a valid (1−𝛼) confidence sequence for the running mean of the contemporaneous average treatment
+effect 𝜏̄𝑡 (𝑤𝑜𝑏𝑠
+             1∶(𝑡−1)
+                     ).
+
+
+
+                                                                      11
+      The proof is in Appendix D and follows previous proof techniques in (Waudby-Smith et al., 2022). There are two
+main practical limitations to Theorem 3.2. First, the confidence sequence scales with 𝑀, which is dependent on both
+the observed and missing potential outcomes. Although Assumption 2.2 can be seen as a mild regularity condition,
+analysts often do not know this extreme value, except in special cases such as binary outcomes. This issue is further
+exacerbated if there exists one extreme potential outcome.
+      Second, in the spirit of a sequential test, the analyst may desire to change 𝑝𝑡∣𝑡−1 (𝑤) as data arrives. However,
+Theorem 3.2 requires 𝑝𝑚𝑖𝑛 to be determined before the start of the experiment, thus restricting the treatment assignment
+probabilities to a pre-specified range. Although this is common practice for many experiments, the confidence width
+further scales inversely with 𝑝𝑚𝑖𝑛 . We remark that there exist more sophisticated methods that can bypass this issue with
+stronger concentration inequalities (Waudby-Smith et al., 2022) that allow using the empirical variance as opposed to
+the minimum 𝑝𝑚𝑖𝑛 .
+                                                                                                            √
+      Despite these limitations, this confidence sequence is shown to have provably an asymptotic rate of 𝑂( 𝐵𝑡 log(𝐵𝑡 )∕𝑡),
+which is near optimal (Waudby-Smith et al., 2022). We present an alternative exact confidence sequence in Appendix C
+that suffers from a suboptimal rate but has a closed-form expression.
+
+
+
+4      Design-based asymptotic confidence sequences
+We now improve the design-based non-asymptotic confidence sequence introduced in Section 3.2 by relaxing assump-
+tions and obtaining an asymptotically valid confidence sequence. Asymptotic confidence sequences were first intro-
+duced by (Waudby-Smith et al., 2021), and we extend their work to the design-based framework by tackling more
+complex experimental settings in the time series and panel data settings.
+
+
+4.1     Asymptotic confidence sequence
+
+Informally, asymptotic confidence sequences are valid confidence sequences after a “sufficiently large” time. Although
+this may worry practitioners since confidence sequences, by definition, should have valid coverage at all times (in-
+cluding early times), we show through simulations in Section 6 that the empirical coverage remains robust in practice
+because the confidence sequence width for early times is wide in part due to our upper bound variance estimator.
+
+Definition 4.1 (Asymptotic Confidence Sequences (Waudby-Smith et al., 2021)). We say that (𝜇̂ 𝑖 ± 𝑉𝑖 ) is a two-sided
+(1 − 𝛼) asymptotic confidence sequence for a target parameter 𝜇𝑖 if there exists a non-asymptotic confidence sequence
+(𝜇̂ 𝑖 ± 𝑉̃𝑖 ) for 𝜇𝑖 such that
+                                                    𝑉̃𝑡 𝑎.𝑠.
+                                                        ←←←←←←←→ 1.                                                (6)
+                                                    𝑉𝑡
+Furthermore, we say 𝑉𝑡 has an approximation rate 𝑅 if 𝑉̃𝑡 − 𝑉𝑡 = 𝑂𝑎.𝑠. (𝑅), where 𝑅 can be interpreted as how fast the
+approximation error 𝑉̃𝑡 − 𝑉𝑡 is decreasing.
+
+      To readers familiar with asymptotic confidence intervals, the above definition may be puzzling. To give some
+intuition, the idea of “couplings” has been used in the literature of strong approximations and invariance principals
+
+
+                                                            12
+(Einmahl, 1987; Komlos, Major and Tusnády, 1976) to formally define asymptotic confidence intervals. This litera-
+ture defines a (1 − 𝛼) asymptotic confidence interval if there exists a non-asymptotic (unknown) confidence interval
+centered at the same statistic such that the difference between this non-asymptotic and asymptotic confidence interval
+is negligible asymptotically. Equation (6) captures the same notion except we replace all convergence statement with
+almost-sure convergence to satisfy the time uniform guarantee required of confidence sequences.2 Throughout the rest
+of the paper (including the appendix), we omit subscript “a.s.” from 𝑜𝑎.𝑠. (.) and 𝑂𝑎.𝑠. (.) to simplify notation.
+
+
+4.2      Design-based asymptotic confidence sequence for the CTE
+
+We now state one of the main result of our paper, namely that we can construct asymptotically valid confidence se-
+quences for 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                 1∶(𝑡−1)
+                         ) using 𝜏̂𝑡∣𝑡−1 and our estimated variance 𝜎̂ 𝑡∣𝑡−1
+                                                                       2     . Before stating the theorem, we require one
+additional assumption so that our variance is well-behaved and does not vanish in the limit to allow for asymptotic
+approximations.
+
+Assumption 4.1 (Non-Vanishing Variance). In Appendix B, we show that Var(𝜏̂𝑡∣𝑡−1 ) ≤ 𝜎𝑡∣𝑡−1
+                                                                                      2     , where
+
+                                                         𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                              1∶(𝑡−1)
+                                                                      , 1)2       𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                       1∶(𝑡−1)
+                                                                                               , 0)2
+                                               2
+                                              𝜎𝑡∣𝑡−1 =                        +                        .                  (7)
+                                                             𝑝𝑡∣𝑡−1 (1)               𝑝𝑡∣𝑡−1 (0)
+
+We say Assumption 4.1 holds if
+
+                                   1                      ∑𝑡
+                                                                        𝑡→∞
+                               ∑𝑡                   ̃
+                                           = 𝑜(1) ⟺ 𝑆𝑡 ∶=      2
+                                                              𝜎𝑗∣𝑗−1 ←←←←←←←←←←→ ∞ almost surely.
+                                     2
+                                𝑗=1 𝜎𝑡∣𝑡−1                𝑗=1
+
+                                   𝑎.𝑠.
+Assumption 4.1 holds if 1𝑡 𝑆̃𝑡 ←←←←←←←→ 𝜎∗2 or if 𝜎12 = 𝜎22 = ⋯ = 𝜎𝑇2 . Informally, Assumption 4.1 is satisfied as long as the
+potential outcomes do not vanish to zero as time grows. Conversely, one way Assumption 4.1 does not hold is if the
+response of all the units arriving over time suddenly vanish to zero after a certain time. We believe this is unlikely in
+practice.
+
+Theorem 4.1 (Design-based Asymptotic Confidence Sequences for the Contemporaneous Treatment Effect with Carry-
+over Effects). Suppose {𝑊𝑡 , 𝑌𝑡 }𝑇𝑡=1 are observed for arbitrary data dependent stopping time 𝑇 , where Assumptions 2.1-
+4.1 are satisfied. Then,                                √
+                                                        √                    (                )
+                                          1∑           1√
+                                           𝑡
+                                                        √ 𝑆𝑡∣𝑡−1 𝜂 2 + 1       𝑆𝑡∣𝑡−1 𝜂 2 + 1
+                                               𝜏̂    ±                   log
+                                          𝑡 𝑗=1 𝑗∣𝑗−1 𝑡        𝜂2                   𝛼2
+
+forms a valid (1−𝛼) asymptotic confidence sequence for the running mean of the CTE, 𝜏̄𝑡 (𝑤𝑜𝑏𝑠         ), with approximation
+       (√                       )                                                             1∶(𝑡−1)
+
+rate 𝑜    𝑆̃𝑡∣𝑡−1 log 𝑆̃𝑡∣𝑡−1 ∕𝑡 for any pre-specified constant 𝜂 > 0, where 𝑆𝑡∣𝑡−1 is defined in Theorem 3.2.
+
+       The proof is in Appendix E and follows from using strong martingale difference sequence approximation, con-
+structing a martingale from the limiting Gaussian distribution, and plugging in a consistent variance estimator. In
+contrast to the non-asymptotic confidence sequence presented in Section 3.2, the confidence width has no expressions
+   2
+       This is further discussed and proven in Appendix C.4 of (Waudby-Smith et al., 2021)
+
+
+                                                                      13
+                          Novelty Effect: Running Mean of Contemporaneous Treatment Effect
+
+
+                    200
+
+
+
+
+                    100
+
+
+
+
+                      0
+
+
+
+                            0            1000            2000            3000            4000            5000
+                                                                 Time
+
+Figure 2: Novelty Effect of Message-Alert Treatment (Example 4.1). The red contours show the lower and upper confidence
+sequence for the time varying novelty treatment effect of message alerts at 𝛼 = 0.05 using Theorem 4.1. The red dotted line
+represents the true time varying treatment effect that diminishes to zero and the black horizontal dotted line represents the zero
+(null) line.
+
+
+
+
+related to 𝑝𝑚𝑖𝑛 or 𝑀, thus making it a fully general result. Ignoring constant terms, Theorem 4.1 also shows that the
+                                                                         √
+width scales similar to a confidence interval, which usually scales as 𝑂( 𝑆𝑡 ∕𝑡). However, the confidence sequence has
+an extra log penalty term to achieve the necessary time-uniform guarantees (see Section 6.3 for simulations comparing
+confidence intervals and sequences).
+     Lastly, 𝜂 is a tuning parameter typically chosen by the analyst to minimize the confidence width at a certain fixed
+time. Given 𝑆̃𝑛 and 𝑡, the confidence width can be minimized for a choice of 𝜂, and we give a closed form expression for
+the minimum in Appendix F. Although the choice of 𝜂 can impact the confidence sequence especially at the beginning
+when sample size is small, the choice of 𝜂 becomes less significant as more data arrives. Consequently, for all examples
+and simulations we choose 𝜂 so that the width is minimized at time 10 since the confidence sequence width is the largest
+at early times. We now illustrate Theorem 4.1 through Example 4.1.
+
+Example 4.1 (Novelty Effect of Message Alerting Treatment). Inspired by a Netflix case discussed later in Section 7,
+suppose one individual is experimented on across day 𝑡 and the treatment is whether to send a push notification over
+text or email to this individual at day 𝑡 (𝑊𝑡 = 1) or not (𝑊𝑡 = 0). We record whether the individual engaged with
+the product on day 𝑡 or not, i.e., 𝑌𝑡 = 1 if the individual engaged on day 𝑡. For simplicity, suppose the individual is
+randomly selected to receive a message at day 𝑡 or not with a fair Bern(0.5) coin flip. Suppose the user’s engagement
+increases substantially in the beginning based on the new treatment but the treatment effect diminishes over time (to
+zero) because the user has grown used to the treatment (often known as novelty effect). Furthermore, we assume that
+the message alerting treatment is only effective if the user did not receive a message alert at the previous time. Formally,
+we simulate data under the following model:
+                                                                                       √
+                                   𝑌𝑡 (𝑤𝑡−1 = 0, 𝑤𝑡 = 1) = 𝑌𝑡 (𝑤𝑡−1 = 0, 𝑤𝑡 = 0) + 500∕ 𝑡
+
+and 𝑌𝑡 (𝑤𝑡−1 = 0, 𝑤𝑡 = 0) = 𝑌𝑡 (𝑤𝑡−1 = 1, 𝑤𝑡 = 0) = 𝑌𝑡 (𝑤𝑡−1 = 1, 𝑤𝑡 = 1) ∼ 𝑁(25, 102 ), i.e., there is indeed carryover
+
+
+                                                                14
+                                                                                                  √
+effects. We exaggerate the initial treatment effect to start at 500, which decreases with order 1∕ 𝑡, to clearly show
+the time varying effect. Figure 2 shows that the confidence sequence uniformly covers the true time varying running
+mean of the contemporaneous treatment effect (in red) at all times. Although the analyst would reject the null effect at
+approximately 𝑡 = 200, the analyst would also see a diminishing time varying treatment effect had the analyst suspected
+a novelty effect and continued running the experiment.
+
+
+4.3       Average Treatment Effect for 𝑁 Non-Interfering Units
+
+Before generalizing our results to the panel data setting, we briefly show how all our results carry through in the simpler
+case when estimating the ATE of 𝑁 units instead of one time series. Concretely, suppose now we have 𝑛 units arriving
+sequentially. For each unit, we randomly assign each unit to a treatment 𝑊𝑖 and subsequently observe a corresponding
+outcome 𝑌𝑖 so that we observe data {𝑊𝑖 , 𝑌𝑖 }𝑁
+                                             𝑖=1
+                                                 . We remark that all notation is similar to the time series setting except
+we replace subscript time 𝑡 with individual units 𝑖 = 1, 2, … , 𝑛.
+       Our goal is to estimate the finite-sample average treatment effect 𝜏𝑁 for the 𝑁 individuals in our obtained experi-
+mental sample.
+
+Definition 4.2 (Finite-Sample Average Treatment Effect).
+
+                                                                  1 ∑
+                                                                       𝑁
+                                                         𝜏𝑁 ∶=         𝑌 (1) − 𝑌𝑖 (0),
+                                                                  𝑁 𝑖=1 𝑖
+
+where 𝑁 denotes our finite-sample population of interest. In a sequential experimental setting, 𝑁 changes as more
+data arrives (further formalized in Theorem 3.2). In Definition 4.2, we impose the no-interference assumption that is
+typically assumed in this setting as the 𝑁 individuals are independently arriving and do not affect each other’s outcome.
+       We keep all the same estimators, 𝜏̂𝑡∣𝑡−1 , 𝜎̂ 𝑡∣𝑡−1
+                                                     2     , but we replace subscript 𝑡 with 𝑖, i.e., 𝜏̂𝑖∣𝑖−1 , 𝜎̂ 𝑖∣𝑖−1
+                                                                                                                   2     , respectively, to
+denote the estimate of the treatment effect and variance of each individual 𝑖. Because this setting is a simpler setting than
+the time series with carryover effects and dependencies across time, our results directly hold in this simpler setting when
+estimating the ATE in Definition 4.2. For completeness, we formally present the analogue of our main Theorem 4.1 as
+a Lemma in this setting. However, all results including results in later sections carry through similarly.
+
+Lemma 4.2 (Design-based Asymptotic Confidence Sequence for the ATE). Assume the same setting as that in Theo-
+rem 4.13 is satisfied. Then,                               √
+                                                           √                (            )
+                                                1∑        1√
+                                                 𝑛
+                                                           √ 𝑆𝑛 𝜂 2 + 1       𝑆𝑛 𝜂 2 + 1
+                                                     𝜏̂ ±               log
+                                                𝑛 𝑖=1 𝑖 𝑛        𝜂2               𝛼2
+forms
+  (√ a valid (1 −) 𝛼) asymptotic confidence sequence for the average treatment effect 𝜏𝑛 with approximation rate
+𝑜     𝑆̃𝑛 log 𝑆̃𝑛 ∕𝑛 for any pre-specified constant 𝜂 > 0.
+
+We provide an example of applying Lemma 4.2 to the multi-arm bandit setting in Appendix A.
+   3
+       In Assumption 4.1 the expression of 𝜎𝑡∣𝑡−1
+                                            2
+                                                  contained 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                 1∶(𝑡−1)
+                                                                         , 1)2 , 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                      1∶(𝑡−1)
+                                                                                              , 0)2 . For this setting, we replace those potential
+outcomes with 𝑌𝑖 (1)2 , 𝑌𝑖 (0)2 since there is no carryover effect.
+
+
+                                                                        15
+4.4     Panel data setting
+
+4.4.1     Setting and notation
+
+The above theorems and results focus on the context of time series experiment. In practice, many organizations run
+multiple time series experiments for all 𝑛 fixed units, where we observe multiple responses 𝑌𝑖,𝑡 for each unit 𝑖 =
+1, 2, … , 𝑛 (Bojinov, Rambachan and Shephard, 2021), combining the familiar ATE of 𝑛 units in Section 4.3 across
+time 𝑡. In this setting, we also observe the treatment assignment 𝑊𝑖,𝑡 for each unit 𝑖 across time 𝑡, where as before 𝑤𝑖,𝑡
+is a realization of this random variable and 𝑤𝑖,1∶𝑡 denotes the entire treatment path for unit 𝑖 until time 𝑡. Although our
+above setting allows for any general carryover effects, in this setting we assume that each unit’s potential outcome is
+only a function of its own treatment assignment path. More formally,
+
+Assumption 4.2 (Independence of Potential Outcome Across Units). 𝑌𝑖,𝑡 (𝑤−𝑖,1∶𝑡 , 𝑤𝑖,1∶𝑡 ) = 𝑌𝑖,𝑡 (𝑤′−𝑖,1∶𝑡 , 𝑤𝑖,1∶𝑡 ) for all
+𝑤−𝑖,1∶𝑡 , 𝑤′−𝑖,1∶𝑡 , 𝑖 = 1, 2, … , 𝑛, and 𝑡 = 1, 2, … , 𝑇 , where 𝑤−𝑖,1∶𝑡 denotes the treatment assignment paths for all units
+up to time 𝑡 except unit 𝑖.
+
+      Concretely, Assumption 4.2 states that one unit’s treatment does not impact another, likely disconnected, unit’s
+outcome. This would be violated, for example, if units in the experiment communicate about their Netflix experience
+to each other. This assumption allows us to denote each unit’s potential outcome as 𝑌𝑖,𝑡 (𝑤𝑖,1∶𝑡 ), where we again assume
+the potential outcome is also not a function of the future treatment assignments. As before, we denote the entire
+collection of potential outcome for all units at time 𝑡 as
+
+                              𝑌𝑛,𝑡 (∙) = {𝑌1,𝑡 (𝑤1,1∶𝑡 ), 𝑌2,𝑡 (𝑤2,1∶𝑡 ), … , 𝑌𝑛,𝑡 (𝑤𝑛,1∶𝑡 ) ∶ 𝑤𝑖,1∶𝑡 ∈ {0, 1}𝑡 }
+
+and consequently define the entire collection of potential outcome for all units up to time 𝑡 as 𝑌𝑛,1∶𝑡 (∙) = {𝑌𝑛,1 (∙), 𝑌𝑛,2 (∙), … , 𝑌𝑛,𝑡 (∙)}.
+      The new filtration 𝑛,𝑡 denotes the sigma algebra containing the information set of all treatment assignment 𝑊𝑖,1∶𝑡
+and observed outcome 𝑌𝑖,𝑡 up to time 𝑡 for all units 𝑖. Furthermore, the filtration always contains the entire potential
+outcome set 𝑌𝑛,1∶𝑇 (∙). Similar to Assumptions 2.1 and 2.2, we assume all the potential outcomes are bounded and the
+treatment assignments are bounded away from zero or one, which we now state under one assumption.
+
+Assumption 4.3 (Bounded Potential Outcomes and Treatment Assignment in Panel Data Setting).
+
+                     lim sup 𝑌𝑖,𝑡 (𝑤𝑖,1∶𝑡 ) ≤ 𝑀,        0 + 𝜖 < 𝑝𝑖,𝑡∣𝑡−1 (𝑤) ∶= Pr(𝑊𝑖,𝑡 = 𝑤 ∣ 𝑛,𝑡−1 ) < 1 − 𝜖,
+                        𝑖,𝑡
+
+for 𝑀 ∈ ℝ and all 𝑖 = 1, 2, … , 𝑛, 𝑡 = 1, 2, … , 𝑇 , and 𝑤𝑖,1∶𝑡 ∈ {0, 1}𝑡 , where lim sup is taken over all units 𝑖 and time
+periods 𝑡.
+
+      Assumption 4.3 allows the experimenter to adapt the treatment assignments for unit 𝑖 not only as a function of the
+previous unit 𝑖’s treatment assignment and response but also all the other units’ treatment assignment and response.
+Lastly, since we have multiple units 𝑛, our causal estimand changes to the contemporaneous treatment effect averaged
+over 𝑛 units:
+                                                           1∑
+                                                              𝑛
+                                 𝜏𝑛,𝑡 (𝑤𝑜𝑏𝑠         ) ∶=        𝑌 (𝑤𝑜𝑏𝑠        , 1) − 𝑌𝑖,𝑡 (𝑤𝑜𝑏𝑠       , 0),                     (8)
+                                        1∶𝑛,1∶(𝑡−1)        𝑛 𝑖=1 𝑖,𝑡 𝑖,1∶(𝑡−1)               𝑖,1∶(𝑡−1)
+
+
+
+                                                                     16
+where 𝑤𝑜𝑏𝑠
+       1∶𝑛,1∶(𝑡−1)
+                   denotes the entire observed treatment path for all units 𝑖 = 1, 2, … , 𝑛 up to time 𝑡 − 1. As a reminder,
+all causal estimands in Equation (8) and Definition 2.1 also capture quantities directly related to the experimental
+sample, allowing managers to perform efficient risk mitigation.
+
+
+4.4.2   Aggregation
+
+One naive, but powerful, approach to sequentially test for 𝜏𝑛,𝑡 (𝑤𝑜𝑏𝑠
+                                                                  1∶𝑛,1∶(𝑡−1)
+                                                                              ) is to simply “stack” or aggregate the data
+and apply the same techniques from Section 4 to a single time series of 𝑛𝑇 observations.
+    To illustrate this, consider our full panel data matrix
+
+                                                      ⎡𝑌                               ⎫
+                                                                 𝑌1,2 … 𝑌1,𝑇 ⎤ ⎪
+                                                      ⎢ 1,1                          ⎥⎪
+                                                      ⎢𝑌         𝑌2,2 … 𝑌2,𝑇 ⎥ ⎪
+                                                      ⎢ 2,1                          ⎥ ⎬ Units
+                                                      ⎢ ⋮          ⋮    ⋮        ⋮ ⎥⎪
+                                                      ⎢                              ⎥⎪
+                                                      ⎢𝑌                             ⎥
+                                                      ⎣ 𝑛,1      𝑌 𝑛,2 …      𝑌  𝑛,𝑇 ⎦ ⎪
+                                                      ⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟ ⎭
+                                                                    Time
+where the rows denote time horizon and the columns denote the 𝑛 units. At each time 𝑡, we observe the 𝑡th column
+of the above matrix. The naive aggregation method concatenates all columns from the above matrix into one row and
+models the data as a single time series
+
+                                             (𝑌1,1 , … , 𝑌𝑛,1 , 𝑌1,2 , … , 𝑌𝑛,2 , … , 𝑌1,𝑇 , … , 𝑌𝑛,𝑇 ).
+                                              ⏟⏞⏞⏞⏞⏟⏞⏞⏞⏞⏟ ⏟⏞⏞⏞⏞⏟⏞⏞⏞⏞⏟                 ⏟⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏟
+                                                     𝑡=1                  𝑡=2                       𝑡=𝑇
+
+With this aggregation, we observe 𝑡̃ = 1, 2, … , 𝑛𝑇 time points and apply Theorem 4.1 on the above aggregated time
+series. Because at each time 𝑡 we simultaneously observe 𝑛 observations, the width of the confidence sequence further
+decreases with 𝑛. Since many organizations typically have large number of experimental units, the confidence sequence
+width can be small even at very early times 𝑡 and the asymptotics more credible. To formalize this, we further denote
+the aggregated causal estimates and variance estimates as
+
+                                                           1∑                                      ∑
+                                                               𝑛                                   𝑛
+                                                                                       2                     2
+                                             𝜏̂∙,𝑡∣𝑡−1 =        𝜏̂       ,          𝜎̂ ∙,𝑡∣𝑡−1 =          𝜎̂ 𝑖,𝑡∣𝑡−1 ,
+                                                           𝑛 𝑖=1 𝑖,𝑡∣𝑡−1                           𝑖=1
+
+respectively, where
+                           1{𝑊𝑖,𝑡 = 1}𝑌𝑖,𝑡           1{𝑊𝑖,𝑡 = 0}𝑌𝑖,𝑡                 2
+                                                                                                   1{𝑊𝑖,𝑡 = 1}𝑌𝑖,𝑡2          1{𝑊𝑖,𝑡 = 0}𝑌𝑖,𝑡2
+            𝜏̂𝑖,𝑡∣𝑡−1 ∶=                         −                          ,     𝜎̂ 𝑖,𝑡∣𝑡−1 ∶=                          +
+                              𝑝𝑖,𝑡∣𝑡−1 (1)                 𝑝𝑖,𝑡∣𝑡−1 (0)                              𝑝𝑖,𝑡∣𝑡−1 (1)2             𝑝𝑖,𝑡∣𝑡−1 (0)2
+are the corresponding individual level counterparts of 𝜏̂𝑡∣𝑡−1 and 𝜎̂ 𝑡∣𝑡−1 , respectively. Finally, we also have the corre-
+sponding assumption for Assumption 4.1.
+
+Assumption 4.4 (None Vanishing Variance for Panel Data Setting). Let Var(𝜏̂𝑖,𝑡∣𝑡−1 ∣ 𝑛,𝑡−1 ) ≤ 𝜎𝑖,𝑡∣𝑡−1
+                                                                                                 2       , where 𝜎𝑖,𝑡∣𝑡−1
+                                                                                                                  2
+
+is equivalent to 𝜎𝑡∣𝑡−1
+                  2     (defined in Assumption 4.1) except it is defined for individual level potential outcomes. Then we
+assume that
+                                1                              ∑𝑡
+                                                                               𝑡→∞
+                           ∑𝑡            = 𝑜(1) ⟺ ̃
+                                                  𝑆 ∙,𝑡∣𝑡−1 ∶=      2
+                                                                   𝜎∙,𝑗∣𝑗−1 ←←←←←←←←←←→ ∞ almost surely,
+                                  2
+                            𝑗=1 𝜎∙,𝑗∣𝑗−1                       𝑗=1
+
+
+                                                                             17
+                   ∑𝑛
+where 𝜎∙,𝑡∣𝑡−1
+       2       =    𝑖=1 𝜎𝑖,𝑡∣𝑡−1 .
+                         2
+
+
+
+Theorem 4.3 (Design-Based Confidence Sequence for the Average Contemporaneous Treatment Effect for Panel Data).
+Suppose {𝑊𝑖,𝑡 , 𝑌𝑖,𝑡 }𝑖,𝑡 are observed for all units 𝑖 = 1, 2, … , 𝑛 and 𝑡 = 1, 2, … , 𝑇 for any arbitrary data dependent
+                                                                                               ∑
+stopping time 𝑇 , where Assumptions 4.2-4.4 are satisfied. Denote 𝜏̄𝑛,𝑡 (𝑤𝑜𝑏𝑠
+                                                                            1∶𝑛,1∶(𝑡−1)
+                                                                                        ) ∶= 1𝑡 𝑡𝑗=1 𝜏𝑛,𝑗 (𝑤𝑜𝑏𝑠
+                                                                                                            1∶𝑛,1∶(𝑗−1)
+                                                                                                                        ) as the
+                                                                                                                ∑𝑡
+running mean for the average contemporaneous treatment effect defined in Equation (8) and 𝑆∙,𝑡∣𝑡−1 ∶= 𝑗=1 𝜎̂ ∙,𝑗∣𝑗−1     2     .
+Then,                                                 √
+                                                      √                      (                  )
+                                     1∑             1√
+                                        𝑡
+                                                      √ 𝑆∙,𝑡∣𝑡−1 𝜂 2 + 1       𝑆∙,𝑡∣𝑡−1 𝜂 2 + 1
+                                          𝜏̂      ±                      log
+                                     𝑡 𝑗=1 ∙,𝑗∣𝑗−1 𝑡𝑛          𝜂2                     𝛼2
+
+forms a valid (1 − 𝛼) asymptotic confidence sequence for 𝜏̄𝑛,𝑡 (𝑤𝑜𝑏𝑠                   ) with approximation rate
+  (√                            )                                          1∶𝑛,1∶(𝑡−1)
+
+𝑜    𝑆̃∙,𝑡∣𝑡−1 log 𝑆̃∙,𝑡∣𝑡−1 ∕𝑡𝑛 and for any pre-specified constant 𝜂 > 0.
+
+      The proof is omitted because under the stated assumptions it is identical to that of Theorem 4.1 replacing time with
+𝑡̃ = 1, 2, … , 𝑛𝑇 and stacking the panel data into one time series. Theorem 4.3 shows that our confidence sequence
+                                          √
+width further scale approximately with 1∕ 𝑛.
+      One advantage of the aggregation approach is that it can also account for units that enter the experiment at different
+times. Although for clarity we present the results when there are exactly the same 𝑛 units at each time 𝑡, our method
+also accommodates staggered adoption when the total number of units 𝑛 are different at each time 𝑡, i.e., units can both
+be entering and leaving at any time point 𝑡. In such a case the causal estimand will also consequently change according
+to the different units that enter and exit. We present an example using Theorem 4.3 in Example 5.1.
+
+
+
+5      Variance reduction technique via proxy outcomes
+In the previous sections, our confidence sequences were constructed with estimators that only leverage the observed
+treatment and outcomes. In practice, there may be available covariates 𝑋 or prior information that an analyst can
+leverage to further reduce the confidence sequence width through the use of proxy outcomes.
+
+
+5.1     Proxy outcomes in single time series experiment
+
+We first illustrate how to incorporate covariates in the general case for the single time series experiment (Section 4.4).
+We first denote 𝑓̂𝑡 (𝑋1∶𝑇 , 𝑌1∶(𝑡−1) , 𝑊1∶(𝑡−1) ) to be the prediction for 𝑌𝑡 using any available covariate information 𝑋1∶𝑇 =
+(𝑋1 , 𝑋2 , … , 𝑋𝑇 ) (each 𝑋𝑡 may be multi-dimensional) and our previous data (𝑊 , 𝑌 ) until time 𝑡 − 1. For brevity, we
+define 𝑌̂𝑡∣𝑡−1 ∶= 𝑓̂𝑡 (𝑋1∶𝑇 , 𝑌1∶(𝑡−1) , 𝑊1∶(𝑡−1) ). Since our prediction is based only on a function of our filtration 𝑋,𝑡−1 ,
+defined by enriching 𝑡−1 to include the information set for all covariate 𝑋1∶𝑇 , (Bojinov and Shephard, 2019) defines
+𝑌̂𝑡∣𝑡−1 as a “time series proxy outcome”.
+      The prediction 𝑌̂𝑡∣𝑡−1 and the filtration are functions of all covariate information 𝑋1∶𝑇 , including covariate infor-
+mation not necessarily available at time 𝑡 < 𝑇 . We present it this way to clarify two points. First, in the panel data
+setting, where the experiment involves 𝑛 units, the covariate information for all the units may be known beforehand. In
+
+
+                                                                 18
+such cases, conditioning the covariates for all members at any time 𝑡 accurately reflects the aforementioned scenario.
+Second, there may be cases where the covariates change over time or the experiment’s units are not initially known,
+such as in new member experiments. In such situations, the analyst may still want to use 𝑋𝑡 to create the prediction 𝑌̂𝑡
+for 𝑌𝑡 To allow this, we allow both the prediction and the filtration to condition on all 𝑋𝑡 , including the future, similar
+to how we always condition on all the potential outcomes. In practice, however, the analyst will typically only leverage
+the available covariates, 𝑋1∶𝑡 , for predicting 𝑌𝑡 at time 𝑡.
+       Using this proxy outcome, our causal estimand in Definition 2.1 can be rewritten as,
+
+                             𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                  1∶(𝑡−1)
+                                          ) = {𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                    1∶(𝑡−1)
+                                                            , 1) − 𝑌̂𝑡∣𝑡−1 } − {𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                     1∶(𝑡−1)
+                                                                                             , 0) − 𝑌̂𝑡∣𝑡−1 }.
+
+Using the above formulation, the corresponding estimator using the proxy outcome is
+
+                                             1{𝑊𝑡 = 1}{𝑌𝑡 − 𝑌̂𝑡∣𝑡−1 }        1{𝑊𝑡 = 0}{𝑌𝑡 − 𝑌̂𝑡∣𝑡−1 }
+                                  𝑋
+                                𝜏̂𝑡∣𝑡−1 ∶=                               −                               ,                   (9)
+                                                     𝑝𝑡∣𝑡−1 (1)                       𝑝𝑡∣𝑡−1 (0)
+
+with a similar upper-bound estimate of the variance of
+
+                                            1{𝑊𝑡 = 1}{𝑌𝑡 − 𝑌̂𝑡∣𝑡−1 }2        1{𝑊𝑡 = 0}{𝑌𝑡 − 𝑌̂𝑡∣𝑡−1 }2
+                                 2
+                               𝛾̂𝑡∣𝑡−1 ∶=                                +                                   ,              (10)
+                                                    𝑝𝑡∣𝑡−1 (1)2                       𝑝𝑡∣𝑡−1 (0)2
+
+respectively. One can directly see that 𝜏̂𝑡∣𝑡−1
+                                          𝑋     is again unbiased for 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                           1∶(𝑡−1)
+                                                                                   ) conditional on 𝑋,𝑡−1 , where conditioning
+on all the 𝑋1∶𝑇 does not harm our inference because 𝑌̂𝑡∣𝑡−1 still remains a constant conditional on the filtration (hence
+the predictions are constructed only using past data without using current 𝑊𝑡 ). This allows the analyst to formally use
+the proxy outcome 𝑌̂𝑡∣𝑡−1 to incorporate any machine learning algorithm or prior knowledge to reduce the variance.
+This reduction is proportional to how small {𝑌𝑡 − 𝑌̂𝑡∣𝑡−1 }2 is, i.e., how well the analyst can use the prior data to predict
+the next response.
+       Furthermore, we can also allow treatment assignment probabilities 𝑝𝑡∣𝑡−1 (𝑤) to depend on the covariates since we
+always condition on 𝑋,𝑡−1 . Lastly, we also require that the new variances with the proxy outcome do not disappear
+and that the proxy outcomes do not output infinity so that our new outcome 𝑌𝑡 − 𝑌̂𝑡∣𝑡−1 remains bounded.
+
+Assumption 5.1 (Non-Vanishing Variance with Proxy Outcomes). Var(𝜏̂𝑡∣𝑡−1
+                                                                   𝑋                   2
+                                                                         ∣ 𝑋,𝑡−1 ) ≤ 𝛾𝑡∣𝑡−1 , where 𝛾𝑡∣𝑡−1
+                                                                                                      2     is provided
+in Appendix B Equation (12) and similar to the expression in Equation (7) except we replace each potential outcome
+in the numerator with 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                           1∶(𝑡−1)
+                                   , ∙) − 𝑌̂𝑡∣𝑡−1 . Then we assume that
+
+                                 1                           ∑𝑡
+                                                                           𝑡→∞
+                             ∑𝑡          = 𝑜(1) ⟺ ̃
+                                                  𝑆 𝑋
+                                                    𝑡∣𝑡−1
+                                                          ∶=      2
+                                                                 𝛾𝑗∣𝑗−1 ←←←←←←←←←←→ ∞ almost surely.
+                                   2
+                              𝑗=1 𝛾𝑗∣𝑗−1                     𝑗=1
+
+
+Further, we have that the predictions do not return infinity, i.e., |𝑌̂𝑡∣𝑡−1 | ≤ 𝑀 ′ for all 𝑡 and 𝑀 ′ ∈ ℝ.
+
+Theorem 5.1 (Design-based Asymptotic Confidence Sequence Using Proxy Outcomes). Suppose {𝑊𝑡 , 𝑌𝑡 , 𝑋𝑡 }𝑇𝑡=1 are
+observed for arbitrary data dependent stopping time 𝑇 , where Assumptions 2.14 , 2.2, and 5.1 are satisfied. Let 𝑆𝑡∣𝑡−1
+                                                                                                                  𝑋     ∶=
+   4
+       In Assumption 2.1, we allow our adaptive probability treatment assignments to adapt to the covariate values 𝑋 by replacing
+𝑡−1 with 𝑋,𝑡−1 for this theorem.
+
+
+                                                                   19
+∑𝑡
+  𝑗=1 𝛾̂ 𝑗∣𝑗−1 . Then,
+         2
+                                                     √                  ( 𝑋 2         )
+                                                     √ 𝑋 2
+                                       1∑           1√
+                                        𝑡              𝑆𝑡∣𝑡−1 𝜂 + 1      𝑆𝑡∣𝑡−1 𝜂 + 1
+                                            𝜏̂ 𝑋
+                                                  ±  √              log
+                                       𝑡 𝑗=1 𝑗∣𝑗−1 𝑡        𝜂2                𝛼2
+
+forms a valid (1 − 𝛼) asymptotic confidence sequence for the running mean of the contemporaneous treatment effect
+                                          (√                 )
+𝜏̄𝑡 (𝑤𝑜𝑏𝑠     ) with approximation rate 𝑜   𝑆̃ 𝑋 log 𝑆̃ 𝑋 ∕𝑡 for any pre-specified constant 𝜂 > 0.
+      1∶(𝑡−1)                                 𝑡∣𝑡−1    𝑡∣𝑡−1
+
+
+      The proof is omitted because the setting as well as the assumptions are identical to that of Theorem 4.1 except we
+replace 𝑆𝑡∣𝑡−1 with 𝑆𝑡∣𝑡−1
+                     𝑋     and introducing 𝑌̂𝑡∣𝑡−1
+                                              𝑋 is equivalent to changing the (fixed) potential outcome 𝑌 (𝑤𝑜𝑏𝑠
+                                                                                                         𝑡  1∶(𝑡−1)
+                                                                                                                    , ∙)
+to a new constant 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                       1∶(𝑡−1)
+                                         𝑋 . Since the entire proof always conditions on the filtration, the proof remains
+                               , ∙) − 𝑌̂𝑡∣𝑡−1
+identical. However, this difference allows the confidence sequence in Theorem 5.1 to incorporate covariates and other
+prior information to potentially reduce the confidence sequence width. Furthermore, our covariates 𝑋𝑡 can contain
+both pre-treatment covariates that do not evolve over time, i.e., user sex and race, browser and device type, etc., and
+time varying covariates that can evolve over time (even as a function of previous treatment assignments making it a
+post-treatment confounder). Additionally, even if there are no available covariates, one could still likely reduce variance
+by using the sample mean of 𝑌1∶(𝑡−1) for 𝑌̂𝑡∣𝑡−1 , thus making Theorem 5.1 a useful practical extension for many cases.
+      Although we present Theorem 5.1 in the general time series setting with carryover effects, the same variance
+reduction technique also extends to non-time series setting results we presented in Section 4.3. In the aforementioned
+setting, Theorem 5.1 would be identical except all expressions with subscript 𝑡 are replaced with 𝑛, allowing the proxy
+outcome 𝑓̂𝑛∣𝑛−1 to instead predict the next unit’s response as a function of all the previous data and available covariate
+information.
+
+
+5.2     Proxy outcomes in panel data setting
+
+The variance reduction technique via proxy outcomes is most applicable in the panel data setting because we can
+leverage common information shared across 𝑛 units (as opposed to only one unit) to make predictions for the next time
+point. Although generalizing the results in Section 5.1 to the panel data setting is straightforward, we formalize this
+for completeness.
+      Starting in a similar fashion, we can rewrite the average contemporaneous treatment effect as
+                                     { ∑ 𝑛                                     } { ∑ 𝑛                                      }
+                                      1                              ̂𝑖,𝑡∣𝑡−1 ) − 1
+             𝜏𝑛,𝑡 (𝑤𝑜𝑏𝑠
+                    1∶𝑛,1∶(𝑡−1)
+                                )=          (𝑌𝑖,𝑡 (𝑤𝑜𝑏𝑠
+                                                    𝑖,1∶(𝑡−1)
+                                                              , 1) − 𝑌                  (𝑌𝑖,𝑡 (𝑤𝑜𝑏𝑠
+                                                                                                𝑖,1∶(𝑡−1)
+                                                                                                          , 0) − 𝑌̂𝑖,𝑡∣𝑡−1 ) ,
+                                      𝑛 𝑖=1                                       𝑛 𝑖=1
+
+where 𝑌̂𝑖,𝑡∣𝑡−1 is the prediction for the 𝑖th individual’s outcome at time 𝑡 as a function of {𝑊𝑖,1∶(𝑡−1) , 𝑋𝑖,1∶𝑇 , 𝑌𝑖,1∶(𝑡−1) }𝑛𝑖=1
+and 𝑋𝑖,𝑡 is the (multivariate) covariate value(s) for individual 𝑖 at time 𝑡. We denote 𝑋,𝑛,𝑡−1 as the sigma algebra
+containing {𝑊𝑖,1∶(𝑡−1) , 𝑋𝑖,1∶𝑇 , 𝑌𝑖,1∶(𝑡−1) }𝑛𝑖=1 and all potential outcomes for all 𝑛 units up to time 𝑇 .
+      For the panel data setting, the corresponding estimators using the proxy outcome are
+
+                                                      1   ∑
+                                                          𝑛                                      ∑
+                                                                                                 𝑛
+                                            𝑋                     𝑋                  2                   2
+                                          𝜏̂∙,𝑡∣𝑡−1 =           𝜏̂𝑖,𝑡∣𝑡−1 ,        𝛾̂∙,𝑡∣𝑡−1 =         𝛾̂𝑖,𝑡∣𝑡−1 ,
+                                                      𝑛   𝑖=1                                    𝑖=1
+
+
+
+
+                                                                              20
+respectively, where
+
+                              𝑋
+                                           1{𝑊𝑖,𝑡 = 1}{𝑌𝑖,𝑡 − 𝑌̂𝑖,𝑡∣𝑡−1 }       1{𝑊𝑖,𝑡 = 0}{𝑌𝑖,𝑡 − 𝑌̂𝑖,𝑡∣𝑡−1 }
+                            𝜏̂𝑖,𝑡∣𝑡−1 ∶=                                    −
+                                                    𝑝𝑖,𝑡∣𝑡−1 (1)                         𝑝𝑖,𝑡∣𝑡−1 (0)
+
+                              2
+                                           1{𝑊𝑖,𝑡 = 1}{𝑌𝑖,𝑡 − 𝑌̂𝑖,𝑡∣𝑡−1 }2       1{𝑊𝑖,𝑡 = 0}{𝑌𝑖,𝑡 − 𝑌̂𝑖,𝑡∣𝑡−1 }2
+                            𝛾̂𝑖,𝑡∣𝑡−1 ∶=                                     +                                     .
+                                                    𝑝𝑖,𝑡∣𝑡−1 (1)2                            𝑝𝑖,𝑡∣𝑡−1 (0)2
+
+Similar to Assumption 5.1, we have the following assumption.
+
+Assumption 5.2 (Non-Vanishing Variance with Proxy Outcome Variances for Panel Data). Let Var(𝜏̂𝑖,𝑡∣𝑡−1
+                                                                                               𝑋       ∣ 𝑋,𝑛,𝑡−1 ) ≤
+ 2
+𝛾𝑖,𝑡∣𝑡−1 , where 𝛾𝑖,𝑡∣𝑡−1
+                  2       is equivalent to 𝛾𝑡∣𝑡−1
+                                            2     (defined in Assumption 5.1) except for individual level potential outcomes
+and adaptive probability assignments. Then we assume that
+
+                                 1                              ∑𝑡
+                                                                                𝑡→∞
+                            ∑𝑡            = 𝑜(1) ⟺ ̃
+                                                   𝑆 𝑋
+                                                     ∙,𝑡∣𝑡−1
+                                                             ∶=      2
+                                                                    𝛾∙,𝑗∣𝑗−1 ←←←←←←←←←←→ ∞ almost surely,
+                                   2
+                             𝑗=1 𝛾∙,𝑗∣𝑗−1                       𝑗=1
+
+                    ∑𝑛
+where 𝛾∙,𝑡∣𝑡−1        𝑖=1 𝛾𝑖,𝑡∣𝑡−1 . Further, we have that the predictions do not return infinity, i.e., |𝑌𝑖,𝑡∣𝑡−1 | ≤ 𝑀 for all 𝑖, 𝑡
+       2       =           2                                                                              ̂             ′
+
+and 𝑀 ′ ∈ ℝ.
+
+Theorem 5.2 (Design-based Asymptotic Confidence Sequence Using Proxy Outcomes for Panel Data). Suppose
+{𝑊𝑖,𝑡 , 𝑌𝑖,𝑡 , 𝑋𝑖,𝑡 }𝑖,𝑡 are observed for arbitrary data dependent stopping time 𝑇 and 𝑖 = 1, 2, … , 𝑛 units, where Assump-
+                                                           ∑
+tions 4.2, 4.35 , and 5.2 are satisfied. Let 𝑆∙,𝑡∣𝑡−1
+                                                  𝑋     ∶= 𝑡𝑗=1 𝛾̂∙,𝑗∣𝑗−1
+                                                                  2       . Then,
+                                                      √                      ( 𝑋               )
+                                                      √ 𝑋
+                                     1∑
+                                      𝑡               √ 𝑆∙,𝑡∣𝑡−1 𝜂 2 + 1      𝑆∙,𝑡∣𝑡−1 𝜂 2 + 1
+                                          𝜏̂ 𝑋    ±
+                                                    1 √                  log
+                                     𝑡 𝑗=1 ∙,𝑗∣𝑗−1 𝑡𝑛          𝜂2                    𝛼2
+
+forms a valid (1 − 𝛼) asymptotic confidence sequence for the running mean of the average contemporaneous treatment
+                                                       (√                       )
+effect 𝜏̄𝑛,𝑡 (𝑤𝑜𝑏𝑠
+               1∶𝑛,1∶(𝑡−1)
+                           ) with approximation rate 𝑜   𝑆̃𝑋
+                                                           ∙,𝑡∣𝑡−1
+                                                                   log ̃ 𝑋 ∕𝑡 for any pre-specified constant 𝜂 > 0.
+                                                                       𝑆∙,𝑡∣𝑡−1
+
+       Comparing Theorem 5.2 and Theorem 4.3, we see that we can again get a reduction in variance depending on how
+small we can make {𝑌𝑖,𝑡 − 𝑌̂𝑖,𝑡∣𝑡−1 }2 , i.e., how well we can predict the next response for each individuals at every time
+using past data. We end this section with an example demonstrating Theorem 4.3 and the consequent reduction in
+variance we can get using Theorem 5.2.
+
+Example 5.1 (Unit Varying Treatment Effects in Linear Models). Suppose that every individual has an engagement
+score that is a function of the previous day’s engagement and covariate 𝑋. Further suppose that each user has a user-
+specific treatment effect. More formally,
+
+                                                                                         𝑖𝑖𝑑
+                            𝑌𝑖,𝑡 (0) = 𝜌𝑌𝑖,𝑡−1 (0) + 𝛽𝑋𝑖 + 𝜖𝑖,𝑡 ,     |𝜌| ≤ 1,       𝜖𝑖,𝑡 ∼ 𝑁(0, 102 )
+
+                            𝑌𝑖,𝑡 (1) = 𝑌𝑖,𝑡 (0) + 𝜇𝑖 ,   𝜇𝑖 ∼ 𝑁(𝜇, 102 )
+                                    𝑖𝑖𝑑                      𝑖𝑖𝑑                       𝑖𝑖𝑑
+                               𝑌𝑖,0 ∼ 𝛽𝑋𝑖 + 𝜖𝑖,0 ,       𝑋𝑖 ∼ 𝑁(25, 52 ),         𝑊𝑖,𝑡 ∼ Bern(0.5) for all 𝑖, 𝑡
+   5
+       In Assumption 4.3, we further allow our adaptive probability treatment assignments to adapt to covariate values 𝑋 by replacing
+𝑛,𝑡−1 with 𝑋,𝑛,𝑡−1 for this theorem.
+
+
+                                                                     21
+               Panel Data (n = 20) Without Proxy Outcomes                       Panel Data (n = 20) With Proxy Outcomes
+
+
+
+          50                                                               50
+
+
+
+
+           0                                                                0
+
+
+
+
+         −50                                                              −50
+                0         25          50           75          100               0         25         50         75       100
+                                     Time                                                            Time
+
+Figure 3: Unit Varying Treatment Effects in Linear Models (Example 5.1). The red contours show the confidence sequence for the
+average treatment effect for the 20 individuals in our sample at 𝛼 = 0.05 using Theorem 4.3 (left panel) and Theorem 5.2 (right
+panel). The parameters for this example are 𝑛 = 20, 𝑇 = 100, 𝛽 = 1, 𝜌 = 0.5, 𝜇 = 20. The red dotted line represents the true average
+treatment effect that diminishes to zero and the black horizontal dotted line represents the zero (null) line.
+
+
+
+
+This scenario reflects a practical example where each unit may react differently to the treatment, but overall the treatment
+effect changes the engagement level by 𝜇 on average. For simplicity, we use a time-invariant covariate 𝑋𝑖 that also
+has a stationary relationship 𝛽 across time. Lastly, all examples thus far have assumed the potential outcomes come
+from some independent distribution. Because the design-based approach conditions on the potential outcome, we can
+allow for any arbitrary dependence. In this case, we demonstrate it for an AR(1) process, where each user’s current
+engagement is only dependent on previous engagement. We set 𝑛 = 20, 𝑇 = 100, 𝛽 = 1, 𝜌 = 0.5, 𝜇 = 20 for this
+example.
+      For the left panel of Figure 3, we build the confidence sequence using Theorem 4.3 by pretending we do not
+observe 𝑋𝑖 . For the right panel of Figure 3, we build the confidence sequence using Theorem 5.2, where 𝑌̂𝑖,𝑡∣𝑡−1
+                                                                                                           𝑋      is the
+predicted response from an ordinary least square regression of all responses 𝑌 on all covariates 𝑋 available at time 𝑡.
+Consequently, as 𝑡 grows, 𝛽̂ becomes more accurate, allowing a reduction in variance proportional to (𝛽𝑋𝑖 )2 . Figure 3
+shows that using proxy outcomes substantially reduces the confidence sequence width. For example, the right panel
+would reject the null average treatment effect by 𝑡 = 6 while the left panel would reject it by 𝑡 = 43, approximately a
+seven times reduction.
+
+
+
+6      Simulation study
+
+6.1     Robustness of asymptotic results
+
+As Examples 4.1 and 5.1 each construct only a single CS, they do not confirm whether our proposed confidence se-
+quences have the time-uniform type-1 error guarantee. Furthermore, as Theorem 4.1 is an asymptotic result, the desired
+uniform type-1 error guarantees may not hold for finite samples. In this section, we show the validity and robustness
+of our asymptotic results in finite samples.
+
+
+                                                                     22
+    To achieve this, we replicate the simulation setting in Example 5.1 except simplify the scenario to exclude any
+covariates 𝑋. We include 𝑋 when demonstrating how to reduce the variance through proxy outcomes in the next
+Section 6.2. Removing 𝑋, we now have the following data-generating process,
+
+                                                                                     𝑖𝑖𝑑
+                            𝑌𝑡 (0) = 𝜌𝑌𝑡−1 (0) + 𝜖𝑡 ,   𝑌𝑡 (1) = 𝑌𝑡 (0) + 𝜇,   𝑊𝑡 ∼ Bern(0.5),
+
+where we drop subscript 𝑖 and focus on the single time series setting for simplicity. We set 𝜌 = 0.5 and obtain the
+                   𝑖𝑖𝑑
+treatment effect 𝜇 ∼ 𝑁(1, 0.52 ), where we replicate this simulation for 5000 empirical Monte-Carlo runs. We control
+type-1 error at level 𝛼 = 0.05.
+    To demonstrate the robustness of our asymptotic approximations, we increase the difficulty for the asymptotics to
+                                                                                                 𝑖𝑖𝑑
+take effect by varying the distribution of the noise, 𝜖𝑡 , under three settings. 1) We make 𝜖𝑡 ∼ 𝑁(0, 1) such that our
+                                                                               𝑖𝑖𝑑
+outcomes are already exactly Gaussian in finite-samples. 2) We make 𝜖𝑡 ∼ 1 − Exp(1) from the standard exponential
+distribution. The exponential distribution has a strong right skew, making the Gaussian asymptotic approximations
+                                           𝑖𝑖𝑑
+take longer to be valid. 3) We make 𝜖𝑡 ∼ Cauchy from the standard Cauchy distribution. The Cauchy distribution
+poses issues for asymptotic approximations since the Cauchy distribution does not have well defined moments.
+    For each Monte-Carlo simulation, we report two time-dependent measures of type-1 error. First, we report the
+proportion of times the confidence sequence in Theorem 4.1 failed to cover the true treatment effect 𝜇 at every time 𝑡
+in the left plot of Figure 4. For example, the green curve peaked at around 0.020 at 𝑡 = 4, showing that the confidence
+sequence in Theorem 4.1 failed to capture the true treatment effect 𝜇 approximately 2% of the times at time 𝑡 = 4 when
+the errors 𝜖𝑡 were distributed from a standard exponential distribution. We remark that the uniform type-1 error is not
+simply the addition of the type-1 errors across all time 𝑡 in the left plot of Figure 4. For example, if the confidence
+sequence failed to cover the truth at 𝑡 = 4, it very likely failed to the cover the truth also at 𝑡 = 3, thus many of these
+type-1 errors are overlapped.
+    To also report the uniform type-1 error guarantee by time, we plot in the right panel of Figure 4 the cumulative
+type-1 error had one started checking at time 𝑡. For example, the point at 𝑡 = 1 represents the uniform type-1 error had
+the analyst checked the confidence sequence at every time starting from the first data point 𝑡 = 1. The point at 𝑡 = 5
+represents the uniform type-1 error had the analyst not “peeked” for the first 4 samples 𝑡 = 1, 2, 3, 4 but started peeking
+at every sample from 𝑡 = 5, 6, … , 𝑇 . Since the cumulative type-1 error at 𝑡 = 1 is, by definition, the uniform type-1
+error had the analyst started checking right away (including all early times), we further show this uniform type-1 error
+with horizontal dotted lines.
+    Figure 4 shows that our asymptotic results are robust in finite samples even with skewed data. The over conservative
+coverage is due to our variance estimate being an upper bound estimate. For example, when the noise distribution is
+Gaussian, our type-1 error is almost zero for all time points (blue curve). Although the Cauchy and Exponential
+distributed errors results in more miscoverage at earlier times, the uniform type-1 errors, 0.053, 0.013, is still roughly
+𝛼 or lower than 𝛼 for the Exponential (green dotted line) and Cauchy distributed errors (blue dotted lines), respectively.
+Although the Exponential distributed errors cause the empirical uniform coverage to be close to 𝛼, the left panel of
+Figure 4 shows the majority of miscoverage is happening early when attempting to build an asymptotic-CS with just a
+
+
+                                                             23
+                                                            Cauchy          Exponential                             Gaussian
+
+
+                                  Robustness of Asymptotic Results
+
+
+
+
+                                                                               Cumulative Type−1 Error
+                          0.020
+
+
+
+
+           Type−1 Error
+                          0.015                                                                          0.04
+
+
+                          0.010
+                                                                                                         0.02
+                          0.005
+
+
+                          0.000                                                                          0.00
+                                   0        100            200           300                                    0     25        50    75   100
+                                                  Time                                                                         Time
+
+Figure 4: Demonstrating type-1 error validity for Theorem 4.1. The left panel shows the proportion of times the confidence sequence
+in Theorem 4.1 at time 𝑡 failed to capture the truth. The right panel shows the cumulative uniform type-1 error had the analyst started
+peeking from time 𝑡. The horizontal lines represent the uniform type-1 error had the analyst started peeking right away from the first
+data point 𝑡 = 1. The simulation setting is identical to that in Example 5.1 without any 𝑋 and only one unit 𝑛 = 1. We vary 𝜖𝑡 to be
+generated 𝑖𝑖𝑑 from a Gaussian (blue curve), standard Exponential (green curve), and standard Cauchy (red curve) distribution. We
+set 𝜌 = 0.5, 𝛼 = 0.05. The simulation results were over 5000 empirical Monte-Carlo runs.
+
+
+
+
+few samples. However, the right panel of Figure 4 shows that if the analyst started checking after only 𝑡 = 5 samples,
+the uniform type-1 error drops from 0.053 to 0.020 for the Exponential distributed errors. Therefore, we find that our
+proposed asymptotic confidence sequences are valid even in small times and robust to skewed or non-Gaussian data as
+similarly shown in (Bibaut, Kallus and Lindon, 2022; Waudby-Smith et al., 2021). Although, our simulation results
+show that one could directly just check as early as the first data-point, we recommend analysts to start “peeking” after
+some initial time, 𝑡 ≥ 5, to allow the asymptotics to take effect and avoid making type-1 errors in the very beginning.
+We believe this is also good practice as analysts should not typically make conclusive inference based off only two to
+five data points.
+
+
+6.2     Variance reduction via proxy outcomes
+
+In this section, we bring back covariates 𝑋 and demonstrate variance reduction through proxy outcomes (Theorem 5.1).
+To achieve this, we first replicate the simulation in Example 5.1 for 5000 empirically computed confidence sequences
+and record the proportion of times it contained the true treatment effect for all times 𝑡 and the average time it took to
+reject the point null of zero treatment effect, which we refer to as “average stopping time.” For the second scenario, we
+adjust the linear model with the following nonlinear model
+
+                                                         𝑌𝑖,𝑡 (0) = 𝜌𝑌𝑖,𝑡−1 (0) + |𝑥 sin(𝑥)| + 𝜖𝑖,𝑡                                              (11)
+
+while using the same OLS prediction so that the prediction model is misspecified.
+      Table 1 show the results of the simulation. As expected, scenarios 1-2 show strong type-1 error control even at
+
+
+                                                                            24
+                                                                              Average Empirical Results (5000 MC Repetitions)
+ Different Scenarios                                                          Type-1 Error              Stopping Time
+ Scenario 1: Without proxy outcome (linear model: 𝑛 = 20)                         0.002                       36
+ Scenario 1: With well specified proxy Outcome (linear model: 𝑛 = 20)             0.002                       5.5
+ Scenario 2: Without proxy outcome (non-linear model: 𝑛 = 20)                     0.001                       34
+ Scenario 2: With misspecified proxy outcome (non-linear model: 𝑛 = 20)           0.001                       29
+
+Table 1: The first two rows represent simulations under the same setting as that in Example 5.1. The third and fourth rows are also
+under the same setting except we change the potential outcome model to Equation (11). The last row shows the empirical type-1
+error control when 𝑛 = 1 under scenario one. The second column represents the empirical proportion of times each respective
+confidence sequence covers the true treatment effect for all times 𝑡 when 𝛼 = 0.05. The third column represents the average time
+it took to reject the point null of zero treatment effect. The proportion and average are taken over 5000 Monte-Carlo simulated
+confidence sequences for each scenario.
+
+
+
+
+early times. Further, we see approximately a seven times reduction in the average stopping time using proxy outcomes
+under scenario 1. Although the difference is not as substantial when the prediction model is misspecified for a highly
+non-linear outcome, we still roughly see a 15% decrease in the average stopping time.
+
+
+6.3     Comparison to confidence intervals and hybrid approaches
+
+We next aim to quantify the tradeoffs practitioners face when deciding whether to perform anytime-valid inference
+(confidence sequence), fixed-time standard inference (confidence interval), or a mixture of both. To facilitate this
+comparison, we compare confidence intervals and a naive interim hybrid approach under a similar simulation setting
+as above.
+      To construct valid confidence intervals, we use the design-based asymptotically valid confidence interval proposed
+in (Bojinov and Shephard, 2019). We choose this comparison because it is centered around the same inverse propensity
+score estimator and uses the same design-based variance estimator in Equation (5), allowing a fair comparison. Alter-
+natively, practitioners may opt for a hybrid approach that is the middle ground of confidence intervals and confidence
+sequences such as group sequential test that conducts hypothesis testing for only a finite number of times (Gordon Lan
+and Demets, 1983; Wassmer and Brannath, 2016). This strategy uses multiple-testing correction procedures to achieve
+the uniform type-1 error control in Equation (2) for finite number of times. To compare with this method, we use a
+Bonferroni-corrected confidence interval from (Bojinov and Shephard, 2019) and construct 𝐾 confidence intervals at
+uniform times between 𝑡 = 1, … , 𝑇 as suggested by (Gordon Lan and Demets, 1983). For example, if 𝑇 = 190 and the
+hybrid approach tests at 𝐾 = 5 uniformly spaced points, then we construct a Bonferroni-corrected confidence interval
+at 𝑡 = 38, 76, 114, 152, 190.
+      For our simulation, we again simplify the data generating process in Example 5.1. First we set 𝜌 = 𝛽 = 0 to get
+rid of any structural dependency and covariates. Next, we set the treatment mean 𝜇 = 10 and set 𝑛 = 2. To decide
+
+
+
+                                                               25
+                                                   Average Empirical Results (5000 MC Repetitions)
+                 Method                            Type-1 Error       Stopping Time         Width       Power
+                 Confidence Interval                    98%                  190             5.61        90%
+                 Hybrid Interim Approach                97%                  74.0            7.36        88%
+                 Confidence Sequence                    96%                  70.3           11.56        79%
+
+Table 2: Simulations comparing confidence sequence and intervals under the setting in Example 5.1 with 𝜌 = 𝛽 = 0, 𝜇 = 10, 𝑇 =
+190, 𝑛 = 2. The first row shows the performance of asymptotically valid design-based confidence intervals proposed in (Bojinov and
+Shephard, 2019). The second row performs a hybrid interim approach by constructing the aforementioned valid confidence interval
+at five uniform finite times 𝑡 = 38, 76, 114, 152, 190 and performing a test at each time. The last row constructs the confidence
+sequence using Theorem 5.1 that is valid for all times. The second and third column are defined similarly as the simulation in
+Table 1. The last two columns denote the average width at 𝑇 = 190 and the statistical power of each method, respectively.
+
+
+
+
+the final stopping time 𝑇 for the confidence interval approach, we do a power calculation to achieve 90% power. We
+do this to reflect a more practical approach analysts take when constructing confidence intervals. We calculate this
+empirically and obtain 𝑇 = 190 to achieve 90% power. We report both the type-1 error and the average stopping time
+as similarly done in Table 1. However, to facilitate a fair comparison of “stopping time” with confidence intervals
+and the hybrid interim approach, we redefine stopping time as the fastest time to detect a positively significant effect
+assuming the experiment is always terminated at 𝑇 = 190 (even if a positive effect is not detected). Since confidence
+intervals are tested only once at 𝑇 = 190, the stopping time for confidence intervals is trivially 190. The stopping time
+for confidence sequences is the average times it stopped early before 𝑡 < 190 and averaging all the times it stopped at
+𝑡 = 190 because it was unable to find a statistically significant effect.
+    We additionally report both the average width and statistical power. The average width is defined as the expected
+width of the confidence interval, sequence, or hybrid confidence interval at the final time 𝑇 = 190. The statistical
+power is the probability of rejecting the null treatment effect by time 𝑡 = 𝑇 . For example, if the statistical power of the
+confidence sequence is 80%, then by 𝑡 = 𝑇 the confidence sequence on average rejects the null treatment effect with a
+80% chance before the end of the experiment.
+    Table 2 shows that the confidence interval, as expected, has a higher statistical power than the confidence sequence.
+However, the confidence sequence, on average, can terminate much earlier by 𝑡 = 70 rather than 𝑡 = 190, reducing
+the total expected experimentation time by roughly 65%. While confidence sequences have a wider interval than
+confidence intervals by definition, we quantify this tradeoff by demonstrating that the confidence sequence width is
+penalized by approximately a factor of two compared to the width of a confidence interval. Finally, the hybrid interim
+approach (𝐾 = 5) performs worse than both the confidence interval in terms of power and width, but it may have
+the potential to stop earlier than confidence intervals while still having competitive stopping times with confidence
+sequences. Although this approach provides a suitable middle ground between the two extremes, the advantages of
+potentially stopping early is sensitive to the pre-specified finite-times. Furthermore, the analyst can not continue to run
+
+
+                                                               26
+the experiment even if the analyst desires to after the final pre-determined time, posing similar issues to confidence
+intervals.
+
+
+
+7      Application to Netflix experiments
+Netflix has a strong experimentation culture, leveraging A/B test to inform decisions on product development, provide
+safety checks on software deployments, and more (Lindon and Malek, 2022; Lindon, Sanden and Shirikian, 2022).
+Anytime-valid approaches to analyzing tests are of interest to Netflix for two reasons. First, as a risk mitigation tech-
+nique so that deleterious treatments can be rapidly identified and shut off. Second, as a way to increase innovation
+velocity by ending successful experiments early, so that all members can more rapidly benefit from the innovation and
+Netflix teams can move onto the next idea. In the latter case, the exchange of power for earlier expected stopping times
+is of particular interest. Here we reanalyze three experiment run by Netflix to explore how the design based confidence
+sequences would have permitted for more more rapid decision making.
+
+
+7.1      Messaging treatment
+
+We now reanalyze an experiment that tested whether or not sending a push messaging notification (for example, the
+notification could remind subscribers that a specific show has been released) increases engagement among Netflix
+members. To do this, we leverage Theorem 4.3 to build a confidence sequence due to the special panel data structure.
+      Netflix ran the experiment on 𝑛 ≈ 2000 members that have some probability of seeing a message or not (our
+binary treatment) on each day 𝑡. The probabilities were computed from a machine learning model (details omitted)
+that predicts whether each member would benefit from a message. Finally, the experiment was run for approximately
+one week, where it is known that sending messages this way has a strong positive impact on engagement. The primary
+response of interest is “Qualified Play”, an internal metrics that records if a user has played a video for a meaningful
+amount of time on that day. Figure 5 shows that even with only 𝑛 ≈ 2000 users, we see a positive treatment effect
+as early as the fourth day with a final estimated treatment effect of 0.17. This allows the manager to terminate the
+experiment earlier in this more complex panel data setting.
+
+
+7.2      Sign-up page experiments
+
+A crucial component of any subscription-based business is designing a simple and efficient sign-up page that attracts
+new members. Consequently, Netflix runs thousands of experiments to adapt and improve the sign-up page while
+attempting to mitigate the experimental risk of losing potential members. In this section, we analyze two such experi-
+ments.
+      The first experiment tests whether providing users with verification and assistance when entering credit card infor-
+mation can help more prospective members complete the sign-up process. Netflix has observed that users often benefit
+from assistance when completing their subscriptions after incorrectly inputting credit card information— a well-known
+
+
+
+                                                            27
+                                              Messaging Treatment Effect
+
+
+
+
+                     Qualified Plays
+                                        0.2
+
+
+                                        0.0
+
+
+                                       −0.2
+
+
+                                       −0.4
+                                                             2                  4                  6
+                                                                            Day
+
+Figure 5: Messaging treatment application. The red contours show the lower and upper confidence sequence as approximately 2000
+units continue to see messages or not throughout approximately one week at 𝛼 = 0.05 using Theorem 4.3. The black horizontal
+dotted line represents the zero (null) line.
+
+
+
+
+phenomenon studied in UX research (Söderlund, 2017). To improve the process, Netflix designed a new interface that
+automatically detects the brand of the card (e.g., Mastercard or Visa) after the first few numbers and automatically for-
+mats the card numbers (e.g., XXXX-XXXX-XXXX-XXXX) corresponding to the brand. To test the effectiveness of
+the new design, Netflix ran an experiment in a single country, comparing the new design against the standard offering
+without such assistance; we refer to this experiment/treatment as the “Credit Card Assistance” experiment/treatment.
+       Over approximately6 two weeks, 𝑁 ≈ 30, 000 visitors to the Netflix sign up page were randomly assigned (with
+equal probability) to either the treatment (the new sign-up page) or the control (the original sign-up page). The primary
+outcome was whether or not the individual successfully joined Netflix by providing a working payment method (binary
+outcome).
+       The second experiment tests whether clearly indicating that Netflix accepts prepaid gift cards drove additional
+sign-ups. Currently, Netflix accepts prepaid gift cards, but this is not indicated in the payment selection. Managers at
+Netflix believed that indicating this information clearly would help more prospective members join Netflix; we refer to
+this experiment as the “Prepaid Card” experiment.
+       The Prepaid Card experiment was conducted for approximately 2 months in Italy with a sample size of 𝑁 ≈
+125, 000 total visitors to the Netflix sign up page that were either shown the default experience (control) or a different
+version where Netflix clearly indicates that they accept Postepay cards, a popular Italian prepaid card (treatment).
+Netflix used a top-two Thompson adaptive sampling scheme as they believed that rapidly moving towards the best
+treatment would help maximize subscriptions (Thompson, 1933). The top-two Thompson sampling scheme assures that
+the two promising arms always have some positive probability of being treated, immediately satisfying Assumption 2.1.
+For this reason, we also focus on estimating the treatment effect between these two top arms.
+       We re-analyze the two sign-up page experiments in Figure 6 using Lemma 4.2 for both sign-up experiments.
+The left panel plots the confidence sequence using only the first 𝑛 = 1000 customers out of a total sample size of
+𝑁 ≈ 30, 000. We see that the confidence sequence detects a statistically significant negative treatment effect before the
+   6
+       For the purposes of this paper, we omit the exact details of the data, such as precise sample sizes and test durations.
+
+
+
+
+                                                                           28
+                                                   Credit Card Assistance                        Prepaid Card
+                                               5
+
+                                                                                           0.2
+
+
+
+
+                      Succesful Signup Rate
+                                                                                           0.1
+                                               0
+
+                                                                                           0.0
+
+
+                                                                                          −0.1
+                                              −5
+
+                                                                                          −0.2
+
+
+                                                    0       250     500     750   1000            0         50,000        100,000
+                                                                   Units                                         Units
+
+Figure 6: Sign-up page experiments. The left panel shows the confidence sequence using Theorem 4.1 for the Credit Card Assistance
+experiment. We plot the confidence sequence for the first 𝑛 ≈ 1000 units out of a total sample of 𝑁 ≈ 30, 000. The right panel
+shows the confidence sequence to analyze the adaptive Prepaid Card experiment. The black horizontal dotted line represents the
+zero (null) line with 𝛼 = 0.05.
+
+
+
+
+70th unit and a treatment effect at least as harmful as 5% by approximately the 80th unit. This result is consistent with the
+finding at Netflix, where this experiment was known to have a negative treatment effect due to technical issues related
+to implementing the treatment for the Firefox browser. However, this experiment ran for approximately two weeks with
+this harmful treatment on over 𝑁 = 30, 000 customers with a final estimated treatment effect of approximately −20%7 .
+The left panel of Figure 6 shows this could have been avoided had the business manager used confidence sequences
+and terminated the harmful experiment as early as the first day before incurring further costs.
+        The right panel shows the confidence sequence when analyzing the Prepaid Card experiment. We find that the
+confidence sequence covers zero for all units, showing that indicating that pre-paid cards are accepted does not lead
+to higher conversion rates with a point estimate of −0.0033. This result is also consistent with other findings, where
+Netflix ran another non-adaptive experiment for the same setting and found no significant treatment effect using a 𝑡-test
+with over 100, 000 samples. Suppose the analyst wanted to terminate the experiment as soon as there is evidence the
+treatment effect is less than 𝜖. In that case, Figure 6 shows the analyst would terminate the experiment approximately
+as early as the 60, 000th unit for 𝜖 = 0.05, i.e., the first unit where the analyst can confidently conclude the treatment
+effect is less than 5%. For 𝜖 = 0.02, the analyst would approximately terminate at the 100, 000th unit.
+
+
+
+8        Concluding remarks
+Our work bridges the sequential testing literature with the design-based literature to perform continuous monitoring for
+the contemporaneous treatment effect relevant also to the bandit settings and the average contemporaneous treatment
+effect in panel data settings with time-uniform guarantees.
+        Our confidence sequences formally allow managers to “peek” at any time and stop the experiment in a data-
+    7
+                                                                                                      ∑𝑁
+        The point estimate is an estimate for the average treatment effect 𝜏𝑁 , i.e.,                      𝜏 ∕𝑁 ≈ −0.20
+                                                                                                        𝑖=1 𝑖
+
+
+
+
+                                                                                     29
+dependent way, e.g., as soon as detecting a statistically significant harmful effect. Through the design-based approach,
+our confidence sequences are valid for a larger, previously unstudied, class of experiments in time series and panel
+data settings with minimal assumptions. Additionally, the design-based approach allows managers to perform risk
+mitigation by quantifying an estimand directly relevant to the harm incurred on the obtained experimental sample.
+
+
+
+Acknowledgement
+We thank Ian Waudby-Smith and participants of the 2022 Conference on Digital Experimentation for advice and feed-
+back.
+
+
+
+
+                                                          30
+References
+Abadie, Alberto, Susan Athey, Guido W Imbens and Jeffrey M Wooldridge. 2020. “Sampling-Based versus Design-
+  Based Uncertainty in Regression Analysis.” Econometrica 88:265–296.
+
+Aronow, Peter M., Dean Eckles, Cyrus Samii and Stephanie Zonszein. 2020. “Spillover Effects in Experimental Data.”
+  ArXiv abs/2001.05444.
+
+Bakshy, Eytan, Dean Eckles and Michael Bernstein. 2014. “Designing and Deploying Online Field Experiments.”
+  WWW 2014 - Proceedings of the 23rd International Conference on World Wide Web.
+
+Basse, Guillaume and Edoardo Airoldi. 2017. “Limitations of Design-based Causal Inference and A/B Testing under
+  Arbitrary and Network Interference.” Sociological Methodology 48.
+
+Bibaut, Aurelien, Nathan Kallus and Michael Lindon. 2022. Near-Optimal Non-Parametric Sequential Tests and Con-
+  fidence Sequences with Possibly Dependent Observations. Papers No. 2212.14411. arXiv.org.
+  URL: https://ideas.repec.org/p/arx/papers/2212.14411.html
+
+Bojinov, Iavor, Ashesh Rambachan and Neil Shephard. 2021. “Panel experiments and dynamic causal effects: A finite
+  population perspective.” Quantitative Economics 12:1171–1196.
+
+Bojinov, Iavor, David Simchi-Levi and Jinglong Zhao. 2020. “Design and Analysis of Switchback Experiments.”
+  Management Science 0:null.
+  URL: https://doi.org/10.1287/mnsc.2022.4583
+
+Bojinov, Iavor and Neil Shephard. 2019. “Time Series Experiments and Causal Estimands: Exact Randomization Tests
+  and Trading.” Journal of the American Statistical Association 114:1665–1682.
+  URL: https://doi.org/10.1080/01621459.2018.1527225
+
+Bojinov, Iavor and Somit Gupta. 2022. “Online Experimentation: Benefits, Operational and Methodological Chal-
+  lenges, and Scaling Guide.” Harvard Data Science Review 4. https://hdsr.mitpress.mit.edu/pub/aj31wj81.
+
+Camuffo, Arnaldo, Alessandro Cordova, Alfonso Gambardella and Chiara Spina. 2020. “A Scientific Approach to
+  Entrepreneurial Decision Making: Evidence from a Randomized Control Trial.” Management Science 66:564–586.
+  URL: https://doi.org/10.1287/mnsc.2018.3249
+
+Cohen, Wesley M. and Daniel A. Levinthal. 1994. “Fortune Favors the Prepared Firm.” Management Science 40:227–
+  251.
+  URL: https://doi.org/10.1287/mnsc.40.2.227
+
+Cohen, Wesley M., Richard R. Nelson and John P. Walsh. 2002. “Links and Impacts: The Influence of Public Research
+  on Industrial R&D.” Management Science 48:1–23.
+  URL: https://doi.org/10.1287/mnsc.48.1.1.14273
+
+
+                                                       31
+Darling, D. A. and Herbert Robbins. 1967. “CONFIDENCE SEQUENCES FOR MEAN, VARIANCE, AND ME-
+  DIAN.” Proceedings of the National Academy of Sciences 58:66–68.
+  URL: https://www.pnas.org/doi/abs/10.1073/pnas.58.1.66
+
+Ding, Peng, Avi Feller and Luke Miratrix. 2016. “Randomization inference for treatment effect variation.” Journal of
+  the Royal Statistical Society: Series B (Statistical Methodology) 78:655–671.
+  URL: https://rss.onlinelibrary.wiley.com/doi/abs/10.1111/rssb.12124
+
+Einmahl, Uwe. 1987. “Strong Invariance Principles for Partial Sums of Independent Random Vectors.” The Annals of
+  Probability 15:1419 – 1440.
+  URL: https://doi.org/10.1214/aop/1176991985
+
+Fan, Xiequan, Ion Grama and Quansheng Liu. 2015. “Exponential inequalities for martingales with applications.”
+  Electronic Journal of Probability 20:1 – 22.
+  URL: https://doi.org/10.1214/EJP.v20-3496
+
+Farronato, Chiara, Alan MacCormack and Sarah Mehta. 2018. “Innovation at Uber: The Launch of Express POOL.”
+  Harvard Business School Case) 82.
+
+Fisher, Ronald A. 1935. The Design of Experiments. London: Oliver and Boyd Chapter II.
+
+Glynn, Peter W., Ramesh Johari and Mohammad Reza Rasouli. 2020. “Adaptive Experimental Design with Temporal
+  Interference: A Maximum Likelihood Approach.” arXiv: Methodology.
+
+Gordon Lan, K. K. and David L. Demets. 1983. “Discrete sequential boundaries for clinical trials.” Biometrika 70:659–
+  663.
+  URL: https://doi.org/10.1093/biomet/70.3.659
+
+Harshaw, Christopher, Fredrik Sävje and Yitan Wang. 2022. “A Design-Based Riesz Representation Framework for
+  Randomized Experiments.”.
+
+Horvitz, Daniel G. and D. J. Thompson. 1952. “A Generalization of Sampling Without Replacement from a Finite
+  Universe.” Journal of the American Statistical Association 47:663–685.
+
+Howard, Steven R., Aaditya Ramdas, Jon D. McAuliffe and Jasjeet S. Sekhon. 2020. “Time-uniform, nonparametric,
+  nonasymptotic confidence sequences.” The Annals of Statistics.
+
+Hu, Yuchen and Stefan Wager. 2024. “Switchback Experiments under Geometric Mixing.”.
+
+Imbens, Guido W. and Donald B. Rubin. 2015. Causal Inference for Statistics, Social, and Biomedical Sciences: An
+  Introduction. Cambridge University Press.
+
+
+
+
+                                                         32
+Jia, Su, Nathan Kallus and Christina Lee Yu. 2024. “Clustered Switchback Experiments: Near-Optimal Rates Under
+  Spatiotemporal Interference.”.
+
+Johari, Ramesh, Leonid Pekelis and David Walsh. 2015. “Always Valid Inference: Bringing Sequential Analysis to
+  A/B Testing.”.
+
+Kohavi, Ron, Alex Deng, Brian Frasca, Toby Walker, Ya Xu and Nils Pohlmann. 2013. Online Controlled Experiments
+  at Large Scale. In Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and
+  Data Mining. KDD ’13 New York, NY, USA: Association for Computing Machinery p. 1168–1176.
+  URL: https://doi.org/10.1145/2487575.2488217
+
+Kohavi, Ron, Diane Tang and Ya Xu. 2020. Trustworthy online controlled experiments: A practical guide to a/b testing.
+  Cambridge University Press.
+
+Komlos, Janos, Peter Major and G. Tusnády. 1976. “An approximation of partial sums of independent RV’s, and the
+  sample DF. II.” Probability Theory and Related Fields 34:33–58.
+
+Koning, Rembrand, Sharique Hasan and Aaron Chatterji. 2022. “Experimentation and Start-up Performance: Evidence
+  from A/B Testing.” Management Science 68:6434–6453.
+  URL: https://doi.org/10.1287/mnsc.2021.4209
+
+Lei, Lihua and Peng Ding. 2020. “Regression adjustment in completely randomized experiments with a diverging
+  number of covariates.” Biometrika 108:815–828.
+  URL: https://doi.org/10.1093/biomet/asaa103
+
+Li, Jimmy Q., Paat Rusmevichientong, Duncan Simester, John N. Tsitsiklis and Spyros I. Zoumpoulis. 2015. “The
+  Value of Field Experiments.” Management Science 61:1722–1740.
+  URL: https://doi.org/10.1287/mnsc.2014.2066
+
+Li, Yufan, Jialiang Mao and Iavor Bojinov. 2024. “Balancing Risk and Reward: A Batched-Bandit Strategy for Auto-
+  mated Phased Release.” Advances in Neural Information Processing Systems 36.
+
+Lindon, Michael and Alan Malek. 2022. Anytime-Valid Inference For Multinomial Count Data. In Advances in Neural
+  Information Processing Systems, ed. Alice H. Oh, Alekh Agarwal, Danielle Belgrave and Kyunghyun Cho.
+  URL: https://openreview.net/forum?id=a4zg0jiuVi
+
+Lindon, Michael, Chris Sanden and Vaché Shirikian. 2022. Rapid Regression Detection in Software Deployments
+  through Sequential Testing. KDD ’22 New York, NY, USA: Association for Computing Machinery p. 3336–3346.
+  URL: https://doi.org/10.1145/3534678.3539099
+
+Mao, Jialiang and Iavor Bojinov. 2021.      “Quantifying the Value of Iterative Experimentation.” arXiv preprint
+  arXiv:2111.02334.
+
+
+                                                         33
+Neyman, J., K. Iwaszkiewicz and St. Kolodziejczyk. 1935. “Statistical Problems in Agricultural Experimentation (with
+  discussion).” Supplement of Journal of the Royal Statistical Society 2:107–180.
+
+Ni, Tu, Iavor Bojinov and Jinglong Zhao. 2023. “Design of Panel Experiments with Spatial and Temporal Interference.”
+  SSRN Electronic Journal.
+
+Ramdas, Aaditya, Johannes Ruf, Martin Larsson and Wouter M. Koolen. 2020. “Admissible anytime-valid sequential
+  inference must rely on nonnegative martingales.” arXiv: Statistics Theory.
+
+Rubin, Donald B. 1974. “Estimating causal effects of treatments in randomized and nonrandomized studies.” Journal
+  of Educational Psychology 66:688–701.
+
+Slivkins, Aleksandrs. 2019. “Introduction to Multi-Armed Bandits.” Foundations and Trends® in Machine Learning
+  12:1–286.
+  URL: http://dx.doi.org/10.1561/2200000068
+
+Sutton, Richard and Andrew Barto. 2018. Reinforcement learning: an introduction. Adaptive Computation and
+  Machine Learning. MIT Press.
+
+Söderlund, Lars. 2017. “The Credit Card Number Field Must Allow and Auto-Format Spaces (80% Don’t).” Baymard
+  Institute.
+
+Thomke, Stefan H. 2020. Experimentation works: The surprising power of business experiments. Harvard Business
+  Press.
+
+Thompson, William R. 1933. “ON THE LIKELIHOOD THAT ONE UNKNOWN PROBABILITY EXCEEDS AN-
+  OTHER IN VIEW OF THE EVIDENCE OF TWO SAMPLES.” Biometrika 25:285–294.
+  URL: https://doi.org/10.1093/biomet/25.3-4.285
+
+Toulis, Panos and Edward Kao. 2013. Estimation of Causal Peer Influence Effects. In Proceedings of the 30th
+  International Conference on International Conference on Machine Learning - Volume 28. ICML’13 JMLR.org
+  p. III–1489–III–1497.
+
+Ville, Jean-Luc. 1939. Étude critique de la notion de collectif.
+
+Wang, Hongjian and Aaditya Ramdas. 2022. Catoni-style confidence sequences for heavy-tailed mean estimation.
+
+Wassmer, Gernot and Werner Brannath. 2016. Group Sequential and Confirmatory Adaptive Designs in Clinical Trials.
+
+Waudby-Smith, Ian and Aaditya Ramdas. 2020. Confidence sequences for sampling without replacement. In Advances
+  in Neural Information Processing Systems, ed. H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan and H. Lin.
+  Vol. 33 Curran Associates, Inc. pp. 20204–20214.
+
+
+
+                                                           34
+Waudby-Smith, Ian, David Arbour, Ritwik Sinha, Edward H. Kennedy and Aaditya Ramdas. 2021. “Time-uniform
+  central limit theory with applications to anytime-valid causal inference.”.
+
+Waudby-Smith, Ian, Lili Wu, Aaditya Ramdas, Nikos Karampatziakis and Paul Mineiro. 2022. “Anytime-valid off-
+  policy inference for contextual bandits.”.
+  URL: https://arxiv.org/abs/2210.10768
+
+Xiong, Ruoxuan, Alex Chin and Sean Taylor. 2023. Bias-Variance Tradeoffs for Designing Simultaneous Temporal
+  Experiments. In Proceedings of The KDD’23 Workshop on Causal Discovery, Prediction and Decision, ed. Thuc
+  Le, Jiuyong Li, Robert Ness, Sofia Triantafillou, Shohei Shimizu, Peng Cui, Kun Kuang, Jian Pei, Fei Wang and
+  Mattia Prosperi. Vol. 218 of Proceedings of Machine Learning Research PMLR pp. 115–131.
+
+Zhao, Anqi and Peng Ding. 2021. “Reconciling design-based and model-based causal inferences for split-plot experi-
+  ments.”.
+
+
+
+
+                                                          35
+Online Appendix
+Design-Based Confidence Sequences: A General Approach to Risk Mitigation
+in Panel Experiments
+Dae Woong Ham, Michael Lindon, Martin Tingley, and Iavor Bojinov
+
+A    Example for multi-arm bandit
+We first remark that our propensity scores in Lemma 4.2 for the 𝑛 units, 𝑝𝑖∣𝑖−1 (𝑤), can be fully adaptive. This
+now allows us to tackle the common bandit settings, where an agent is typically tasked to maximize reward
+and pull the next arm as a function of all the previous treatment assignments (Slivkins, 2019; Sutton and
+Barto, 2018). Although the positivity assumption in Assumption 2.1 for time series and panel experiments is
+more likely to hold and controlled by the experiment, in adaptive bandit settings Assumption 2.1 may not hold
+asymptotically if the adaptive algorithm converges to pulling an optimal arm with probability one. Therefore,
+this assumption is often a “stricter” assumption for multi-arm bandits as many adaptive algorithms such as
+Thompson Sampling (Thompson, 1933; Russo, 2020) make the adaptive probabilities converge to one or
+zero. To solve this concern, we recommend practitioners to use a mixture of a uniform explore policy and
+an adaptive exploit policy, e.g., assigning an epsilon mixture weight to the uniform explore policy ensures
+the propensity scores are bounded. We now show an example of using Lemma 4.2 for a simplified two arm
+bandit setting.
+Example A.1 (Two Arm Bandit). Suppose for simplicity the two-arm bandit problem, where an agent pulls
+either arm A (control) or arm B (treatment). Suppose the rewards under arms A and B have distributions
+𝑁(1, 1) and 𝑁(2, 1), respectively. Consider the following adaptive probabilities for the 𝑛th individual
+
+                                                           𝑌̄1,𝑛−1
+                                    𝑝𝑛∣𝑛−1 (1) =                       ,      𝑛 > 10
+                                                     𝑌̄1,𝑛−1 + 𝑌̄0,𝑛−1
+
+and 𝑝𝑛∣𝑛−1 (0) = 1 − 𝑝𝑛∣𝑛−1 (1), where 𝑌̄1,𝑛−1 is the sample mean of arm B using the realized samples for
+𝑖 = 1, 2, … , 𝑛 − 1 and 𝑌̄0,𝑛−1 is defined similarly. In other words, the agent upweights the arm that produce a
+higher mean reward based on the sample means. Lastly, the agent flips a fair coin for the first ten time periods
+(exploration period). Figure 7 shows that even under adaptively sampled data, our confidence sequence
+tightens to the desired truth. For this case, the agent would likely terminate the experiment at approximately
+𝑛 = 150 because the reward from arm 𝐵 is statistically significantly higher than the reward from arm 𝐴.
+
+
+B    Proof of Theorem 2.1
+                                            𝐸(𝜏̂𝑡 ∣ 𝑡−1 ) = 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                  1∶(𝑡−1)
+                                                                          )
+
+Proof.
+                                            (                                                   )
+                                                1{𝑊𝑡 = 1}𝑌𝑡         1{𝑊𝑡 = 0}𝑌𝑡
+                       𝐸(𝜏̂𝑡 ∣ 𝑡−1 ) = 𝐸                       −                      ∣ 𝑡−1
+                                                  𝑝𝑡∣𝑡−1 (1)          𝑝𝑡∣𝑡−1 (0)
+                                        𝑝𝑡∣𝑡−1 (1)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                       1∶(𝑡−1)
+                                                               , 1)        𝑝𝑡∣𝑡−1 (0)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                          1∶(𝑡−1)
+                                                                                                  , 0)
+                                    =                                 −
+                                                  𝑝𝑡∣𝑡−1 (1)                       𝑝𝑡∣𝑡−1 (0)
+                                    = 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                           1∶(𝑡−1)
+                                                   ).
+
+
+
+                                                           36
+     Next, we calculate the closed form expression of Var(𝜏̂𝑡∣𝑡−1 ∣ 𝑡−1 ).
+                                 (                                                         )
+                                     1{𝑊𝑡 = 1}𝑌𝑡            1{𝑊𝑡 = 0}𝑌𝑡
+    Var(𝜏̂𝑡∣𝑡−1 ∣ 𝑡−1 ) = Var                          −                        ∣ 𝑡−1
+                                       𝑝𝑡∣𝑡−1 (1)             𝑝𝑡∣𝑡−1 (0)
+                           𝑝𝑡∣𝑡−1 (1)𝑝𝑡∣𝑡−1 (0)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                    1∶(𝑡−1)
+                                                            , 1)2             𝑝𝑡∣𝑡−1 (0)𝑝𝑡∣𝑡−1 (1)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                                       1∶(𝑡−1)
+                                                                                                               , 0)2
+                       =                                                  +
+                                          𝑝𝑡∣𝑡−1 (1)2                                          𝑝𝑡∣𝑡−1 (0)2
+                       + 2𝑌𝑡 (𝑤𝑜𝑏𝑠
+                               1∶(𝑡−1)
+                                       , 1)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                1∶(𝑡−1)
+                                                        , 0)
+                           𝑝𝑡∣𝑡−1 (0)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                          1∶(𝑡−1)
+                                                  , 1)2          𝑝𝑡∣𝑡−1 (1)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                1∶(𝑡−1)
+                                                                                        , 0)2
+                       =                                     +                                        + 2𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                                              1∶(𝑡−1)
+                                                                                                                      , 1)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                                                               1∶(𝑡−1)
+                                                                                                                                       , 0)
+                                      𝑝𝑡∣𝑡−1 (1)                              𝑝𝑡∣𝑡−1 (0)
+                           (                                                              )2
+                               𝑝𝑡∣𝑡−1 (0)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                              1∶(𝑡−1)
+                                                      , 1) + 𝑝 𝑡∣𝑡−1 (1)𝑌𝑡 (𝑤 𝑜𝑏𝑠
+                                                                              1∶(𝑡−1)
+                                                                                      , 0)
+                       =                                                                               ,
+                                                    𝑝𝑡∣𝑡−1 (1)𝑝𝑡∣𝑡−1 (0)
+
+where the third line follows because Cov(1{𝑊𝑡 = 1}, 1{𝑊𝑡 = 0} ∣ 𝑡−1 ) = −𝑝𝑡∣𝑡−1 (1)𝑝𝑡∣𝑡−1 (0). Now we
+show that
+                                                       𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                            1∶(𝑡−1)
+                                                                    , 1)2 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                               1∶(𝑡−1)
+                                                                                       , 0)2
+                      Var(𝜏̂𝑡∣𝑡−1 ∣ 𝑡−1 ) ≤ 𝜎𝑡∣𝑡−1 ∶=                   +                   ,
+                                                           𝑝𝑡∣𝑡−1 (1)         𝑝𝑡∣𝑡−1 (0)
+which would complete the proof because it is straight forward to show that 𝐸(𝜎̂ 𝑡∣𝑡−1 ∣ 𝑡−1 ) = 𝜎𝑡∣𝑡−1 .
+
+Proof.
+
+                                                𝑝𝑡∣𝑡−1 (0)2 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                 1∶(𝑡−1)
+                                                                         , 1)2 + 𝑝𝑡∣𝑡−1 (1)2 𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                                  1∶(𝑡−1)
+                                                                                                          , 0)2
+                    Var(𝜏̂𝑡∣𝑡−1 ∣ 𝑡−1 ) =
+                                                                    𝑝𝑡∣𝑡−1 (1)𝑝𝑡∣𝑡−1 (0)
+                                                2𝑝𝑡∣𝑡−1 (0)𝑌𝑡 (𝑤1∶(𝑡−1) , 1)𝑝𝑡∣𝑡−1 (1)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                𝑜𝑏𝑠
+                                                                                           1∶(𝑡−1)
+                                                                                                   , 0)
+                                            +
+                                                                     𝑝𝑡∣𝑡−1 (1)𝑝𝑡∣𝑡−1 (0)
+                                                𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                     1∶(𝑡−1)
+                                                             , 1)2         𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                1∶(𝑡−1)
+                                                                                        , 0)2
+                                            ≤                         +                           ,
+                                                     𝑝𝑡∣𝑡−1 (1)                  𝑝𝑡∣𝑡−1 (0)
+
+where the last line follows because (𝑎 − 𝑏)2 ≥ 0 → 𝑎2 + 𝑏2 ≥ 2𝑎𝑏 and we let 𝑎 = 𝑝𝑡∣𝑡−1 (0)𝑌𝑡 (𝑤𝑜𝑏𝑠
+                                                                                               1∶(𝑡−1)
+                                                                                                       , 1) and
+                   𝑜𝑏𝑠
+𝑏 = 𝑝𝑡∣𝑡−1 (1)𝑌𝑡 (𝑤1∶(𝑡−1) , 0).
+
+     Lastly, 𝛾𝑡∣𝑡−1
+               2    defined in Assumption 5.1 can be obtained by replacing 𝑌𝑡 (𝑤𝑜𝑏𝑠       1∶(𝑡−1)
+                                                                                                  , ∙) with a new “residu-
+alized” potential outcome 𝑌̃𝑡 (𝑤1∶(𝑡−1) , ∙) ∶= 𝑌𝑡 (𝑤1∶(𝑡−1) , ∙) − 𝑌̂𝑡∣𝑡−1 . Since all the proof is conditioned on the
+                                  𝑜𝑏𝑠                𝑜𝑏𝑠
+
+filtration, the above is equivalent to introducing a constant and therefore we have that
+
+                                                    𝑌̃𝑡 (𝑤𝑜𝑏𝑠
+                                                          1∶(𝑡−1)
+                                                                  , 1)2         𝑌̃𝑡 (𝑤𝑜𝑏𝑠
+                                                                                      1∶(𝑡−1)
+                                                                                              , 0)2
+                                         2
+                                        𝛾𝑡∣𝑡−1 =                           +                           .                                 (12)
+                                                        𝑝𝑡∣𝑡−1 (1)                   𝑝𝑡∣𝑡−1 (0)
+
+C     Alternative closed-form exact design-based confidence sequence
+To derive an alternative exact confidence sequence, we apply the empirical Bernstein inequalities to derive
+a design-based confidence sequence (Maurer and Pontil, 2009; Fan, Grama and Liu, 2015a).
+
+
+
+
+                                                                     37
+Theorem C.1 (Design-based Non-asymptotic Confidence Sequence for the CTE). Suppose {𝑊𝑡 , 𝑌𝑡 }𝑇𝑡=1 are
+observed for arbitrary data dependent stopping time 𝑇 , where Assumptions 2.1 and 2.2 are satisfied. Then,
+                               [              ( )                                       ]
+                1∑
+                    𝑡
+                                 𝑚(𝑚 + 1)        2      𝑆𝑡∣𝑡−1 ( 𝑚 + 1    (
+                                                                               1
+                                                                                 )
+                                                                                     1
+                                                                                       )
+                       𝜏̂    ±            log       +                  log 1 +     −
+                 𝑡 𝑗=1 𝑗∣𝑗−1        𝑡           𝛼         𝑡       𝑚            𝑚     𝑚
+
+forms a valid (1 − 𝛼) confidence sequence for the running mean of the contemporaneous average treatment
+effect 𝜏̄𝑡 (𝑤𝑜𝑏𝑠
+             1∶(𝑡−1)
+                     ).
+The proof is provided in the bottom of this Appendix section. The key part of the proof is that we show
+                        [ ∑𝑡                                                          ]
+                                                           𝑆𝑡∣𝑡−1 ( ( 𝑚 )           )
+                                               𝑜𝑏𝑠
+                            𝑗=1 𝜏̂𝑗∣𝑗−1 − 𝜏𝑡 (𝑤1∶(𝑡−1) )                        1
+                   exp                                   +         log     +
+                                    𝑚(𝑚 + 1)                𝑚2         𝑚+1    𝑚+1
+
+forms a supermartingale by applying Fan’s inequality (Fan, Grama and Liu, 2015b) through similar proof
+techniques in (Howard et al., 2020). The rest follows from algebraically manipulating the supermartingale
+after applying Lemma 3.1.
+    We note that the confidence width is of order approximately 𝑆𝑡∣𝑡−1 ∕𝑡, which does not shrink asymptoti-
+cally (𝑡 → ∞) to zero unless 𝑆𝑡∣𝑡−1 grows sub-linearly (𝜎̂ 𝑡 vanishes to zero) or there are stronger assumptions
+on the potential outcomes. This issue was recognized in Howard et al. (2020) who propose a solution under
+additional conditions. Therefore, we similarly propose Theorem 3.2 instead. We still present a simulation
+figure using this exact CS Example C.1 below.
+    Before stating the proof we quickly show an example and simulation to demonstrate this confidence
+sequence.
+Example C.1 (Simple Messaging Alerting Treatment). Suppose the same scenario as Example 4.1 but sim-
+plified to a stationary constant treatment effect, i.e., no novelty effect but there is a constant treatment effect
+of 0.10 across time. Then, in the notation from Theorem C.1, 𝑀 = 1 and 𝑚 = 1∕0.5 = 2. Furthermore,
+the the running mean of the CTE is roughly -0.1 at any time 𝑡. Although this scenario is largely simplified
+to remove any non-stationary, i.e., the user responds exactly the same way to a message alert at any time
+𝑡, we present it this way to pedagogically demonstrate the theoretical properties of Theorem C.1. The left
+and right panels of Figure 8 show the confidence sequence from applying Theorem C.1 on one simulated
+experimental data in the aforementioned setting for 𝑇 = 500 and 𝑇 = 10, 000 time points, respectively. The
+left panel shows that the analyst would likely stop at the 𝑡 = 210th time because the confidence sequence
+shows a statistically significant negative treatment effect (the first time the red contours do not overlap the
+black dotted line), mitigating further harm. However, the right panel shows that the confidence width does
+not shrink despite a large 𝑇 = 10, 000, illustrating the aforementioned limitations.
+    We now prove Theorem C.1. We build off the proof of Theorem 4 in (Howard et al., 2020) and apply it
+to our specific time series setting. As hinted in Section 3.2, we will first show that
+                         [ ∑𝑡                                                           ]
+                                                             𝑆𝑡∣𝑡−1 ( ( 𝑚 )            )
+                                                 𝑜𝑏𝑠
+                              𝑗=1 𝜏̂𝑗∣𝑗−1 − 𝜏𝑡 (𝑤1∶(𝑡−1) )                          1
+                     exp                                   +         log        +
+                                      𝑚(𝑚 + 1)                𝑚2         𝑚+1      𝑚+1
+
+is a non-negative supermartingale with respect to the filtration 𝑁,𝑛−1 . (Fan, Grama and Liu, 2015b) show
+that                                (                           )
+                                exp 𝜆𝜅 + 𝜅 2 (𝜆 + log(1 − 𝜆)) ≤ 1 + 𝜆𝜅
+for 𝜅 ≥ −1 and 𝜆 ∈ [0, 1) from Fan’s Inequality. We let
+                                                        𝜏̂𝑡∣𝑡−1
+                                                   𝜅=             ,
+                                                          𝑚
+
+                                                        38
+where 𝜅 ≥ −1 since |𝜏̂𝑡∣𝑡−1 | ≤ 𝑚 for every 𝑡 by Assumption 2.2. Therefore, we have
+                                   (                    2                   )
+                                        𝜏̂𝑡∣𝑡−1       𝜏̂𝑡∣𝑡−1                   𝜏̂𝑡∣𝑡−1
+                               exp 𝜆              + (𝜆 + log(1 −  𝜆))   ≤ 1 + 𝜆
+                                       𝑚        𝑚2                                 𝑚
+                 [      (             2                     )         ]
+                          𝜆𝜏̂𝑡∣𝑡−1 𝜎̂ 𝑡∣𝑡−1                                     𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                                       1∶(𝑡−1
+                                                                                              )
+               𝐸 exp              +         (𝜆 + log(1 − 𝜆))   ∣ 𝑡−1   ≤ 1 + 𝜆
+                             𝑚       𝑚2                                                𝑚
+ [    (                               2                     )         ]
+        𝜆(𝜏̂𝑡∣𝑡−1 − 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                         1∶(𝑡−1
+                                )) 𝜎̂ 𝑡∣𝑡−1                                      𝜆𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                                         1∶(𝑡−1
+                                                                                                )         𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                                                               1∶(𝑡−1
+                                                                                                                      )
+𝐸 exp                             +         (𝜆 + log(1 − 𝜆))   ∣ 𝑡−1   ≤ exp(−                   )[1 + 𝜆               ]
+                    𝑚                𝑚2                                                 𝑚                      𝑚
+ [    (                               2                     )         ]
+        𝜆(𝜏̂𝑡∣𝑡−1 − 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                         1∶(𝑡−1
+                                )) 𝜎̂ 𝑡∣𝑡−1
+𝐸 exp                             +         (𝜆 + log(1 − 𝜆)) ∣ 𝑡−1 ≤ 1,
+                    𝑚                𝑚2
+
+where the second line follows because 𝜏̂𝑡∣𝑡−1
+                                            2          2
+                                                 = 𝜎̂ 𝑡∣𝑡−1 and Theorem 2.1 and the last line follows because
+1 + 𝑥 ≤ exp(𝑥). We plug 𝜆 = 1∕(𝑚 + 1) and because the above is a non-negative quantity. This directly
+implies that
+                       [ ∑𝑡                                                             ]
+                                                           𝑆𝑡∣𝑡−1 ( ( 𝑚 )             )
+                                              𝑜𝑏𝑠
+                           𝑗=1 𝜏̂𝑗∣𝑗−1 − 𝜏𝑡 (𝑤1∶(𝑡−1) )                           1
+                  exp                                    +         log        +
+                                   𝑚(𝑚 + 1)                 𝑚2         𝑚+1      𝑚+1
+is indeed a non-negative super martingale with respect to 𝑁,𝑛−1 as desired with initial value less than one.
+We apply Lemma 3.1 and have that
+                    (            [ ∑𝑡                                                                     ]         )
+                                                                        𝑆𝑡∣𝑡−1 (   (         )          )
+                                                          𝑜𝑏𝑠
+                                      𝑗=1 (𝜏̂𝑗∣𝑗−1 − 𝜏𝑡 (𝑤1∶(𝑡−1) ))                     𝑚          1            1
+                Pr ∃𝑡 ∶ exp                                         +          log             +            ≥         ≤ 𝛼̃
+                                              𝑚(𝑚 + 1)                   𝑚2           𝑚+1         𝑚+1            𝛼̃
+               (        [ ∑𝑡                                                                      ]       ( ))
+                                                             𝑆𝑡∣𝑡−1 ( ( 𝑚 )                     )
+                                                𝑜𝑏𝑠
+                            𝑗=1 (𝜏̂𝑗∣𝑗−1 − 𝜏𝑡 (𝑤1∶(𝑡−1) ))                                  1                 1
+          Pr ∃𝑡 ∶                                          +           log             +            ≥ log             ≤ 𝛼̃
+                                     𝑚(𝑚 + 1)                   𝑚2           𝑚+1          𝑚+1                 𝛼̃
+   (                                                       ( )                                                      )
+        ∑ 𝑡
+                                                                      (𝑚  + 1)𝑆       ( (           )             )
+                                                             1                  𝑡∣𝑡−1          𝑚           1
+Pr ∃𝑡 ∶      (𝜏̂𝑗∣𝑗−1 − 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                               1∶(𝑡−1)
+                                       )) ≥ 𝑚(𝑚 + 1) log           −                    log           +               ≤ 𝛼̃
+        𝑗=1
+                                                             𝛼̃             𝑚                 𝑚+1       𝑚+1
+    (                                         [                 ( )                                              ])
+            ∑𝑡                                                                  (             (       )        )
+                                 𝑜𝑏𝑠                              1                𝑚+1              1       1
+  Pr ∃𝑡 ∶       (𝜏̂𝑗∣𝑗−1 − 𝜏𝑡 (𝑤1∶(𝑡−1) )) ≥ 𝑚(𝑚 + 1) log              + 𝑆𝑡∣𝑡−1           log 1 +       −             ≤ ̃𝛼.
+            𝑗=1
+                                                                  𝛼
+                                                                  ̃                   𝑚             𝑚      𝑚
+
+
+
+   Consequently, we have that
+  (                                     [              ( )                                   ])
+          ∑𝑡
+                                          𝑚(𝑚 + 1)           𝑆       (        (      )     )
+        1                                               1      𝑡∣𝑡−1   𝑚+1         1     1
+Pr ∃𝑡 ∶      (𝜏̂    − 𝜏𝑡 (𝑤𝑜𝑏𝑠     )) ≥            log     +               log 1 +     −        ≤ ̃𝛼.
+        𝑡 𝑗=1 𝑗∣𝑗−1        1∶(𝑡−1)           𝑡          𝛼̃      𝑡       𝑚          𝑚     𝑚
+
+This gives the one-sided confidence sequence and we can do the same trick and build the same statement
+instead for 𝜅 = −𝜏̂𝑡∣𝑡−1 ∕𝑚. Then we get
+     (                                            [                  ( )                                   ])
+            1∑
+                𝑡
+                                                      𝑚(𝑚 + 1)        1    𝑆𝑡∣𝑡−1 ( 𝑚 + 1    (
+                                                                                                  1
+                                                                                                    )
+                                                                                                        1
+                                                                                                          )
+Pr   ∃𝑡 ∶ −      (𝜏̂    − 𝜏𝑡 (𝑤𝑜𝑏𝑠     )) ≥                    log       +                log 1 +     −       ≤ ̃𝛼.
+            𝑡 𝑗=1 𝑗∣𝑗−1        1∶(𝑡−1)                   𝑡            𝛼̃     𝑡       𝑚            𝑚     𝑚
+
+Taking 𝛼 = ̃𝛼∕2 and applying the union bound completes the proof.
+
+                                                                39
+D     Proof of Theorem 3.2
+The above proof shows that                         (                         )
+                                          𝑀𝑡 ∶= exp 𝜆𝐴𝑡 + 𝐵𝑡 (𝜆 + log(1 − 𝜆))                                        (13)
+is a super-martingale with initial value 1, where
+                                      ∑𝑡                   𝑜𝑏𝑠
+                                        𝑗=1 𝜏̂𝑡∣𝑡−1 − 𝜏𝑡 (𝑤1∶(𝑡−1) )                      𝑆𝑡∣𝑡−1
+                              𝐴𝑡 ∶=                                  ,            𝐵𝑡 ∶=            .
+                                                    𝑚                                         𝑚2
+For any distribution 𝐹 on (0, 1), we have by Fubini’s theorem that
+
+                                                   ̃ 𝑡 ∶=
+                                                   𝑀                     𝑀𝑡 𝑑𝐹 (𝜆)
+                                                              ∫𝜆∈(0,1)
+
+is again another super-martingale with initial value 1. Following the proof of Theorem 2 in (Waudby-Smith
+et al., 2022), we choose the truncated gamma distribution given by
+
+                                                           𝛿 𝛿 𝑒−𝛿(1−𝜆) (1 − 𝜆)𝛿−1
+                                                 𝑓 (𝜆) =
+                                                                Γ(𝛿) − Γ(𝛿, 𝛿)
+for any 𝛿 ≥ 0. Therefore, we have that
+                                   1      {                        }
+                      ̃𝑡 =
+                      𝑀                exp 𝜆𝐴𝑡 + 𝐵𝑡 (𝜆 + log(1 − 𝜆) 𝑓 (𝜆)𝑑𝜆
+                              ∫0
+                                   1  {                      } 𝛿 𝛿 𝑒−𝛿(1−𝜆) (1 − 𝜆)𝛿−1
+                          =     exp 𝜆𝐴𝑡 + 𝐵𝑡 (𝜆 + log(1 − 𝜆)                           𝑑𝜆
+                            ∫0                                      Γ(𝛿) − Γ(𝛿, 𝛿)
+                                𝛿 𝛿 𝑒−𝛿
+                                              1       (            )
+                          =                     exp{𝜆 𝐴𝑡 + 𝐵𝑡 + 𝛿 } (1 − 𝜆)𝐵𝑡 +𝛿−1 𝑑𝜆
+                            Γ(𝛿) − Γ(𝛿, 𝛿) ∫0
+                            (                )(         )
+                                   𝛿 𝛿 𝑒−𝛿          1
+                          =                               𝐹 (1, 𝐵𝑡 + 𝛿 + 1, 𝐴𝑡 + 𝐵𝑡 + 𝛿),
+                              Γ(𝛿) − Γ(𝛿, 𝛿)     𝐵𝑡 + 𝛿 1 1
+where the last line follows from the definition of the Kummer’s confluent hypergeometric function.
+   Therefore, we have by Lemma 3.1 that
+                (       (                )(         )                                      )
+                              𝛿 𝛿 𝑒−𝛿          1                                        1
+            Pr ∃𝑡 ∶                                    𝐹 (1, 𝐵𝑡 + 𝛿 + 1, 𝐴𝑡 + 𝐵𝑡 + 𝛿) ≥      ≤ ̃𝛼.
+                          Γ(𝛿) − Γ(𝛿, 𝛿)    𝐵𝑡 + 𝛿 1 1                                  𝛼̃
+Consequently, a one-sided lower confidence sequence, i.e., a confidence sequence that is bounded from below
+but covers up to infinity, can be obtained by a root-finding algorithm to find all
+                                                                                      1
+                                             {𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                   1∶(𝑡−1)
+                                                           ) ∶ 𝑉𝑡 (𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                        1∶(𝑡−1)
+                                                                                )≥       },
+                                                                                      𝛼̃
+where                                    (                    )(            )
+                                                 𝛿 𝛿 𝑒−𝛿             1
+              𝑉𝑡 (𝜏𝑡 (𝑤𝑜𝑏𝑠
+                       1∶(𝑡−1)
+                               )) ∶=                                            1 𝐹1 (1, 𝐵𝑡 + 𝛿 + 1, 𝐴𝑡 + 𝐵𝑡 + 𝛿).
+                                             Γ(𝛿) − Γ(𝛿, 𝛿)        𝐵𝑡 + 𝛿
+An upper confidence sequence can be obtained in a similar way by using the mirror trick and replacing
+𝜏𝑡 (𝑤𝑜𝑏𝑠
+     1∶(𝑡−1)
+             ) with 1 − 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                             1∶(𝑡−1)
+                                     ). Furthermore, this confidence sequence does not solve the issue where it
+requires the analyst to know 𝑀 and 𝑝𝑚𝑖𝑛 before the experiment. Additionally, this confidence sequence does
+not have a closed-form expression, thus it requires a root-solving algorithm to build the confidence
+                                                                                               √     sequence.
+However, (Waudby-Smith et al., 2022) show that this provably has an asymptotic rate of 𝑂( 𝐵𝑡 log(𝐵𝑡 )∕𝑡),
+which does solve the issue related to the order of the confidence sequence width.
+
+                                                                  40
+E    Proof of Theorem 4.1
+The proof proceeds in three steps. We note that this proof leverages the proof of Theorem 2.3 in (Waudby-
+Smith et al., 2021) but extended to our setting.
+
+Step 1: Building martingale using Gaussian distribution Recently, (Ramdas et al., 2020) shows that
+all sequential tests must have an explicit or implicit construction of a non-negative martingale. Although
+one of the major advantages of an asymptotic confidence sequences is that it avoids explicitly constructing
+a martingale, the proof still relies on constructing a martingale with the asymptotic Gaussian distribution.
+Consequently, the first step of the proof builds a martingale from a sequence of 𝑖𝑖𝑑 standard Gaussian random
+variables.
+     Let (𝑍𝑡 )∞
+              𝑡=1
+                  be a sequence of 𝑖𝑖𝑑 standard Gaussian random variable. We note that
+                                                 ( 𝑡                           )
+                                                  ∑
+                                   𝑀𝑡 (𝜆) ∶= exp                    2 2
+                                                     (𝜆𝜎𝑗∣𝑗−1 𝑍𝑗 − 𝜆 𝜎𝑗∣𝑗−1 ∕2)
+                                                       𝑗=1
+
+is a non-negative martingale starting at one for any 𝜆 ∈ ℝ with respect to the canonical filtration (Robbins,
+                                                       ∑                           ∑
+1970). For algebraic simplicity, we also define 𝐿𝑡 ∶= 𝑡𝑗=1 𝜎𝑗∣𝑗−1 𝑍𝑗 and 𝜎̄ 𝑡2 = 1𝑡 𝑡𝑗=1 𝜎𝑗∣𝑗−1
+                                                                                          2     . Moreover, for
+any probability distribution 𝐹 (𝜆) on ℝ, we also have the mixture,
+
+                                                             𝑀𝑡 (𝜆)𝑑𝐹 (𝜆)
+                                                   ∫𝜆∈ℝ
+
+is again a non-negative martingale with initial value one (Robbins, 1970). In particular, we consider the
+probability distribution function 𝑓 (𝜆; 0, 𝜂 2 ) for the Gaussian distribution with mean zero and variance 𝜂 2 as
+the mixing distribution. The resulting martingale is
+
+                           𝑀𝑡 ∶=         𝑀𝑡 (𝜆)𝑓 (𝜆; 0, 𝜂 2 )𝑑𝜆
+                                      ∫𝜆∈ℝ
+                                                   (                     )       ( 2)
+                                       1                       𝑡𝜆2 𝜎̄ 𝑡2            −𝜆
+                                   =√          exp 𝜆𝐿𝑡 −                   exp            𝑑𝜆
+                                          2
+                                      2𝜋𝜂 𝜆 ∫                     2                 2𝜂 2
+                                                   (                                )
+                                       1                       𝜆2 (1 + 𝑡𝜂 2 𝜎̄ 𝑡2 )
+                                   =√          exp 𝜆𝐿𝑡 −                              𝑑𝜆
+                                      2𝜋𝜂 2 ∫𝜆                         2𝜂 2
+                                                   (                                     )
+                                       1             −𝜆2 (1 + 𝑡𝜂 2 𝜎̄ 𝑡2 ) + 2𝜆𝜂 2 𝐿𝑡
+                                   =√          exp                                         𝑑𝜆
+                                      2𝜋𝜂 2 ∫𝜆                       2𝜂 2
+                                                   (                     )
+                                       1             −𝑎(𝜆2 + 𝑎𝑏 2𝜆
+                                   =√          exp                          𝑑𝜆,
+                                      2𝜋𝜂 2 ∫𝜆               2𝜂 2
+
+where 𝑎 = 𝑡𝜂 2 𝜎̄ 𝑡2 + 1 and 𝑏 = 𝜂 2 𝐿𝑡 . Completing the square, we have that the integrand is:
+                               (                   )           (                 )         (           )
+                                   −𝑎(𝜆2 + 𝑎𝑏 2𝜆                   −(𝜆 − 𝑏∕𝑎)2                  𝑏2
+                         exp                           = exp                         exp                   .
+                                       2𝜂 2                          2𝜂 2 ∕𝑎                   2𝑎𝜂 2
+
+
+
+
+                                                               41
+Putting the expression back into 𝑀𝑡 we have that,
+                                                                                     (           )
+                                                       (               2)      exp        𝑏2
+                                    1                    −(𝜆 − 𝑏∕𝑎)                      2𝑎𝜂 2
+                           𝑀𝑡 = √               exp                          𝑑𝜆     √
+                                           ∫
+                                  2𝜋𝜂 2 ∕𝑎 𝜆                2𝜂 2 ∕𝑎                    𝑎
+                                    ( 2 ∑𝑡                     )
+                                      𝜂 ( 𝑗=1 𝜎𝑗∣𝑗−1 𝑍𝑗 )2
+                              = exp                               (𝑡𝜎̄ 𝑡2 𝜂 2 + 1)−1∕2 ,
+                                          2(𝑡𝜎̄ 𝑡2 𝜂 2 + 1)
+where the last line follows because the first part of the first line is one and we plug back in the definition of
+𝑎 and 𝑏.
+    Since 𝑀𝑡 is a non-negative martingale with initial value one, we can use Lemma 3.1 to claim that
+                 Pr(∀𝑡 ≥ 1, 𝑀𝑡 < 1∕𝛼) ≥ 1 − 𝛼
+                                                     √                     √
+                    ⎛                                √                   (                 )⎞
+                              | ∑                | √
+                    ⎜         |1   𝑡
+                                                 | √ √
+                                                             2  2
+                                                       2(𝑡𝜎̄ 𝑡 𝜂 + 1)        𝑡𝜎̄ 𝑡2 𝜂 2 + 1 ⎟                     (14)
+               = Pr ⎜∀𝑡 ≥ 1, ||       𝜎𝑗∣𝑗−1 𝑍𝑗 || <                  log                   ⎟ ≥ 1 − 𝛼,
+                    ⎜         | 𝑡 𝑗=1            |           𝑡2 𝜂 2                𝛼        ⎟
+                    ⎝         |                  |                                          ⎠
+where the last line follows from taking the logarithm and simple algebraic manipulation.
+
+Step 2: Strong Approximation via Martingale Sequence Differences                   We first define the estimation error
+as
+                                     𝑢𝑡 = 𝜏̂𝑡∣𝑡−1 − 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                         1∶(𝑡−1)
+                                                                 ).
+By Theorem 2.1, {𝑢𝑡 } is a martingale difference sequence with respect to 𝑡−1 . Similar to the proof of Step 2
+of (Waudby-Smith et al., 2021), we also use the strong approximation theorem presented in (Strassen, 1967).
+In particular, we require Equation (159) in Theorem 4.4 of Strassen’s paper (further details in Lemma A.3
+of (Waudby-Smith et al., 2021)) for our strong approximation theorem. However, our proof is different than
+that in Step 2 of (Waudby-Smith et al., 2021) for the following reason.
+     The original Theorem 4.4 in (Strassen, 1967) is stated for martingales difference sequence of the form
+𝐸(𝐷𝑛 ∣ 𝜎(𝐷1 , … , 𝐷𝑛−1 )) = 0, where 𝐷𝑖 ∶= (𝑊𝑖 , 𝑌𝑖 ) is the data at time 𝑖. Although our martingale is of the
+form 𝐸(𝑓 (𝐷𝑛 ) ∣ 𝜎(𝐷1 , … , 𝐷𝑛−1 )) = 0, where 𝑓 (.) is the function that maps the data to 𝜏̂𝑡∣𝑡−1 − 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                                                                          1∶(𝑡−1)
+                                                                                                                  ).
+These slight differences can complicate the original proof or Strassen’s Theorem 4.4 depending on the func-
+tion 𝑓 (.). Regardless, we can still apply Theorem 4.4 by defining a larger filtration ̃ 𝑡 ∶= 𝜎(𝑢1 , 𝑢2 , … , 𝑢𝑡 )
+and apply Strassen’s theorem directly to a MDS of the form 𝐸(𝑢𝑡 ∣ ̃ 𝑡−1 ). Note our estimand do not change
+even if conditioning on a larger filtration because we are in the design-based framework (hence these causal
+estimands are fixed regardless of what random quantity one conditions on). Regardless, this step is just a trick
+to apply Strassen’s theorem faithfully. Specifically, we can still write this proof with respect to the original
+filtration 𝜎(𝐷1 , … , 𝐷𝑛−1 ) since 𝑢𝑡 is still a MDS with respect to this smaller filtration (once we have gotten
+the strong approximation we can apply the same trick as outlined below).
+     The remaining conditions are identical and we omit the uniform integrability condition in Equation (138)
+of (Strassen, 1967) since it holds trivially under our bounded potential outcome for Assumption 2.2 and our
+strong positivity in Assumption 2.2. Lastly, although this theorem uses the actual variance (not an upper
+bound), using an upper bound only makes the confidence sequence width strictly wider and hence the validity
+still holds.
+     Finally, utilizing Theorem 4.4 Equation (159) in (Strassen, 1967), we have that
+                                                    ⎛ 𝑆̃ 3∕8 log(𝑆̃𝑡∣𝑡−1 ) ⎞
+                           1∑       1∑
+                              𝑡        𝑡
+                                               𝑍 + 𝑜⎜                      ⎟
+                                                        𝑡∣𝑡−1
+                                𝑢 =      𝜎                                                 𝑎.𝑠.,                  (15)
+                           𝑡 𝑗=1 𝑗  𝑡 𝑗=1 𝑗∣𝑗−1 𝑗   ⎜          𝑡           ⎟
+                                                    ⎝                      ⎠
+
+                                                           42
+Combining Equation (14) and Equation (15) implies that with probability at least (1 − 𝛼),
+                                  √                     √
+                                  √                   (                  )
+                    | ∑       | √                                             ⎛ 𝑆̃ 3∕8 log(𝑆̃𝑡∣𝑡−1 ) ⎞
+                    |1  𝑡
+                              | √ √
+                                          2  2
+                                    2(𝑡𝜎̄ 𝑡 𝜂 + 1)        𝑡𝜎̄ 𝑡2 𝜂 2 + 1
+           ∀𝑡 ≥ 1, ||     𝑢𝑖 || <                                          + 𝑜⎜                      ⎟.
+                                                                                  𝑡∣𝑡−1
+                                                   log                                                                          (16)
+                    | 𝑖=1 |
+                      𝑡                   𝑡2 𝜂 2                𝛼             ⎜          𝑡           ⎟
+                    |         |                                               ⎝                      ⎠
+
+Using Assumption 4.1, we have that
+                                                √                      √
+                                                √                    (                  )
+                                                √
+                                  1∑
+                                     𝑡          √ 2(𝑡𝜎̄ 𝜂 2 + 1)
+                                                       2                 𝑡𝜎̄ 𝑡2 𝜂 2 + 1
+                                       𝜏̂     ± √      𝑡
+                                                                 log                                                            (17)
+                                  𝑡 𝑗=1 𝑗∣𝑗−1          𝑡2 𝜂 2                  𝛼
+
+forms an (1 − 𝛼)−asymptotic confidence sequence for 𝜏̄𝑡 (𝑤𝑜𝑏𝑠
+                                                          1∶(𝑡−1)
+                                                                  ), where we used Assumption 4.1 so that
+            𝑎.𝑠.
+the 𝑉̃𝑡 ∕𝑉𝑡 ←←←←←←←→ 1 holds where 𝑉̃𝑡 is the non-asymptotic confidence width in Equation (16) (with the little 𝑜
+term) and 𝑉𝑡 is defined in Equation (17) (without the little 𝑜 term).
+
+Step 3: Using empirical variance Unfortunately, the confidence sequence in Equation (17) can not be
+directly used because 𝜎̄ 𝑡 is based off the true variance and hence not obtainable from the data. The last step
+is to replace Equation (17) with our estimated variance 𝜎̃ 𝑡2 ∶= 𝑆𝑡∣𝑡−1 ∕𝑡.
+                                                                          𝑎.𝑠.
+    More precisely, we now show that if we further have 𝜎̃ 𝑡2 ←←←←←←←→ 𝜎̄ 𝑡2 , then we have
+                                               √                        √
+                                               √                      (
+                                               √                              2𝜂2 + 1 )
+                                    ∑𝑡         √ 2(𝑡 𝜎
+                                                     ̃ 2 𝜂 2 + 1)         𝑡 𝜎
+                                                                            ̃
+                                              ±√
+                                  1                    𝑡                      𝑡
+                                       𝜏̂                         log
+                                  𝑡 𝑗=1 𝑗∣𝑗−1          𝑡2 𝜂 2                   𝛼
+
+forms a (1 − 𝛼)-asymptotic confidence sequence for 𝜏𝑡 (𝑤𝑜𝑏𝑠
+                                                        1∶(𝑡−1)
+                                                                ), giving us the desired result. For complete-
+                                                                                                                        𝑎.𝑠.
+ness, we replicate this part of the proof under our setting. First we rewrite the assumption of 𝜎̃ 𝑡2 ←←←←←←←→ 𝜎̄ 𝑡2 as
+𝜎̃ 𝑡2 − 𝜎̄ 𝑡2 = 𝑜(𝜎̄ 𝑡2 ). Then Equation (17) gives us
+      √                        √               √                                            √
+      √
+      √                      (              ) √√                                       (                                    )
+      √ 2(𝑡𝜎̄ 2 𝜂 2 + 1)            2  2
+                                𝑡𝜎̄ 𝑡 𝜂 + 1    √ 2(𝑡(𝜎̃ 2 + 𝑜(𝜎̄ 2 ))𝜂 2 + 1)                   𝑡(𝜎̃ 𝑡2 + 𝑜(𝜎̄ 𝑡2 ))𝜂 2 + 1
+      √       𝑡
+                         log                 =√           𝑡           𝑡
+                                                                                   log
+              𝑡2 𝜂 2                 𝛼                           𝑡2 𝜂 2                                     𝛼
+                                               √                                    (                                 )
+                                               √ 2
+                                               √ 𝑡(𝜎̃ + 𝑜(𝜎̄ 2 ))𝜂 2 + 1              𝑡(𝜎̃ 𝑡2 + 𝑜(𝜎̄ 𝑡2 ))𝜂 2 + 1
+                                             = √      𝑡            𝑡
+                                                                                log
+                                                               𝑡2 𝜂 2                                𝛼2
+                                               √                                   (                               )
+                                               √ 2 2
+                                               √ 𝑡𝜎̃ 𝜂 + 𝑜(𝑡𝜎̄ 2 ) + 1               𝑡𝜎̃ 𝑡2 𝜂 2 + 𝑜(𝑡𝜎̄ 𝑡2 ) + 1
+                                             = √    𝑡                 𝑡
+                                                                               log
+                                                              𝑡2 𝜂 2                               𝛼2
+                                               √(                                  ) (                                    )
+                                               √
+                                               √ 𝑡𝜎̃ 2 𝜂 2 + 1                                 𝑡 𝜎
+                                                                                                 ̃ 2 𝜂 2 + 𝑜(𝑡𝜎 ̄  2) + 1
+                                             =√         𝑡
+                                                                      + 𝑜(𝜎̄ 𝑡2 ∕𝑡) log            𝑡              𝑡
+                                                                                                                            .
+                                                          𝑡2 𝜂 2                                           𝛼2
+
+
+
+
+                                                               43
+Focusing on the second logarithmic term, we have
+                         (                             )      (                             )
+                           𝑡𝜎̃ 𝑡2 𝜂 2 + 𝑜(𝑡𝜎̄ 𝑡2 ) + 1          𝑡𝜎̃ 𝑡2 𝜂 2 + 1
+                     log                                 = log                          2
+                                                                                + 𝑜(𝑡𝜎̄ 𝑡 )
+                                       𝛼2                              𝛼2
+                                                              (                              )
+                                                                𝑡𝜎̃ 𝑡2 𝜂 2 + 1 [            ]
+                                                         = log                  1 + 𝑜(1)
+                                                                       𝛼2
+                                                              (                )
+                                                                𝑡𝜎̃ 𝑡2 𝜂 2 + 1
+                                                         = log                    + log(1 + 𝑜(1))
+                                                                       𝛼2
+                                                              (                )
+                                                                𝑡𝜎̃ 𝑡2 𝜂 2 + 1
+                                                         = log                    + 𝑜(1),
+                                                                       𝛼2
+where the last line follows because log(1 + 𝑥) = 𝑥 + 𝑜(1) for |𝑥| < 1. Returning back to the main expression
+we have
+√                          √
+√                                           ) √
+√
+√ 2(𝑡𝜎̄ 2 𝜂 2 + 1)
+                         (
+                             𝑡𝜎̄ 𝑡2 𝜂 2 + 1    √( 2 2                              )[ (                   )          ]
+                                               √ 𝑡𝜎̃ 𝜂 + 1                                    𝑡 𝜎
+                                                                                                ̃ 2𝜂2 + 1
+√       𝑡
+                     log                     =√         𝑡
+                                                                    + 𝑜(𝑉𝑡 ∕𝑡2 )       log        𝑡
+                                                                                                              + 𝑜(1)
+        𝑡2 𝜂 2                     𝛼                      𝑡2 𝜂 2                                    𝛼2
+                                               √                     (                )
+                                               √ 2 2
+                                               √ 𝑡𝜎̃ 𝜂 + 1             𝑡𝜎̃ 𝑡2 𝜂 2 + 1
+                                             = √    𝑡
+                                                                 log                    + 𝑜(𝑉𝑡 ∕𝑡2 ) + 𝑜(𝑉𝑡 log 𝑉𝑡 ∕𝑡2 ) + 𝑜(𝑉𝑡 ∕𝑡2 )
+                                                      𝑡2 𝜂 2                  𝛼2
+                                               √                     (                )
+                                               √ 2 2
+                                               √ 𝑡𝜎̃ 𝜂 + 1             𝑡 𝜎
+                                                                         ̃  2𝜂2 + 1
+                                             = √ 𝑡 2 2 log                 𝑡
+                                                                                        + 𝑜(𝑉𝑡 log 𝑉𝑡 ∕𝑡2 )
+                                                      𝑡 𝜂                     𝛼2
+                                               √                     (                )
+                                               √ 2 2
+                                               √ 𝑡𝜎̃ 𝜂 + 1             𝑡 𝜎
+                                                                         ̃  2𝜂2 + 1           √
+                                             =√     𝑡
+                                                                 log       𝑡
+                                                                                        +  𝑜(     𝑉𝑡 log 𝑉𝑡 ∕𝑡),
+                                                      𝑡2 𝜂 2                  𝛼2
+                                            √         √ √
+where the last line follows because 𝑎 + 𝑏 ≤ 𝑎+ 𝑏 for 𝑎, 𝑏 ≥ 0. This formally shows how our confidence
+sequence
+  √         in Theorem 4.1 is a valid (1 − 𝛼)−asymptotic confidence sequence for 𝜇𝑡 with approximation rate
+𝑜( 𝑉𝑡 log 𝑉𝑡 ∕𝑡) given that our variance estimator is strongly consistent.
+    However, Theorem 2.1 only tells us that 𝜎̃ 𝑡2 is conditionally unbiased for 𝜎̄ 𝑡2 . To establish the consistency
+result, we again use a version of strong law of large numbers for martingale sequence difference. We denote
+𝑈𝑡 ∶= 𝜎̃ 𝑡2 − 𝜎̄ 𝑡2 and 𝑈𝑡 is a martingale sequence difference with respect to the filtration 𝑡−1 . Our goal is to
+                                                                     ∑
+show that 𝑈𝑡 → 0 almost surely. First, we define 𝑈̃ 𝑡 ∶= 𝑡𝑖=1 𝑈𝑖 ∕𝑖. This quantity is bounded, a martingale-
+sequence difference, and also converges almost-surely because 𝑈𝑡 satisfies the desired uniform integrability
+by Assumption 2.2. Finally applying Kronecker’s Lemma on 𝑈̃ 𝑡 we get that 𝑈𝑡 → 0 almost surely.
+
+
+F     Optimizing and choosing 𝜂 parameter
+In this section, we show in detail how an analyst can choose 𝜂 to optimize the confidence sequence width for
+a desired specific time 𝑡∗ . The derivations are nearly identical to those presented in (Waudby-Smith et al.,
+2021), but we repeat them here for completeness.
+    Our confidence width presented in all the theorems have the following structure
+                                             √                 (√         )
+                                             √
+                                             √ 2(𝑡𝜂 2 + 1)         𝑡𝜂 2+1
+                                   𝐵𝑡 (𝛼) ∶= √             log              ,
+                                                   𝑡2 𝜂 2            𝛼
+
+                                                                44
+where we have omitted the variance terms and instead substituted each 𝜎̂ 𝑖 = 1 since we want 𝜂 to be data-
+independent.8 Then,                                √
+                                             argmin 𝐵𝑡 (𝛼) =         argmin 𝑓 (𝑥),
+                                                𝜂>0                    𝑥>0
+                                                         (        )
+                                              𝑡𝑥 + 1       𝑡𝑥 + 1
+                                  where      𝑓 (𝑥) ∶=log            , 𝑥 ∶= 𝜂 2 .
+                                                𝑡2 𝑥          𝛼2
+Furthermore, lim𝑥→0 𝑓 (𝑥) = lim𝑥→∞ 𝑓 (𝑥) and thus if we can find the critical point by finding a solution for
+𝜕𝑓 ∕𝜕𝑥 = 0, then this must be the unique minimum.
+    Therefore, we have that                           (        )
+                                     𝜕𝑓        1        𝑡𝑥 + 1       1
+                                         = − 2 2 log        2
+                                                                 + .
+                                      𝜕𝑥     𝑡 𝑥          𝛼         𝑡𝑥
+Setting the above to zero, we obtain
+
+                                         −𝛼 2 exp(1) = −(𝑡𝑥 + 1)exp(−(𝑡𝑥 + 1)).
+
+Therefore, we have that the solution is −(𝑡𝑥 + 1) = 𝑊−1 (−𝛼 2 exp(1)), where 𝑊−1 is the lower branch of the
+Lambert 𝑊 function. The solution only exists if
+
+                                                   −𝛼 2 exp(1) ≥ −exp(1),
+
+or equivalently if 𝛼 2 ≤ 1, which is always true for any 𝛼 ∈ [0, 1]. Therefore, we have that
+                                                   √
+                                                      −𝑊−1 (−𝛼 2 exp(1)) − 1
+                                  argmin 𝐵𝑡 (𝛼) =                            .
+                                    𝜂>0                          𝑡∗
+
+
+
+
+   8
+     Consequently, we are not formally optimizing 𝜂 for the actual confidence width, but 𝜂 can still be conceptually interpreted as
+minimizing the confidence sequence width at a desired time 𝑡∗ (See Appendix C.3 in (Waudby-Smith et al., 2021) for more details).
+
+
+                                                               45
+Appendix References
+
+References
+Fan, Xiequan, Ion Grama and Quansheng Liu. 2015a. “Exponential inequalities for martingales with appli-
+  cations.” Electronic Journal of Probability 20:1 – 22.
+  URL: https://doi.org/10.1214/EJP.v20-3496
+
+Fan, Xiequan, Ion Grama and Quansheng Liu. 2015b. “Exponential inequalities for martingales with appli-
+  cations.” Electronic Journal of Probability 20:1 – 22.
+  URL: https://doi.org/10.1214/EJP.v20-3496
+
+Howard, Steven R., Aaditya Ramdas, Jon D. McAuliffe and Jasjeet S. Sekhon. 2020. “Time-uniform, non-
+  parametric, nonasymptotic confidence sequences.” The Annals of Statistics.
+
+Maurer, Andreas and Massimiliano Pontil. 2009. Empirical Bernstein Bounds and Sample-Variance Penal-
+ ization. In Annual Conference Computational Learning Theory.
+
+Ramdas, Aaditya, Johannes Ruf, Martin Larsson and Wouter M. Koolen. 2020. “Admissible anytime-valid
+  sequential inference must rely on nonnegative martingales.” arXiv: Statistics Theory.
+
+Robbins, Herbert. 1970. “Statistical Methods Related to the Law of the Iterated Logarithm.” The Annals of
+  Mathematical Statistics 41:1397 – 1409.
+  URL: https://doi.org/10.1214/aoms/1177696786
+
+Russo, Daniel. 2020. “Simple Bayesian Algorithms for Best-Arm Identification.” Operations Research
+  68:1625–1647.
+  URL: https://doi.org/10.1287/opre.2019.1911
+
+Slivkins, Aleksandrs. 2019. “Introduction to Multi-Armed Bandits.” Foundations and Trends® in Machine
+   Learning 12:1–286.
+   URL: http://dx.doi.org/10.1561/2200000068
+
+Strassen, Volker. 1967. Almost sure behavior of sums of independent random variables and martingales.
+
+Sutton, Richard and Andrew Barto. 2018. Reinforcement learning: an introduction. Adaptive Computation
+  and Machine Learning. MIT Press.
+
+Thompson, William R. 1933. “ON THE LIKELIHOOD THAT ONE UNKNOWN PROBABILITY EX-
+  CEEDS ANOTHER IN VIEW OF THE EVIDENCE OF TWO SAMPLES.” Biometrika 25:285–294.
+  URL: https://doi.org/10.1093/biomet/25.3-4.285
+
+Waudby-Smith, Ian, David Arbour, Ritwik Sinha, Edward H. Kennedy and Aaditya Ramdas. 2021. “Time-
+ uniform central limit theory with applications to anytime-valid causal inference.”.
+
+Waudby-Smith, Ian, Lili Wu, Aaditya Ramdas, Nikos Karampatziakis and Paul Mineiro. 2022. “Anytime-
+ valid off-policy inference for contextual bandits.”.
+ URL: https://arxiv.org/abs/2210.10768
+
+
+
+
+                                                   46
+                        Two Arm Bandit: Reward Mean Difference
+                    4
+
+
+
+
+                    2
+
+
+
+
+                    0
+
+
+
+
+                   −2
+                        0               100               200                 300            400               500
+                                                                      Time
+
+Figure 7: Two Arm Bandit (Example A.1). The red contours show the lower and upper confidence sequence as the agent pulls each
+arm adaptively at 𝛼 = 0.05 using Lemma 4.2 . The horizontal red dotted line represent the true mean difference of the rewards and
+the black horizontal dotted line represents the zero (null) line.
+
+
+
+
+              Message Alerting: CTE (T = 500)                                 Message Alerting: CTE (T = 10000)
+        1.0                                                             1.0
+
+
+
+        0.5                                                             0.5
+
+
+
+        0.0                                                             0.0
+
+
+
+       −0.5                                                            −0.5
+
+
+
+       −1.0                                                            −1.0
+              0      100        200           300   400         500            0      2500         5000        7500        10000
+                                      Units                                                        Units
+Figure 8: Online Experimentation (Example C.1). The red contours show the lower and upper confidence sequence as units enter
+in the experiment at 𝛼 = 0.05 using Theorem C.1. The left and right panel show the confidence sequences for 𝑇 = 500, 10000
+units, respectively. The horizontal red dotted line represent the true treatment effect of 𝜏𝑛 = 0.1 and the black horizontal dotted line
+represents the zero (null) line.
+
+
+
+
+                                                                  47
+

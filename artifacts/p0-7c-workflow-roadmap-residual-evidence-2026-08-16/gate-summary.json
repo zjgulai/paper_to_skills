@@ -1,0 +1,135 @@
+{
+  "schema_version": "paper2skills.p0-7c-gate-summary.v1",
+  "generated_at": "2026-08-16T00:00:00+08:00",
+  "gate": {
+    "p0_7c": "PASS_L2_LOCAL_SCOPED",
+    "complete_p0_7": "IN_PROGRESS_PENDING_COMMERCIAL_METADATA",
+    "production": "NOT_TESTED_NOT_AUTHORIZED",
+    "deployment": "NOT_PERFORMED"
+  },
+  "scope": {
+    "workflow_detail_pages": 32,
+    "workflow_detail_pages_scoped": 32,
+    "ai_roadmap_evidence_hold": true,
+    "manual_semantic_pages": [
+      "chat.html",
+      "domains/index.html",
+      "playbooks/progress.html",
+      "pricing.html",
+      "privacy.html"
+    ],
+    "full_scan_additional_pages": [
+      "topics/index.html",
+      "workflows/index.html"
+    ]
+  },
+  "tdd": {
+    "initial_red": {
+      "tests": 7,
+      "failures": 4,
+      "errors": 3
+    },
+    "full_build_red": {
+      "unscoped_metric_pages": [
+        "topics/index.html",
+        "workflows/index.html"
+      ]
+    },
+    "final_evidence_contract_tests": {
+      "passed": 22,
+      "failed": 0
+    }
+  },
+  "claim_audit": {
+    "schema_version": "paper2skills.commercial-claim-audit.v3",
+    "total_claim_count": 7725,
+    "traceability_pass_count": 7725,
+    "workflow_claim_count": 971,
+    "workflow_metric_claim_count": 242,
+    "commercial_metric_claim_count": 4478,
+    "commercial_metadata_complete_count": 0,
+    "awaiting_enterprise_validation_count": 4478,
+    "review_required_count": 3238,
+    "verified_count": 9,
+    "statement_scope_count": 4248,
+    "generated_scope_coverage": {
+      "required": 4248,
+      "rendered": 4248,
+      "missing": 0,
+      "result": "pass"
+    },
+    "result": "pass_with_pending_validation"
+  },
+  "residual_metric_audit": {
+    "schema_version": "paper2skills.residual-metric-audit.v1",
+    "audit_mode": "all_generated_visible_html",
+    "html_page_count": 1538,
+    "metric_page_count": 1532,
+    "scoped_metric_page_count": 1532,
+    "unscoped_metric_page_count": 0,
+    "result": "pass"
+  },
+  "build": {
+    "source_date_epoch": 1786838400,
+    "generated_at": "2026-08-16T00:00:00",
+    "skill_pages": 1374,
+    "domains": 25,
+    "edges": 15347,
+    "generated_files": 1564,
+    "generated_html": 1538,
+    "generated_bytes": 110247591,
+    "rebuild_byte_identical": true,
+    "vcs_state": "unavailable",
+    "generator_sha256": "3aa5e6df4ab6b26fe3e95c4cc03c748e40ee63d098089ac8419e854d6f93b42a",
+    "evidence_audit_sha256": "00b941cdb123009bbc7e918b59caf6b2df3ec24e36bffa0d1a14f11e43bc0e84",
+    "residual_audit_sha256": "2016955cc7a621a550b582f0196d9d8f43f1bffa1b902361433a77a4863873ef",
+    "build_report_sha256": "2bb81bbdcd51b812fe93ae797e29f2f1112dbb16f9a21ae844486e1b58a257b4"
+  },
+  "verification": {
+    "generator_unittest": "28/28 passed",
+    "service_unittest": "90/90 passed",
+    "declared_pyproject_suite": "109 passed, 1 skipped, 73 subtests passed",
+    "targeted_pyright": "0 errors, 0 warnings, 0 informations",
+    "full_repository_pyright": "2705 errors, 5 warnings; current whole-repository debt, not a P0-7C pass",
+    "internal_href_src_refs_checked": 74363,
+    "internal_href_src_refs_missing": 0
+  },
+  "browser": {
+    "engine": "Playwright Chromium headless shell",
+    "desktop_viewport": "1440x1000",
+    "mobile_viewport": "390x844",
+    "page_checks": 11,
+    "desktop_checks": 9,
+    "mobile_checks": 2,
+    "max_horizontal_overflow_px": 0,
+    "console_errors": 0,
+    "page_errors": 0,
+    "external_http_attempts": 0,
+    "capability_contract_source": "generated assets/capabilities.json fulfilled at local /api/capabilities",
+    "screenshots": [
+      {
+        "path": "/tmp/p2s-p0-7c.WwCRPy/screenshots/ai-roadmap-desktop.png",
+        "sha256": "cfc760ef7dc3404d1bcde3352bb50a47aaacb122c32a5d2b9b7eac9048c8bd05"
+      },
+      {
+        "path": "/tmp/p2s-p0-7c.WwCRPy/screenshots/ai-roadmap-mobile.png",
+        "sha256": "2d63527d780bdf0742a3aab51024dda7fb4f49d0a97a670dc1b7f607cbf82085"
+      },
+      {
+        "path": "/tmp/p2s-p0-7c.WwCRPy/screenshots/workflow-mobile.png",
+        "sha256": "f3c08a951e34bf54ee63c7aa0cc57666ae6223cdaf59fabd6874ff630174751b"
+      }
+    ]
+  },
+  "boundaries": [
+    "No deploy, SSH, production request, restart, role mutation, database write, GA activation, Feishu send, provider call, credential read, or dependency installation.",
+    "The local browser server was stopped after verification.",
+    "Zero unscoped metric pages proves page-level evidence coverage, not truth of the underlying commercial metrics.",
+    "All 4478 metric claims remain awaiting enterprise validation because required metadata is absent."
+  ],
+  "next_gate": {
+    "id": "P0-7D",
+    "status": "NOT_STARTED",
+    "objective": "Resolve commercial metrics by attaching reproducible metadata or removing the exact number; do not promote awaiting-validation claims as facts."
+  }
+}

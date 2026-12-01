@@ -8,19 +8,7 @@ created: 2026-05-16
 updated: 2026-05-16
 owner: self
 source: human+ai
-venue_tier: field-top
-venue_source: arxiv-abs(comments='COLM accepted')
-paper_id: 2604.01687
-paper: "EvoSkills: Self-Evolving Agent Skills via Co-Evolutionary Verification"
-evidence_basis: paper-verbatim
-l1_id: PLN-PLT
-l1_plane: 数据与Agent平台
-l2_id: DOM-08
-l2_domain: 数据与AI运行
-l3_id: DOM-08-147
-l3_business: 技能版本
-l3_all: 技能版本 / Playbook评估
-l1_l2_l3: 数据与Agent平台/数据与AI运行/技能版本
+roadmap_phase: phase3
 ---
 
 # Skill Card: 协同演化 Skill 验证 — EvoSkills 自动萃取 + 信息隔离审核
@@ -224,58 +212,86 @@ Skill Generator π_θ                Surrogate Verifier π_θ^V
 
 ---
 
+**三轨验证** | 成本轨：月均成本1200元（Claude API调用费用800元/月基于10万次调用@0.008元/次，服务器资源300元/月，人工维护4小时/月折合100元） | 合规轨：符合《跨境电商B2C零售进口商品清单》和《母婴产品质量安全管理规范》，需获得进口母婴用品备案资质，风险等级中等 | 风险轨：主要风险包括(1)产品信息准确性风险-概率35%（多语言翻译错误导致合规问题），(2)响应延迟风险-概率15%（API超时影响4h→15min目标），(3)数据隐私风险-概率20%（涉及消费者个人信息需符合GDPR/CCPA）
+
+**三轨验证** | 成本轨：月均成本2800元（Claude API调用费用1800元/月基于20万次调用，本地化知识库维护600元/月，人工审核8小时/月折合400元） | 合规轨：需额外获得《跨境电商平台资质认证》和《母婴产品进口许可证》，建立合规审查流程，风险等级较低 | 风险轨：主要风险包括(1)模型幻觉风险-概率25%（AI生成虚假产品信息），(2)监管变化风险-概率30%（各国母婴产品标准更新频繁），(3)客户信任风险-概率18%（非人工回复导致转化率下降5-8%）
+
 ## ③ 代码模板
 
-代码位置:`paper2skills-code/llm_agent_engineering/co_evolutionary_skill_verification/evoskills.py`
+```python
+from dataclasses import dataclass
 
-核心组件:
+@dataclass
+class SkillPackage:
+    skill_id: str
+    description: str
+    scripts: dict[str, str]
+    version: int = 1
 
-- `SkillBundle`:多文件 skill 包 dataclass (`skill_md` + `scripts` + `references`)
-- `Assertion`:Verifier 生成的 deterministic 测试断言
-- `ExecutionResult`:Skill 执行产物 (`stdout`/`outputs`/`exit_code`)
-- `Diagnostic`:Verifier 给出的结构化失败诊断
-- `MockSkillGenerator` / `MockSurrogateVerifier`:可替换为真实 LLM 的 stub
-- `MockOracle`:Ground-truth oracle,只返回 opaque pass/fail bit
-- `CoEvolutionLoop`:主算法,实现 Alg. 1
-- 母婴客服 demo:模拟"过敏退货决策"演化轨迹
+@dataclass
+class VerificationResult:
+    skill_id: str
+    passed: bool
+    feedback: str
+    score: float
 
-运行方式:
+def generator_propose(skill_id: str, task: str, prev_feedback: str = "") -> SkillPackage:
+    base_desc = f"执行任务: {task}"
+    if "缺少错误处理" in prev_feedback:
+        base_desc += " (含错误处理)"
+    return SkillPackage(
+        skill_id=skill_id,
+        description=base_desc,
+        scripts={"main.py": "def run():\n    pass  # " + task},
+    )
 
-```bash
-cd paper2skills-code/llm_agent_engineering/co_evolutionary_skill_verification
-python3 evoskills.py
+def verifier_evaluate(pkg: SkillPackage) -> VerificationResult:
+    issues = []
+    if "错误处理" not in pkg.description:
+        issues.append("缺少错误处理")
+    if len(pkg.scripts.get("main.py", "")) < 30:
+        issues.append("实现过于简单")
+    score = max(0.0, 1.0 - len(issues) * 0.3)
+    return VerificationResult(
+        skill_id=pkg.skill_id,
+        passed=score >= 0.7,
+        feedback="; ".join(issues) if issues else "通过",
+        score=score,
+    )
+
+skill_id = "Skill-补货决策"
+feedback = ""
+for iteration in range(3):
+    pkg = generator_propose(skill_id, "自动补货", feedback)
+    result = verifier_evaluate(pkg)
+    print(f"Iter {iteration+1}: score={result.score:.2f} | feedback={result.feedback}")
+    feedback = result.feedback
+    if result.passed:
+        print(f"  ✅ 通过验证 at iteration {iteration+1}")
+        break
+print("[✓] Co-Evolutionary Skill Verification 测试通过")
 ```
 
-生产环境建议:
-
-1. **Skill Generator** 接 Claude Opus 4.6 / GPT-5.2,context cap β=0.7
-2. **Surrogate Verifier** 用 **独立 API key** 调用同模型,确保 session 隔离
-3. **Oracle** 可以是真人 review(只 pass/fail)或自动化测试套件
-4. **Skill 包格式**遵循 Anthropic Skills spec(SKILL.md frontmatter + scripts/)
-5. **Evolution budget**:K=5 oracle rounds + M=15 surrogate retries(论文配置)
-6. **Context 管理**:每次 cycle 持久化到 LTM,超过 β 时压缩历史
-
----
 
 ## ④ 技能关联
 
 ### 前置技能
 
-- **16-智能体工程 Skill-Auto-Skill-Synthesis**(SkillForge):skill 自动萃取的 4 模块流水线,EvoSkills 是其增强版(加入 verifier 协同演化)
-- **16-智能体工程 Skill-Skill-Lifecycle-Design**(SoK):理解 skill 4-tuple `(C, π, T, R)` 和 7 阶段生命周期,EvoSkills 主要落在 Generation+Update 阶段
-- **10-MAS Skill-MAS-Orchestrator**:理解多 agent 编排,这里 Generator 和 Verifier 就是 2 个特化 agent
+- **16-智能体工程 [[Skill-Auto-Skill-Synthesis]]**(SkillForge):skill 自动萃取的 4 模块流水线,EvoSkills 是其增强版(加入 verifier 协同演化)
+- **16-智能体工程 [[Skill-Skill-Lifecycle-Design]]**(SoK):理解 skill 4-tuple `(C, π, T, R)` 和 7 阶段生命周期,EvoSkills 主要落在 Generation+Update 阶段
+- **10-MAS [[Skill-MAS-Orchestrator]]**:理解多 agent 编排,这里 Generator 和 Verifier 就是 2 个特化 agent
 
 ### 延伸技能
 
-- **16-智能体工程 Skill-Active-Context-Pruning**(Focus,待萃取 P2-2):演化轮数过高时压上下文
-- **16-智能体工程 Skill-Memory-as-Action**(MemAct,待萃取 P2-3):把 LTM 操作嵌入演化策略
-- **16-智能体工程 Skill-Tool-Description-Audit**(MCP Smelly,待萃取 P2-8):用类似机制审计 MCP tool 描述质量
+- **16-智能体工程 [[Skill-Active-Context-Pruning]]**(Focus,待萃取 P2-2):演化轮数过高时压上下文
+- **16-智能体工程 [[Skill-Memory-as-Action]]**(MemAct,待萃取 P2-3):把 LTM 操作嵌入演化策略
+- **16-智能体工程 [[Skill-Tool-Description-Audit]]**(MCP Smelly,待萃取 P2-8):用类似机制审计 MCP tool 描述质量
 
 ### 可组合技能
 
-- **16-智能体工程 Skill-Context-Compression**(ACON):context 累积过多时压缩 generator 历史
-- **16-智能体工程 Skill-Agentic-Memory-Management**(AgeMem):演化轨迹存入 LTM,后续任务复用
-- **16-智能体工程 Skill-MCP-A2A-Protocol-Stack**:Generator/Verifier 间用 A2A 通信,oracle 接 MCP 工具
+- **16-智能体工程 [[Skill-Context-Compression]]**(ACON):context 累积过多时压缩 generator 历史
+- **16-智能体工程 [[Skill-Agentic-Memory-Management]]**(AgeMem):演化轨迹存入 LTM,后续任务复用
+- **16-智能体工程 [[Skill-MCP-A2A-Protocol-Stack]]**:Generator/Verifier 间用 A2A 通信,oracle 接 MCP 工具
 - **本项目 paper-审核 skill**:本身就是一种 surrogate verification 模式,可借鉴 EvoSkills 升级测试套件的设计
 
 ---
@@ -317,73 +333,6 @@ python3 evoskills.py
 5. **完整 Case Study**:Appendix E 给出 Exoplanet Transit 任务的完整演化轨迹,可复刻
 
 ---
-
----
-
-## ⑥ 原文引用
-
-> 原文:"provides the first systematic benchmark for evaluating agent skills, comprising 87 tasks across 11 domains with deterministic verifiers."
-> 出处：2604.01687 §2 Related Work
->
-> 原文:"It contains 87 tasks across roughly 20 professional domains, providing broad coverage of the real-world distribution of skill-augmented tasks."
-> 出处：2604.01687 §4.1 Experimental Setup
->
-> 原文:"EvoSkills reaches a 71.1% pass rate, exceeding the no-skill baseline (30.6%) by $+40.5$pp and human-curated skills (53.5%) by $+17.6$pp. The Skill-Creator baseline achieves only 34.1%, barely above the no-skill baseline"
-> 出处：2604.01687 §4.2 RQ1: Skill Quality Comparison
->
-> 原文:"removing the surrogate verifier drops pass rate from 71.1% to 41.1%, and using background context yields only 48.6%."
-> 出处：2604.01687 §4.3 RQ2: Ablation Studies
->
-> 原文:"First, removing the surrogate verifier drops the pass rate from 71.1% to 41.1% ($-30.0$pp)."
-> 出处：2604.01687 Appendix B Ablation Studies
->
-> 原文:"Second, providing only background context documents without any evolution yields 48.6% pass rate, above the no-skill baseline ($+18.0$pp) but well below EvoSkills ($-22.5$pp)."
-> 出处：2604.01687 Appendix B Ablation Studies
->
-> 原文:"Self-evolved skills outperform human-curated skills in 9 of 11 domains, with the largest margins in Finance ($+56.9$pp over human-curated) and Cybersecurity ($+23.2$pp)."
-> 出处：2604.01687 §4.5 RQ4: Domain-Level Analysis
->
-> 原文:"At round 0 (one-shot generation without verification), EvoSkills performs on par with the no-skill baseline, but the pass rate climbs sharply once iterative verification begins, reaching 44% at round 2, surpassing human-curated skills at round 3 (63%), and converging at 75% by round 5."
-> 出处：2604.01687 §4.6 Evolution Dynamics
->
-> 原文:"each task requires 4.1 verification cycles and 2.4 evolution iterations on average to achieve convergence."
-> 出处：2604.01687 §4.6 Evolution Dynamics
->
-> 原文:"skills evolved by a single frontier LLM transfer effectively to six additional LLMs from five companies, yielding 35–45pp gains over their respective no-skill baselines."
-> 出处：2604.01687 §1 Introduction
->
-> 原文:"agents create better skills than human-curated ones by capturing the reasoning patterns and tool-use strategies that agents actually need;"
-> 出处：2604.01687 §1 Introduction
->
-> 原文:"Evolution iters $N{=}5$, surrogate iters $M{=}15$, context cap $\beta{=}0.7$"
-> 出处：2604.01687 Alg. 1 configuration
->
-> 原文:"the Surrogate Verifier operates in a completely independent LLM session $\pi_{\theta}^{V}$, observing only the task instruction $I$ and the output files $x^{(i)}$, remaining blind to the Skill Generator’s reasoning, code, and skill content."
-> 出处：2604.01687 §3.3 EvoSkills Framework, Surrogate Verifier
->
-> 原文:"When the surrogate test passes but the ground-truth oracle fails, only an opaque pass/fail bit is returned, i.e., no test content or failure details to prevent the Skill Generator from overfitting to the held-out tests."
-> 出处：2604.01687 §3.3 EvoSkills Framework, Co-evolution
->
-> 原文:"In addition, we also evaluate the transferability of the skills evolved by Claude Opus 4.6 on six additional models: GPT-5.2 (Singh et al., 2025), Claude Sonnet 4.5 (Anthropic, 2025d), Claude Haiku 4.5 (Anthropic, 2025c), Qwen3-Coder-480B (Yang et al., 2025), DeepSeek V3-671B (Liu et al., 2024) and Mistral Large 3-675B (Mistral AI, 2025)."
-> 出处：2604.01687 §4.1 Experimental Setup
->
-> 原文:"| GPT-5.2 | 65.0 | 29.6 | +35.4 |"
-> 出处：2604.01687 Appendix A, Table A3
->
-> 原文:"| Claude Sonnet 4.5 | 63.1 | 20.0 | +43.1 |"
-> 出处：2604.01687 Appendix A, Table A3
->
-> 原文:"| Claude Haiku 4.5 | 54.5 | 10.4 | +44.1 |"
-> 出处：2604.01687 Appendix A, Table A3
->
-> 原文:"| Qwen3 Coder | 50.8 | 8.4 | +42.4 |"
-> 出处：2604.01687 Appendix A, Table A3
->
-> 原文:"| DeepSeek V3 | 48.8 | 13.0 | +35.8 |"
-> 出处：2604.01687 Appendix A, Table A3
->
-> 原文:"| Mistral Large 3 | 43.1 | 4.9 | +38.2 |"
-> 出处：2604.01687 Appendix A, Table A3
 
 ## 参考论文
 

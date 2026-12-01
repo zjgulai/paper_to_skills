@@ -1,0 +1,965 @@
+{
+ "noise_floor_sig_agree": 24,
+ "noise_floor_n": 42,
+ "noise_floor_primary_agree": 32,
+ "flip_to_null": 4,
+ "stable_disagreements": [
+  {
+   "id": "Skill-Ad-to-Behavior-Funnel",
+   "domain": "13-广告分析",
+   "truth": {
+    "primary": "CO-06",
+    "secondary": [
+     "AD-05",
+     "OL-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-07",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-07",
+    "lane": "bvs",
+    "reason": "交付广告触点归因与行为漏斗效果判断"
+   }
+  },
+  {
+   "id": "Skill-Algorithmic-Fairness-in-Pricing",
+   "domain": "11-AI人文",
+   "truth": {
+    "primary": "CO-04",
+    "secondary": [
+     "IO-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "定价公平性审计报告，属治理能力供给件"
+   }
+  },
+  {
+   "id": "Skill-Amazon-Compliance-Error-Auto-Resolver",
+   "domain": "21-合规决策",
+   "truth": {
+    "primary": "IO-08",
+    "secondary": [
+     "CO-02",
+     "CO-07"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-02",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-02",
+    "lane": "bvs",
+    "reason": "交付刊登字段修复与刊登恢复Action"
+   }
+  },
+  {
+   "id": "Skill-Bayesian-MMM-Action-Plan-Generator",
+   "domain": "15-营销投放分析",
+   "truth": {
+    "primary": "AD-07",
+    "secondary": [
+     "AD-05",
+     "TP-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-05",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-05",
+    "lane": "bvs",
+    "reason": "交付媒体预算分配与出价方案"
+   }
+  },
+  {
+   "id": "Skill-Behavioral-Biometrics-Auth",
+   "domain": "19-风控反欺诈",
+   "truth": {
+    "primary": "OL-09",
+    "secondary": [
+     "CO-09"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-09",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-09",
+    "lane": "bvs",
+    "reason": "下单会话行为风险预筛，触发二次验证"
+   }
+  },
+  {
+   "id": "Skill-Bonded-Warehouse-Inventory-Intelligence",
+   "domain": "18-物流履约",
+   "truth": {
+    "primary": "SA-09",
+    "secondary": [
+     "SA-10",
+     "TP-04"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "SA-02",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "SA-02",
+    "lane": "bvs",
+    "reason": "交付保税库存订购量/转仓阈值与现金影响"
+   }
+  },
+  {
+   "id": "Skill-BrandFusion-Multi-Agent",
+   "domain": "20-AI视频生成",
+   "truth": {
+    "primary": "AD-01",
+    "secondary": [
+     "AD-03"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-03",
+    "lane": "bvs",
+    "reason": "交付品牌视频内容生成，属内容创意与发布"
+   }
+  },
+  {
+   "id": "Skill-Carbon-Footprint-ML-Model",
+   "domain": "12-ML基础",
+   "truth": {
+    "primary": "IO-08",
+    "secondary": [],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "AI碳排核算，无对应ESG节点"
+   }
+  },
+  {
+   "id": "Skill-Causal-Sentiment-Attribution",
+   "domain": "01-因果推断",
+   "truth": {
+    "primary": "AD-07",
+    "secondary": [
+     "IO-02"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "IO-02",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "IO-02",
+    "lane": "bvs",
+    "reason": "评论方面情感去偏归因，产出可追溯客户声音问题假设"
+   }
+  },
+  {
+   "id": "Skill-Diffusion-Model-Product-Image",
+   "domain": "20-AI视频生成",
+   "truth": {
+    "primary": "IO-07",
+    "secondary": [
+     "CO-02",
+     "TP-06"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-03",
+    "lane": "bvs",
+    "reason": "生成商品图内容素材，服务Listing与发布"
+   }
+  },
+  {
+   "id": "Skill-Digital-Wellbeing-Screen-Time-Model",
+   "domain": "11-AI人文",
+   "truth": {
+    "primary": "AD-03",
+    "secondary": [
+     "IO-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "stub"
+   }
+  },
+  {
+   "id": "Skill-Dynamic-Bundle-Pricing",
+   "domain": "17-价格优化",
+   "truth": {
+    "primary": "CO-04",
+    "secondary": [
+     "CO-05",
+     "TP-06"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-05",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-05",
+    "lane": "bvs",
+    "reason": "交付套餐/捆绑组合定价方案"
+   }
+  },
+  {
+   "id": "Skill-EU-AI-Act-Compliance-Framework",
+   "domain": "11-AI人文",
+   "truth": {
+    "primary": "IO-08",
+    "secondary": [
+     "TP-07"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "AI系统合规评估框架，非产品准入"
+   }
+  },
+  {
+   "id": "Skill-FBA-Cost-Forecast-Adjustment",
+   "domain": "23-运营财务",
+   "truth": {
+    "primary": "TP-06",
+    "secondary": [
+     "SA-08",
+     "TP-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "SA-01",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "SA-01",
+    "lane": "bvs",
+    "reason": "交付非对称成本下的预测分位调整"
+   }
+  },
+  {
+   "id": "Skill-Facebook-Audience-Lookalike-Scaling",
+   "domain": "15-营销投放分析",
+   "truth": {
+    "primary": "AD-02",
+    "secondary": [
+     "AD-05"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-05",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-05",
+    "lane": "bvs",
+    "reason": "交付媒体投放受众与预算优化方案"
+   }
+  },
+  {
+   "id": "Skill-Forecast-to-PL-Bridge",
+   "domain": "23-运营财务",
+   "truth": {
+    "primary": "TP-06",
+    "secondary": [
+     "SA-01",
+     "TP-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "SA-02",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "SA-02",
+    "lane": "bvs",
+    "reason": "交付最优订货分位，换算补货现金损失"
+   }
+  },
+  {
+   "id": "Skill-GEO-Generative-Engine-Optimization",
+   "domain": "15-营销投放分析",
+   "truth": {
+    "primary": "CO-03",
+    "secondary": [
+     "AD-03",
+     "IO-01"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-03",
+    "lane": "bvs",
+    "reason": "交付面向AI引擎的内容优化与发布"
+   }
+  },
+  {
+   "id": "Skill-Generative-Audience-LLM-Auction",
+   "domain": "15-营销投放分析",
+   "truth": {
+    "primary": "AD-02",
+    "secondary": [
+     "AD-05",
+     "CO-09"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-05",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-05",
+    "lane": "bvs",
+    "reason": "交付LLM原生广告拍卖投放与受众画像"
+   }
+  },
+  {
+   "id": "Skill-Hierarchical-Product-KG-Construction",
+   "domain": "08-知识图谱",
+   "truth": {
+    "primary": "CO-02",
+    "secondary": [
+     "IO-07"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "IO-07",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "IO-07",
+    "lane": "bvs",
+    "reason": "交付商品属性/主数据与Flat File资料包"
+   }
+  },
+  {
+   "id": "Skill-Inventory-Write-Down-Impairment",
+   "domain": "23-运营财务",
+   "truth": {
+    "primary": "TP-06",
+    "secondary": [
+     "SA-02",
+     "TP-04"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "TP-07",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "TP-07",
+    "lane": "bvs",
+    "reason": "交付批次级存货减值计提，属关账与审计口径"
+   }
+  },
+  {
+   "id": "Skill-LLM-Business-Intelligence-Reasoning",
+   "domain": "09-DataAgent-LLM",
+   "truth": {
+    "primary": "SP-05",
+    "secondary": [
+     "TP-06"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "LLM周报与异常分析，属能力供给件"
+   }
+  },
+  {
+   "id": "Skill-LLM-Ecommerce-Report-Automation",
+   "domain": "09-DataAgent-LLM",
+   "truth": {
+    "primary": "SP-05",
+    "secondary": [
+     "TP-07"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "stub"
+   }
+  },
+  {
+   "id": "Skill-Long-Horizon-Experiment-Effect",
+   "domain": "02-A_B实验",
+   "truth": {
+    "primary": "OL-08",
+    "secondary": [
+     "AD-07"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-07",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-07",
+    "lane": "bvs",
+    "reason": "长期实验效应与增量估计，代理指标学习"
+   }
+  },
+  {
+   "id": "Skill-MAS-Collaborative-Recommendation",
+   "domain": "05-推荐系统",
+   "truth": {
+    "primary": "IO-03",
+    "secondary": [
+     "CO-03",
+     "IO-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-03",
+    "lane": "bvs",
+    "reason": "多智能体协同推荐，产出站内推荐与商品发现"
+   }
+  },
+  {
+   "id": "Skill-Mediation-Causal-Mechanism-Analysis",
+   "domain": "01-因果推断",
+   "truth": {
+    "primary": "AD-07",
+    "secondary": [],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cross_cutting"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cross_cutting",
+    "reason": "因果中介机制分解，通用方法基础件"
+   }
+  },
+  {
+   "id": "Skill-Multi-Agent-Debate",
+   "domain": "10-MAS",
+   "truth": {
+    "primary": "IO-03",
+    "secondary": [
+     "IO-01"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "多智能体辩论通用件，弱绑标注仲裁"
+   }
+  },
+  {
+   "id": "Skill-Multilingual-Listing-Generation",
+   "domain": "20-AI视频生成",
+   "truth": {
+    "primary": "CO-02",
+    "secondary": [
+     "AD-03"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-03",
+    "lane": "bvs",
+    "reason": "交付多语言Listing文案，属内容生成与本地化"
+   }
+  },
+  {
+   "id": "Skill-NonItem-Page-Path-Modeling",
+   "domain": "14-用户分析",
+   "truth": {
+    "primary": "CO-06",
+    "secondary": [
+     "CO-03",
+     "CO-10"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-03",
+    "lane": "bvs",
+    "reason": "交付站内导航/序列推荐与商品发现优化"
+   }
+  },
+  {
+   "id": "Skill-Nudge-Architecture-Ethics",
+   "domain": "11-AI人文",
+   "truth": {
+    "primary": "IO-08",
+    "secondary": [
+     "AD-03"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "stub"
+   }
+  },
+  {
+   "id": "Skill-OOS-Emergency-Airfreight-Gate",
+   "domain": "04-供应链",
+   "truth": {
+    "primary": "SA-08",
+    "secondary": [
+     "SA-02"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "SA-02",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "SA-02",
+    "lane": "bvs",
+    "reason": "缺货危机下补货/空运加急决策，属补货与调拨"
+   }
+  },
+  {
+   "id": "Skill-Privacy-Preserving-Ad-Measurement",
+   "domain": "13-广告分析",
+   "truth": {
+    "primary": "AD-09",
+    "secondary": [
+     "AD-07",
+     "IO-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-07",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-07",
+    "lane": "bvs",
+    "reason": "交付跨平台归因结果，涉测量与事件质量"
+   }
+  },
+  {
+   "id": "Skill-Privacy-Preserving-Federated-Collection",
+   "domain": "22-数据采集工程",
+   "truth": {
+    "primary": "IO-08",
+    "secondary": [
+     "AD-09"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "合规数据采集与联合训练基建"
+   }
+  },
+  {
+   "id": "Skill-Product-3D-Visualization-AR-Preview",
+   "domain": "20-AI视频生成",
+   "truth": {
+    "primary": "CO-06",
+    "secondary": [
+     "OL-06"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "IO-07",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "IO-07",
+    "lane": "bvs",
+    "reason": "交付3D/AR商品数字资产，属商品资产包"
+   }
+  },
+  {
+   "id": "Skill-Promotion-Effectiveness",
+   "domain": "15-营销投放分析",
+   "truth": {
+    "primary": "CO-05",
+    "secondary": [
+     "TP-06"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-07",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-07",
+    "lane": "bvs",
+    "reason": "DML估计促销真实增量，属增量与效应评估"
+   }
+  },
+  {
+   "id": "Skill-Promotional-Lift-Decomposition",
+   "domain": "03-时间序列",
+   "truth": {
+    "primary": "CO-05",
+    "secondary": [
+     "SA-01",
+     "TP-06"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "SA-01",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "SA-01",
+    "lane": "bvs",
+    "reason": "促销销量拆为真实需求与提前购买，服务备货预测"
+   }
+  },
+  {
+   "id": "Skill-Responsible-AI-Red-Teaming",
+   "domain": "11-AI人文",
+   "truth": {
+    "primary": "IO-08",
+    "secondary": [
+     "OL-04"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "AI系统红队安全审计，属治理能力供给件"
+   }
+  },
+  {
+   "id": "Skill-Responsible-AI-Supply-Chain-Disclosure",
+   "domain": "11-AI人文",
+   "truth": {
+    "primary": "IO-08",
+    "secondary": [
+     "SA-04"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "stub"
+   }
+  },
+  {
+   "id": "Skill-Review-Sentiment-Growth-Trigger",
+   "domain": "07-NLP-VOC",
+   "truth": {
+    "primary": "OL-08",
+    "secondary": [
+     "CO-06",
+     "IO-02"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "IO-02",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "IO-02",
+    "lane": "bvs",
+    "reason": "评论情感监控触发问题发现与商品页优化"
+   }
+  },
+  {
+   "id": "Skill-SSBC-Small-Sample-Conformal",
+   "domain": "01-因果推断",
+   "truth": {
+    "primary": "CO-06",
+    "secondary": [
+     "SP-01"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cross_cutting"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cross_cutting",
+    "reason": "共形区间通用件，仅泛绑小样本决策"
+   }
+  },
+  {
+   "id": "Skill-Search-Tag-Keyword-Auto-Mapping",
+   "domain": "25-搜索流量工程",
+   "truth": {
+    "primary": "IO-07",
+    "secondary": [
+     "CO-02",
+     "CO-03"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-03",
+    "lane": "bvs",
+    "reason": "交付站内搜索关键词包，属站内搜索陈列优化"
+   }
+  },
+  {
+   "id": "Skill-Shopping-Companion-Agent",
+   "domain": "14-用户分析",
+   "truth": {
+    "primary": "OL-08",
+    "secondary": [
+     "CO-03",
+     "IO-06"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-03",
+    "lane": "bvs",
+    "reason": "交付跨会话导购推荐，服务复购/下一最佳"
+   }
+  },
+  {
+   "id": "Skill-Signaling-Game-Brand-Premium",
+   "domain": "17-价格优化",
+   "truth": {
+    "primary": "AD-01",
+    "secondary": [
+     "CO-04",
+     "CO-05"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-04",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-04",
+    "lane": "bvs",
+    "reason": "交付价格带/底价与品牌溢价保护线"
+   }
+  },
+  {
+   "id": "Skill-Supplier-Delivery-Quality-Rate-KPI",
+   "domain": "04-供应链",
+   "truth": {
+    "primary": "SA-07",
+    "secondary": [
+     "SA-04"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "SA-04",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "SA-04",
+    "lane": "bvs",
+    "reason": "来料质量KPI持续评价供应商履约"
+   }
+  },
+  {
+   "id": "Skill-Tag-ML-Causal-Feature-Selection",
+   "domain": "24-标签工程",
+   "truth": {
+    "primary": "SA-01",
+    "secondary": [
+     "SA-02"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cross_cutting"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cross_cutting",
+    "reason": "因果特征选择为通用方法件，未绑单一对象"
+   }
+  },
+  {
+   "id": "Skill-TikTok-Content-Lifecycle-Analytics",
+   "domain": "20-AI视频生成",
+   "truth": {
+    "primary": "AD-03",
+    "secondary": [
+     "IO-06"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "AD-05",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "AD-05",
+    "lane": "bvs",
+    "reason": "交付投流触发窗口建议，属付费媒体投放优化"
+   }
+  },
+  {
+   "id": "Skill-User-Lifecycle-STAN",
+   "domain": "06-增长模型",
+   "truth": {
+    "primary": "AD-02",
+    "secondary": [
+     "OL-08"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": "CO-03",
+    "lane": "bvs"
+   },
+   "rev2": {
+    "primary": "CO-03",
+    "lane": "bvs",
+    "reason": "按生命周期分阶段配置推荐任务权重"
+   }
+  },
+  {
+   "id": "Skill-XAI-Regulatory-Compliance",
+   "domain": "11-AI人文",
+   "truth": {
+    "primary": "IO-08",
+    "secondary": [
+     "CO-03",
+     "TP-07"
+    ],
+    "lane": "bvs"
+   },
+   "rev1": {
+    "primary": null,
+    "lane": "cvs"
+   },
+   "rev2": {
+    "primary": null,
+    "lane": "cvs",
+    "reason": "算法透明度合规与解释能力件"
+   }
+  }
+ ],
+ "note": "对照集 = 第一轮与真值一致的 42 张随机样本；用它量「同一尺子两轮之间」的波动"
+}

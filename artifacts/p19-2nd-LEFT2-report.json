@@ -1,0 +1,45 @@
+{
+  "tag": "LEFT2",
+  "brief": "artifacts/p19-agent-brief-2026-10-03.md",
+  "backup_dir": "archive/p19-2nd-LEFT2/before",
+  "verify_cmd": "python3 -u /tmp/verify_v2.py archive/p19-2nd-LEFT2/before LEFT2",
+  "verify_output": "[LEFT2] 共 2 张：通过且结构完整 2 / 未真正改动 0 []",
+  "reproduced_before_fix": {
+    "ruler": "python3 -u /tmp/sweep_v4.py --cards Skill-MAS-Multi-Warehouse-Replenishment-Consensus,Skill-MAS-Ad-Budget-Multi-Platform-Negotiation",
+    "result": "ok 0 / 抽到代码块 2 = 0.0%；两卡均 kind=fail",
+    "errors": [
+      "AssertionError: 应建议美东→美西调拨（过剩→缺货）",
+      "AssertionError: Stackelberg均衡应优于均分基准"
+    ]
+  },
+  "cards": [
+    {
+      "card": "Skill-MAS-Multi-Warehouse-Replenishment-Consensus",
+      "path": "paper2skills-vault/10-MAS/Skill-MAS-Multi-Warehouse-Replenishment-Consensus.md",
+      "cause": "实现错",
+      "cause_detail": "③ 从未实现 ① 声称的东西：consensus_reached 是硬编码 True，代码里没有任何轮次/让步/收敛过程；其搜索把运费按 0.01 折进效用后调出方增益恒为负，Nash 乘积被 max(gain,0.01) 夹到 <1.0，于是 transfer_plan 永远为空 → 原断言必然失败。前一位 agent 的判断（无迭代过程）实测成立。",
+      "what_changed": "重写 ③ 为真正的多轮 Zeuthen 协商：三段式美元效用（断货/缓冲/仓储）+ 四方变量 (q_e,q_d,p_e,p_d) + 个人理性过滤 + 各仓开价点(ext) + 风险比率决定让步方 + 递减让步预算 + 只采纳 Nash 乘积严格更高且未提过的方案；consensus 由 reason=='no_further_concession' 算出。新增 12 条断言检验收敛本身：轮次≥2、方案不重复震荡、Nash 乘积逐轮严格上升、终点等于全网格穷举最大、独立 Pareto 扫描为 0、三方增益严格为正、调拨方向与缺口覆盖、结算价不越过外部补货选择权、共识盈余不谎称高于中心化最优。实测 4 轮收敛：美东→美西 150 件 + 德国→美西 90 件，增益 7875.0/7733.8/5397.5，共识较中心化最优少 895.0 美元（如实量出）。同步改写 ①/②/⑤。",
+      "final_last_line": "[✓] MAS多仓库补货Nash协商测试通过",
+      "runs_identical": true,
+      "verdict": "通过",
+      "code_lines": 204,
+      "runtime_sec": 0.4,
+      "random_sources_seeded": "无随机源（纯确定性网格与状态机）"
+    },
+    {
+      "card": "Skill-MAS-Ad-Budget-Multi-Platform-Negotiation",
+      "path": "paper2skills-vault/10-MAS/Skill-MAS-Ad-Budget-Multi-Platform-Negotiation.md",
+      "cause": "断言前提不成立",
+      "cause_detail": "两条前提都不成立：(a) 原 ③ 根本没有博弈——best_response 只是 np.clip，跟随者不优化、无保留收益、无拒接可能，一元 SLSQP 被称作 Stackelberg；(b) 作为基线的均分 3333/3333/3333 违反独立站 max_budget=3000，即拿一个不可行方案当基准；且原目标函数是 ROAS 比率本身。实测：ROAS 最优解 4.874 < 不可行均分 4.987，断言必红。",
+      "what_changed": "重写为带保留收益与个人理性约束的序贯博弈：跟随者收益 u_i(s)=incentive·s - s²/(2·capacity) - setup_cost，凹、在 absorb_limit 处最大（吃不下部分退回拨款），低于 outside_option 则拒接；最低参与花费由参数推出（627/886/227）而非手写 min_budget；Leader 把响应函数与参与约束代回目标搜索（搜索空间跳过「给了也会被退回」的空档）。三条收入曲线校准到逐档复现 ② 表的历史 ROAS 4.2/2.8/6.1（断言强制）。另实现同时喊价 + 按比例配给的纯策略 Nash 均衡穷举（含单方面偏离核验），用其收入最高均衡作保守对照。关键实测并写进 ①/⑤：Stackelberg 收入 41267 > 无响应ROAS最优 37540 > 均分 34602 > 历史拨款 35295；但无响应档的实投 ROAS 4.578 反而高于 4.265——ROAS 当目标会带反结论，故改用实收收入；先手溢价来自稀缺性：预算充裕 0.00%（21 个均衡中收入最高者与 Stackelberg 相同），预算 $7,000 时 9.25%；集中押注探针 (9000,800,200) 触发 TikTok 与独立站同时拒接，实收 21968 对预测 39917。旧 ⑤ 的「比 Nash 高 5-12%」「3.9x→4.5x+」均按实测作废重写。",
+      "final_last_line": "[✓] MAS多平台广告预算Stackelberg博弈测试通过",
+      "runs_identical": true,
+      "verdict": "通过",
+      "code_lines": 284,
+      "runtime_sec": 1.4,
+      "random_sources_seeded": "无随机源（闭式响应 + 穷举网格）"
+    }
+  ],
+  "not_done": "未跑 build_playbook.py / validate_taxonomy_assets.py（按 brief 由主 agent 统一跑）；未改 config/、playbook/、AGENTS.md；未新建文件除本报告与备份。",
+  "duplicate_pair_suspected": "无（两张卡在 p5-name-swap-duplicates / p17-dup-adjudication / p5-stub-triage 三份清单中均无命中）"
+}

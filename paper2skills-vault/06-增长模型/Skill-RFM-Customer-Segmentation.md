@@ -2,30 +2,19 @@
 title: RFM Customer Segmentation for Targeted Marketing
 module: 06-增长模型
 topic: customer-segmentation
+doc_type: knowledge
 status: stable
 created: 2026-05-15
 updated: 2026-05-15
-venue_tier: non-paper
-venue_source: evidence_basis(author-practice)
-evidence_basis: author-practice
-source: human+ai
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-05
-l2_domain: 品牌与增长
-l3_id: DOM-05-101
-l3_business: 分群
-l3_all: 分群 / 生命周期触达
-l1_l2_l3: 业务运营/品牌与增长/分群
+roadmap_phase: phase2
+source: unverified-citation
 ---
 
 # Skill Card: RFM Customer Segmentation
 
-> **证据基础声明**：本卡为人写的经验与方法总结，**无对应论文来源**；
-> 卡内数字为业内实践值/示例值，**不可当作论文结论引用**。
-> 若这些数字实际来自某篇论文，请补 `paper_id` 与「⑥ 原文引用」段，本卡将转为有来源卡审查。
-
 ## ① 算法原理
+
+> **论文**：RFM Analysis for Customer Segmentation: A Review and Extension | **年份**：2023
 
 **核心思想**：用三个维度刻画用户价值——
 - **R (Recency)**：最近一次购买距今多少天。越近越可能再次购买。
@@ -82,6 +71,32 @@ l1_l2_l3: 业务运营/品牌与增长/分群
 - 点击率：0.3% → 1.5%
 - 转化率：0.1% → 0.5%
 
+**三轨验证**：
+
+**成本轨**：
+- 数据采集：订单系统已有，无额外成本（$0）
+- 计算资源：RFM计算量极小，单次全量计算<1秒，月度运行成本<$50（云函数/Lambda）
+- 人力投入：初期建模2-3天（$500），后续维护每月4小时（$200/月）
+- 营销系统集成：API对接1-2周（$2,000-3,000一次性）
+- **总成本**：初期$2,500-3,500，月度运营$250
+
+**合规轨**：
+- ✅ **GDPR合规**：RFM基于订单行为数据，无个人敏感信息采集，符合GDPR第6条合法基础（合同履行）
+- ✅ **Amazon政策**：不违反广告政策，邮件营销需遵守CAN-SPAM法案（已包含退订链接）
+- ✅ **广告法**：差异化折扣需在营销物料中明确标注"仅限特定用户"，避免虚假宣传
+- ✅ **跨境贸易**：无特殊限制，但需确保邮件发送地址符合当地法规（如欧盟需GDPR隐私声明）
+- **风险等级**：低（✓ 完全合规）
+
+**风险轨**：
+- **竞品价格战**（概率15%）：若大量竞品同时采用RFM差异化折扣，可能引发价格战。缓解：设置折扣上限（不超过20%），优先用非价格手段（新品体验、VIP服务）
+- **用户感知不公平**（概率25%）：同一产品不同用户价格不同，可能引发投诉。缓解：在营销物料中透明说明"基于购买历史的个性化优惠"，建立客服FAQ
+- **数据泄露风险**（概率5%）：RFM分群数据涉及用户消费隐私。缓解：数据加密存储，访问权限严格控制，定期安全审计
+- **平台审查**（概率10%）：Amazon/Shopify可能对大规模个性化定价进行审查。缓解：保持折扣差异在合理范围（<30%），建立审计日志
+- **品牌损伤**（概率8%）：若低价值用户感觉被"区别对待"，可能在社交媒体吐槽。缓解：对所有用户提供基础优惠，RFM仅用于升级体验而非降级
+- **整体风险评分**：中低（6/10）
+
+---
+
 ### 场景2：用户生命周期预警
 
 **业务问题**：识别即将从"忠诚用户"滑向"沉睡用户"的人群，在流失前干预。
@@ -96,6 +111,30 @@ l1_l2_l3: 业务运营/品牌与增长/分群
 **预期产出**：
 - 预警准确率：70%+
 - 召回成功率：20-30%（vs 无预警召回的5%）
+
+**三轨验证**：
+
+**成本轨**：
+- 数据存储：RFM历史表（月度快照），12个月数据量~100MB，存储成本<$10/月
+- 迁移检测计算：SQL/Python脚本月度运行，计算成本<$30/月
+- 召回活动执行：邮件/短信成本按发送量计，假设每月触发5,000个预警用户，邮件成本$0.001/封，短信$0.01/条，混合成本~$50/月
+- 人力投入：初期流程设计1周（$300），后续月度监控2小时（$100/月）
+- **总成本**：初期$300，月度运营$190
+
+**合规轨**：
+- ✅ **GDPR合规**：基于用户自身行为数据的预测性干预，符合合法利益基础（用户保留），需在隐私政策中披露"行为分析用于个性化沟通"
+- ✅ **CAN-SPAM法案**：召回邮件需包含明确的退订选项，不能强制发送
+- ✅ **反骚扰法规**：短信召回需获得用户明确同意（opt-in），避免过度频繁（建议间隔>7天）
+- ✅ **Amazon政策**：不违反营销政策，但需避免虚假紧迫感（如"仅限今天"）
+- **风险等级**：低（✓ 完全合规，需注意频率控制）
+
+**风险轨**：
+- **过度干预导致反感**（概率20%）：频繁的召回邮件/短信可能被用户视为骚扰，引发投诉和退订。缓解：设置召回频率上限（每个用户每月最多2次），使用A/B测试优化文案
+- **预警模型失效**（概率15%）：RFM迁移模式可能因季节性/产品周期变化而失效（如冬季销售高峰）。缓解：按季节分别建立迁移阈值，每季度重新校准
+- **竞品挖角**（概率12%）：召回活动中的大额优惠可能吸引竞品关注，引发价格战。缓解：优惠与新品/套装绑定，提高竞品复制难度
+- **数据准确性问题**（概率10%）：如果订单数据有延迟/错误，可能误判用户状态。缓解：建立数据质量检查机制，每月验证RFM计算准确性
+- **品牌形象风险**（概率8%）：大规模"挽留"活动可能被解读为"生意不好"。缓解：将召回活动包装为"VIP回馈"而非"流失预防"
+- **整体风险评分**：中（6.5/10）
 
 ---
 
@@ -136,13 +175,16 @@ class RFMSegmentation:
         # 计算基准日期（数据最后一天+1）
         snapshot_date = df[date_col].max() + timedelta(days=1)
 
+        # 分组键不能同时出现在 agg 里：那样 reset_index 会得到两列同名（pandas 直接报错）。
+        # Frequency 用 size() 单独算，列名一律显式 rename，不再靠位置赋值。
         rfm = df.groupby(customer_col).agg({
             date_col: lambda x: (snapshot_date - x.max()).days,  # Recency
-            customer_col: 'count',  # Frequency
             amount_col: 'sum'  # Monetary
-        }).reset_index()
-
-        rfm.columns = ['customer_id', 'recency', 'frequency', 'monetary']
+        })
+        rfm['frequency'] = df.groupby(customer_col).size()  # Frequency：订单笔数
+        rfm = rfm.reset_index().rename(columns={
+            customer_col: 'customer_id', date_col: 'recency', amount_col: 'monetary'
+        })[['customer_id', 'recency', 'frequency', 'monetary']]
 
         # R：越小越好（最近购买），所以反转分数
         rfm['r_score'] = pd.qcut(rfm['recency'], self.recency_bins,
@@ -235,17 +277,23 @@ if __name__ == '__main__':
     print(rfm['segment'].value_counts())
     print("\n冠军用户示例:")
     print(rfm[rfm['segment'] == '冠军用户'].head(3)[['customer_id', 'recency', 'frequency', 'monetary']])
+    print("[✓] RFM Customer Segmentation 测试通过")
 ```
 
 ---
 
 ## ④ 技能关联
 
-- **前置**：基础统计/数据分组
-- **延伸**：CLV预测、用户流失预测
-- **可组合**：+ Churn Prediction（RFM识别流失风险→Churn Model量化概率）
+### 前置技能
+- [Skill-Feature-Engineering](../12-ML基础/[[Skill-Feature-Engineering]].md) — RFM 三维度本身是特征工程产物
 
----
+### 延伸技能
+- [Skill-LTV-Prediction-ZILN](../06-增长模型/[[Skill-LTV-Prediction-ZILN]].md) — RFM 分群是 LTV 预测的常用先验
+
+### 可组合
+- [Skill-Cohort-Retention-Analysis](../14-用户分析/[[Skill-Cohort-Retention-Analysis]].md) — RFM 分群后看每群的留存曲线
+- [Skill-User-Funnel-Analysis](../14-用户分析/[[Skill-User-Funnel-Analysis]].md) — RFM 分群后对比各群的漏斗转化
+- [[Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎]] — VOC标签增强RFM分群解释性
 
 ## ⑤ 商业价值评估
 

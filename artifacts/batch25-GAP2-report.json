@@ -1,0 +1,43 @@
+{
+  "tag": "GAP2",
+  "task": "为 10 张缺 `## ② 母婴出海应用案例` 整节的卡补写 ② 节（只插入该节，不改 ①③④⑤）",
+  "date": "2026-10-03",
+  "backup_dir": "archive/batch25-GAP2/before/",
+  "method": {
+    "basis": "只依据每张卡自己的 ①（方法）与 ③（代码）实际读取的字段与打印/输出的量",
+    "structure": "业务背景（谁/场景/痛点）→ 母婴出海典型场景 → 数据要求（③ 实际读取字段）→ 产出（③ 真实输出的判定/标签）→ 业务价值",
+    "no_fabrication": "未编造数字；卡内未打印具体数值的，只描述 ③ 会输出的判定/标签；示例数字统一标注『（口径示意，非实测）』",
+    "only_insertion": "对 original 备份 diff：每张为 +N / -0（无任何原有 행被改）"
+  },
+  "acceptance": {
+    "check_gap": "10/10 缺模块=[]",
+    "card_structure": {
+      "gap_cards_before": 31,
+      "gap_cards_after": 9,
+      "new_gap_cards": 0,
+      "result": "PASS 卡片结构（标题层级 / frontmatter / 缺口棘轮）"
+    },
+    "note": "gap_cards 由 31 降至 9（降 22），多于本次 10 张：同期有其它批次 agent 在改其它卡片；本人的 10 张已逐张 check_gap 确认归零"
+  },
+  "cards": [
+    {"file": "paper2skills-vault/04-供应链/Skill-New-SKU-Launch-Readiness-Gate.md", "lines_2": 25, "status": "已补 ②", "needs_human": true,
+     "caveat": "① 列 G1–G5 五个门控（含 G5 运营准备、权重 0.10），但 ③ 只实现 compliance / supply / listing / finance 四类检查函数；operations 无对应实现，综合分计算时该维度取默认值 0.5（gate_scores.get(g, 0.5)）。属 ①③ 功能级不一致，已在 ② 内如实标注『口径说明』，未替其编圆。"},
+    {"file": "paper2skills-vault/24-标签工程/Skill-Order-Promise-Date-Calculation.md", "lines_2": 21, "status": "已补 ②", "needs_human": false},
+    {"file": "paper2skills-vault/04-供应链/Skill-Order-Splitting-Merging-Optimizer.md", "lines_2": 22, "status": "已补 ②", "needs_human": false,
+     "caveat": "① 决策表把『同客户同日 2 单』引向合单 order.merge_eligible=True，但 ③ 的 optimize_order 只返回 SINGLE/SPLIT，MERGE 不在决策分支内（合单由 check_merge_opportunity 单独给出建议列表）。已在 ② 内标注。另：该卡 ③ 后存在一个既有 `## ③ 应用场景对比表` 重复二级标题，属改动前既有现象，本次未动。"},
+    {"file": "paper2skills-vault/04-供应链/Skill-PO-Exception-Handling-Workflow.md", "lines_2": 22, "status": "已补 ②", "needs_human": false},
+    {"file": "paper2skills-vault/04-供应链/Skill-Procurement-Budget-Rolling-Reforecast.md", "lines_2": 20, "status": "已补 ②", "needs_human": false},
+    {"file": "paper2skills-vault/04-供应链/Skill-Product-Category-Opportunity-Scoring.md", "lines_2": 23, "status": "已补 ②", "needs_human": false},
+    {"file": "paper2skills-vault/24-标签工程/Skill-Return-Fraud-Detection-Tag-Engine.md", "lines_2": 22, "status": "已补 ②", "needs_human": false},
+    {"file": "paper2skills-vault/04-供应链/Skill-Return-Value-Recovery-Auction.md", "lines_2": 23, "status": "已补 ②", "needs_human": false,
+     "caveat": "① 处置表用 condition=PARTS_ONLY，③ 的 CONDITION_CHANNELS 用 DAMAGED（无 PARTS_ONLY 键），按 ① 键名传参会落到默认渠道 scrap；已在 ② 内标注实际可接受取值以 ③ 为准。另：该卡 ⑤ 段末尾为改动前既有的中途截断（『合规结论为』），非本次引入，未改动。"},
+    {"file": "paper2skills-vault/04-供应链/Skill-Supplier-Capacity-Booking-Engine.md", "lines_2": 21, "status": "已补 ②", "needs_human": false},
+    {"file": "paper2skills-vault/24-标签工程/Skill-Supply-Chain-Data-Lineage-Tracking.md", "lines_2": 20, "status": "已补 ②", "needs_human": false}
+  ],
+  "constraints_honored": [
+    "只改这 10 张卡；未动 config/、playbook/、AGENTS.md、门禁",
+    "未运行 build",
+    "①③④⑤ 逐张 diff 为 -0 行（只新增 ②）",
+    "② 标题精确为 `## ② 母婴出海应用案例`（二级），插在 `## ③` 之前"
+  ]
+}

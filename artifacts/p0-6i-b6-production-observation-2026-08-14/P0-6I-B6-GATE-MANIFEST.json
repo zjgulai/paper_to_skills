@@ -1,0 +1,62 @@
+{
+  "gate": "P0-6I-B6",
+  "date": "2026-08-14",
+  "status": "PASS_LIFECYCLE_OBSERVATION_GA_NO_GO",
+  "evidence_grade": "L2-local-contract-plus-L4-authorized-production-drill-plus-L3-post-expiry-read-only",
+  "completed": {
+    "local_contract_tests": {
+      "passed": 88,
+      "failed": 0
+    },
+    "skills_rollback_reactivate": true,
+    "p2s_rollback_reactivate": true,
+    "portal_exact_rollback_reactivate": true,
+    "explicit_revoke_visitor_downgrade": true,
+    "grant_reactivated_with_version": 2,
+    "real_password_login_uat": "functional_pass_with_ui_consistency_defect",
+    "first_observation_sample_passed": true,
+    "monitor_automation_id": "p0-6i-b6-24",
+    "pre_expiry_observation_samples_passed": 48,
+    "lifecycle_observation_complete": true,
+    "natural_expiry_visitor_downgrade_confirmed": true,
+    "post_expiry_assertion_absent": true,
+    "post_expiry_read_only_observed_at": "2026-08-15T23:12:44.066187+08:00",
+    "remote_observation_ledger_unchanged": true,
+    "post_expiry_probe_business_configuration_or_database_mutation": false,
+    "post_expiry_probe_ordinary_access_logging_disclosed": true
+  },
+  "production_after_drill": {
+    "portal_image_id": "sha256:9bf798e8875e36fc332f427f16d36ac415a5b072a190058afc28f64b2a72c28a",
+    "portal_source_sha256": "86313d5edeb7ad46a9a9d774d024eb5faed955ac9400f1cc5941b94804b75d04",
+    "p2s_app_sha256": "226e241f42dce9454a1ac3bf007c6f8dde019b600b4a7bf471e382df238f057e",
+    "skills_host_and_container_sha256": "30bdc564a21cc3fde04a461d272fccf0eb3155178767ad70e7ac940ed8d24492",
+    "reports_db_sha256": "ee30d5153b00094731e37e98859e0407b3b10838d0b71a2dd55715618382b466",
+    "reports_db_integrity": "ok",
+    "grant_version": 2,
+    "grant_expires_at_asia_shanghai": "2026-08-15T18:37:19+08:00",
+    "canary_role": "feishu_user",
+    "enterprise_pilot_grants": 0,
+    "docker_container_count_before_after": [78, 78],
+    "docker_id_changes": ["lute_portal_auth"],
+    "new_or_missing_container_names": [],
+    "grant_active_flag_post_expiry": true,
+    "post_expiry_runtime_role": "visitor",
+    "post_expiry_authenticated": false,
+    "post_expiry_identity_assertion_present": false
+  },
+  "adversarial_findings": [
+    "B5 Portal image archive did not capture an app.py change in the old container writable layer",
+    "immediate Nginx reload probes can sample old or new workers and require bounded convergence",
+    "the B5 rollback scripts require root traversal of the backup custody directory",
+    "the B5 Portal activation health assertion can race Docker health while the endpoint is already responsive",
+    "a manually copied p2s baseline hash caused a post-check false failure after a successful rollback matrix",
+    "the settings page role status showed feishu_user while the shared top bar still showed Portal visitor mode"
+  ],
+  "pending": [],
+  "general_availability": "NO-GO",
+  "primary_receipt": "docs/receipts/P0-6I-B6_POST_EXPIRY_READ_ONLY_CLOSEOUT_RECEIPT.md",
+  "observation_start_receipt": "docs/receipts/P0-6I-B6_ROLLBACK_REVOKE_AND_OBSERVATION_START_RECEIPT.md",
+  "post_expiry_l3_receipt": "artifacts/p0-6i-b6-production-observation-2026-08-14/POST_EXPIRY_L3_READ_ONLY_RECEIPT.json",
+  "post_expiry_l3_receipt_sha256": "f6d448cd91d75d5239369af9f5bafeda042859d8142cbcded5fe80479643d3f4",
+  "remote_receipts_snapshot": "artifacts/p0-6i-b6-production-observation-2026-08-14/remote-receipts"
+}

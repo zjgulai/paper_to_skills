@@ -1,0 +1,12 @@
+{
+  "gate_id": "P0-S1",
+  "evidence_grade": "L3-production-read-only",
+  "initial_result": "FAIL",
+  "initial_assumption": "GET /api/v1/skills 应被 Portal 拦截并返回 302",
+  "observed_result": "GET /api/v1/skills 返回 404",
+  "root_cause": "p2s-service 不存在 /api/v1/skills 列表路由；auth_gate 的 /api/v1/ bypass 已把请求送达后端，因此 404 不能证明 Portal 门禁失效",
+  "correction": "改用真实路由 GET /api/v1/skills/search?q=p0s1；匿名与伪造 Bearer 均应由后端 API Key 校验返回 401，客户端伪造 X-Original-URI 应由 skills server guard 返回 400",
+  "corrected_result": "PASS",
+  "production_mutation": false,
+  "secret_material_inspected": false
+}

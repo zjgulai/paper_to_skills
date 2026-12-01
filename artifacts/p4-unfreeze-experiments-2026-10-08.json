@@ -1,0 +1,163 @@
+{
+  "artifact": "p2s.p4_unfreeze_experiments",
+  "date": "2026-10-08",
+  "authorization": "用户 2026-10-08 授权 P4（原冻结条件：两个实验之一出结果后方可恢复检索规则迭代）",
+  "freeze_rule_source": "AGENTS.md 顶部 P4 冻结裁定（2026-10-01）：不再调 A 池（业务节点）检索规则；恢复迭代的前置条件是 ① 测 B 池精度是否显著高于 A 池，或 ② 把 SP-02 那 2 条可用论文送完萃取→审核→同步验证流水线质量",
+  "experiment_1_B_pool": {
+    "status": "前提为空集，无法执行",
+    "measured_by": "python3 paper2skills-skills/playbook-generator/scripts/p4_quota.py",
+    "finding": "B 池的定义源就是「手册侧 16 条已登记硬缺口」。#44（2026-10-08）逐条按 step 的问题句在全库比对后，16 条全部判为已有既存 ok 卡承接（15 个 ID 重指向、0 条建新卡），登记表 gaps 现为空集。工具本次自行打印「B 池每条点名缺口另需 1–2 篇（0 条 → 0–0 篇）」，确认输入为空。",
+    "implication": "实验 ① 不能在原定义下跑——需求池已空，不是规则不灵。若要继续做「B 池 vs A 池 精度对比」，必须先重新定义 B 池；而当前唯一还有内容的两个池是 A 池（供给侧节点缺口，21 节点 / 建议 71 篇）与 C 池（卡片侧 269 种悬空 wikilink）。",
+    "pool_state_now": {
+      "A_supply_side": "21 个节点 / 合计建议 71 篇；P0 硬缺口 6 个节点（CO-01/CO-08/SP-02/SP-03/CO-10/TP-07）",
+      "B_handbook_side": "0 条",
+      "C_dangling_wikilinks": "269 种 / 274 处（backlog：artifacts/p12-missing-target-backlog-2026-10-03.json）"
+    }
+  },
+  "experiment_2_end_to_end": {
+    "status": "审核阻断，已围堵（线上从未包含这两页）",
+    "inputs": {
+      "papers": [
+        {
+          "arxiv_id": "2511.11646",
+          "title": "What-If Decision Support for Product Line Extension Using Conditional Deep Generative Models",
+          "resolved_via": "arXiv API id_list（2/2 解析成功）",
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.IR"
+          ],
+          "pages": 25,
+          "archived_at": "paper2skills-vault/papers/04-供应链/2511.11646/{paper.pdf,extract.txt}"
+        },
+        {
+          "arxiv_id": "2508.06824",
+          "title": "The impact of brand equity on vertical integration in franchise systems",
+          "resolved_via": "arXiv API id_list（2/2 解析成功）",
+          "categories": [
+            "econ.GN"
+          ],
+          "pages": 20,
+          "archived_at": "paper2skills-vault/papers/04-供应链/2508.06824/{paper.pdf,extract.txt}"
+        }
+      ],
+      "id_source_note": "两个 ID 与标题均与 p4-round-5 人工复核记录一致（产品线扩展 What-If 决策支持 / 品牌资产与垂直整合），不是凭记忆填号",
+      "pre_declared_attribution": {
+        "biz_primary": "SP-02 品牌、产品线与渠道组合设计",
+        "node_deliver": "识别重叠客群、价格冲突与资源挤占，形成可比较的组合配置与取舍说明。",
+        "role_node": "C-021",
+        "role_deliver": "可比较的经营选项与验证建议",
+        "chain_gate": "J-04 商品组合到多渠道可售与订单增长",
+        "precedent_used": "SP-02 现有主归属 0 条，故镜像同族 SP-01 记录 Skill-Brand-Penetration-Modeling 的字段形状（lane=bvs / role C-021 derived / 无 value_stream / deliverable 用责任节点交付原文）",
+        "why_predeclared": "按 b14 的纪律：先裁归属再写内容，防止写完内容倒推标签"
+      }
+    },
+    "pipeline_stages_verified": [
+      "选题（人工复核已定 2 条）",
+      "存档（arXiv 精确 ID 解析 + PDF 下载 + pdftotext 抽取，2/2 成功，页数与字节实测）"
+    ],
+    "pipeline_stages_in_flight": [
+      "萃取（2 个 agent 并行起草卡片）"
+    ],
+    "pipeline_stages_pending": [
+      "审核",
+      "同步（ps_override + apply_adjudication + 重建）"
+    ],
+    "cards_produced": [
+      {
+        "skill": "Skill-Product-Line-Extension-What-If-Simulation",
+        "method_domain": "04-供应链",
+        "arxiv": "2511.11646",
+        "bytes": 43716,
+        "code3_lines": 535,
+        "real_asserts": 23,
+        "three_seed_byte_identical": true,
+        "runtime_s": 0.8,
+        "links_checked": 12,
+        "ruler": "主 agent 独立尺（复用站点抽取器），非作者自述"
+      },
+      {
+        "skill": "Skill-Brand-Equity-Vertical-Integration-Boundary",
+        "method_domain": "01-因果推断",
+        "arxiv": "2508.06824",
+        "bytes": 39600,
+        "code3_lines": 372,
+        "real_asserts": 23,
+        "three_seed_byte_identical": true,
+        "runtime_s": 0.4,
+        "links_checked": 6,
+        "ruler": "同上；另 4 组变异（翻系数符号/撤国际地板/撤共同驱动/反转固定效应断言）全部被抓＝断言非恒真"
+      }
+    ],
+    "main_agent_corrections_to_card_A": [
+      "⑤ 案例 A1→A2 把起点与目标写反：论文 extract.txt:505-519 实为 A1 观测 0.59 / A2 观测 0.47 / 反事实落点 0.58（位移不完整），已改正",
+      "① 把「价格带」列为论文可控变量：实测全文 price 仅 1 次且在文献引用里，论文可控属性=容器类型/容量/风味/卡路里；cannibaliz* 5 次全在摘要/引言/讨论/结论、§4 从未量化。已改为「重叠客群=论文支持／价格冲突=本卡叠加／资源挤占=本卡叠加」"
+    ],
+    "agent_self_reference_incident": "起草 agent 在 01:42 写了卡 A，会话中断 9 小时恢复后重跑「ID 唯一性断言」时把自己的产物当成既存卡，回报「已存在，我停手没建重复卡」。用磁盘时间戳核清（卡 birth 01:42 / extract.md birth 10:12 / 我的下载 01:10）。教训并入既有「自引用守卫」条目：唯一性断言必须排除本任务自己刚写的文件。",
+    "sync_landed": {
+      "biz_map": "1345 → 1347（两条 lane=bvs / biz_primary=SP-02 / role_node=C-021 derived / chain_gate J-04 / deliverable 由目录派生为「可比较的经营选项与验证建议」）",
+      "evidence_anchor": "两条都锚卡片正文（非 ps），故 ps_only 棘轮未增（仍 1109）",
+      "ps_override": "1341 → 1343",
+      "site": "1357 → 1359 页；站点边 10,404 → 10,428（唯一点对 10,103）；运行时 7,278 → 7,294；有效 1,304 → 1,306；零度 46 不变",
+      "business_axis": "nodes_with_primary 51 → 52；listed_primary_on_nodes 1061 → 1063；chain_records 1036 → 1038",
+      "SP-02_page": "「真实内容缺口」标记消失，现为「主归属 2 条，其中 prod-sync 空壳 0 条」",
+      "quota": "p4_quota 重测：SP-02 由 P0 硬缺口 → P1 薄（effective 2），A 池合计建议 71 → 69 篇"
+    },
+    "gates": "gate PASS / self-test 29-29 / links missing 0 / build WARN 0 / 改名重复扫描 79 组候选中两张新卡均未出现（名字不撞）",
+    "verdict_so_far": "实验②的答案不是「流水线产出合格」，而是「**审核环节有拦截力，萃取环节产出不合格**」：独立审核抓出一个会把决策数字算错的乘性折算、一处自相矛盾的出路、三处不忠于论文、以及强制台账缺席。P4 的检索结论（真实精度约 1/10、瓶颈在信息源）不受影响，仍未恢复 A 池启发式迭代。",
+    "audit_verdict": {
+      "stage": "独立审核（paper-审核 五维细则）",
+      "scores": "算法 8 / 案例 6 / 代码 8 / 关联 9 / 商业 7 → 总分 7.45，代码维 8≥7（分数达标）",
+      "gate": "但 claim-ledger.json 缺失 → 按审核 SKILL.md Step 2「台账缺失即失败关闭」，结论＝阻断，不放行进同步",
+      "report": "paper2skills-skills/paper-审核/reviews/review-Product-Line-Extension-What-If-Simulation-20261008.md"
+    },
+    "defects_found_by_audit_and_confirmed_by_main_agent": [
+      {
+        "id": "A1-折算无证据",
+        "claim": "③ net = gross×(1−画像重叠率) 把分布相似度当需求转移率",
+        "main_agent_verification": "用卡自己打印的基线复核：cannib_bar=median(own_ov)=0.9129 ⇒ 1−0.9129=8.71%，即任何两个在售 SKU 之间只剩 8.7% 算「增量」。重叠率作为**相对筛查**（超过基线才告警）成立，作为**乘性折算**不成立。被污染数字：965 / 4072 / 44,172 美元/年，以及我写进 ps_override 的那句"
+      },
+      {
+        "id": "A2-出路自相矛盾",
+        "claim": "「拆小一步再问」与自己度量的矛盾",
+        "detail": "单属性交换落点误差 0.34–0.37 大于三属性 0.186，且「先只改容量」最近邻 2.1667 仍被支持性闸门拒绝"
+      },
+      {
+        "id": "A3-忠于论文的三处",
+        "claim": "① 与论文不符",
+        "detail": "「重叠客群（论文支持）」与同段「论文未量化 cannibalization」自相矛盾（论文只在 L28/96/117/723 宣称，无 overlap 度量）；cannibal 位置我原写「讨论」是错的（§5 零命中，实际摘要1/引言3/结论1）；「配方=身份属性」引 Others=Product A2 过头（§4.3.2 把 ingredients 当可控项）；「等价分布差 0.236——论文值」实为本卡 1−0.764 的推导，且 MC 混 KS+TV complement 量纲不可比"
+      },
+      {
+        "id": "A4-代码卫生",
+        "claim": "死分支与重复断言",
+        "detail": "NO_CLEAN_INCREMENT 7 次运行 0 次触发；RESOLUTION 不参与任何判定；重复 assert ×2 且消息写 0.013（实为 −0.015）"
+      },
+      {
+        "id": "A5-口径话术",
+        "claim": "①②⑤ 通篇称「实测」但未说明是合成夹具实测",
+        "detail": "数字溯源 175 个 token 中 (d) 类为 0，(a) 类 131 个全部锚回 ③ stdout——而 ③ 全是自造夹具"
+      }
+    ],
+    "process_error_by_main_agent": "我把流水线顺序做反了：萃取 → **同步（真值表 1347、ps 1343、本地 build 1359 页）** → 才跑审核。审核 SKILL.md Step 2 规定台账缺失即失败关闭，所以那一步本不该发生。围堵已完成（archive/p47-audit-blocked/ + 两份配置 .pre 备份）。",
+    "containment": {
+      "cards_moved_out": "archive/p47-audit-blocked/（入链实测 0）",
+      "truth_table": "1347 → 1345",
+      "ps": "1343 → 1341",
+      "site_rebuilt": "1359 → 1357 页 / 边 10,428 → 10,406 / 运行时 7,294 → 7,278 / 有效 1,306 → 1,304 / nodes_with_primary 52 → 51",
+      "gates": "gate PASS / links missing 0 / build WARN 0",
+      "live": "线上始终停在 built=2026-10-08T00:31:51，两页从未发布（当时该页 404）"
+    },
+    "systemic_finding_ledger": "Step 5「claim-ledger.json 强制执行」在整个语料里等于从未执行：论文存档 bundle 755 个，claim-ledger.json 只有 **1** 个（0.13%），verification_report.md 42 个，notes.md 6 个。而 1,357 张已发布卡片都是经由这条被跳过的强制步骤产出的。",
+    "next_actions": [
+      "卡 A 按 A1–A5 修（把重叠率降为筛查、加 ρ 敏感度并报告排序翻转点、去死分支、补台账），修完再走审核→同步",
+      "卡 B 尚未审（它 ⑤ 明确不承诺金额、L/F/c/γ 标口径示例，风险面较小），同样待审后再决定放不放行",
+      "请用户裁定：claim-ledger 强制规则对存量 1,357 张/755 bundle 是「只对新增生效」还是「追溯补齐」还是「降为非阻断提示」"
+    ]
+  },
+  "caveat": "实验 ② 跑通只证明「流水线产出的卡质量过关」，不改变五轮检索的结论：真实精度约 1/10、瓶颈是信息源与节点类型匹配度（见 AGENTS.md P4 五轮总账与 artifacts/p4-round-5/manual-review.json）。因此本实验**不构成恢复 A 池启发式迭代的证据**，恢复启发式仍需新的池定义与新证据。",
+  "next_actions": [
+    "B 池需要重定义才有实验①：候选口径 = C 池 269 种悬空 wikilink（有被引次数＝需求强度排序，且与 A 池天然不同分布），或按「方法型需求」（新卡里反复出现但库里没有的方法名）另立一池",
+    "实验②的剩余部分：独立审核两份报告（审核环节）＋ 若放行则把两卡接进 playbook steps/handbook_map",
+    "把「检索精度 1/10」与「流水线产出质量已验证」分开记账：前者是信息源问题，后者不再是瓶颈"
+  ]
+}

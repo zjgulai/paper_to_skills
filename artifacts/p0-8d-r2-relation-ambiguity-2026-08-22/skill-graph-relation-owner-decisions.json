@@ -1,0 +1,111 @@
+{
+  "schema_version": "paper2skills.skill-graph-relation-owner-decisions.v1",
+  "decision_set_id": "p2s-sg-r2b-1f1f66556d81d411",
+  "recorded_at": "2026-08-22T15:20:05+08:00",
+  "result": "PASS_L2_LOCAL_R2B_OWNER_DECISIONS_RECORDED",
+  "evidence_grade": "L2-local-governance-record",
+  "source_gate_status": "NO_GO_L2_LOCAL_SHADOW",
+  "evidence_binding": {
+    "queue_path": "artifacts/p0-8d-r2-relation-ambiguity-2026-08-22/skill-graph-relation-owner-review-queue.json",
+    "queue_file_sha256": "1000a1eeb87f807dcddacec23e632c949fb41e03c28853130d06fad819c93a8c",
+    "queue_content_sha256": "f55634c2ffba033379b5e705318ad7b0a339f04adf629d5ad41e73e6c765c428",
+    "analysis_path": "artifacts/p0-8d-r2-relation-ambiguity-2026-08-22/owner-decision-analysis.md",
+    "analysis_file_sha256": "d7d362c9d51bcc02134f87a96887ae33babffb30cf1025762136ec8c105d1f3f",
+    "graph_build_id": "p2s-sg-9f821a9e25eb518d",
+    "graph_content_sha256": "9f821a9e25eb518d85df096edcc25216d120db3bd4d855d7a801e5443b699eb4",
+    "suite_content_sha256": "15d44d190cc0d1fae690465fb6b55629e688d088a288d814ea4ad5d0d1fd25f7",
+    "evaluation_id": "p2s-sge-f81134186ca233fe",
+    "evaluation_functional_digest_sha256": "f81134186ca233fe938a5cb598e64ca71d8132df1e4f09294b70f1dc012aad89"
+  },
+  "owner_confirmation": {
+    "status": "confirmed",
+    "source": "current_codex_task_user_message",
+    "approver_role": "project_business_owner",
+    "personal_identity_recorded": false,
+    "confirmation_text_sha256": "1f1f66556d81d411f69b92f5171cb0e4f2e1c3f5c5303afb4e1de0f224215554",
+    "scope": "three_recommendations_in_owner_decision_analysis",
+    "remediation_authorized": false
+  },
+  "decisions": [
+    {
+      "rank": 1,
+      "review_id": "p2s-sg-relation-review-5cb459f1e31c693e",
+      "case_id": "path-demand-quantile-to-safety-stock",
+      "decision": "confirm_existing_relation_and_correct_label",
+      "canonical_relation_type": "extension",
+      "canonical_direction": "source_to_target",
+      "canonical_source_skill_id": "Skill-Demand-Quantile-Forecast",
+      "canonical_target_skill_id": "Skill-Safety-Stock-Replenishment",
+      "owner_route": {
+        "basis": "source_domain_primary_target_domain_co_review",
+        "primary_owner_key": "03-时间序列",
+        "co_review_owner_keys": [
+          "04-供应链"
+        ]
+      },
+      "owner_note": "确认现有 source-to-target extension；冻结标签 prerequisite 仅可在独立 remediation 门禁修正为 extension。",
+      "status": "owner_decision_recorded",
+      "remediation_authorized": false
+    },
+    {
+      "rank": 2,
+      "review_id": "p2s-sg-relation-review-e7bc4c5831cfa941",
+      "case_id": "path-mmm-to-budget-optimizer",
+      "decision": "select_canonical_relation_in_separate_remediation_gate",
+      "canonical_relation_type": "extension",
+      "canonical_direction": "source_to_target",
+      "canonical_source_skill_id": "Skill-Identified-Bayesian-MMM",
+      "canonical_target_skill_id": "Skill-DARA-Agentic-MMM-Optimizer",
+      "owner_route": {
+        "basis": "source_domain_primary_target_domain_co_review",
+        "primary_owner_key": "15-营销投放分析",
+        "co_review_owner_keys": []
+      },
+      "owner_note": "选择 source-to-target extension；同方向 prerequisite 为解析泄漏，只能在独立 remediation 门禁通过 parser 修复移除。",
+      "status": "owner_decision_recorded",
+      "remediation_authorized": false
+    },
+    {
+      "rank": 3,
+      "review_id": "p2s-sg-relation-review-1f56cb134f4a0b8d",
+      "case_id": "path-auto-tagging-to-quality-kpi",
+      "decision": "select_canonical_relation_in_separate_remediation_gate",
+      "canonical_relation_type": "extension",
+      "canonical_direction": "source_to_target",
+      "canonical_source_skill_id": "Skill-Auto-Tagging-Pipeline-Rule-ML-LLM",
+      "canonical_target_skill_id": "Skill-Tag-Quality-Coverage-KPI",
+      "owner_route": {
+        "basis": "source_domain_primary_target_domain_co_review",
+        "primary_owner_key": "24-标签工程",
+        "co_review_owner_keys": []
+      },
+      "owner_note": "选择 source-to-target extension；同方向 prerequisite 为解析泄漏，反向 prerequisite 作为互补 provenance 在独立 remediation 门禁归一化，不直接删除源卡声明。",
+      "status": "owner_decision_recorded",
+      "remediation_authorized": false
+    }
+  ],
+  "stats": {
+    "review_items": 3,
+    "owner_decisions_recorded": 3,
+    "pending_owner_decisions": 0,
+    "canonical_extension_decisions": 3,
+    "source_to_target_decisions": 3
+  },
+  "mutation_policy": {
+    "original_queue_mutated": false,
+    "parser_mutated": false,
+    "runtime_graph_mutated": false,
+    "skill_cards_mutated": false,
+    "frozen_suite_mutated": false,
+    "remediation_performed": false,
+    "r3_executed": false,
+    "p0_8e_executed": false,
+    "production_unchanged": true,
+    "external_side_effects": false
+  },
+  "next_gate": {
+    "name": "P0-8D-R2 relation remediation",
+    "status": "not_executed_not_authorized",
+    "requires_separate_authorization": true
+  }
+}

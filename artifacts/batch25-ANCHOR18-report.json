@@ -1,0 +1,178 @@
+{
+  "tag": "ANCHOR18",
+  "task": "把 15 张卡首屏 blockquote 里的实测数字补进 ①（带含义），使 card_structure.header_only_numbers 归零",
+  "method": "每张卡用 card_structure.scan 取 header_only_numbers（工具输出为准），读首屏与 ③ 实跑输出厘清含义，在 ① 末尾（`---` 之前）追加 **实测锚点** 小段；首屏 blockquote 原文一字未动，只加不删",
+  "backup_dir": "archive/batch25-ANCHOR18/before/",
+  "verification": {
+    "header_only_numbers_all_empty": true,
+    "code3_block_unchanged_vs_backup": "15/15 True",
+    "header_blockquote_unchanged_vs_backup": "15/15 True",
+    "verify_reproducibility_sample": {
+      "Skill-Tag-Fairness-Bias-Audit": "通过",
+      "Skill-VOC-Returns-Cost-Driver": "通过",
+      "Skill-3D-Bin-Packing-Optimization": "通过",
+      "Skill-Review-Helpfulness-Prediction": "通过",
+      "Skill-Ad-Fraud-IVT-Detection": "通过",
+      "Skill-AgentTrust-Runtime-Safety-Interception": "跨进程不可复现（既有，非本次引入）",
+      "Skill-Shopify-Landing-Page-CRO": "跨进程不可复现（既有，非本次引入）",
+      "note": "两张『不可复现』卡的 ③ 代码块与备份逐字节相同，差异只在 stdout 里的 perf_counter 延迟打印 / 未播种的 np.random.beta，属既有性质"
+    }
+  },
+  "cards": [
+    {
+      "skill": "Skill-3D-Bin-Packing-Optimization",
+      "domain": "18-物流履约",
+      "numbers_filled": ["20%", "75%", "95%"],
+      "meanings": [
+        "75%：首屏引用的人工装箱装载率上限（现状 65-75%）——行业口径，非本演示实测",
+        "95%：首屏引用的 3D 装箱优化后装载率上限（目标 85-95%）——行业/论文口径，非本演示实测",
+        "20%：首屏引用的头程成本下降上限（减少 15-20%）——行业口径，非本演示实测",
+        "另补：③ 本次演示实测空间利用率 7.8%（小样例 5.97 m³ vs 40HC 76.05 m³）"
+      ]
+    },
+    {
+      "skill": "Skill-AI-Fake-Review-Detection",
+      "domain": "11-AI人文",
+      "numbers_filled": ["0.934", "93%"],
+      "meanings": [
+        "0.934：论文报告的 BERT+ResNet-50 融合模型 F1（frontmatter algorithm_summary『F1=0.934-0.998』下界）——论文值，非本演示实测",
+        "93%：同源业务口径准确率（frontmatter problem_solved『93%+』）——非本演示实测",
+        "另补：③ 本次演示实测 10 条样本 Precision=Recall=F1=1.000"
+      ]
+    },
+    {
+      "skill": "Skill-AIGP-LLM-Dynamic-Pricing",
+      "domain": "17-价格优化",
+      "numbers_filled": ["13%", "7.59%"],
+      "meanings": [
+        "13%：论文 A/B 实测 GMV 提升（精确 +13.21%，标题取整 +13%）——论文值，非本演示实测",
+        "7.59%：论文 A/B 实测 ROI 提升（+7.59%）——论文值，非本演示实测",
+        "另补：③ 本次演示 14 天 A/B 模拟三个 SKU GMV 提升 -1.73% / +8.80% / +5.30%"
+      ]
+    },
+    {
+      "skill": "Skill-Ad-Fraud-IVT-Detection",
+      "domain": "19-风控反欺诈",
+      "numbers_filled": ["95%", "98%"],
+      "meanings": [
+        "98%：论文在 4000 万真实电商访问数据上的纯行为特征 AUC(=0.98)——论文值，非本演示实测",
+        "95%：同源业务口径『无效流量识别率 95%+』（frontmatter problem_solved）——非本演示实测",
+        "另补：③ 本次演示实测 100 条会话 AUC=0.9081 / Recall=0.9333 / Precision=0.6667"
+      ]
+    },
+    {
+      "skill": "Skill-AgentTrust-Runtime-Safety-Interception",
+      "domain": "16-智能体工程",
+      "numbers_filled": ["3.0", "95%"],
+      "meanings": [
+        "3.0：首屏元数据 AGPL-3.0 的许可证版本号（不是测量值，仅为把首屏数字带含义写明）",
+        "95%：首屏标题『95% 准确率』——卡片口径，非本演示实测；③ 实测的是逐条判决置信度(0.95/0.85/0.50/0.99)与规则层平均延迟 0.006 ms"
+      ]
+    },
+    {
+      "skill": "Skill-Cross-Border-Payment-Fraud-Detection",
+      "domain": "19-风控反欺诈",
+      "numbers_filled": ["60%", "8%"],
+      "meanings": [
+        "8%：首屏引用的跨境独立站支付欺诈率上界（3-8%）——行业现状口径，非本演示实测",
+        "60%：首屏引用的 GNN 相对传统规则精度提升上界（40-60%）——论文/行业口径，非本演示实测",
+        "另补：③ 本次演示实测三笔订单欺诈分 0.990 REJECT / 0.650 REVIEW / 0.000 APPROVE"
+      ]
+    },
+    {
+      "skill": "Skill-Dynamic-Bundle-Pricing",
+      "domain": "17-价格优化",
+      "numbers_filled": ["35%", "42%"],
+      "meanings": [
+        "35%：首屏举例的吸奶器单品利润率——口径示例，非本演示实测",
+        "42%：首屏举例的捆绑套餐利润率——口径示例，非本演示实测",
+        "另补：③ 本次演示实测单品利润率 63%/65%/67%/75%、最优套餐利润率 64%、套餐折扣 1.8%"
+      ]
+    },
+    {
+      "skill": "Skill-FX-Hedging-Strategy",
+      "domain": "23-运营财务",
+      "numbers_filled": ["10,000", "80%"],
+      "meanings": [
+        "10,000：首屏举例的汇率损失（月收入 $100 万、波动 1% → $10,000）——口径示例，非本演示实测",
+        "80%：首屏引用的零对冲中小跨境卖家占比——行业口径，非本演示实测",
+        "另补：③ 本次演示实测 VaR(95%)=¥140,352，最优远期合约净收益 ¥82,490"
+      ]
+    },
+    {
+      "skill": "Skill-Markdown-Schedule-Auto-Trigger",
+      "domain": "04-供应链",
+      "numbers_filled": ["15%", "20%"],
+      "meanings": [
+        "15% / 20%：三阶段降价序列后两档（-10%/-15%/-20%，对应 ③ markdown_stages=[0.90,0.85,0.80]）；③ 本次演示触发阶段 1(10%) 与阶段 2(15%)，阶段 3(-20%) 未触发"
+      ]
+    },
+    {
+      "skill": "Skill-Multilingual-Customer-Service-Translation",
+      "domain": "14-用户分析",
+      "numbers_filled": ["85%", "90%"],
+      "meanings": [
+        "85% / 90%：跨语言客服覆盖率目标提升区间 85%→90%（首屏与 ⑤ 口径）——覆盖率口径，非本演示实测",
+        "另补：③ 本次演示实测情绪保全率 100.0%/99.9%/99.8%/99.5%"
+      ]
+    },
+    {
+      "skill": "Skill-Probabilistic-Hierarchical-New-Product-Forecast",
+      "domain": "06-增长模型",
+      "numbers_filled": ["11.8%", "8.1%"],
+      "meanings": [
+        "11.8%：论文在澳大利亚旅游数据集上的 CRPS 改善——论文值，非本演示实测",
+        "8.1%：论文在 Favorita 杂货零售数据集上的 CRPS 改善——论文值，非本演示实测",
+        "另补：③ 本次演示实测层次调和后 SKU 加总 454.6 vs 父节点 337.2，误差 34.8%（如实记录）"
+      ]
+    },
+    {
+      "skill": "Skill-Review-Helpfulness-Prediction",
+      "domain": "07-NLP-VOC",
+      "numbers_filled": ["2,000", "25%"],
+      "meanings": [
+        "2,000：首屏举例的单品评论量级——量化示例，非本演示实测（③ 演示用 6 条）",
+        "25%：首屏引用的转化率提升上界（15-25%）——口径值，非本演示实测",
+        "另补：③ 本次演示实测 6 条评论有用性分 0.800/0.697/0.492/0.458/0.050/0.000"
+      ]
+    },
+    {
+      "skill": "Skill-Shopify-Landing-Page-CRO",
+      "domain": "14-用户分析",
+      "numbers_filled": ["2%", "4%"],
+      "meanings": [
+        "2% / 4%：首屏（与 ⑤）引用的落地页转化率提升口径 2%→4%（② 场景实测为 1.8%→4.3%）——口径值，非本演示实测",
+        "另补：③ 本次演示实测最优配置预测转化率 0.150（95% CI [0.034,0.331]，样本仅 18）"
+      ]
+    },
+    {
+      "skill": "Skill-Tag-Fairness-Bias-Audit",
+      "domain": "24-标签工程",
+      "numbers_filled": ["0.182", "0.343", "0.358", "0.381", "0.402", "0.786", "0.857"],
+      "meanings": [
+        "0.182：分组命中率绝对差（F 0.850 − M 0.668）——③ run_demo 实测",
+        "0.786：比值 0.668/0.850，低于 0.8 判 REMEDIATE——③ 实测",
+        "0.857：cap=0.78 截断后比值——③ 实测",
+        "0.358 → 0.343：校正前→后假阳性率——③ 实测",
+        "0.402 → 0.381：校正前→后真阳性率（与假阳性一起降，即校正的代价）——③ 实测"
+      ]
+    },
+    {
+      "skill": "Skill-VOC-Returns-Cost-Driver",
+      "domain": "07-NLP-VOC",
+      "numbers_filled": ["0.8", "1%", "1.2%"],
+      "meanings": [
+        "1%：首屏引用的退货率变化单位（每 1% 退货率）",
+        "0.8 / 1.2%：同源的对净利率影响区间约 0.8-1.2%（⑤ 注明基于 FBA 费用结构测算）——口径值，非本演示实测",
+        "另补：③ 本次演示实测 R1 26.7%/R2 20.0%/R3 13.3%/R4 40.0%，可修复成本占比 60%"
+      ]
+    }
+  ],
+  "not_touched": ["config/", "playbook/", "AGENTS.md", "门禁脚本", "build"],
+  "findings": [
+    "首屏数字分三类来源：论文值（如 AIGP 13%/7.59%、Ad-Fraud 98%、Prob-Hier 11.8%/8.1%）、卡片业务口径（如 3D 装箱 75%/95%、FX 80%、Shopify 2%/4%）、③ 实测（Tag-Fairness 的全部 7 个数）。各自已在锚点里标明来源。",
+    "Skill-AgentTrust 的 3.0 实为许可证号 AGPL-3.0（非测量值）——按要求带含义写明而非编造。",
+    "两张卡（AgentTrust、Shopify-CRO）的 verify_reproducibility 报『不可复现』属既有性质（stdout 打印 perf_counter 延迟 / 未播种 np.random.beta），③ 代码块与备份逐字节相同，非本次引入。",
+    "Skill-Probabilistic-Hierarchical 的 ③ 演示一致性验证误差 34.8%（卡片正文声称『层次一致性自动保证』），已在锚点中如实记录，未改卡片任何内容。"
+  ]
+}

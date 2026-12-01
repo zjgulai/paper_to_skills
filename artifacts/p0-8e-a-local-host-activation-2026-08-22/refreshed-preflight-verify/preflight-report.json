@@ -1,0 +1,67 @@
+{
+  "artifacts": {
+    "capability_diff": {
+      "filename": "capability-truth-diff.json",
+      "sha256": "840d24de9920d3a44b8ef439d3bc94b8218590a508671416b235fb345f1b5eeb"
+    },
+    "registration_candidate": {
+      "filename": "skill-graph-local-registration-candidate.json",
+      "sha256": "9dd2a984da1432cd10c01beb822e1b6f9b23628e85b0626f7ba3945ae7e064b4"
+    },
+    "rollback_plan": {
+      "filename": "rollback-plan.json",
+      "sha256": "462a5087e6084889865b0338c85e7bd32743ea61c7d3453538fbb71b097de69e"
+    },
+    "route_matrix": {
+      "filename": "route-matrix.json",
+      "sha256": "ccee534bd82cb925f51dca1398b56db4cbd28808cb6670d4aad4ddf948a66579"
+    }
+  },
+  "boundaries": {
+    "capability_truth_mutated": false,
+    "current_playbook_mutated": false,
+    "customer_data_used": false,
+    "deployment_performed": false,
+    "external_side_effects": false,
+    "host_config_mutated": false,
+    "production_accessed": false,
+    "production_unchanged": true,
+    "registration_performed": false,
+    "secrets_read": false
+  },
+  "candidate": {
+    "audit_result": "pass_with_quarantine",
+    "graph_build_id": "p2s-sg-4f69e8ecba20bffe",
+    "graph_content_sha256": "4f69e8ecba20bffe4ddf2bc6c4a596cee1f2c3bbcda699e3830a690559109d11",
+    "nodes": 1374,
+    "pending_owner_reviews": 3174,
+    "runtime_edges": 6783,
+    "shadow_functional_digest_sha256": "fbae431bc0ed849fc7492b43ec956d7edaa9194c3de49956c0dd704aebeb19d7",
+    "shadow_gate": "PASS_L2_LOCAL_SHADOW"
+  },
+  "candidate_id": "p2s-sg-local-f59d2a4db1734c8d",
+  "checks": [
+    "all bound input file hashes match",
+    "runtime schema, content digest, and build pin match",
+    "runtime audit accounting and candidate build summary match",
+    "R3 frozen inputs, report digest, and L2 boundaries match",
+    "candidate owner queue is exact-bound and mutation-disabled",
+    "public capability truth remains fail-closed for Agent and MAS",
+    "registration candidate is local stdio, exact-tool allowlisted, and inactive"
+  ],
+  "content_sha256": "38ccc11472f4476d6990a91086fa080af3fd21c870d175bb3fdd1252a544b6cd",
+  "evidence_grade": "L2-local-preflight",
+  "gate": "P0-8E-local-release-preflight",
+  "generated_at": "2026-08-22T20:46:14+08:00",
+  "promotion_status": "BLOCKED_PENDING_EXPLICIT_LOCAL_HOST_ACTIVATION_AND_RISK_ACCEPTANCE",
+  "remaining_blockers": [
+    "local Agent host and config format are not selected",
+    "explicit local-host activation authorization is absent",
+    "pass_with_quarantine risk acceptance is absent",
+    "3174 broad owner-review items remain pending",
+    "MCP protocol compatibility beyond 2025-11-25 is unverified",
+    "public Web, MAS, model, and production release remain separate gates"
+  ],
+  "result": "PASS_L2_LOCAL_RELEASE_PREFLIGHT_ONLY",
+  "schema_version": "paper2skills.skill-graph-local-release-preflight.v1"
+}

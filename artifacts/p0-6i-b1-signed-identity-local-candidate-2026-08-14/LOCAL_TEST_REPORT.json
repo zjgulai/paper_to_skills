@@ -1,0 +1,63 @@
+{
+  "gate_id": "P0-6I-B1",
+  "checked_at": "2026-08-14T05:31:57Z",
+  "evidence_grade": "L2-fixture-or-dry-run",
+  "result": "PASS",
+  "test_runs": [
+    {
+      "phase": "pre_change_baseline",
+      "runner": "python3 -m unittest discover",
+      "result": "48/48 PASS"
+    },
+    {
+      "phase": "signed_identity_adversarial_contract",
+      "runner": "python3 -m unittest test_portal_identity_contract.py",
+      "result": "15/15 PASS"
+    },
+    {
+      "phase": "post_change_full_service_suite",
+      "runner": "python3 -m unittest discover",
+      "result": "64/64 PASS"
+    },
+    {
+      "phase": "rollback_script_syntax",
+      "runner": "bash -n",
+      "result": "PASS"
+    },
+    {
+      "phase": "python_ast_and_json",
+      "runner": "ast.parse + json.tool",
+      "result": "PASS"
+    },
+    {
+      "phase": "secret_material_scan",
+      "runner": "bounded rg/find scan",
+      "result": "PASS"
+    }
+  ],
+  "adversarial_coverage": [
+    "anonymous visitor fallback",
+    "three role resolution",
+    "tampered signature",
+    "algorithm confusion",
+    "unknown and extra claims",
+    "PII subject",
+    "oversize assertion",
+    "expired and future assertion",
+    "excessive TTL",
+    "wrong issuer and audience",
+    "wrong method and path",
+    "role, tenant and grant version mismatch",
+    "revoked, expired and unaudited grant",
+    "single-process replay",
+    "active and verify-only key rotation",
+    "unknown kid",
+    "open key-file permissions",
+    "missing key or role configuration",
+    "raw identity header ignored in visitor-only mode"
+  ],
+  "runner_note": "system python did not have pytest and the repository venv pytest entry had no usable python target; the complete unittest-native suite was executed without installing or modifying dependencies",
+  "network_access": false,
+  "production_mutation": false,
+  "production_activation_claimed": false
+}

@@ -1,0 +1,290 @@
+{
+  "rule": "本文件是裁定草案：只有用户在会话内批准后才执行合并。合并方向＝把退役卡的独有内容并进保留卡，退役卡归档，入链与图谱边重指向保留卡。",
+  "tiers": {
+    "D": "同一交付物（HR-9：归属看交付物），建议合并并退役其一",
+    "T2": "需读全文/需独立复核才能判，本轮不动"
+  },
+  "decisions": [
+    {
+      "retire": "Skill-DARA-Agentic-MMM-Optimizer",
+      "keep": "Skill-DARA-Agentic-MMM",
+      "tier": "D",
+      "reason": "同一论文 2601.14711，两卡都交付 DARA 双阶段 MMM/预算分配",
+      "evidence": "① 「DARA（Dual-phase Adaptive Reasoning and Allocation）」/「DARA 双阶段架构:Phase 1 Few-shot Reasoner + Phase 2 Fine-grained Optimizer」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Aquarius-Brand-Video-Generation",
+      "keep": "Skill-Brand-Video-Generation",
+      "tier": "D",
+      "reason": "同一论文 2505.10584，同为品牌营销视频生成管线，同 AD-03",
+      "evidence": "① 「工业级营销视频生成系统……图生视频、文生视频(Avatar)、视频修复、个性化」/「将品牌语义与视频扩散模型对齐」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-DS-DGA-GCN-Fake-Review-Group-Detection",
+      "keep": "Skill-DS-DGA-GCN-Fake-Review-Group",
+      "tier": "D",
+      "reason": "同一论文 2603.08332，同为刷评团伙群组检测，同 CO-07",
+      "evidence": "① 「在产品→评论→评论者三方动态异构图上检测刷评团伙」/「传统假评论检测针对单个用户账号……群体检测+冷启动鲁棒性」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Temporal-Fusion-Transformer-TFT",
+      "keep": "Skill-Temporal-Fusion-Transformer",
+      "tier": "D",
+      "reason": "同一方法同一交付物（TFT 多特征融合分位数预测），TFT 卡仅 68 行",
+      "evidence": "① 「TFT 把静态特征、已知未来特征和历史观测同时编码，并输出多分位预测」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Temporal-Fusion-Transformer-Inventory",
+      "keep": "Skill-Temporal-Fusion-Transformer",
+      "tier": "D",
+      "reason": "引用同一论文 1912.09363；保留卡 ① 已把 TFT 明确落在库存/补货场景",
+      "evidence": "① 保留卡「特别适合母婴产品的多SKU、多周期、多约束的库存决策」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Causal-Uplift-Modeling",
+      "keep": "Skill-Uplift-Modeling",
+      "tier": "D",
+      "reason": "同一交付物：CATE/四象限人群识别，同 AD-07",
+      "evidence": "① 「Uplift Modeling 预测谁因为我们的干预才会买……用户分为 4 类」/「识别哪些用户会因为营销干预而改变购买决策」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-LTV-CAC-Acquisition-Gate",
+      "keep": "Skill-LTV-Acquisition-Budget-Gate",
+      "tier": "D",
+      "reason": "同一交付物：LTV/CAC 比值 + 阈值闸门 + 渠道预算，同 AD-05",
+      "evidence": "① 「LTV/CAC比值实时监控 + 双向阈值熔断/开闸 + 渠道级精细化预算调控」/「LTV/CAC比率计算 + 渠道级别决策 + 预算弹性调整」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-RFM-Campaign-Auto-Dispatcher",
+      "keep": "Skill-RFM-Segment-Campaign-Dispatcher",
+      "tier": "D",
+      "reason": "同一交付物：RFM 分群→营销序列触发，同 AD-06",
+      "evidence": "① 「RFM评分 + 规则引擎映射 + 营销序列触发」/「分群标签读取 + 多路分流调度 + 差异化营销序列生成」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Bayesian-MMM-Scenario-Action-Plan",
+      "keep": "Skill-Bayesian-MMM-Action-Plan-Generator",
+      "tier": "D",
+      "reason": "同一交付物：贝叶斯 MMM 后验采样→情景→行动建议，同 AD-07",
+      "evidence": "① 「后验分布采样 + 场景参数化 + 决策树输出」/「后验分布采样 + 情景模拟 + 约束优化分配」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Price-Sensitive-Personalized-Recommendation",
+      "keep": "Skill-Price-Sensitive-Recommendation",
+      "tier": "D",
+      "reason": "同一交付物：把价格敏感度/弹性注入推荐排序，同 CO-03",
+      "evidence": "① 「价格感知推荐额外建模用户价格敏感度矩阵」/「将个体价格弹性注入推荐排序决策」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Uplift-Intervention-Queue-Optimizer",
+      "keep": "Skill-Uplift-Intervention-Priority-Queue",
+      "tier": "D",
+      "reason": "同一交付物：uplift 排序 + 预算约束截断 + 干预队列",
+      "evidence": "① 「双维度加权排序 + 资源约束截断 + 负Uplift过滤」/「CATE排序 + 预算约束优化 + 干预优先级队列」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-High-Value-Customer-Proactive-Alert",
+      "keep": "Skill-High-Value-Customer-Alert-Action",
+      "tier": "D",
+      "reason": "同一交付物：高价值客户沉默检测→分级告警触达，同 OL-08",
+      "evidence": "① 「沉默检测 + 高价值过滤 + 个性化钩子生成 + 分级触达」/「高价值客户定义 + 沉默检测 + 自动告警调度」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-NPS-Proxy-Retention-Predictor",
+      "keep": "Skill-VOC-NPS-Retention-Predictor",
+      "tier": "D",
+      "reason": "同一交付物：从评论构建代理 NPS 预测留存，同 OL-08",
+      "evidence": "① 「评论语言特征 → NPS 代理」/「从公开评论构建代理NPS（Proxy NPS）」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Bullwhip-Effect-Kalman-Mitigation",
+      "keep": "Skill-Bullwhip-Effect-Mitigation",
+      "tier": "D",
+      "reason": "同一交付物：牛鞭效应度量与缓解，同 SA-01；Kalman 只是其中一种估计法",
+      "evidence": "① 「把每级供应链的真实需求看成隐状态」/「需求信号从下游向上游逐级放大……3-10 倍」",
+      "confidence": "中（同问题不同方法，本库惯例是一方法一卡）"
+    },
+    {
+      "retire": "Skill-Time-Series-Foundation-Model-Zero-Shot",
+      "keep": "Skill-Time-Series-Foundation-Model",
+      "tier": "D",
+      "reason": "同一交付物：时序基础模型零样本解新品/长尾冷启动，同 SA-01",
+      "evidence": "① 「新品上线→等待 6-12 个月数据→才能预测……时序基础模型」/「新品冷启动……长尾SKU」",
+      "confidence": "中（同问题不同方法，本库惯例是一方法一卡）"
+    },
+    {
+      "retire": "Skill-DRL-Multi-Echelon-Inventory-Optimization",
+      "keep": "Skill-Multi-Echelon-Inventory",
+      "tier": "D",
+      "reason": "同一交付物：多阶库存联合补货决策（同 SA-02），退役卡仅 113 行且是方法+对象的拼接",
+      "evidence": "① 「DRL 用状态 s_t=各节点库存/在途/需求信号，动作 a_t=各节点补货量」",
+      "confidence": "中（同问题不同方法，本库惯例是一方法一卡）"
+    },
+    {
+      "retire": "Skill-ATLAS-HTS-Tariff-Classification",
+      "keep": "Skill-HTS-Tariff-Classification",
+      "tier": "D",
+      "reason": "同一交付物：商品→HTS/HS 编码归类与错误风险，同 SA-10",
+      "evidence": "① 「HS 关税编码……10 位编码对应全球 18,731 条法定税则，人工申报错误率 15-20%」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-HTS-Agentic-Tariff-Classification",
+      "keep": "Skill-HTS-Tariff-Classification",
+      "tier": "D",
+      "reason": "同一交付物同上，只是换了编排实现",
+      "evidence": "① 「约 30% 的年出口申报编码存在错误……传统分类靠海关经纪人人工查阅 17000 页规则手册」",
+      "confidence": "中（同问题不同方法，本库惯例是一方法一卡）"
+    },
+    {
+      "retire": "Skill-Tax-Compliance-VAT-GST",
+      "keep": "Skill-VAT-GST-Compliance-Automation",
+      "tier": "D",
+      "reason": "同一交付物：多市场 VAT/GST 税率映射与自动申报，同 TP-04",
+      "evidence": "① 「不同商品在不同市场税率不同（婴儿配方奶粉在英国 0%，玩具在德国 19%）」/「每个国家 VAT 税率不同……OSS 简化申报」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Agentic-ETL-Pipeline",
+      "keep": "Skill-Agentic-ETL-Data-Pipeline",
+      "tier": "D",
+      "reason": "同一交付物：Agent 编排的 ETL（任务编排+异常恢复），退役卡仅 107 行",
+      "evidence": "① 「Agentic ETL 的核心不是让 LLM 亲自搬数据，而是让它做任务编排 + 异常恢复」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-LLM-Causal-Discovery",
+      "keep": "Skill-Automated-Causal-Discovery",
+      "tier": "D",
+      "reason": "同一交付物：用 LLM/领域知识补统计因果发现的数据不足",
+      "evidence": "① 「传统统计因果发现（PC算法、FCI、GES）依赖数据驱动……领域知识未使用」",
+      "confidence": "中（同问题不同方法，本库惯例是一方法一卡）"
+    },
+    {
+      "retire": "Skill-Organic-Paid-Rank-Synergy-Model",
+      "keep": "Skill-Sponsored-Organic-Rank-Synergy",
+      "tier": "D",
+      "reason": "同一交付物：广告—自然排名协同。保留卡是 P0 改名裁定的规范名（Skill-Search-Traffic-Ad-Organic-Synergy 已重指向到它），不再换第二次",
+      "evidence": "① 「广告投放→提升销量→自然排名提升→更多自然流量……广告的真实 ROI 远高于直接可见的广告 ROAS」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-MAS-Pricing-Coalition-Stability",
+      "keep": "Skill-MAS-Dynamic-Pricing-Coalition",
+      "tier": "D",
+      "reason": "同一交付物：多 SKU 联盟博弈定价与利润分配，同 CO-04",
+      "evidence": "① 「将品牌旗下多个SKU视为可组成定价联盟的个体Agent，联盟内部利润分配」/「博弈均衡检测 + 公平分配防搭便车」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Knowledge-Conflict-Detection-Resolution",
+      "keep": "Skill-Knowledge-Conflict-Detection-LLM",
+      "tier": "D",
+      "reason": "同一交付物：三层知识冲突检测",
+      "evidence": "① 「三层冲突检测框架：LLM参数知识、外部文档、时间维度的一致性对齐」/「三层冲突检测架构 Layer 1 实体级置信度打分」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-MAS-Compliance-Multi-Market-Orchestrator",
+      "keep": "Skill-MAS-Cross-Market-Compliance-Orchestrator",
+      "tier": "D",
+      "reason": "同一交付物：跨市场合规并行编排取最严标准，同 IO-08",
+      "evidence": "① 「并行Agent编排 + 最严标准」/「各市场合规要求不一致且互相冲突（ASTM F833 / EN 1888 / GPSR）」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Multimodal-Fake-Review-Detection",
+      "keep": "Skill-AI-Fake-Review-Detection",
+      "tier": "D",
+      "reason": "同一交付物：AI 生成的多模态伪造评论检测，同 CO-07",
+      "evidence": "① 「AI生成的多模态伪造评论——伪造文本、AI合成产品照片、捏造用户档案」/「多模态融合思路：真实评论往往带有与产品直接相关的真实图片」",
+      "confidence": "高（同论文号或 ① 交付语句同构）"
+    },
+    {
+      "retire": "Skill-Cross-Market-Transfer-Demand",
+      "keep": "Skill-OT-Cross-Market-Demand-Transfer",
+      "tier": "D",
+      "reason": "同一交付物：跨市场需求序列迁移（分布对齐就是 OT），同 SA-01",
+      "evidence": "① 「源市场与目标市场的需求序列存在可迁移的结构……通过分布对齐将源域知识映射到目标域」",
+      "confidence": "中（同问题不同方法，本库惯例是一方法一卡）"
+    }
+  ],
+  "tier_T2": [
+    {
+      "pair": "Skill-Review-Fraud-Detection vs Skill-Fake-Review-Detection",
+      "why": "两张都是 450+ 行、都基于评论关系图（异构图 / 三元交互图+LLM），但 ① 的方法描述与 ③ 代码可能确实不同；CO-07 上已有 5 张假评论相关卡，需要先把整族摆在一起判，不能成对拍板"
+    },
+    {
+      "pair": "Skill-Multi-Channel-Inventory-Pooling vs Skill-Multi-Channel-Inventory-Sync",
+      "why": "池化调拨（transshipment 优化）与库存同步（防超卖）回答的是两个问题，但 ① 开头都写「A 渠道缺货 B 渠道积压」，需读 ③ 才能分"
+    },
+    {
+      "pair": "Skill-Abandoned-Cart-Recovery-ML vs Skill-Abandoned-Cart-Recovery-Trigger",
+      "why": "一个交付「该不该发/发什么」的分类模型，一个交付「何时发」的触发链路，可能是同一方案的两半"
+    },
+    {
+      "pair": "Skill-Causal-Supply-Chain-Attribution vs Skill-KG-Supply-Chain-Cost-Attribution / Skill-Supply-Chain-Causal-SCM-Attribution",
+      "why": "三张都在做供应链异常的因子归因，保留哪张取决于各自 ③ 实际算的是什么，需逐张读代码"
+    },
+    {
+      "pair": "Skill-Email-Sequence-Multiarm-Optimizer / -RL-Optimizer / Skill-Post-Purchase-Email-Sequence-Optimizer",
+      "why": "三张同一交付物（复购邮件序列优化）三种方法，成对裁定会把一族拆成两次错判，应整族处理"
+    },
+    {
+      "pair": "Skill-Context-Compression / -Context-Token-Compression / -LLMLingua-Context-Compression",
+      "why": "同一交付物三种压缩技术，与上面邮件族同理：要么整族判，要么都不动"
+    },
+    {
+      "pair": "Skill-Causal-Representation-Learning vs Skill-Causal-Representation-Transfer-Learning",
+      "why": "后者是否只是前者加个迁移场景，需读 ②③"
+    },
+    {
+      "pair": "Skill-Long-Tail-Keyword-Discovery-LLM vs Skill-Long-Tail-Keyword-Mining",
+      "why": "前者 76 行明显偏薄，但方法不同（LLM 扩写 vs YAKE 统计），先判是否补厚而非合并"
+    },
+    {
+      "pair": "Skill-Product-Category-Opportunity-Scoring vs Skill-Product-Opportunity-Scoring",
+      "why": "品类级 vs 单品级，可能确实是两层，但名字只差一个词，线上易被误认为同一物"
+    },
+    {
+      "pair": "Skill-FX-Hedging-Strategy vs Skill-FX-Natural-Hedging-Strategy",
+      "why": "自然对冲是否已含在敞口策略卡里，需读 ③ 的敞口口径"
+    },
+    {
+      "pair": "Skill-Agent-Memory-KV-Store vs Skill-Online-Feature-Store-SC-Realtime",
+      "why": "旧分诊当年判这张存根「已被实卡覆盖」，但批 6-11 仍把它重建成了实卡。现在两张都是实卡，且改名扫描器抓不到（名字 token 重合低于 0.6，语义重合靠人读）。需要判：是真分叉（该并）还是覆盖源当年就判错（各自成立）"
+    },
+    {
+      "pair": "Skill-IP-Infringement-Risk-Scan vs Skill-Patent-Prior-Art-Risk-Scan",
+      "why": "旧分诊当年判这张存根「已被实卡覆盖」，但批 6-11 仍把它重建成了实卡。现在两张都是实卡，且改名扫描器抓不到（名字 token 重合低于 0.6，语义重合靠人读）。需要判：是真分叉（该并）还是覆盖源当年就判错（各自成立）"
+    },
+    {
+      "pair": "Skill-Multi-Market-Ad-Copy-Compliance vs Skill-Multi-Market-Compliance-Matrix-Ontology",
+      "why": "旧分诊当年判这张存根「已被实卡覆盖」，但批 6-11 仍把它重建成了实卡。现在两张都是实卡，且改名扫描器抓不到（名字 token 重合低于 0.6，语义重合靠人读）。需要判：是真分叉（该并）还是覆盖源当年就判错（各自成立）"
+    },
+    {
+      "pair": "Skill-Tag-Fairness-Bias-Audit vs Skill-AI-Ethics-Fairness-Audit",
+      "why": "旧分诊当年判这张存根「已被实卡覆盖」，但批 6-11 仍把它重建成了实卡。现在两张都是实卡，且改名扫描器抓不到（名字 token 重合低于 0.6，语义重合靠人读）。需要判：是真分叉（该并）还是覆盖源当年就判错（各自成立）"
+    }
+  ],
+  "note_方向": "Skill-Organic-Paid-Rank-Synergy-Model(282行) 比保留卡 Skill-Sponsored-Organic-Rank-Synergy(169行) 长，合并需把内容并进保留卡而不是直接删；保留它的 ID 是因为 P0 改名裁定已把 Skill-Search-Traffic-Ad-Organic-Synergy 重指向到这里，不再换第二次名字。",
+  "covered_by_marks": {
+    "new_stub_registrations": 4,
+    "already_registered": 12,
+    "historical_entries_now_both_real": 4,
+    "note": "2026-10-02 批 17 后重跑扫描：16 组存根-实卡对已全部登记 covered_by（4 条本轮新增），uncovered_stubs 122→118；另有 4 条历史条目其存根侧已被重建为实卡，转入 tier_T2 待判"
+  }
+}

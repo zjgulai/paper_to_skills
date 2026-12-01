@@ -1,0 +1,25 @@
+{
+  "gate_id": "P0-6I-A2",
+  "observed_at": "2026-08-14T04:05:00Z",
+  "stage": "pre-mutation public smoke",
+  "result": "BLOCKED_AS_DESIGNED",
+  "production_mutation_started": false,
+  "backup_created": false,
+  "nginx_reloaded_or_restarted": false,
+  "active_skills_conf_sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162",
+  "failed_expectations": [
+    {
+      "path": "/assets/playbook-data.js",
+      "observed_status": 302,
+      "incorrect_expected_status": 200
+    },
+    {
+      "path": "/assets/playbook-data.json",
+      "observed_status": 302,
+      "incorrect_expected_status": 200
+    }
+  ],
+  "root_cause": "the baseline smoke incorrectly used target-only expectations for two assets that the candidate is intended to make public",
+  "correction": "baseline now expects 302 for playbook-data assets; target continues to require 200",
+  "corrected_preflight": "PASS_34_CHECKS"
+}

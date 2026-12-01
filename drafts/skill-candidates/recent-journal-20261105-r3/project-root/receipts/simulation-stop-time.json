@@ -1,0 +1,73 @@
+{
+  "mode": "synthetic",
+  "observed_at": "2026-11-05T12:48:07+00:00",
+  "command": "python3.12 paper2skills-code/ab_testing/design_based_confidence_sequences/example.py",
+  "working_directory": "project-root",
+  "python_version": "3.12.13",
+  "exit_code": 0,
+  "output_sha256": "f4929cc77a25d3b59aeea5954e8f8de342339dc283e4d630b081e2b8ac92a7ea",
+  "hash_recipe": "sha256(raw_output.encode('utf-8'))",
+  "normalized_output": "α=0.05  δ_harm=0.01  δ_gain=0.008  t_min=5\n场景              停在第几期     决策                     估计       半宽\n有害 8% → 6.0%    10        stop_rollback     -0.0198   0.0092\n无效 8% → 8.0%    17        stop_futile       +0.0001   0.0077\n有效 8% → 9.5%    14        stop_scale        +0.0171   0.0089\n\n口径：CTE 是同期短期效应，不是累计效应；不能拿它做年度 ROI。\n门槛：p 必须是分配时点已知的；指标应为二值或有界。\n[✓] demo ok（三个场景的停时与动作均符合断言）\n",
+  "seed": 20261105,
+  "ten_seed_stop_times": {
+    "seeds": "0-9",
+    "harmful": {
+      "values": [
+        5,
+        13,
+        9,
+        18,
+        13,
+        6,
+        12,
+        9,
+        21,
+        6
+      ],
+      "median": 10.5,
+      "range": [
+        5,
+        21
+      ]
+    },
+    "null": {
+      "values": [
+        13,
+        16,
+        14,
+        26,
+        35,
+        13,
+        14,
+        20,
+        27,
+        13
+      ],
+      "median": 15,
+      "range": [
+        13,
+        35
+      ]
+    },
+    "effective": {
+      "values": [
+        22,
+        10,
+        19,
+        10,
+        10,
+        21,
+        25,
+        19,
+        5,
+        23
+      ],
+      "median": 19,
+      "range": [
+        5,
+        25
+      ]
+    }
+  },
+  "note": "合成面板：单元当期进入、当期以 0.5 分配，二值结果。单 seed 冒烟 + seeds 0-9 停时分布（复现卡 ⑤ 表）。"
+}

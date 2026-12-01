@@ -63,7 +63,7 @@ source: human+ai
 | 技能 | 状态 | 论文 | 业务场景 |
 |------|------|------|---------|
 | [Skill-Tool-Description-Audit](./Skill-Tool-Description-Audit.md) | 已萃取 P2 | MCP Descriptions Smelly (arxiv:2602.14878) | Skill/Tool 描述质量审核 6 维评分 |
-| Skill-MCP-Tool-Use-Benchmark | 待萃取 P3 | MCPAgentBench (arxiv:2512.24565) | 工具选择与区分能力评估 |
+| [Skill-MCP-Tool-Use-Benchmark](./Skill-MCP-Tool-Use-Benchmark.md) | 已萃取 P3 | MCPAgentBench (arxiv:2512.24565) | 工具选择与区分能力评估 |
 
 ### F. 电商 Agent 落地(与项目业务场景强契合)
 
@@ -74,9 +74,9 @@ source: human+ai
 
 ## P0 优先执行顺序(用户已确认"顺序做")
 
-1. **Skill-Auto-Skill-Synthesis** (SkillForge) — 客服记录自动萃取 Skill
-2. **Skill-Long-Term-Preference-Memory** (Shopping Companion) — 母婴用户长周期偏好
-3. **Skill-Agent-Stage-Evaluation** (EComStage) — Agent 三阶段评估
+1. [[Skill-Auto-Skill-Synthesis]] (SkillForge) — 客服记录自动萃取 Skill
+2. [[Skill-Long-Term-Preference-Memory]] (Shopping Companion) — 母婴用户长周期偏好
+3. [[Skill-Agent-Stage-Evaluation]] (EComStage) — Agent 三阶段评估
 
 完成 P0 三篇后进入 P1:Skill-Skill-Lifecycle-Design (SoK Agentic Skills) 作为方法论底座。
 
@@ -91,7 +91,7 @@ source: human+ai
     ↓
 [paper-审核] 总分 ≥ 7/10 且代码 ≥ 7/10
     ↓
-[paper-同步] vault + github
+[paper-同步] vault + github + feishu
     ↓
 落入 paper2skills-vault/16-智能体工程/00-知识库-Skill卡片/
 ```
@@ -108,8 +108,8 @@ source: human+ai
 ## 统计数据
 
 - 规划技能数:15
-- 已萃取:14
-- 待萃取 P0:0 / P1:0 / P2:0 / P3:1
+- 已萃取:15
+- 待萃取 P0:0 / P1:0 / P2:0 / P3:0
 - 论文来源:arxiv 2026-01 至 2026-05
 
 ---

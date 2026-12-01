@@ -1,0 +1,351 @@
+{
+ "artifact": "taxonomy-baseline",
+ "date": "2026-10-02",
+ "purpose": "P0 冻结存量基线，供 59 业务节点重分类前后对比",
+ "method": "脚本实测 vault / config / builders，不引用 AGENTS.md 数字",
+ "regenerate": "python3 paper2skills-skills/playbook-generator/scripts/build_taxonomy_baseline.py",
+ "vault": {
+  "skill_files_top_level": 1378,
+  "skill_files_legacy_nested": 1,
+  "unique_cards": 1378,
+  "skill_bearing_domains": 25,
+  "domains": {
+   "01-因果推断": 45,
+   "02-A_B实验": 44,
+   "03-时间序列": 47,
+   "04-供应链": 132,
+   "05-推荐系统": 46,
+   "06-增长模型": 64,
+   "07-NLP-VOC": 43,
+   "08-知识图谱": 115,
+   "09-DataAgent-LLM": 44,
+   "10-MAS": 68,
+   "11-AI人文": 42,
+   "12-ML基础": 41,
+   "13-广告分析": 57,
+   "14-用户分析": 54,
+   "15-营销投放分析": 42,
+   "16-智能体工程": 82,
+   "17-价格优化": 43,
+   "18-物流履约": 44,
+   "19-风控反欺诈": 46,
+   "20-AI视频生成": 42,
+   "21-合规决策": 41,
+   "22-数据采集工程": 42,
+   "23-运营财务": 42,
+   "24-标签工程": 67,
+   "25-搜索流量工程": 45
+  },
+  "legacy_nested_by_domain": {
+   "10-MAS": 1
+  }
+ },
+ "indices": {
+  "ps_override_entries": 1348,
+  "ps_override_unique": 1348,
+  "handbook_map_skills": 703,
+  "risk_events": 21,
+  "risk_mappings": 219,
+  "risk_distinct_skills": 192,
+  "risk_dangling_skill_ids": [],
+  "agent_catalog": 26,
+  "agent_linked_skill_refs": 520,
+  "agent_linked_skills_distinct": 380,
+  "agent_linked_skills_unresolved": [],
+  "playbooks_defined": 37,
+  "workflow_defs": 32,
+  "solutions_catalog": 19
+ },
+ "graph": {
+  "nodes": 1378,
+  "edges": 10082,
+  "build_report_generated_at": "2026-10-02T20:14:39",
+  "build_report": {
+   "skill_pages": 1378,
+   "domains": 25,
+   "edges": 10082,
+   "generated_at": "2026-10-02T20:14:39",
+   "provenance": {
+    "vcs_state": "unavailable",
+    "commit": null,
+    "branch": null,
+    "dirty": null,
+    "generator_sha256": "044c266b7c59b3eb41648e0d0d082bc52048dc17dc71430dae1ece5537c81db5"
+   },
+   "static_reference_contract": {
+    "playbook_targets": 37,
+    "handbook_references": 1268,
+    "solution_skill_references": 194
+   },
+   "evidence_governance": {
+    "total_claim_count": 7778,
+    "traceability_pass_count": 7778,
+    "commercial_metric_claim_count": 4529,
+    "commercial_metadata_complete_count": 0,
+    "commercial_admission_complete_count": 0,
+    "awaiting_enterprise_validation_count": 4529,
+    "review_required_count": 3240,
+    "verified_count": 9,
+    "statement_scope_count": 4260,
+    "commercial_metric_disposition_count": 4529,
+    "undisposed_commercial_metric_count": 0,
+    "retain_pending_validation_count": 4529,
+    "verified_with_metadata_count": 0,
+    "commercial_disposition_result": "pass",
+    "result": "pass_with_all_metrics_disposed_pending_validation",
+    "generated_scope_coverage": "pass",
+    "residual_metric_coverage": "pass",
+    "residual_metric_page_count": 1621,
+    "unscoped_metric_page_count": 0
+   },
+   "skill_graph_runtime": {
+    "schema_version": "paper2skills.skill-graph-runtime.v1",
+    "graph_build_id": "p2s-sg-e09c5b8902be7937",
+    "nodes": 1378,
+    "edges": 7033,
+    "audit_result": "pass_with_quarantine",
+    "quality": {
+     "input_edge_rows": 10458,
+     "exposed_edge_count": 7033,
+     "duplicate_edge_rows": 3028,
+     "self_loop_rows": 21,
+     "dangling_edge_rows": 376,
+     "unknown_relation_rows": 0
+    }
+   },
+   "business_axis": {
+    "status": "built",
+    "node_pages": 59,
+    "nodes_with_primary": 51,
+    "nodes_empty": [
+     "CO-01",
+     "CO-08",
+     "CO-10",
+     "IO-05",
+     "OL-07",
+     "SP-02",
+     "SP-03",
+     "TP-07"
+    ],
+    "adjudicated": 1359,
+    "cards_effective": 1250,
+    "stubs_in_map": 109,
+    "by_lane": {
+     "bvs": 1085,
+     "cvs": 197,
+     "cross_cutting": 77
+    },
+    "listed_primary_on_nodes": 1085,
+    "skill_strips_total": 1378,
+    "unadjudicated_cards": 19,
+    "low_conf_review": 15,
+    "roles_pages": 20,
+    "role_skill_links_total": 1085,
+    "stream_pages": 12,
+    "chain_pages": 21,
+    "stream_records_total": 286,
+    "chain_records_total": 1060,
+    "agts_referenced": 48
+   }
+  },
+  "cards_not_in_graph": [],
+  "graph_nodes_without_card": []
+ },
+ "integrity": {
+  "cards_total": 1378,
+  "cards_effective": 1250,
+  "stub_prod_sync": 128,
+  "cards_thin": 23,
+  "stub_rate": 0.0929,
+  "stub_by_method_domain": {
+   "08-知识图谱": 22,
+   "01-因果推断": 14,
+   "02-A_B实验": 12,
+   "22-数据采集工程": 12,
+   "12-ML基础": 9,
+   "05-推荐系统": 8,
+   "09-DataAgent-LLM": 8,
+   "11-AI人文": 7,
+   "16-智能体工程": 6,
+   "18-物流履约": 6,
+   "20-AI视频生成": 6,
+   "07-NLP-VOC": 4,
+   "17-价格优化": 4,
+   "23-运营财务": 4,
+   "03-时间序列": 2,
+   "21-合规决策": 2,
+   "25-搜索流量工程": 2
+  },
+  "rule": "覆盖率/已覆盖类指标的分母必须用 cards_effective，不得用 cards_total；cards_thin 只作审阅提示，不参与扣除"
+ },
+ "taxonomy_p1": {
+  "schema": "config/skill_biz_map.schema.yaml",
+  "node_catalog": "config/biz_nodes_catalog.yaml",
+  "lexicon": "config/biz_node_lexicon.yaml",
+  "gold_labels": "config/taxonomy_gold_labels.yaml",
+  "gate": "scripts/validate_taxonomy_assets.py"
+ },
+ "legacy_dupes": [
+  {
+   "dir": "10-MAS",
+   "count": 1,
+   "ids": [
+    "Skill-ReAct-Reasoning-Acting"
+   ]
+  }
+ ],
+ "domains_detail": [
+  {
+   "dir": "01-因果推断",
+   "skills_top": 45,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "02-A_B实验",
+   "skills_top": 44,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "03-时间序列",
+   "skills_top": 47,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "04-供应链",
+   "skills_top": 132,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "05-推荐系统",
+   "skills_top": 46,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "06-增长模型",
+   "skills_top": 64,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "07-NLP-VOC",
+   "skills_top": 43,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "08-知识图谱",
+   "skills_top": 115,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "09-DataAgent-LLM",
+   "skills_top": 44,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "10-MAS",
+   "skills_top": 68,
+   "skills_legacy_nested": 1,
+   "ids_nested": [
+    "Skill-ReAct-Reasoning-Acting"
+   ]
+  },
+  {
+   "dir": "11-AI人文",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "12-ML基础",
+   "skills_top": 41,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "13-广告分析",
+   "skills_top": 57,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "14-用户分析",
+   "skills_top": 54,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "15-营销投放分析",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "16-智能体工程",
+   "skills_top": 82,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "17-价格优化",
+   "skills_top": 43,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "18-物流履约",
+   "skills_top": 44,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "19-风控反欺诈",
+   "skills_top": 46,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "20-AI视频生成",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "21-合规决策",
+   "skills_top": 41,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "22-数据采集工程",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "23-运营财务",
+   "skills_top": 42,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "24-标签工程",
+   "skills_top": 67,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  },
+  {
+   "dir": "25-搜索流量工程",
+   "skills_top": 45,
+   "skills_legacy_nested": 0,
+   "ids_nested": []
+  }
+ ]
+}

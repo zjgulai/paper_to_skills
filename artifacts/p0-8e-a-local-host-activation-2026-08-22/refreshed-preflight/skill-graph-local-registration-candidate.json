@@ -1,0 +1,138 @@
+{
+  "activation": {
+    "activation_allowed": false,
+    "registration_performed": false,
+    "required_next_gate": "P0-8E-A-local-host-activation"
+  },
+  "candidate_id": "p2s-sg-local-f59d2a4db1734c8d",
+  "content_sha256": "5b1fd32b19c0dde06f0dd930536fb9c596f41e5df5ba7282de3ad3f0276208be",
+  "generated_at": "2026-08-22T20:46:14+08:00",
+  "pins": {
+    "bound_inputs": {
+      "adapter_source": {
+        "path": "mas/skills/mcp_servers/skill_graph_adapter.py",
+        "sha256": "8a80dd5580b0b0dd6a58e9a2741f7c4a51a632fb3f61c37364a52e54fc2c5673"
+      },
+      "base_shadow_suite": {
+        "path": "paper2skills-skills/paper-skills-graph/evaluation/business-shadow-suite-v1.json",
+        "sha256": "e8677653abb124bf26b06efcfeb54e8175bc7a944baabe773a0d8495f9bfacc2"
+      },
+      "candidate_build_report": {
+        "path": "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/candidate-build-report.json",
+        "sha256": "9f9dcf80063d6efaa550597190d622336a11e4b97b2d50f49761da2aaa910740"
+      },
+      "capabilities": {
+        "path": "paper2skills-services/capabilities.json",
+        "sha256": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068"
+      },
+      "graph_data": {
+        "path": "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/candidate-assets/graph-data.json",
+        "sha256": "013fbfc6877ce8b9c2b730eed576cb2294112ec5150d03bf3ae362739e27100f"
+      },
+      "mcp_server_source": {
+        "path": "mas/skills/mcp_servers/skill_graph_mcp_stdio.py",
+        "sha256": "c5cedd8ce21f9c2f7185a5dee5ba5a2c9ea93594c8fb08754840a5f8c551e76c"
+      },
+      "owner_decisions": {
+        "path": "artifacts/p0-8d-r2-relation-ambiguity-2026-08-22/skill-graph-relation-owner-decisions.json",
+        "sha256": "a066c1488f8c45e17328b994e26f82d95109d19f5eddc5bf04c1b8730524ed03"
+      },
+      "owner_queue": {
+        "path": "artifacts/p0-8c-candidate-governance-refresh-2026-08-22/skill-graph-owner-review-queue.json",
+        "sha256": "062622768de9e6823ec8f8f3b61f4b66c8c3ab20208fe9ffcb7981fab3b5b329"
+      },
+      "preflight_cli_source": {
+        "path": "paper2skills-skills/paper-skills-graph/scripts/build_local_release_preflight.py",
+        "sha256": "ef748ef19f3d4144edd741f3e81dc16fee08e1f24b40303260b2817dd2123284"
+      },
+      "preflight_compiler_source": {
+        "path": "paper2skills_common/skill_graph_release_preflight.py",
+        "sha256": "b54f8f6d01f0df1b47afe975909134406090ff102931e52ea675ed0181855c11"
+      },
+      "r3_gate_report": {
+        "path": "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/r3-gate-report.json",
+        "sha256": "89c4f40d1a95c7c502eb0c5e24a9e1e8efeccc7a662524d9abe332eef182ed36"
+      },
+      "relation_label_overlay": {
+        "path": "paper2skills-skills/paper-skills-graph/evaluation/business-shadow-suite-v1-relation-label-overlay-r2c.json",
+        "sha256": "157b7f57c8eda1a8473226e84adc5489809ba94cee37b7dca161ac247e08ed14"
+      },
+      "runtime_audit": {
+        "path": "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/candidate-assets/skill-graph-runtime-audit.json",
+        "sha256": "14cd20e2289a8088dd6fff6902a86960da6962eeb5dd195e48e852009e3d4155"
+      },
+      "runtime_graph": {
+        "path": "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/candidate-assets/skill-graph-runtime.json",
+        "sha256": "3b816db7082db66385995e93bc1d686645891dff5e7741aa53e08a1bad6e53f6"
+      },
+      "shadow_report": {
+        "path": "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/skill-graph-shadow-evaluation.json",
+        "sha256": "5e7ee715410b160274c67e164b70b4618bdb0121bd4695c3660a0d323275aa62"
+      }
+    },
+    "graph_build_id": "p2s-sg-4f69e8ecba20bffe",
+    "graph_content_sha256": "4f69e8ecba20bffe4ddf2bc6c4a596cee1f2c3bbcda699e3830a690559109d11"
+  },
+  "quality_risk": {
+    "audit_result": "pass_with_quarantine",
+    "owner_queue_content_sha256": "1de424a7d8df42de00f1cb11f35d7098039fa16a294bf15ab9fc9f2f25c45f63",
+    "pending_owner_review_count": 3174,
+    "public_or_production_publish_allowed": false,
+    "quality": {
+      "dangling_edge_rows": 494,
+      "duplicate_edge_rows": 2890,
+      "exposed_edge_count": 6783,
+      "input_edge_rows": 10188,
+      "self_loop_rows": 21,
+      "unknown_relation_rows": 0
+    },
+    "risk_acceptance_required": true
+  },
+  "schema_version": "paper2skills.skill-graph-local-registration-candidate.v1",
+  "scope": "local_agent_host_stdio_only",
+  "server": {
+    "args": [
+      "-m",
+      "mas.skills.mcp_servers.skill_graph_mcp_stdio",
+      "--capability-mode",
+      "local_readonly",
+      "--asset-root",
+      "artifacts/p0-8d-r3-shadow-reevaluation-2026-08-22/candidate-assets",
+      "--graph",
+      "skill-graph-runtime.json",
+      "--expected-graph-build-id",
+      "p2s-sg-4f69e8ecba20bffe",
+      "--max-calls",
+      "50",
+      "--timeout-ms",
+      "1000"
+    ],
+    "command": "python3",
+    "cwd": "${P2S_REPOSITORY_ROOT}",
+    "environment": {
+      "PYTHONPATH": "${P2S_REPOSITORY_ROOT}",
+      "PYTHONUNBUFFERED": "1"
+    },
+    "environment_allowlist": [
+      "PATH",
+      "LANG",
+      "PYTHONPATH",
+      "PYTHONUNBUFFERED"
+    ],
+    "host_target": null,
+    "inherit_host_environment": false,
+    "name": "paper2skills-skill-graph",
+    "protocol_version": "2025-11-25",
+    "requires_target_specific_rendering": true,
+    "transport": "stdio",
+    "version": "1.0.0"
+  },
+  "state": "review_only",
+  "tool_allowlist": [
+    "skill_graph_search",
+    "skill_graph_neighbors",
+    "skill_graph_path",
+    "skill_graph_context"
+  ],
+  "tool_contract_version": "paper2skills.skill-graph-tools.v1"
+}

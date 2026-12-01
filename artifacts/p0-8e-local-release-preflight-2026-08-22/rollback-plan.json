@@ -1,0 +1,27 @@
+{
+  "candidate_id": "p2s-sg-local-1ecc732202e644a6",
+  "content_sha256": "dcf001e3f653643de824631b92b328ec2efad52bc86f55f4bd1dbb124cadc1ec",
+  "current_gate": {
+    "mutation_performed": false,
+    "recoverable_action": "discard_unregistered_review_artifacts",
+    "rollback_required": false
+  },
+  "future_activation_template": {
+    "automatic_rollback_performed": false,
+    "destructive_commands_included": false,
+    "prerequisites": [
+      "select one local Agent host",
+      "capture a redacted exact pre-activation host config hash",
+      "accept pass_with_quarantine and pending owner-review risk",
+      "render and validate a host-specific config without secrets"
+    ],
+    "rollback_steps": [
+      "remove only the exact Skill Graph registration entry created by the activation gate",
+      "restore the exact pre-activation host config backup",
+      "start a fresh host session and verify the four Skill Graph tools are absent",
+      "recheck public capability truth SHA-256 remains unchanged"
+    ]
+  },
+  "generated_at": "2026-08-22T19:50:32+08:00",
+  "schema_version": "paper2skills.skill-graph-local-registration-rollback.v1"
+}

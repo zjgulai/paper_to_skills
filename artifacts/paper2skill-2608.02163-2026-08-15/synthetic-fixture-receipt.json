@@ -1,0 +1,30 @@
+{
+  "receipt_version": "paper2skills.synthetic-fixture.v1",
+  "candidate_id": "p2s-2608.02163-verifiable-diagnosis-dag-v1",
+  "observed_at": "2026-08-15T22:46:11+08:00",
+  "mode": "synthetic",
+  "fixture": "baby-monitor conversion diagnosis",
+  "checkpoint_count": 10,
+  "node_count": 5,
+  "all_pass_output": {
+    "overall_score": 1.0,
+    "status": "ready_for_human_review",
+    "recommended_action": "human_review",
+    "blocked_nodes": []
+  },
+  "missing_evidence_probe": {
+    "changed_checkpoint": "return_reason_coverage",
+    "changed_value": false,
+    "status": "blocked_missing_evidence",
+    "blocked_nodes": [
+      "root_cause_analysis",
+      "review_plan"
+    ]
+  },
+  "assumptions": [
+    "Every all-pass checkpoint value is synthetic and manually declared.",
+    "No fixture record represents a real storefront, customer, policy event, or production observation.",
+    "The fixture tests control flow and auditability, not diagnostic accuracy or business impact."
+  ],
+  "boundary": "Synthetic evidence only; it cannot substantiate production performance, ROI, or authorization."
+}

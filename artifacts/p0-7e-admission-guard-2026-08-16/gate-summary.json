@@ -1,0 +1,97 @@
+{
+  "gate_id": "P0-7E-G1",
+  "recorded_at": "2026-08-16T09:36:55+08:00",
+  "status": "PASS_L2_LOCAL_ADMISSION_GUARD",
+  "parent_gate_status": "BLOCKED_OWNER_WHITELIST_AND_REPRODUCIBLE_EVIDENCE_REQUIRED",
+  "full_p0_7_status": "IN_PROGRESS_PENDING_REPRODUCIBLE_COMMERCIAL_EVIDENCE",
+  "scope": "local commercial-evidence admission guard and documentation link repair",
+  "supported_evidence_grade": "L2-fixture-or-dry-run",
+  "schemas": {
+    "evidence_registry": "paper2skills.commercial-claim-evidence.v2",
+    "commercial_claim_audit": "paper2skills.commercial-claim-audit.v5"
+  },
+  "admission_guard": {
+    "required_owner_roles": [
+      "content_owner",
+      "business_owner"
+    ],
+    "required_controls": [
+      "owner_role",
+      "owner_approved_at",
+      "owner_approval_reference",
+      "sanitized_no_secrets_no_customer_pii",
+      "evidence_grade",
+      "evidence_sha256",
+      "repository_relative_evidence_source",
+      "evidence_source_integrity"
+    ],
+    "allowed_evidence_grades": [
+      "L1-public-or-runtime",
+      "LO-S-synthetic",
+      "L2-fixture-or-dry-run",
+      "L3-production-read-only",
+      "L4-authorized-live"
+    ],
+    "promotion_grade": "L4-authorized-live",
+    "repository_path_containment_required": true,
+    "sha256_match_required": true,
+    "registry_claim_entries": 0,
+    "claims_promoted": 0
+  },
+  "claims": {
+    "total": 7725,
+    "commercial_metric": 4478,
+    "commercial_metadata_complete": 0,
+    "commercial_admission_complete": 0,
+    "retain_pending_validation": 4478,
+    "verified_with_metadata": 0,
+    "undisposed_commercial_metric": 0
+  },
+  "validation": {
+    "pre_change_generator_baseline": "34 passed",
+    "tdd_red": "40 tests: 3 failures, 5 errors",
+    "focused_admission_and_disposition": "11 passed",
+    "generator_tests": "40 passed",
+    "service_tests": "90 passed",
+    "declared_pyproject_suite": "109 passed, 1 skipped, 73 subtests passed",
+    "targeted_pyright": "0 errors, 0 warnings, 0 informations",
+    "repository_pyright": "2705 errors, 5 warnings, 0 informations",
+    "python_compile": "pass",
+    "todo_local_link_contract": "pass, 0 missing",
+    "fixed_time_builds_byte_identical": true,
+    "generated_files": 1564,
+    "generated_html_files": 1538,
+    "internal_references_checked": 86698,
+    "internal_references_missing": 0
+  },
+  "build": {
+    "source_date_epoch": 1786838400,
+    "skill_pages": 1374,
+    "domains": 25,
+    "edges": 15347,
+    "temporary_output": "/tmp/p2s-p0-7e-guard.2rXKp8/build-a",
+    "generator_sha256": "58e5dd63644192c01067f920bf847218894eafdb8e6f5fc691ce53d791c5d41e",
+    "registry_sha256": "b6a6ce7efff33197e97ec29c00ec870523812d8aea902f121756efe653e61c66",
+    "evidence_audit_sha256": "197ead2b68cfebbc5862db465cf22643f6010f54d949de16eec8b31cd6785736",
+    "build_report_sha256": "96e78ce87fa08023b5108500aee0146c337f3b0f8eb7e94e70e4149ec5f993d4",
+    "internal_link_report_sha256": "9b20e343c53fd55a40446d86cd6524e18ef7f27e0ee319430a5afd3158fda830"
+  },
+  "boundaries": {
+    "registry_schema_write": true,
+    "registry_claim_entry_write": false,
+    "commercial_status_change": false,
+    "test_fixtures_only": true,
+    "deployment": false,
+    "production_access": false,
+    "customer_data_read": false,
+    "ssh": false,
+    "secret_read": false,
+    "database_write": false,
+    "role_change": false,
+    "ga_activation": false,
+    "feishu_send": false,
+    "provider_call": false,
+    "network_access": false,
+    "commit_or_merge": false
+  }
+}

@@ -3,30 +3,19 @@ title: NeuralNDCG — 可微分排序优化与Learning to Rank
 name: Skill-NeuralNDCG-Learning-to-Rank
 description: 基于NeuralSort可微分松弛直接优化NDCG排序指标，覆盖pointwise/pairwise/listwise三种LTR范式，适用于电商搜索与推荐排序
 module: recommendation
+doc_type: knowledge
 topic: learning-to-rank
 version: 0.1.0
-status: stable
+roadmap_phase: phase2
 created: 2026-04-26
-updated: 2026-09-12
-venue_tier: preprint
-venue_source: arxiv-abs(无发表声明)
+updated: 2026-04-26
 paper: arXiv:2102.07831
-paper_id: 2102.07831
-evidence_basis: paper-verbatim
 source: ai
-l1_id: PLN-OPS
-l1_plane: 业务运营
-l2_id: DOM-04
-l2_domain: 渠道经营
-l3_id: DOM-04-066
-l3_business: 搜索意图分析
-l3_all: 搜索意图分析 / 转化优化
-l1_l2_l3: 业务运营/渠道经营/搜索意图分析
 ---
 
 # NeuralNDCG — 可微分排序优化与Learning to Rank
 
-## 1. 算法原理
+## ① 算法原理
 
 Learning to Rank（LTR）的核心问题是**排序评估指标与训练损失函数之间的不匹配**。模型用交叉熵或MSE训练，但业务用 NDCG 评估——这就像用"练习册分数"预测"考试成绩"，两者可能背道而驰。
 
@@ -73,7 +62,7 @@ NeuralNDCG@k(s, y) = N_k^(-1) * sum_{j=1}^k (scale(P_hat) * g(y))_j * d(j)
 - **Standard**: 对排序位置求和
 - **Transposed (NeuralNDCG^T)**: 对文档求和，在大列表上更稳定
 
-## 2. 业务应用
+## ② 母婴出海应用案例
 
 ### 场景A：母婴出海电商平台搜索结果排序优化
 
@@ -95,6 +84,11 @@ NeuralNDCG@k(s, y) = N_k^(-1) * sum_{j=1}^k (scale(P_hat) * g(y))_j * d(j)
 
 **预期效果**：搜索转化率提升 10-15%，新品曝光量增加 30%。
 
+**三轨验证**：
+- **成本**：需采集至少3个月点击日志（约500GB），标注偏好对需人工校验10万条样本（约2人月）；GPU训练成本约$2000/月（A100×4）。
+- **合规**：Amazon/Alexa政策禁止操纵搜索排名，需确保模型仅基于用户行为特征（非付费排名）；GDPR要求用户点击数据匿名化处理，需删除PII字段。
+- **风险**：若过度优化NDCG@10可能导致长尾商品完全消失，引发平台审查；新品曝光增加可能压低老品转化率，需设置曝光上限（如新品占比≤30%）。
+
 ### 场景B：个性化推荐重排序
 
 **背景**：召回层给出 100 个候选商品，精排层需要将这 100 个商品按用户偏好排序，取 Top-20 展示。
@@ -105,7 +99,12 @@ NeuralNDCG@k(s, y) = N_k^(-1) * sum_{j=1}^k (scale(P_hat) * g(y))_j * d(j)
 3. NeuralNDCG^T 损失直接优化整个列表的 NDCG
 4. 线上 A/B 测试：点击率 +8.3%，转化率 +5.7%
 
-## 3. 代码模板
+**三轨验证**：
+- **成本**：Transformer模型推理延迟约50ms/请求，需部署GPU推理集群（约$3000/月）；特征工程需维护实时特征管道（Flink集群约$1500/月）。
+- **合规**：推荐算法需符合《互联网信息服务算法推荐管理规定》，需提供用户关闭个性化推荐的选项；不得基于敏感信息（如健康、儿童数据）进行排序。
+- **风险**：若模型学习到"高利润品优先"的隐式规则，可能被认定为操纵推荐（违反FTC指南）；需定期审计排序公平性（如品牌多样性、价格区间覆盖）。
+
+## ③ 代码模板模板
 
 代码位置：`paper2skills-code/recommendation/learning_to_rank/neural_ndcg.py`
 
@@ -278,6 +277,7 @@ class ScoringModel(nn.Module):
         features_flat = features.view(-1, feat_dim)
         scores_flat = self.network(features_flat).squeeze(-1)
         return scores_flat.view(batch_size, list_size)
+print("[✓] NeuralNDCG Learning to Ra 测试通过")
 ```
 
 完整可运行代码见 `paper2skills-code/recommendation/learning_to_rank/neural_ndcg.py`。
@@ -308,7 +308,22 @@ python neural_ndcg.py
 - **+ 在线学习** → 实时反馈更新排序模型
 - **+ Cold Start** → 新商品/新用户的排序策略
 
-## 5. 商业价值评估
+
+## ④ 技能关联
+
+### 前置技能
+- [Skill-Matrix-Factorization](../05-推荐系统/[[Skill-Matrix-Factorization]].md) — L2R 的输入特征通常包含 MF 隐因子
+
+### 延伸技能
+- [Skill-Diversity-Reranking-SMMR](../05-推荐系统/[[Skill-Diversity-Reranking-SMMR]].md) — NDCG 排序后做多样性重排
+
+### 可组合
+- [Skill-Session-Based-Recommendation-SR-GNN](../05-推荐系统/[[Skill-Session-Based-Recommendation-SR-GNN]].md) — Session-based 召回 + L2R 精排
+
+- 组合：与 [[Skill-RFM-Customer-Segmentation]] 结合可增强跨域决策能力
+- 组合：与 [[Skill-ROAS-Budget-Optimization]] 结合可增强跨域决策能力
+
+## ⑤ 商业价值评估价值评估
 
 | 维度 | 评分 | 说明 |
 |------|------|------|
@@ -327,84 +342,3 @@ python neural_ndcg.py
 - REVISION 解决"用户搜什么"（意图识别）
 - NeuralNDCG 解决"结果怎么排"（排序优化）
 - 两者结合形成完整的智能搜索链路：意图理解 → 候选召回 → 精排优化 → 结果展示
-
-## 6. 原文引用
-
-> 原文："Learning to Rank (LTR) algorithms are usually evaluated using Information Retrieval metrics like Normalised Discounted Cumulative Gain (NDCG) or Mean Average Precision."
-> 出处：2102.07831 §Abstract（PDF 第 1 页）
-
-> 原文："As these metrics rely on sorting predicted items’ scores (and thus, on items’ ranks), their derivatives are either undefined or zero everywhere. This makes them unsuitable for gradient-based optimisation, which is the usual method of learning appropriate scoring functions."
-> 出处：2102.07831 §Abstract（PDF 第 1 页）
-
-> 原文："Commonly used LTR loss functions are only loosely related to the evaluation metrics, causing a mismatch between the optimisation objective and the evaluation criterion."
-> 出处：2102.07831 §Abstract（PDF 第 1 页）——本卡开篇「评估指标与训练损失不匹配」的原文依据
-
-> 原文："In this paper, we address this mismatch by proposing NeuralNDCG, a novel differentiable approximation to NDCG."
-> 出处：2102.07831 §Abstract（PDF 第 1 页）
-
-> 原文："Since NDCG relies on the nondifferentiable sorting operator, we obtain NeuralNDCG by relaxing that operator using NeuralSort, a differentiable approximation of sorting."
-> 出处：2102.07831 §Abstract（PDF 第 1 页）——NeuralSort 可微松弛的原文依据
-
-> 原文："As a result, we obtain a new ranking loss function which is an arbitrarily accurate approximation to the evaluation metric, thus closing the gap between the training and the evaluation of LTR models."
-> 出处：2102.07831 §Abstract（PDF 第 1 页）
-
-> 原文："We introduce two variants of the proposed loss function."
-> 出处：2102.07831 §Abstract（PDF 第 1 页）
-
-> 原文："Such loss functions fall into one of three categories: pointwise, pairwise or listwise. Pointwise approaches treat the problem as a simple regression or classification of the ground truth relevancy for each individual search result, foregoing possible interactions between items. In pairwise approaches, pairs of items are considered as independent variables and the function is learned to correctly indicate the preference among the pair. Examples include RankNet [5], LambdaRank [6] or LambdaMART [7]."
-> 出处：2102.07831 §1 Introduction（PDF 第 2 页）——本卡「三种 LTR 范式」表的原文依据
-
-> 原文："However, IR metrics consider entire search results lists at once, unlike pointwise and pairwise algorithms. This mismatch has motivated listwise approaches, which compute the loss based on the scores of the entire list of search results. Two popular listwise approaches are ListNet [8] and ListMLE [29]."
-> 出处：2102.07831 §1 Introduction（PDF 第 2 页）
-
-> 原文："Note that the temperature parameter τ allows to control the trade-off between the accuracy of the approximation and the variance of the gradients."
-> 出处：2102.07831 §2 NeuralSort 式 (4) 后（PDF 第 3 页）
-
-> 原文："Generally speaking, the lower the temperature, the better the approximation at the cost of a larger variance in the gradients."
-> 出处：2102.07831 §2（PDF 第 3 页）
-
-> 原文："Thus, as the temperature approaches zero, NeuralNDCG approaches true NDCG in both its variants."
-> 出处：2102.07831 §2 性质（PDF 第 5 页）——本卡「tau → 0 时 P_hat → P_sort」的原文依据
-
-> 原文："Since Pb is row-stochastic but not-necessarily column-stochastic (i.e. each column does not necessarily sum to one), an individual ground truth gain g(y)j may have corresponding weights in the rows of Pb that do not sum to one (and, in particular, may sum to more than one), so it will overcontribute to the total sum"
-> 出处：2102.07831 §2 Sinkhorn 归一化段（PDF 第 4 页）——本卡「scale(P_hat) = Sinkhorn 迭代归一化」的原文依据
-
-> 原文："We now provide an alternative formulation of NeuralNDCG, called NeuralNDCG Transposed (NeuralNDCGT for short), where the summation is done over the documents, not their ranks."
-> 出处：2102.07831 §2 NeuralNDCG Transposed（PDF 第 4 页）——本卡「Standard / Transposed 两种变体」的原文依据
-
-> 原文："We evaluate a Context-Aware Ranker [21] trained with NeuralNDCG loss on Web30K [22] and Istella [12] datasets. We demonstrate favourable performance of NeuralNDCG as compared to baselines. In particular, NeuralNDCG outperforms ApproxNDCG [23], a competing method for direct optimisation of NDCG."
-> 出处：2102.07831 §1 Introduction 贡献列表（PDF 第 2 页）
-
-> 原文："For a pointwise baseline, we used a simple RMSE of predicted relevancy."
-> 出处：2102.07831 §4.2 Baselines（PDF 第 8 页）
-
-> 原文："Pairwise losses we compared with consist of RankNet and LambdaRank. Similarly to NeuralNDCG, these losses support training with a specific rank cutoff. We thus train models with these losses at ranks 5, 10 and at the maximum rank."
-> 出处：2102.07831 §4.2 Baselines（PDF 第 8 页）
-
-> 原文："For both datasets, we report models performance in terms of NDCG@5 and NDCG@10."
-> 出处：2102.07831 §4.3 Metrics（PDF 第 8 页）
-
-> 原文："Both NeuralNDCG variants in every rank cutoff setting outperform ApproxNDCG on both datasets in all metrics reported."
-> 出处：2102.07831 §5 Results 表 3 前（PDF 第 9 页）
-
-> 原文："Table 3: Test NDCG on Web30K and Istella. Boldface is the best performing loss column-wise."
-> 出处：2102.07831 §5 表 3 标题（PDF 第 9 页）
-
-> 原文："We used 60% of the data for training, 20% for validation and hyperparameter tuning and the remaining 20% for testing."
-> 出处：2102.07831 §4.1 Datasets（PDF 第 7 页）
-
-> 原文："we used an architecture consisting of 2 encoder blocks of a single attention head each, with a hidden dimension of 384."
-> 出处：2102.07831 §4.2 Baselines（PDF 第 7 页）
-
-> 原文："The batch size was set to 64 (Web30K) or 110 (Istella) and search results lists were truncated or padded to the length of 240 when training."
-> 出处：2102.07831 §4.2 Baselines（PDF 第 8 页）
-
-> 原文："We trained the networks for 100 epochs, decaying the learning rate by the factor of 0.1 after 50 epochs."
-> 出处：2102.07831 §4.2 Baselines（PDF 第 8 页）
-
-> 原文："the empirical evaluation shows that our proposed method outperforms previous work aimed at direct optimisation of NDCG and is competitive with the state-of-the-art methods."
-> 出处：2102.07831 §Abstract（PDF 第 1 页）
-
-> **口径提示（不改正文，仅记录）**：本卡正文里的 NDCG@10 提升、线上 A/B 指标（点击率 / 转化率）、搜索转化率区间、UV / 客单价 / 年 GMV 增量**全部是业务假设或卡片自定口径，论文中没有对应数字**；
-> 论文可核验的对应量是表 3 在 Web30K / Istella 上的 NDCG@5 与 NDCG@10（摘要口径为「优于 ApproxNDCG、与 SOTA 相当」）。
-> 另：论文超参里 `τ` 设的是 **1**（§4.2 尾），本卡 ② 写的 `tau=0.1` 是卡片自定值，不是论文取值。

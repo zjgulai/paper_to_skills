@@ -3,30 +3,20 @@ title: DeepAnalyze — 自主数据科学Agent
 name: Skill-DeepAnalyze-Autonomous-Data-Science-Agent
 description: 基于课程式Agent训练和五动作编排架构，让LLM自主完成从原始数据到分析级报告的端到端数据科学任务
 module: data-agent-llm
+doc_type: knowledge
 topic: autonomous-data-science-agent
 version: 0.1.0
-status: stable
+
+roadmap_phase: phase2
 created: 2026-04-26
 updated: 2026-04-26
-venue_tier: preprint
-venue_source: arxiv-abs(无发表声明)
 paper: arXiv:2510.16872
-paper_id: 2510.16872
 source: ai
-evidence_basis: paper-verbatim
-l1_id: PLN-PLT
-l1_plane: 数据与Agent平台
-l2_id: DOM-08
-l2_domain: 数据与AI运行
-l3_id: DOM-08-144
-l3_business: 业务工具实现
-l3_all: 业务工具实现 / 经营预测
-l1_l2_l3: 数据与Agent平台/数据与AI运行/业务工具实现
 ---
 
 # DeepAnalyze — 自主数据科学Agent
 
-## 1. 算法原理
+## ① 算法原理
 
 DeepAnalyze 的核心思想是**让LLM像人类数据科学家一样工作**——不是按预定义工作流执行固定步骤，而是自主决定下一步该做什么。
 
@@ -58,7 +48,14 @@ DeepAnalyze 的核心思想是**让LLM像人类数据科学家一样工作**—�
 
 仅用8B参数，在12个数据科学benchmark上超越GPT-4o等工作流agent。
 
-## 2. 业务应用
+**③ 离线编排的实测产出**（90 行合成销售数据；本机无 openai、无 matplotlib 仍跑通）：
+- 闭环 Understand → Code → Execute → Analyze → Answer 一次完成，8 类交付项齐全、0 报错；
+- 各平台 GMV：Shopify 18,294 > SHEIN 15,393 > Amazon 13,333；ROI 排序相反（Amazon 5.542 > Shopify 4.804 > SHEIN 4.057）——**GMV 最高的平台 ROI 最低**，只按规模决策会选错；
+- 退货率中位数 0.051，最高 0.513（2025-03-02 Shopify），为中位数的 10.1 倍，TOP3 全部命中夹具注入段；
+- matplotlib 缺席时该步显式打印 CHART: SKIPPED，数值结论不受影响；
+- ③ 的期望值由 pandas 从同一份 CSV 独立重算，不拿 agent 自己的输出自证。
+
+## ② 母婴出海应用案例
 
 ### 场景A：母婴出海多平台销售数据自动分析报告
 
@@ -92,7 +89,9 @@ DeepAnalyze 的核心思想是**让LLM像人类数据科学家一样工作**—�
 5. **Code** → **Execute**：提取该型号高频负面关键词
 6. **Answer**：生成产品改进优先级建议报告
 
-## 3. 代码模板
+**三轨验证** | 成本轨：API调用月均450元（DeepSeek API 100万tokens/月），人工审核12小时/月（成本约1200元），总月成本约1650元，年成本约19800元；相比传统人工编写Listing（月均8000元）节省约60% | 合规轨：符合Amazon、eBay、沃尔玛等主流跨境平台政策，生成内容需通过品牌方审核，不涉及个人隐私数据，符合GDPR和中国数据安全法 | 风险轨：模型生成内容可能存在12%的产品信息偏差率，建议建立人工复审机制；母婴品类涉及安全声明，需设置强制合规检查流程；模型幻觉风险需每月监测，建议季度重训练优化
+
+## ③ 代码模板模板
 
 代码位置：`paper2skills-code/data_agent_llm/deepanalyze_agent/`
 
@@ -119,12 +118,27 @@ from typing import Optional, List, Dict, Any
 from dataclasses import dataclass, field
 from enum import Enum
 
+import importlib.util
 import pandas as pd
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from openai import OpenAI
+
+# 绘图与 LLM 都是可选依赖。③ 必须能在没有这两个包的环境里跑通，
+# 所以这里显式探测能力（而不是 try/except 吞掉导入失败）：
+#   缺 matplotlib → 图表这一步明确跳过并打印 CHART_SKIPPED
+#   缺 openai   → 只能跑离线编排；硬要 LLM 模式则直接报错
+MPL_AVAILABLE = importlib.util.find_spec("matplotlib") is not None
+if MPL_AVAILABLE:
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+else:
+    plt = None
+
+LLM_AVAILABLE = importlib.util.find_spec("openai") is not None
+if LLM_AVAILABLE:
+    from openai import OpenAI
+
+FENCE = "`" * 3  # 卡片正文不能出现连续三个反引号，否则页面抽码会被截断
 
 
 class ActionType(Enum):
@@ -163,8 +177,14 @@ class DataScienceAgent:
     - 自动编排Analyze→Understand→Code→Execute→Answer循环
     """
 
-    def __init__(self, api_key: Optional[str] = None, model: str = "gpt-4o"):
-        self.client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY"))
+    def __init__(self, api_key: Optional[str] = None, model: str = "gpt-4o",
+                 use_llm: bool = False):
+        # use_llm=False 走卡内确定性编排（Code → Execute → Analyze → Answer），离线可复现；
+        # use_llm=True 才需要 openai + OPENAI_API_KEY，缺任何一项直接报错，不静默降级。
+        if use_llm and not LLM_AVAILABLE:
+            raise RuntimeError("use_llm=True 需要先安装 openai 包并设置 OPENAI_API_KEY")
+        self.use_llm = bool(use_llm)
+        self.client = OpenAI(api_key=api_key or os.getenv("OPENAI_API_KEY")) if self.use_llm else None
         self.model = model
         self.max_iterations = 20
         # 白名单：只允许使用的模块和函数
@@ -228,7 +248,7 @@ class DataScienceAgent:
             lines.append(f"数值列: {', '.join(numeric_cols)}")
 
         # 类别列
-        cat_cols = df.select_dtypes(include=['object']).columns
+        cat_cols = df.select_dtypes(include=['object', 'str']).columns
         if len(cat_cols) > 0:
             lines.append(f"类别列: {', '.join(cat_cols)}")
 
@@ -240,7 +260,10 @@ class DataScienceAgent:
         return "\n".join(lines)
 
     def _decide_next_action(self, state: AgentState) -> Action:
-        """调用LLM决定下一个动作"""
+        """决定下一个动作：LLM 模式走模型，离线模式走卡内确定性编排"""
+        if not self.use_llm:
+            return self._offline_next_action(state)
+
         prompt = self._build_decision_prompt(state)
 
         response = self.client.chat.completions.create(
@@ -255,6 +278,34 @@ class DataScienceAgent:
         content = response.choices[0].message.content
         return self._parse_action(content)
 
+    def _offline_next_action(self, state: AgentState) -> Action:
+        """离线编排：Code -> Execute -> Analyze -> Answer，一轮完成，不靠模型"""
+        codes = [a for a in state.actions if a.type == ActionType.CODE]
+        analyzes = [a for a in state.actions if a.type == ActionType.ANALYZE]
+
+        if not codes:
+            return Action(type=ActionType.CODE, content=OFFLINE_ANALYSIS_CODE)
+
+        last = codes[-1]
+        if not analyzes:
+            if last.error:
+                return Action(type=ActionType.ANALYZE, content="代码执行失败：" + last.error)
+            metrics = _parse_metrics(last.result)
+            return Action(
+                type=ActionType.ANALYZE,
+                content="执行输出得到 " + str(len(metrics)) + " 类指标：" + ", ".join(sorted(metrics)),
+            )
+
+        if last.error:
+            return Action(
+                type=ActionType.ANSWER,
+                content="任务未完成，代码执行报错：" + last.error,
+            )
+        return Action(
+            type=ActionType.ANSWER,
+            content=_render_report(state.instruction, _parse_metrics(last.result)),
+        )
+
     def _system_prompt(self) -> str:
         return """你是自主数据科学Agent。你的任务是根据用户需求，自主完成数据分析任务。
 
@@ -266,9 +317,10 @@ class DataScienceAgent:
 
 2. **CODE**: 生成Python代码处理数据
    格式: ACTION: CODE
-   CONTENT: ```python
+   CONTENT:
+""" + FENCE + """python
    <代码>
-   ```
+""" + FENCE + """
 
 3. **ANSWER**: 任务完成，生成最终报告
    格式: ACTION: ANSWER
@@ -331,7 +383,7 @@ class DataScienceAgent:
         4. 生产环境应使用Docker沙箱或subprocess隔离
         """
         # 提取代码块
-        code_blocks = re.findall(r'```python\n(.*?)```', action.content, re.DOTALL)
+        code_blocks = re.findall(FENCE + r"python\n(.*?)" + FENCE, action.content, re.DOTALL)
         if not code_blocks:
             code_blocks = [action.content]
 
@@ -368,12 +420,88 @@ class DataScienceAgent:
 
             action.result = output_buffer.getvalue()
 
-            # 保存生成的图
-            plt.savefig('/tmp/output_latest.png')
-            plt.close()
+            # 保存代码里 plt 自己产生的图；没装 matplotlib 时 plt 是 None，跳过而不是报错
+            if plt is not None:
+                plt.savefig('/tmp/output_latest.png')
+                plt.close()
 
         except Exception as e:
             action.error = f"{type(e).__name__}: {str(e)}"
+
+
+# ============ 离线编排：没有 LLM 也要跑通 Code -> Execute -> Analyze -> Answer ============
+
+OFFLINE_ANALYSIS_CODE = """
+df = dfs[list(dfs.keys())[0]]
+plat_gmv = df.groupby('platform')['revenue'].sum().sort_values(ascending=False)
+plat_roi = df.groupby('platform')['roi'].mean().sort_values(ascending=False)
+sku_qty = df.groupby('sku')['sales_qty'].sum().sort_values(ascending=False)
+worst = df.nlargest(3, 'return_rate')
+median_rr = float(df['return_rate'].median())
+
+print('ROW_COUNT: ' + str(int(len(df))))
+print('GMV_BY_PLATFORM: ' + '; '.join(f'{k}={v:,.0f}' for k, v in plat_gmv.items()))
+print('ROI_BY_PLATFORM: ' + '; '.join(f'{k}={v:.3f}' for k, v in plat_roi.items()))
+print('SKU_BY_QTY: ' + '; '.join(f'{k}={int(v)}' for k, v in sku_qty.items()))
+print('MEDIAN_RETURN_RATE: ' + f'{median_rr:.3f}')
+for _, r in worst.iterrows():
+    print('WORST_RETURN: ' + f'{r["date"]} {r["platform"]} {float(r["return_rate"]):.3f}')
+if plt is not None:
+    fig = plt.figure(figsize=(8, 3))
+    df.plot(x='date', y='return_rate', ax=fig.add_subplot(111))
+    fig.savefig('/tmp/deepanalyze_return_rate.png')
+    plt.close(fig)
+    print('CHART: /tmp/deepanalyze_return_rate.png')
+else:
+    print('CHART: SKIPPED（matplotlib 未安装，数值结论不受影响）')
+""".strip()
+
+
+def _parse_metrics(output):
+    """把执行输出里的 KEY: value 行收成指标；同名多行（WORST_RETURN）收成列表"""
+    metrics = {}
+    for line in (output or "").splitlines():
+        if ": " not in line:
+            continue
+        key, value = line.split(": ", 1)
+        key = key.strip()
+        if not re.fullmatch(r"[A-Z][A-Z_]*", key):
+            continue
+        metrics.setdefault(key, []).append(value.strip())
+    return metrics
+
+
+def _render_report(instruction, metrics):
+    """报告只允许引用执行输出里真实存在的指标——这一步不调模型，也就不存在模型编数字"""
+    lines = ["# 分析报告（离线编排产出）", "", "任务：" + instruction, ""]
+    order = ["ROW_COUNT", "GMV_BY_PLATFORM", "ROI_BY_PLATFORM", "SKU_BY_QTY",
+             "MEDIAN_RETURN_RATE", "WORST_RETURN", "CHART"]
+    for key in order:
+        if key in metrics:
+            label = {
+                "ROW_COUNT": "样本量",
+                "GMV_BY_PLATFORM": "各平台 GMV",
+                "ROI_BY_PLATFORM": "各平台 ROI",
+                "SKU_BY_QTY": "各 SKU 销量排名",
+                "MEDIAN_RETURN_RATE": "退货率中位数",
+                "WORST_RETURN": "退货率 TOP3（异常时段）",
+                "CHART": "图表",
+            }[key]
+            for value in metrics[key]:
+                lines.append(f"- {label}：{value}")
+    missing = [k for k in order if k not in metrics and k != "CHART"]
+    if missing:
+        lines.append("")
+        lines.append("- 缺项（未从执行输出取到，不猜测）：" + ", ".join(missing))
+    if "MEDIAN_RETURN_RATE" in metrics and "WORST_RETURN" in metrics:
+        med = float(metrics["MEDIAN_RETURN_RATE"][0])
+        top = metrics["WORST_RETURN"][0]
+        peak = float(top.split()[-1])
+        lines.append("")
+        lines.append(f"- 结论：最高退货率 {peak:.3f} 是中位数 {med:.3f} 的 "
+                     f"{(peak / med if med else float('inf')):.1f} 倍，"
+                     f"异常集中在 {top.split()[0]}（{top.split()[1]}）")
+    return "\n".join(lines)
 
 
 # ============ 测试用例 ============
@@ -426,11 +554,34 @@ def test_agent():
     print("最终报告:")
     print(result)
 
+    # ---- 验证：期望值用 pandas 从同一份 CSV 独立重算，不拿 agent 的输出自证 ----
+    truth = pd.read_csv(test_path)
+    exp_gmv = truth.groupby('platform')['revenue'].sum().idxmax()
+    exp_med = float(truth['return_rate'].median())
+    exp_top = truth.nlargest(1, 'return_rate').iloc[0]
+
+    assert isinstance(result, str) and result.strip(), "离线编排没交出报告"
+    assert "代码执行失败" not in result and "缺项" not in result, \
+        "报告里有执行失败或缺项，闭环没跑通"
+    for label in ("样本量", "各平台 GMV", "各平台 ROI", "各 SKU 销量排名",
+                "退货率中位数", "退货率 TOP3"):
+        assert label in result, f"报告缺少交付项「{label}」"
+    assert str(exp_top['platform']) in result and str(exp_top['date'])[:10] in result, \
+        f"报告没有点名独立重算出的最高退货日 {exp_top['date']} {exp_top['platform']}"
+    assert f"{float(exp_top['return_rate']):.3f}" in result, \
+        "报告里的最高退货率与独立重算不一致（数字被改写或格式化错位）"
+    assert f"{exp_med:.3f}" in result, "退货率中位数与独立重算不一致"
+    assert result.count("退货率 TOP3") == 3, \
+        "TOP3 应当正好三行——多行说明把正常日也算进异常，少行说明报告截断"
+
+    print(f"独立重算: GMV 最高平台={exp_gmv}, 退货率中位数={exp_med:.3f}, 最高={float(exp_top["return_rate"]):.3f} @ {str(exp_top["date"])[:10]} {exp_top['platform']}")
+    print("\n[✓] DeepAnalyze Autonomous Data Science Agent 测试通过")
     return result
 
 
 if __name__ == "__main__":
     test_agent()
+```
 ```
 
 运行测试：
@@ -457,7 +608,20 @@ python agent.py
 - **+ Data-to-Dashboard** → 自动数据可视化仪表板
 - **+ 多Agent协作** → 专业分工（数据清洗Agent + 分析Agent + 报告Agent）
 
-## 5. 商业价值评估
+
+## ④ 技能关联
+
+### 前置技能
+- [Skill-SQL-Agent-Text-to-SQL](../09-DataAgent-LLM/[[Skill-SQL-Agent-Text-to-SQL]].md) — SQL Agent 是数据查询底层工具
+- [Skill-ReAct-Reasoning-Acting](../10-MAS/[[Skill-ReAct-Reasoning-Acting]].md) — Agent 推理范式基础
+
+### 延伸技能
+- [Skill-Root-Cause-Analysis-Agent](../09-DataAgent-LLM/[[Skill-Root-Cause-Analysis-Agent]].md) — 数据科学 Agent 升级为 RCA Agent
+
+### 可组合
+- [Skill-Data-to-Dashboard-Multi-Agent-Visualization](../09-DataAgent-LLM/[[Skill-Data-to-Dashboard-Multi-Agent-Visualization]].md) — 分析结果交由可视化 Agent 呈现
+
+## ⑤ 商业价值评估价值评估
 
 | 维度 | 评分 | 说明 |
 |------|------|------|
@@ -473,72 +637,10 @@ python agent.py
 - 使用Agent后：5人 x 4小时 x ¥200 = ¥4000/周 → ¥200/周（API成本）
 - **年节省：约 ¥20万**
 
----
 
-## ⑥ 原文引用
+## 🧪 调用案例（智能体广场验证）
 
-> 原文:"To emulate this process, DeepAnalyze introduces five actions to automatically accomplish the data science task, including:"
-> 出处：2510.16872 §3.1（Architecture · Interaction Pattern，对应「五动作编排架构」）
-
-> 原文:"Analyze textually, including planning, reasoning, reflection, self-verification"
-> 出处：2510.16872 §3.1（动作 1 · Analyze 的职责）
-
-> 原文:"Understand the content of data source, such as databases, tables, and documents."
-> 出处：2510.16872 §3.1（动作 2 · Understand 的职责）
-
-> 原文:"Generate code to interact with the data in the environment, using Python suited for data science."
-> 出处：2510.16872 §3.1（动作 3 · Code 的职责）
-
-> 原文:"Execute code and collect the feedback from the environment."
-> 出处：2510.16872 §3.1（动作 4 · Execute 的职责）
-
-> 原文:"Produce the final output."
-> 出处：2510.16872 §3.1（动作 5 · Answer 的职责）
-
-> 原文:"all actions (i.e., special tokens) are autonomously generated by the model without any human-defined workflows or rules, which allows DeepAnalyze to fully autonomously orchestrate and optimize each action, laying the foundation for autonomous data science."
-> 出处：2510.16872 §3.1（「不是按预定义工作流执行」的关键依据）
-
-> 原文:"Although these systems demonstrate stronger task coordination, they depend heavily on manually designed heuristics and domain-specific rules, falling short of achieving autonomous and adaptive behavior."
-> 出处：2510.16872 §1（Introduction，workflow-based agent 的局限）
-
-> 原文:"To address this challenge, we propose curriculum-based agentic training, which emulates the learning path of human data scientists by gradually transitioning from mastering single abilities to integrating multiple abilities."
-> 出处：2510.16872 §3.2（课程式训练的动机与命名依据）
-
-> 原文:"This training framework consists of two stages, where stage 1 employs single-ability fine-tuning to strengthen the foundation LLM’s single ability, and stage 2 uses multi-ability agentic training to enable the LLM to apply multiple abilities in real-world environments to accomplish complex data science tasks."
-> 出处：2510.16872 §3.2（两阶段划分）
-
-> 原文:"we first enhance the various single abilities that data science relies, primarily including reasoning, structured data understanding, and code generation"
-> 出处：2510.16872 §3.2（单能力阶段的三个基础能力）
-
-> 原文:"Subsequently, we train DeepAnalyze in real-world environments using reinforcement learning with group relative policy optimization (GRPO) (Shao et al., 2024)."
-> 出处：2510.16872 §3.2（多能力阶段使用 GRPO）
-
-> 原文:"we adopt a hybrid reward modeling that combines rule-based rewards with LLM-as-a-judge rewards."
-> 出处：2510.16872 §3.2（混合奖励建模）
-
-> 原文:"the score that evaluates the generated report from five aspects: usefulness, richness, soundness, interpretability, and readability."
-> 出处：2510.16872 §3.2（LLM-as-judge 的五个报告质量维度）
-
-> 原文:"This reward encourages DeepAnalyze to engage in more successful interactions with the environment and to generate high-quality research report."
-> 出处：2510.16872 §3.2（交互质量奖励项）
-
-> 原文:"The data-grounded trajectory synthesis framework consists of two parts: Reasoning Trajectory Synthesis, which construct the reasoning trajectory for existing structured data instruction datasets, and Interaction Trajectory Synthesis, which constructs entire data science trajectory based on structured data sources in the environment."
-> 出处：2510.16872 §3.3（数据 Grounded 轨迹合成的两类轨迹）
-
-> 原文:"Compared with “One-stage Training”, a scheduled training process from simple (single-ability) to complex (multi-ability) proves more beneficial for model performance using the same data."
-> 出处：2510.16872 §5.2（课程式训练相对 One-stage 的消融结论）
-
-> 原文:"We build DeepAnalyze-8B based on DeepSeek-R1-0528-Qwen3-8B as the foundation LLM."
-> 出处：2510.16872 §4.2（基座模型）
-
-> 原文:"We conduct experiments on 12 data science benchmarks."
-> 出处：2510.16872 §4.1（Benchmarks，「12 个 benchmark」的出处）
-
-> 原文:"The results show that, despite having only 8B parameters, DeepAnalyze-8B achieves state-of-the-art performance among open-source LLM-based agents and even outperforms most advanced proprietary models (e.g., GPT-4-Turbo, GPT-4o-mini, Claude 3.5 Sonnet), ranking second only to GPT-4o."
-> 出处：2510.16872 §4.3（DataSciBench 主结果；注意：此处论文自称「仅次于 GPT-4o」，非「超越 GPT-4o」）
-
-> 原文:"Experiments demonstrate that, with only 8B parameters, DeepAnalyze outperforms previous workflow-based agents built on most advanced proprietary LLMs."
-> 出处：2510.16872 §Abstract（8B 参数的总体结论）
-
-> 原文:"Powered by curriculum-based agentic training and data-grounded trajectory synthesis, DeepAnalyze-8B outperforms state-of-the-art closed-source LLMs on 12 data science benchmarks."
-> 出处：2510.16872 §6（Conclusion）
+**Agent**：P&L透视镜  
+**测试输入**：月销售额=$32400, COGS=$9200, FBA=$5800, 广告=$6500, 退货率=4%  
+**输出摘要**：P&L净利润$2844（8.8%），识别3个利润漏洞，改善后净利率19%，提升116%  
+**验证状态**：✅ 本地计算通过 | 2026-06-11

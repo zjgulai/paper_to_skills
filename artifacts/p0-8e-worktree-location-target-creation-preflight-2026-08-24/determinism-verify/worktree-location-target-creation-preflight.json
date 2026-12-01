@@ -1,0 +1,160 @@
+{
+  "authorization": {
+    "current_instruction_sha256": "8efd2bd13c9b52b40e98facb0c63c7f1104e5ab0acb52c8fa43015dc841a398b",
+    "interpreted_scope": "read_only_preflight_and_repository_evidence_only",
+    "location_owner_decision": null,
+    "target_creation_authorized": false
+  },
+  "boundaries": {
+    "branch_created": false,
+    "build_performed": false,
+    "commit_performed": false,
+    "database_mutated": false,
+    "deploy_performed": false,
+    "forward_port_performed": false,
+    "production_accessed": false,
+    "ref_created": false,
+    "secrets_read": false,
+    "worktree_created": false
+  },
+  "canonical": {
+    "branch": "main",
+    "clean": true,
+    "head": "dc4912a065b42eadd36303e9b865de78dba2a47c",
+    "head_exact": true,
+    "prune_dry_run_clean": true,
+    "tree": "8e8820a8f3e5b7e1fa91b112e9cfa1035a416247",
+    "tree_exact": true,
+    "worktree_count": 1,
+    "worktree_count_exact": true
+  },
+  "capacity": {
+    "guard_bytes": 9320754996,
+    "minimum_free_bytes": 6627848192,
+    "minimum_margin_bytes": -2692906804,
+    "initial_regression_bytes": 4072800256,
+    "npm_cache_allocated_bytes": 0,
+    "pass_count": 0,
+    "previous_postcheck_minimum_free_bytes": 10700648448,
+    "samples": [
+      {
+        "free_bytes": 6627848192,
+        "margin_bytes": -2692906804,
+        "pass": false,
+        "sample": 1
+      },
+      {
+        "free_bytes": 6627926016,
+        "margin_bytes": -2692828980,
+        "pass": false,
+        "sample": 2
+      },
+      {
+        "free_bytes": 6627909632,
+        "margin_bytes": -2692845364,
+        "pass": false,
+        "sample": 3
+      },
+      {
+        "free_bytes": 6627909632,
+        "margin_bytes": -2692845364,
+        "pass": false,
+        "sample": 4
+      },
+      {
+        "free_bytes": 6627909632,
+        "margin_bytes": -2692845364,
+        "pass": false,
+        "sample": 5
+      }
+    ],
+    "verification_replay": {
+      "minimum_free_bytes": 4536696832,
+      "minimum_margin_bytes": -4784058164,
+      "pass_count": 0,
+      "regression_from_initial_minimum_bytes": 2091151360,
+      "regression_from_previous_postcheck_bytes": 6163951616,
+      "samples": [
+        4552708096,
+        4551163904,
+        4550483968,
+        4543115264,
+        4536696832
+      ]
+    }
+  },
+  "evidence_grade": "L2-local-read-only-preflight",
+  "functional_tree": {
+    "git_absent": true
+  },
+  "hypothesis": {
+    "classification": "worse_stop_loss_after_two_readonly_reproductions",
+    "prediction": "all technical guards pass and only location decision plus target authorization remain",
+    "result": "rejected_by_capacity_regression",
+    "text": "after capacity remediation, isolated target establishment is technically ready and only explicit location owner decision plus target creation authorization remain"
+  },
+  "location_options": [
+    {
+      "decision": "conditionally_recommended",
+      "maintenance_impact": "keeps the functional tree non-Git and leaves canonical main unchanged",
+      "option": "repository_external_sibling",
+      "status": "blocked_by_capacity_and_owner_authorization"
+    },
+    {
+      "decision": "not_recommended",
+      "maintenance_impact": "changes the user's canonical working state and weakens isolation",
+      "option": "canonical_checkout_direct",
+      "status": "rejected_by_isolation_contract"
+    },
+    {
+      "decision": "not_recommended",
+      "maintenance_impact": "requires creating an unignored project-local control directory or changing canonical ignore policy",
+      "option": "project_local_dot_worktrees",
+      "status": "absent_and_unignored"
+    }
+  ],
+  "observed_at": "2026-08-24T17:48:17+08:00",
+  "proposed_target": {
+    "branch_name": "codex/p0-8e-b1-forward-port-91ac6c77",
+    "branch_name_valid": true,
+    "local_ref_absent": true,
+    "parent_path_sha256": "0719dda2fbf23f0ca4b755423a1970c29719166f4e1c7afbfe767b92391a19a4",
+    "parent_safe": true,
+    "parent_same_device_as_canonical": true,
+    "remote_tracking_ref_absent": true,
+    "target_basename": "paper_to_skills-p0-8e-b1-forward-port-91ac6c77",
+    "target_path_absent": true,
+    "target_path_sha256": "e022886edac19c4aa51eaa10488ea354e50c701073cbf6eae6722c3682620f18"
+  },
+  "schema_version": "paper2skills.worktree-location-target-creation-preflight.v1",
+  "source_binding": {
+    "capacity_postcheck_file_sha256": "d2ebd751259f432a25dd31c69f97cf0213348f686eed0f3ffbd236db01a24b7a",
+    "delta_decisions_file_sha256": "67424cfbbc721116a035a8ba06a3761422b408ca1dfd2e16d55b922ffef9e631",
+    "frozen_migration_queue_file_sha256": "ff57a758ec431b30fb36bcd1755b1a11b373b10fd863db70c6fb501106599df8",
+    "isolated_readiness_file_sha256": "08244e853c748c4a7ca51bb97a24f84b1896801b43ececa092362646031bd755"
+  },
+  "source_universe": {
+    "added_count": 4,
+    "added_paths": [
+      "mas/tests/test_git_provenance_b1_owner_decisions.py",
+      "mas/tests/test_git_provenance_b1_review.py",
+      "paper2skills_common/git_provenance_b1_owner_decisions.py",
+      "paper2skills_common/git_provenance_b1_review.py"
+    ],
+    "changed_count": 0,
+    "counts": {
+      "B1-governance-tests": 58,
+      "B2-runtime-foundation": 73,
+      "B3-skill-pipeline": 70
+    },
+    "removed_count": 0,
+    "tracked_sha256": "9c5f1c6e14fbda28c5621da13c8405c0010f7564331312ecf4662b17a59b66f4",
+    "tracked_sha256_exact": true
+  },
+  "verdict": {
+    "authorization": "NO_GO_PENDING_WORKTREE_LOCATION_AND_TARGET_CREATION_AUTHORIZATION",
+    "next_gate": "owner_confirmed_bounded_capacity_regression_readonly_delta_inventory",
+    "overall": "NO_GO_CAPACITY_REGRESSION_AND_PENDING_WORKTREE_LOCATION_TARGET_CREATION_AUTHORIZATION",
+    "technical": "NO_GO_CAPACITY_REGRESSION"
+  }
+}

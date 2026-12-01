@@ -1,0 +1,141 @@
+{
+  "tag": "RUN5",
+  "date": "2026-10-03",
+  "ruler": "python3 -u /tmp/verify_v2.py archive/p19-2nd-RUN5/before RUN5",
+  "ruler_verbatim_output": "[RUN5] 共 7 张：通过且结构完整 7 / 未真正改动 0 []",
+  "cross_check_sweep": "python3 -u /tmp/sweep_v4.py --cards <7 张> → 分档 7 ok / ok 7 抽到代码块 7 = 100.0% (ok_no_marker=0)",
+  "summary": {
+    "assigned": 7,
+    "pass": 7,
+    "need_human": 0
+  },
+  "duplicate_pair_suspected": [
+    {
+      "card": "Skill-Hyperparameter-Optimization",
+      "twin": "Skill-Bayesian-Hyperparameter-Optimization",
+      "evidence": "artifacts/p5-name-swap-duplicates-2026-10-02.json pairs[46]；twin 是 prod-sync 空壳（1304 字节，②③⑤ 全写「见生产站点」），而本卡修复后 ③ 真的内含手写 GP+EI 一轨，与 twin 题面完全重合。未做任何合并/归档，交主 agent 裁定。"
+    }
+  ],
+  "known_limits_and_notes": [
+    "Skill-Model-Compression-Edge-Deployment 的时延基准（mean/p99/QPS）本质不可复现：整份 stdout 两遍 SHA 不一致，但量尺只比最后一行（[✓] 那行），两遍最后一行一致。真实计时是这张卡的交付物，未为了凑哈希而伪造。",
+    "Skill-Hyperparameter-Optimization 的 ② 里有 9 个反引号参数名（num_leaves / feature_fraction / lambda_l1 / lambda_l2 / bagging_fraction / subsample / learning_rate / w_xgb / w_lgb）不在 ③ 代码内 —— 属**既有**状况（② 描述 Optuna+LightGBM 场景，③ 用 RandomForest）。本仓库现有门禁（card_structure.py / validate_taxonomy_assets.py）实测不做这条交叉核对，故未扩大范围改 ② 的业务叙述。",
+    "四张卡的随机源全部显式播种（default_rng(seed) 或开头 seed），逐卡连跑两遍 stdout 全文 SHA256 一致，除上面那条时延基准外无第二例。"
+  ],
+  "mistakes_i_made": [
+    "GP 后验的方差项 einsum 轴写反（写成 'ij,ij->i'，应为 'ij,ji->i'）→ 广播错，是我自己引入的实现错，先探针复现再改。",
+    "补丁脚本里的反斜杠续行生成了 `= \\\\` 的语法错文件，靠 ast.parse 才发现；期间被「同一命令内改完就跑」的行号错位误导过一次。",
+    "压缩卡第一版断言写成「每树量化 MAPE 必须低于全局」，实测全局反而更低（0.03343 vs 0.03352）——真正病根是 int8 零点映射，不是定标范围。为一个不成立的对比写死断言是错的，改成断言两者的**平均舍入误差**大小关系（0.009203 < 0.036781，成立且有意义）。",
+    "GAN 卡连写三版才让主张成立：前两版把「旧防御」训成一个把所有会话都判成攻击的模型（正常货通过率 0.21/0.40），此时 det=0.82 那种「好看」的检出率完全是假的。教训：基线自身不合格时，任何「低/高」对比都失去意义，必须把基线的通过率也写成断言（现在 keep_stale ≥ 0.95 是硬条件）。",
+    "集成卡第一版为让 ROI 好看，手设 ltv_value=2600 使净利刚好 ¥190 —— 循环论证。已删除，改为断言实测回本线 ¥2,539.7 与 ROI_IMPOSSIBLE 判定自洽。",
+    "夹具造 dup 列时写成 `promo * uniform(...)` 得到 4 列（应为 3），names 与 X 列数错开到 11/10 才在 IndexError 下暴露 —— 又是「手写维度当实测」。",
+    "ATTACK_PATTERNS 是 (名称, 向量) 元组列表，我直接 np.array() 得到 (8,2) 不齐形状；初版还引用从未赋值的 self._pi_used。",
+    "我负责的 7 张里有一张（GAN）原本缺 ## ⑤，补写前量尺会把它记成「结构缺模块」，这类卡即使 ③ 跑通也不计入「通过且结构完整」。"
+  ],
+  "cards": [
+    {
+      "card": "Skill-Hyperparameter-Optimization",
+      "path": "paper2skills-vault/12-ML基础/Skill-Hyperparameter-Optimization.md",
+      "cause": "实现错",
+      "what_changed": "bayesian_optimization_custom 整体重写：① 原实现把 trial_history（**dict 列表**）直接 np.array 后按维度归一化，得到 shape (5,) 的 object 数组去减 shape (3,) 的边界向量 → ValueError: operands could not be broadcast (5,)(3,)；② 更要紧的是所谓「简化版 EI」只做「离已试点最远」的纯探索采样，**完全不看回报值**，与 ① 写的 GP+EI 公式不符。现在按 ① 的公式手写 GP（RBF 核 + scipy.linalg.cho_factor 精确后验）与 EI 采集函数（scipy.stats.norm），在 n_candidates=256 个候选点上取 EI 最大；本机无 optuna，按第④类精神内联实现并在 ① 明写属离线演示；新增 GP 留一法相关系数与「首达 0.96 所需评估数」，并加三条断言（GP 与实测同向 / 30 次评估追平 Grid 81 组合 / 预算内达 0.96）。① 增补实测口径段。",
+      "measured_evidence": "GP 留一相关 0.615；BO 30 次评估 AUC 0.9611 vs Grid Search 81 组合 0.9608；首达 0.96 用第 14 次评估",
+      "site_block_first_line": "======================================================================",
+      "final_last_line": "======================================================================",
+      "exit_code": 0,
+      "marker_in_executed_block": true,
+      "runs_identical": true,
+      "structure_ok": true,
+      "code_lines": 391,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Supply-Chain-ML-Features",
+      "path": "paper2skills-vault/12-ML基础/Skill-Supply-Chain-ML-Features.md",
+      "cause": "实现错",
+      "what_changed": "TypeError 的直接原因是 handle_sparse_sku 在历史充足时 `return sku_demand`（整列 ndarray），调用方拿它去 Series.fillna —— pandas 只收标量/dict/Series。现在两条分支都返回可用类型：稀疏走**同日类目（面板）均值**（Series，按索引对齐），充足走自身均值（标量）。另修三处同卡实现错：② PageRank 未按出度归一化（列和=2 时 0.85×2>1 每轮发散，加和早就不为 1）→ 改为出度转移矩阵 + 悬挂节点兜底，迭代后归一；③ 供应商网络特征把第 0 家的标量刷给全表 → 改按 SKU→供应商映射逐行写；④ 度中心性/PageRank 被 StandardScaler 一起标准化，常量列压成 0（静默丢信息）→ 网络列不再进 scaler。夹具补强（原演示**一个 NaN 都没有**，稀疏分支从未执行）：新增长尾 SKU long_tail_D 注入 8 个缺失周，真人停留时间下截 3 秒（原夹具 normalvariate(45,25) 会生成**负秒数**，把双侧 z 推高）。新增断言：填充值逐点等于面板均值 / PageRank 加和=1 且枢纽最高 / 映射写出两档值 / 标准化还原后 lag_7d 逐点等于 7 天前需求且前 7 天恒 0 / 输出残留 NaN=0。",
+      "measured_evidence": "PageRank [0.2597, 0.4806, 0.2597] 加和 1.000000；度中心性 [0.5, 1.0, 0.5]；缺失周 8 全部等于同日面板均值；输出 120×12、残留 NaN 0",
+      "site_block_first_line": "[✓] Skill-Supply-Chain-ML-Features 测试通过",
+      "final_last_line": "[✓] Skill-Supply-Chain-ML-Features 测试通过",
+      "exit_code": 0,
+      "marker_in_executed_block": true,
+      "runs_identical": true,
+      "structure_ok": true,
+      "code_lines": 252,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Model-Compression-Edge-Deployment",
+      "path": "paper2skills-vault/12-ML基础/Skill-Model-Compression-Edge-Deployment.md",
+      "cause": "断言前提不成立",
+      "what_changed": "③ 断言前提就不可能成立：夹具用 make_regression 造的是**每列同等重要**的数据，按 importance 剪掉 3/10 列必然显著掉 MAPE，「剪枝精度损失 ≤30%」在这份数据上没有解；而且它对带符号的 y 取 abs() 再算 MAPE，那个数不是任何业务量。① 的量化公式也写错了：Z = -round(w_min/S) 把区间映到 [0,255]，而 int8 只存到 127，高于中点的权重被 clamp 全部压平 —— 这是原实现 +475.8% 的真正病根。重写：① 零点改为仿射 Z = -128 - round(min/S)；② 定标只取推理真正会用到的叶子（tree_.value 在内部节点也存值，第一棵树根节点≈y 均值 40 件，算进 min/max 会把 S 放大一个量级）；③ 压缩后精度一律**实测**——把反量化值真写回模型副本再 predict，不再只统计权重舍入误差；④ 夹具改为恒正的需求件数 + 4 信号/3 共线拷贝/3 噪声列；⑤ 剪枝口径从裸 feature_importances_ 改成**逐列打乱看验证 MAPE 上升**（共线拷贝会稀释重要性）。① 增补实测表与「本机无 onnxruntime，推理走 sklearn 原路径」的口径边界。",
+      "measured_evidence": "原实现口径 MAPE 0.19305(+475.8%) / 零点修正+全局 0.03343 / 零点修正+每树仅叶子 0.03352(-0.02%)，压缩比 8.0×；裸 importance 剪枝误伤 signal_2、signal_3，贡献度口径只剪 3 个噪声列且 MAPE 反而 -1.03%",
+      "site_block_first_line": "[✓] 模型压缩与边缘部署 测试通过",
+      "final_last_line": "[✓] 模型压缩与边缘部署 测试通过",
+      "exit_code": 0,
+      "marker_in_executed_block": true,
+      "runs_identical": true,
+      "structure_ok": true,
+      "code_lines": 260,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Ensemble-Methods",
+      "path": "paper2skills-vault/12-ML基础/Skill-Ensemble-Methods.md",
+      "cause": "实现错",
+      "what_changed": "KeyError 根因是实现错的返回类型：generate_motherbaby_data 的 y 是 **pandas Series**（churn_prob 是 Series），X 却是 ndarray；train_test_split 保住原索引后，stacking_cv 里 skf.split 给的**位置**下标被 Series 当**标签**查 → KeyError: [4,5,9,10,...]。改为 np.asarray(y, dtype=int)，并在代码注释里写明依据来自 ① 的「Stacking 需要 out-of-fold 元特征」这条口径。同时发现并更正一处**断言前提不成立**：② 声称「120×15%×200 = ¥36 万/月」是算术错（实为 ¥3,600），且按该成本结构回本需要 precision ≥ 2.667 —— 数学上不可能。③ 新增第 8 节把这个判定做成显式 ROI_IMPOSSIBLE 分支并实测回本线，新增防泄露哨兵（out-of-fold AUC 必须显著低于 in-sample）；② 的两处金额已按实测更正。① 增补实测口径，并明确本卡主张从「集成一定更准」改为「定向触达看 Top 段精度、可行性由参数决定」。",
+      "measured_evidence": "五方案 AUC 仅差 0.0066（RF 0.8831 最高、Stacking 0.8794）；Top-10% precision 0.2100 / 基线流失率 0.0490 / lift 4.29 倍；回本线 ¥2,539.7 ≈ 12.70 次复购；GB in-sample AUC 1.0000 vs out-of-fold 0.9059",
+      "site_block_first_line": "======================================================================",
+      "final_last_line": "======================================================================",
+      "exit_code": 0,
+      "marker_in_executed_block": true,
+      "runs_identical": true,
+      "structure_ok": true,
+      "code_lines": 402,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-MAPPO-GAT-Dynamic-Pricing",
+      "path": "paper2skills-vault/17-价格优化/Skill-MAPPO-GAT-Dynamic-Pricing.md",
+      "cause": "实现错",
+      "what_changed": "ValueError(8,) vs (4,) 来自 PricingAgent：policy_params 定成 8 维而 GAT/状态只有 4 维，update 里 += lr*reward*grad 直接广播失败；且它把**状态本身**当梯度、select_price 只取前 4 维参数做点积 —— 那不是策略梯度。重写为状态条件下的 5 档位 softmax 策略：theta 形状 (state_dim, N_BUCKETS)，梯度 ∇log π(a|s)=s⊗(onehot(a)−π)，advantage 用移动基线；GAT 两处实现错一并修：attention_weight 写的是 max(dot,0) 却注释成 LeakyReLU（真 LeakyReLU 负段乘 0.2），归一化用 sum(w)+1e-9 直接除导致权重和不为 1 → 改 exp-softmax；torch_geometric 本机不存在，按第④类精神手写并说明离线演示。新增 use_graph=False 的**独立学习对照**、MAPPO 口径的团队回报项，以及硬断言：价格在 [price_min,price_max] 内且高于成本、学习曲线后段>前段、注意力权重和=1、GAT 输出形状与 tanh 值域、图共享 > 独立学习、波动随退火下降。删除原先打印却从未验证的「论文关键结论」两行。① 增补实测口径并明写不复现共享 Critic/PPO 裁剪。",
+      "measured_evidence": "中位价基准 $3,945 → 图共享 $4,505(+14.2%)，独立学习对照 $4,344（图再 +3.7%）；配件 −32.0%、储奶袋 −30.0% 使主机需求 23→30；注意力权重和 min/max 均 1.000000",
+      "site_block_first_line": "[✓] MAPPO+GAT 动态定价测试通过",
+      "final_last_line": "[✓] MAPPO+GAT 动态定价测试通过",
+      "exit_code": 0,
+      "marker_in_executed_block": true,
+      "runs_identical": true,
+      "structure_ok": true,
+      "code_lines": 315,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-GAN-Red-Team-Listing",
+      "path": "paper2skills-vault/16-智能体工程/Skill-GAN-Red-Team-Listing.md",
+      "cause": "实现错",
+      "what_changed": "③ 此前**从未跑过**：np.relu 不存在；theta_D 初始化成 (48,1) 却被当 32×16 权重切；G 输出 16 维而 D 吃 32 维；extract_listing_features 只产 31 维却声称 32；所谓「梯度更新」是 randn 扰动乘 (1-loss)，lambda_gp 收下后从未使用 —— 整个对抗博弈是假的。重写为可验证的攻防：D 用解析梯度（交叉熵 + 标签平滑 + weight decay）训练，G 在 8 类灰产手法（ATTACK_PATTERNS）上做 softmax 组合选择并对 tanh/clip 正确求导；新增 per_pattern_coverage 逐手法拦截率、evolve_attacker（离线针对现行防御进化）、train_D 免疫接种与留出集复测；本机无 torch，numpy 实现并在 ① 标注离线演示。断言：旧防御只在 3 类历史手法上训过时「正常货通过率 ≥0.95」才允许用它比拦截率、未见手法拦截率 ≤ 已见手法、攻击者收敛手法必须不在历史手法内、接种后拦截率 ≥0.85 且自家货 ≥0.90。另：这张卡原本**根本没有 ## ⑤**（量尺 structure 会判缺模块），已按 ③ 实测值补写，未实测的收益一律标「待核验」。",
+      "measured_evidence": "旧防御拦截率 0.1025 / 正常货通过率 1.0000；逐手法：见过的三类 0.9667 vs 没见过的一类 0.0020；接种后 0.9400 与 0.9775；判别损失 1.5438→0.8029；收敛手法=冒用认证话术（权重 0.3850）",
+      "site_block_first_line": "[✓] Skill-GAN-Red-Team-Listing 测试通过",
+      "final_last_line": "[✓] Skill-GAN-Red-Team-Listing 测试通过",
+      "exit_code": 0,
+      "marker_in_executed_block": true,
+      "runs_identical": true,
+      "structure_ok": true,
+      "code_lines": 242,
+      "verdict": "通过"
+    },
+    {
+      "card": "Skill-Fraud-Signal-Collection",
+      "path": "paper2skills-vault/19-风控反欺诈/Skill-Fraud-Signal-Collection.md",
+      "cause": "夹具矛盾",
+      "what_changed": "断言要求 bot_rate > 0.2 而实测 0.187 —— 注入的是 50/150 = 0.333。这不是阈值松紧问题：旧口径用**双侧 |z|**（abs(value-mean)/std，Z=4 满分）加硬编码人类均值方差，Bot 的停留 2 秒在 σ=25 的「人类」分布里只差 1.4 个标准差 → 旧口径实测 recall 只有 0.440，同时又把「停留 600 秒的深读用户」「滚到页底的比价用户」计进异常（母婴客群里恰恰是真人）。夹具本身也有错：normalvariate(45,25) 能生成**负停留秒数**，把双侧 z 进一步推高。改法：① 判据单侧化（BANDS 用 lo/hi 区间线性计分，停留/鼠标/间隔 CV 只看偏低，滚动深度只看偏高）；② 标尺必须由**真人样本否证**（fit_bands：真人越过 lo 的比例 >5% 的判据一律剔除，实测 page_view_count exceed=0.115 被剔）；③ 未标定就评分直接 ValueError（不许拿没检验过的标尺出结论）；④ score_batch 改为分池给 recall / false_positive_rate，并断言报出的 bot_rate 与注入占比一致（原实现报 0.187 对注入 0.333，等于报表虚低 44%）；⑤ 保留 legacy_score_session 做双侧口径对照并断言新口径显著更优。夹具修正：真人停留下截 3 秒。① 增补实测口径，含「100 人标定池会把 dwell 误剔、200 人才留得住」这条样本量结论。",
+      "measured_evidence": "新口径 recall 1.000 / FPR 0.000 / bot_rate 0.333 = 注入占比 0.333；旧双侧口径 recall 0.440；page_view_count 在真人里 exceed 0.115 被否证剔除；dwell 在 200 人池 0.045（保留）、100 人池 0.115（剔除）",
+      "site_block_first_line": "[✓] Fraud Signal Collection 测试通过",
+      "final_last_line": "[✓] Fraud Signal Collection 测试通过",
+      "exit_code": 0,
+      "marker_in_executed_block": true,
+      "runs_identical": true,
+      "structure_ok": true,
+      "code_lines": 522,
+      "verdict": "通过"
+    }
+  ]
+}

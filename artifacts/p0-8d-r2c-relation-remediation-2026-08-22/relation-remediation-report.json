@@ -1,0 +1,229 @@
+{
+  "schema_version": "paper2skills.skill-graph-relation-remediation.v1",
+  "gate": "P0-8D-R2-C",
+  "completed_at": "2026-08-22T16:06:17+08:00",
+  "result": "PASS_L2_LOCAL_R2C_RELATION_REMEDIATION",
+  "evidence_grade": "L2-local-remediation-and-isolated-build",
+  "source_gate_status": "NO_GO_L2_LOCAL_SHADOW",
+  "root_cause": {
+    "parser_subsection_leak_confirmed": true,
+    "cause": "broad bold/list regex stop conditions missed list prefixes and the fallback copied the entire relation section into each bucket",
+    "runtime_false_ambiguity_confirmed": true,
+    "cause_runtime": "inverse extension and prerequisite claims were counted as distinct even when they represented the same ordered dependency",
+    "unclosed_wikilink_cross_line_capture_confirmed": true
+  },
+  "changes": {
+    "parser": "line-oriented explicit marker partition for headings, bold/plain lists and table rows; fenced and unrelated sections are excluded; link patterns cannot cross line boundaries",
+    "runtime": "query-layer ambiguity uses logical ordered-dependency signatures while retaining every raw edge and provenance claim",
+    "labels": "three owner-approved path labels are applied through an exact-bound overlay; the base suite remains byte-identical",
+    "skill_cards_mutated": false,
+    "runtime_compile_audit_contract_mutated": false
+  },
+  "source_files": {
+    "skills_graph_analyzer.py": {
+      "path": "paper2skills-skills/paper-skills-graph/scripts/skills_graph_analyzer.py",
+      "sha256": "eb2982a8fde910f13fd38fc35c9c53404658cbf56c740051573b2d87e4a08cee"
+    },
+    "skill_graph.py": {
+      "path": "paper2skills_common/skill_graph.py",
+      "sha256": "0b34ac381b8fc6ae158b3d66defd0d4f60cc6e8000fa2c0f6ceb05414704611e"
+    },
+    "skill_graph_shadow_evaluation.py": {
+      "path": "mas/skills/skill_graph_shadow_evaluation.py",
+      "sha256": "d878d6480cdc44d0809a996d5a0890b5dcdb58ddec0389aef81860489efeea9c"
+    },
+    "relation_remediation_tests": {
+      "path": "mas/tests/test_skill_graph_relation_remediation.py",
+      "sha256": "0996c70a7f4aad6d9097023d99474113eff6064372d32d4ad9b6e2be7cff0929"
+    },
+    "relation_label_overlay": {
+      "path": "paper2skills-skills/paper-skills-graph/evaluation/business-shadow-suite-v1-relation-label-overlay-r2c.json",
+      "sha256": "157b7f57c8eda1a8473226e84adc5489809ba94cee37b7dca161ac247e08ed14"
+    },
+    "paper_skills_graph_skill": {
+      "path": "paper2skills-skills/paper-skills-graph/SKILL.md",
+      "sha256": "0be8a0f29b687423b75997de13e5cb169d545ec6b578148e48b730dd8c8298c3"
+    }
+  },
+  "exact_bindings": {
+    "base_suite_file_sha256": "e8677653abb124bf26b06efcfeb54e8175bc7a944baabe773a0d8495f9bfacc2",
+    "base_suite_content_sha256": "15d44d190cc0d1fae690465fb6b55629e688d088a288d814ea4ad5d0d1fd25f7",
+    "owner_decisions_file_sha256": "a066c1488f8c45e17328b994e26f82d95109d19f5eddc5bf04c1b8730524ed03",
+    "owner_review_queue_file_sha256": "1000a1eeb87f807dcddacec23e632c949fb41e03c28853130d06fad819c93a8c",
+    "overlay_file_sha256": "157b7f57c8eda1a8473226e84adc5489809ba94cee37b7dca161ac247e08ed14",
+    "overlay_content_sha256": "1baa5909e235b0871f6c2bc7543f96dc52dd99e96d4a99a01e2e09c81cfe7ea5",
+    "effective_suite_content_sha256": "bffe5f3e87d6c2d320a197de7c9b5b2835a6571bc556733530affb9914c7cfdb"
+  },
+  "full_graph_delta": {
+    "baseline": {
+      "nodes": 1374,
+      "raw_edges": 16163,
+      "valid_edges": 15498,
+      "runtime_exposed_edges": 12260,
+      "raw_edge_type_counts": {
+        "combinable": 6542,
+        "extension": 3930,
+        "prerequisite": 5691
+      },
+      "runtime_quality": {
+        "duplicate_edge_rows": 3214,
+        "self_loop_rows": 24,
+        "dangling_edge_rows": 665
+      }
+    },
+    "candidate": {
+      "nodes": 1374,
+      "raw_edges": 10188,
+      "valid_edges": 9694,
+      "runtime_exposed_edges": 6783,
+      "raw_edge_type_counts": {
+        "combinable": 5984,
+        "extension": 1922,
+        "prerequisite": 2282
+      },
+      "valid_edge_type_counts": {
+        "combinable": 5700,
+        "extension": 1819,
+        "prerequisite": 2175
+      },
+      "runtime_quality": {
+        "duplicate_edge_rows": 2890,
+        "self_loop_rows": 21,
+        "dangling_edge_rows": 494,
+        "unknown_relation_rows": 0
+      }
+    },
+    "net_delta": {
+      "nodes": 0,
+      "raw_edges": -5975,
+      "valid_edges": -5804,
+      "runtime_exposed_edges": -5477,
+      "combinable_rows": -558,
+      "extension_rows": -2008,
+      "prerequisite_rows": -3409,
+      "runtime_duplicate_rows": -324,
+      "self_loop_rows": -3,
+      "dangling_edge_rows": -171
+    },
+    "multiset_reconciliation": {
+      "old_parser_rows_reproduced": 16163,
+      "matches_frozen_baseline": true,
+      "removed_rows": 6098,
+      "added_rows": 123,
+      "removed_rows_by_type": {
+        "combinable": 610,
+        "extension": 2053,
+        "prerequisite": 3435
+      },
+      "added_rows_by_type": {
+        "combinable": 52,
+        "extension": 45,
+        "prerequisite": 26
+      },
+      "unique_edge_keys_removed": 6008,
+      "unique_edge_keys_added": 119
+    }
+  },
+  "parser_coverage": {
+    "canonical_skill_files": 1374,
+    "relation_sections_with_skill_links_but_zero_parsed": 0,
+    "cards_without_any_parsed_relation": 140,
+    "suspicious_same_card_overlap_counts": {
+      "prerequisite_extension": 13,
+      "prerequisite_combinable": 21,
+      "extension_combinable": 10
+    },
+    "residual_overlap_policy": "source-declared residuals remain unchanged and require separate owner review; no automatic relation mutation is authorized"
+  },
+  "owner_case_structural_probe": {
+    "scope": "three_owner_approved_cases_only_not_r3",
+    "formal_shadow_evaluation_executed": false,
+    "cases": [
+      {
+        "case_id": "path-demand-quantile-to-safety-stock",
+        "accepted_relation_type": "extension",
+        "selected_relation_type": "extension",
+        "ambiguity_present": false
+      },
+      {
+        "case_id": "path-mmm-to-budget-optimizer",
+        "accepted_relation_type": "extension",
+        "selected_relation_type": "extension",
+        "ambiguity_present": false
+      },
+      {
+        "case_id": "path-auto-tagging-to-quality-kpi",
+        "accepted_relation_type": "extension",
+        "selected_relation_type": "extension",
+        "ambiguity_present": false,
+        "inverse_prerequisite_provenance_retained": true
+      }
+    ]
+  },
+  "isolated_build": {
+    "source_date_epoch": 1787385600,
+    "runs": 2,
+    "byte_deterministic": true,
+    "temporary_outputs_removed": true,
+    "graph_build_id": "p2s-sg-4f69e8ecba20bffe",
+    "graph_content_sha256": "4f69e8ecba20bffe4ddf2bc6c4a596cee1f2c3bbcda699e3830a690559109d11",
+    "build_report_file_sha256": "9f9dcf80063d6efaa550597190d622336a11e4b97b2d50f49761da2aaa910740",
+    "runtime_file_sha256": "3b816db7082db66385995e93bc1d686645891dff5e7741aa53e08a1bad6e53f6",
+    "runtime_audit_file_sha256": "14cd20e2289a8088dd6fff6902a86960da6962eeb5dd195e48e852009e3d4155",
+    "graph_data_file_sha256": "013fbfc6877ce8b9c2b730eed576cb2294112ec5150d03bf3ae362739e27100f",
+    "audit_result": "pass_with_quarantine",
+    "quarantined_edges": 515
+  },
+  "protected_state": {
+    "playbook_tree_sha256_before_and_after": "63551a2438592348b0f7cdf01ba2316d5ee7cb373ae890e6eb461eeb175e8c44",
+    "playbook_files": 1561,
+    "playbook_bytes": 71387480,
+    "capabilities_sha256_before_and_after": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068",
+    "base_suite_sha256_before_and_after": "e8677653abb124bf26b06efcfeb54e8175bc7a944baabe773a0d8495f9bfacc2",
+    "owner_decisions_sha256_before_and_after": "a066c1488f8c45e17328b994e26f82d95109d19f5eddc5bf04c1b8730524ed03",
+    "all_unchanged": true
+  },
+  "governance_impact": {
+    "p0_8c_original_queue_mutated": false,
+    "p0_8c_original_queue_graph_build_id": "p2s-sg-9f821a9e25eb518d",
+    "candidate_graph_build_id": "p2s-sg-4f69e8ecba20bffe",
+    "original_queue_reusable_for_candidate": false,
+    "required_action": "regenerate an exact-build governance queue before using P0-8C findings for this candidate or any promotion decision"
+  },
+  "verification": {
+    "new_red_green_contracts": 8,
+    "mas_tests": {
+      "passed": 175,
+      "subtests_passed": 88
+    },
+    "playbook_generator_tests": {
+      "passed": 55,
+      "subtests_passed": 18
+    },
+    "python_compile": "pass",
+    "pyright_changed_runtime_overlay_and_tests": "0 errors",
+    "pyright_analyzer_full_file": "6 errors outside the R2-C edited parser region at lines 549, 567 and 587"
+  },
+  "boundaries": {
+    "current_playbook_mutated": false,
+    "capability_truth_mutated": false,
+    "base_suite_mutated": false,
+    "skill_cards_mutated": false,
+    "r3_executed": false,
+    "p0_8e_executed": false,
+    "deployment_performed": false,
+    "production_accessed": false,
+    "production_unchanged": true,
+    "external_side_effects": false
+  },
+  "next_gate": {
+    "name": "P0-8D-R3 controlled shadow re-evaluation",
+    "status": "not_executed_not_authorized",
+    "requirements": [
+      "use the immutable base suite SHA-256 and original thresholds",
+      "apply only the exact-bound three-case relation label overlay",
+      "pin the rebuilt candidate Runtime Graph",
+      "do not remove cases, loosen thresholds, deploy, or enable candidate Skills"
+    ]
+  }
+}

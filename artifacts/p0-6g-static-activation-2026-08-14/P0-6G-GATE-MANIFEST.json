@@ -1,0 +1,72 @@
+{
+  "gate_id": "P0-6G",
+  "generated_at": "2026-08-14T03:08:30Z",
+  "release_tool_revision": "r2: normalize candidate root to 0755 before rsync and assert active root remains 0755",
+  "evidence_grade_before_activation": "L3-production-read-only plus L2-local-candidate",
+  "authorization": "P0-6G static site unit controlled publish only",
+  "authorized_mutations": [
+    "create one exact backup of /opt/paper2skills/html",
+    "extract and verify the static candidate in isolated staging",
+    "synchronize the verified candidate to /opt/paper2skills/html",
+    "delete only files proven obsolete by the reviewed rsync dry-run",
+    "automatically restore the exact backup if activation verification fails"
+  ],
+  "forbidden_mutations": [
+    "p2s-service source, unit, environment, or restart",
+    "skills.conf, auth_gate.conf, or any other nginx configuration",
+    "nginx reload, restart, recreate, compose, image, network, or volume operation",
+    "database, report, usage, identity, or retention mutation",
+    "secret inspection or export"
+  ],
+  "production_baseline": {
+    "tree_sha256": "41629057e44ed0f9df54d57a0be34d25a836a93f26ad23c63a4d5f728c7d5373",
+    "file_count": 3121,
+    "total_bytes": 70348902,
+    "appledouble_count": 1565,
+    "symlink_count": 0,
+    "build_report_sha256": "0724df27cd0bc7c29790394f6d4d375befced09d966a500fbaae5bc9e22e56a1",
+    "capabilities_page_present": false,
+    "service_pid": 1734095,
+    "service_nrestarts": 0,
+    "nginx_started_at": "2026-08-11T02:06:49.371229405Z",
+    "nginx_restart_count": 0,
+    "skills_conf_sha256": "0d446f0673c38caaed854392677d4be77674b2ecbf7ff78b3eba1905ed3aa162"
+  },
+  "candidate": {
+    "package_sha256": "cc668c00436fb6bdf171570109b34d522a25402ccc88ba97e13365666b28a349",
+    "manifest_sha256": "12c92685bbaacecefb58ecfd0da8cb864d55810f95fbede2df285b025fb77e00",
+    "source_tree_sha256": "dcb78c3e1d3a7576a078efb7a3e0b322f12033932669fef796c4c9bf5fdf4105",
+    "target_tree_sha256": "fb63b854f5776e38b3343826cbb4581e9707ddf01feb21356d9d738112d4b208",
+    "member_count": 1561,
+    "build_report_sha256": "4a5f01bfb83a152272c1011f69c14e84df15bd435b1465dec046d496d8cfe823",
+    "build_metrics": {
+      "skill_pages": 1373,
+      "domains": 25,
+      "edges": 15337
+    }
+  },
+  "dry_run": {
+    "deletion_count": 1565,
+    "appledouble_deletion_count": 1565,
+    "non_appledouble_deletions": 0,
+    "added_file_count": 5,
+    "status": "PASS"
+  },
+  "files": {
+    "STATIC_CANDIDATE_CONTRACT.json": "02d915df319aa5b4a2c97620680ce5a230da8b7ecbb7687b4f5b992ef59fada3",
+    "STATIC_INTERNAL_LINKS.json": "f981caa00f1276873a6e2ef3d87d3a222a67155f7b225d2434b0a42b500f2944",
+    "STATIC_PACKAGE_VERIFICATION.json": "d498565a0ff95707b5e2f83daaa8a3e17e908d3d90ecfc955961b8082c1eccdf",
+    "SHA256SUMS": "aaeab7d64996de2086ad41deaa081827284e5b09fff020621a56beed9996de3f",
+    "activate_static.sh": "3f564221991bd35377f4e5e4fb645a133d68fab30428bdfbceb25d6d335ff1fe",
+    "analyze_static_dry_run.py": "a1870246f92465ca96b01b63f29b2b89e1b26b9c733af07421ffca52af784d59",
+    "inventory_static_tree.py": "59401ca43153e7f71db1a291436f1c89da6afe0c46a758157f17750046826d61",
+    "p0_6g_public_smoke.py": "a6d02a2f28846c25fb19aba27638c15d2750c1661ec5710807001a3770d011ba",
+    "p2s-static-p0-6g-20260814T105059+0800.tar.gz": "cc668c00436fb6bdf171570109b34d522a25402ccc88ba97e13365666b28a349",
+    "prepare_static_backup.sh": "c6094fe55fba1e8b0d355327a3ccad6870fa8a830d4d7a81f487c9a04582a1ea",
+    "rollback_static.sh": "e2b615749c22be57ed47ea111735d6b52615d8608c9dc37a8004cb81b6d79342",
+    "static-release-manifest.json": "12c92685bbaacecefb58ecfd0da8cb864d55810f95fbede2df285b025fb77e00",
+    "verify_backup_tar.py": "ff86968d47c2c2401ac44eebd24bd8e094269015ec7477fc2f63d603e044bce7",
+    "verify_static_candidate.py": "1e3e7b28127eef2b1d85f129653c829ab2b9d51baee805c45cec7a977fe1a63c",
+    "verify_static_package.py": "54464fef9c3f61a74a4aba8f7b5c19b43029da7a67d91fa1ee23700beed24c0f"
+  }
+}

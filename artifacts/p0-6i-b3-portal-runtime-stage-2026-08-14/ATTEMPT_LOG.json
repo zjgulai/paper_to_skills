@@ -1,0 +1,29 @@
+{
+  "gate_id": "P0-6I-B3",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "BLOCKED_BEFORE_RUNTIME_MATRIX",
+      "cause": "read-only temporary Nginx could not create default /var/cache/nginx/fastcgi_temp",
+      "fix": "redirected fastcgi, uwsgi and scgi temporary paths to isolated /tmp",
+      "cleanup_verified": true,
+      "production_mutation": false
+    },
+    {
+      "attempt": 2,
+      "result": "BLOCKED_IN_EVIDENCE_DRIVER",
+      "cause": "expected forged-header HTTP 400 had a non-JSON body but the harness forced JSON decoding",
+      "fix": "decode response bodies only when Content-Type is application/json",
+      "cleanup_verified": true,
+      "production_mutation": false
+    },
+    {
+      "attempt": 3,
+      "result": "PASS",
+      "nginx_syntax": "PASS",
+      "runtime_matrix": "PASS",
+      "cleanup_verified": true,
+      "production_mutation": false
+    }
+  ]
+}

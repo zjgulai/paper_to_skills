@@ -1,0 +1,30 @@
+#!/bin/sh
+cd "$(dirname "$0")/../.." || exit 1
+mv 'archive/cleanup-2026-12-01/_p5_ps_fill.py' '_p5_ps_fill.py'
+mv 'archive/cleanup-2026-12-01/tmpzcf5vzsh.py' 'tmpzcf5vzsh.py'
+mv 'archive/cleanup-2026-12-01/tmp-ui-audit-settings-20261103-04.png' 'tmp-ui-audit-settings-20261103-04.png'
+mv 'archive/cleanup-2026-12-01/tmp4wuxlihk.py' 'tmp4wuxlihk.py'
+mv 'archive/cleanup-2026-12-01/tmpythd7i_j.py' 'tmpythd7i_j.py'
+mv 'archive/cleanup-2026-12-01/tmp69p_9ltt.py' 'tmp69p_9ltt.py'
+mv 'archive/cleanup-2026-12-01/_p2_sample.py' '_p2_sample.py'
+mv 'archive/cleanup-2026-12-01/tmp9_10269x.py' 'tmp9_10269x.py'
+mv 'archive/cleanup-2026-12-01/tmp9t3w7_al.py' 'tmp9t3w7_al.py'
+mv 'archive/cleanup-2026-12-01/tmp-ui-audit-settings-mobile-20261103-06.png' 'tmp-ui-audit-settings-mobile-20261103-06.png'
+mv 'archive/cleanup-2026-12-01/_hr7_sheet.py' '_hr7_sheet.py'
+mv 'archive/cleanup-2026-12-01/tmp-ui-audit-privacy-20261103-04.png' 'tmp-ui-audit-privacy-20261103-04.png'
+mv 'archive/cleanup-2026-12-01/tmpuc9ill3p.py' 'tmpuc9ill3p.py'
+mv 'archive/cleanup-2026-12-01/tmp-ui-audit-search-20261103-05.png' 'tmp-ui-audit-search-20261103-05.png'
+mv 'archive/cleanup-2026-12-01/tmp-ui-audit-capabilities-20261103-04.png' 'tmp-ui-audit-capabilities-20261103-04.png'
+mv 'archive/cleanup-2026-12-01/tmpy5l2xl6m.py' 'tmpy5l2xl6m.py'
+mv 'archive/cleanup-2026-12-01/artifacts/_c1_probe' 'artifacts/_c1_probe'
+mv 'archive/cleanup-2026-12-01/artifacts/check_gap.py' 'artifacts/check_gap.py'
+mv 'archive/cleanup-2026-12-01/artifacts/classify_dangling.py' 'artifacts/classify_dangling.py'
+mv 'archive/cleanup-2026-12-01/artifacts/fix_dangling.py' 'artifacts/fix_dangling.py'
+mv 'archive/cleanup-2026-12-01/artifacts/scan_dangling.py' 'artifacts/scan_dangling.py'
+mv 'archive/cleanup-2026-12-01/.preview/commercial-home-after' '.preview/commercial-home-after'
+mv 'archive/cleanup-2026-12-01/.preview/commercial-home-before' '.preview/commercial-home-before'
+mv 'archive/cleanup-2026-12-01/.preview/p0-5-privacy-gate' '.preview/p0-5-privacy-gate'
+mv 'archive/cleanup-2026-12-01/.preview/p0-6a-capabilities' '.preview/p0-6a-capabilities'
+tar -xzf 'archive/cleanup-2026-12-01/full-build-p0-1-20260804.tar.gz' -C .preview
+tar -xzf 'archive/cleanup-2026-12-01/full-build-p0-2a-20260804.tar.gz' -C .preview
+tar -xzf 'archive/cleanup-2026-12-01/full-build-p0-2b-2026-08-05.tar.gz' -C .preview

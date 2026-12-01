@@ -1,0 +1,42 @@
+{
+  "gate_id": "P0-6I-B3",
+  "checked_at": "2026-08-14T06:59:55Z",
+  "evidence_grade": "L2-local plus L4-authorized-live-stage-only",
+  "test_runs": [
+    {
+      "phase": "local full service suite",
+      "runner": "Python 3.12 unittest discover",
+      "result": "80/80 PASS"
+    },
+    {
+      "phase": "Portal HTTP pseudonymization contract",
+      "result": "3/3 PASS"
+    },
+    {
+      "phase": "stage shell and Python syntax",
+      "result": "PASS"
+    },
+    {
+      "phase": "remote safe extraction",
+      "result": "7/7 package members and hashes PASS"
+    },
+    {
+      "phase": "remote Nginx syntax",
+      "result": "PASS in isolated nginx:alpine container"
+    },
+    {
+      "phase": "real HTTP three-unit stage matrix",
+      "result": "PASS"
+    },
+    {
+      "phase": "remote secret and cleanup scan",
+      "result": "PASS"
+    },
+    {
+      "phase": "active-state zero drift",
+      "result": "PASS"
+    }
+  ],
+  "production_mutation": false,
+  "production_activation_claimed": false
+}
