@@ -701,6 +701,31 @@ def render_pages(
             out / "roles" / "index.html",
             html_page("岗位与专业责任节点", render_roles_index_page(BIZ_AXIS, "../", roles_ev), "../", "roles"),
         )
+        from builders.experts_view import render_experts_index_page
+        experts_ev = render_evidence_statement(
+            statement_id="experts:index:projection-scope",
+            statement_type="fact",
+            text="3+50 数字专家视图由 orgmap_experts_3plus50.json、biz_nodes_catalog、真值表主归属与卡片 expert_seats 派生。",
+            source="config/orgmap_experts_3plus50.json",
+            status="verified",
+            boundary=(
+                "本页统计每位数字专家关联的 Skill 数量与画布归属，"
+                "不代表岗位胜任度或自动执行授权；所有高危动作仍受 L4 人工门控约束。"
+            ),
+            surface="experts-index",
+            compact=True,
+        )
+        experts_html = experts_ev + render_experts_index_page(
+            _pathlib.Path(__file__).resolve().parent / "config",
+            _pathlib.Path(__file__).resolve().parents[3] / "paper2skills-vault",
+            BIZ_AXIS,
+            _axis_title,
+            _axis_href,
+        )
+        write_file(
+            out / "experts" / "index.html",
+            html_page("3+50 数字专家业务全景分类", experts_html, "../", "roles"),
+        )
         role_pages = 0
         for rid in sorted(BIZ_AXIS["role_names"]):
             rnodes = BIZ_AXIS["by_role"].get(rid) or []

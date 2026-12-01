@@ -1,0 +1,129 @@
+"""3+50 数字专家画布全景分类视图生成器（/experts/index.html）."""
+import html
+import json
+import pathlib
+import re
+from typing import Dict, List, Set
+
+
+def _extract_expert_seats_from_md(vault_dir: pathlib.Path) -> Dict[str, List[str]]:
+    """从卡片 frontmatter 的 expert_seats 字段读取显式席位绑定."""
+    seat_to_skills: Dict[str, List[str]] = {}
+    for md in vault_dir.rglob("Skill-*.md"):
+        if md.parent.name == "00-知识库-Skill卡片":
+            continue
+        try:
+            head = md.read_text(encoding="utf-8", errors="replace")[:1200]
+        except OSError:
+            continue
+        m = re.search(r"^expert_seats:\s*\[([^\]]+)\]", head, re.M)
+        if not m:
+            continue
+        seats = [s.strip().strip("'\"") for s in m.group(1).split(",") if s.strip()]
+        for seat in seats:
+            seat_to_skills.setdefault(seat, []).append(md.stem)
+    return seat_to_skills
+
+
+def render_experts_index_page(
+    config_dir: pathlib.Path,
+    vault_dir: pathlib.Path,
+    biz_axis: dict,
+    skill_title_fn,
+    skill_href_fn,
+) -> str:
+    """渲染 3+50 数字专家全景分类页主体 HTML."""
+    experts_file = config_dir / "orgmap_experts_3plus50.json"
+    data = json.loads(experts_file.read_text(encoding="utf-8"))
+    experts = data.get("experts", [])
+
+    # 1. 建立 biz_node -> lead_agt / contrib_agt 索引
+    node_lead: Dict[str, str] = {}
+    node_contrib: Dict[str, List[str]] = {}
+    raw_nodes = biz_axis.get("nodes") or []
+    nodes_iter = raw_nodes.values() if isinstance(raw_nodes, dict) else raw_nodes
+    for node in nodes_iter:
+        nid = node.get("id")
+        if not nid:
+            continue
+        if node.get("lead_agt"):
+            node_lead[nid] = node["lead_agt"]
+        if node.get("contrib_agt"):
+            node_contrib[nid] = list(node["contrib_agt"])
+
+    # 2. 从真值表归集每个席位的主归属 / 兜底 / 协同 Skill
+    seat_primary: Dict[str, Set[str]] = {}
+    seat_contrib: Dict[str, Set[str]] = {}
+    for sid, rec in (biz_axis.get("skills") or {}).items():
+        bp = rec.get("biz_primary")
+        rf = rec.get("role_fallback_agt")
+        if bp and bp in node_lead:
+            seat_primary.setdefault(node_lead[bp], set()).add(sid)
+        if rf:
+            seat_primary.setdefault(rf, set()).add(sid)
+        for c_agt in node_contrib.get(bp or "", []):
+            seat_contrib.setdefault(c_agt, set()).add(sid)
+
+    # 3. 叠加卡片 frontmatter 的 expert_seats 显式绑定
+    explicit = _extract_expert_seats_from_md(vault_dir)
+    for seat, sids in explicit.items():
+        seat_primary.setdefault(seat, set()).update(sids)
+
+    mgt_cards = []
+    agt_cards = []
+    covered_count = 0
+
+    for ex in experts:
+        seat = ex["seat_id"]
+        prim = sorted(seat_primary.get(seat, set()))
+        contrib = sorted(seat_contrib.get(seat, set()) - set(prim))
+        if prim or contrib:
+            covered_count += 1
+
+        skill_pills = "".join(
+            f"<a class='bz-chip' href='{html.escape(skill_href_fn(s))}'>"
+            f"{html.escape(skill_title_fn(s))}</a>"
+            for s in prim[:12]
+        )
+        if len(prim) > 12:
+            skill_pills += f"<span class='bz-chip muted'>+{len(prim) - 12} 项主归属</span>"
+        if not prim and contrib:
+            skill_pills = "".join(
+                f"<a class='bz-chip' href='{html.escape(skill_href_fn(s))}'>"
+                f"{html.escape(skill_title_fn(s))} (协同)</a>"
+                for s in contrib[:6]
+            )
+        if not skill_pills:
+            skill_pills = "<span class='muted'>待补充专属 Skill</span>"
+
+        duty_tags = " · ".join(html.escape(sk.get("name", "")) for sk in ex.get("skills", []))
+        block = (
+            f"<div class='card' style='margin-bottom:14px;padding:16px;'>"
+            f"<div style='display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;'>"
+            f"<div><strong><code>{html.escape(seat)}</code> {html.escape(ex.get('nickname', ''))}</strong>"
+            f" — <span class='muted'>{html.escape(ex.get('title', ''))}</span></div>"
+            f"<div class='muted'>主/专属 Skill: <b>{len(prim)}</b> · 协同: {len(contrib)}</div>"
+            f"</div>"
+            f"<p style='margin:6px 0 8px;font-size:13px;'>{html.escape(ex.get('mission', ''))}</p>"
+            f"<div class='muted' style='font-size:12px;margin-bottom:8px;'>职责能力：{duty_tags}</div>"
+            f"<div class='bz-chips'>{skill_pills}</div>"
+            f"</div>"
+        )
+        if ex.get("role_kind") == "MGT":
+            mgt_cards.append(block)
+        else:
+            agt_cards.append(block)
+
+    header = (
+        f"<h1>3+50 数字专家业务全景分类</h1>"
+        f"<p class='page-lead'>对齐 <code>native.sagegogo.com</code> 正方形经营网络画布（<code>MGT-001..003</code> + <code>AGT-001..050</code>），"
+        f"当前已覆盖 <b>{covered_count} / {len(experts)}</b> 位数字专家的落地 Skill（含主归属、兜底岗与卡片显式绑定）。"
+        f" <a href='../roles/index.html'>查看责任节点视图 →</a></p>"
+    )
+    return (
+        header
+        + "<h2>一、管理层经营治理（3 席 · 画布 C-010）</h2>"
+        + "".join(mgt_cards)
+        + "<h2>二、专业数字专家矩阵（50 席 · 三条价值主链与共用能力）</h2>"
+        + "".join(agt_cards)
+    )
