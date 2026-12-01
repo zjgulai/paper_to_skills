@@ -108,7 +108,7 @@ $$\text{Summary} = \text{LLM}(\text{prompt}(\text{TopAspects}, \text{SelectedRev
 """
 AGRS Aspect-Guided Review Summarization 最小骨架
 论文 arXiv:2509.26103 (Wayfair, 2025)
-完整实现见 paper2skills-code/nlp_voc/agrs_review_summarization/model.py (305 行)
+完整实现见 本卡 ③「核心算法实现」（历史模块已归档） (305 行)
 HuggingFace 数据集: leBoytsov/review-summaries-68dab02e7b6a5bc8e29e81fa
 """
 from __future__ import annotations

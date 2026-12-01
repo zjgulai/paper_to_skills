@@ -93,7 +93,7 @@ DeepAnalyze 的核心思想是**让LLM像人类数据科学家一样工作**—�
 
 ## ③ 代码模板模板
 
-代码位置：`paper2skills-code/data_agent_llm/deepanalyze_agent/`
+代码位置：`paper2skills-code/data_agent_llm/deepanalyze_autonomous_data_science_agent/`
 
 核心架构：`agent.py`
 
@@ -587,7 +587,7 @@ if __name__ == "__main__":
 运行测试：
 
 ```bash
-cd paper2skills-code/data_agent_llm/deepanalyze_agent
+cd paper2skills-code/data_agent_llm/deepanalyze_autonomous_data_science_agent
 export OPENAI_API_KEY=your_key
 python agent.py
 ```

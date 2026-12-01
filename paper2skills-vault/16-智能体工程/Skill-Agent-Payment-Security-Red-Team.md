@@ -88,7 +88,7 @@ roadmap_phase: phase3
 
 ## ③ 代码模板
 
-> 代码位置：`paper2skills-code/llm_agent_engineering/agent_payment_security/model.py`
+> 代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 >
 > ⚠️ **安全审计视角**：防御导向实现，仅用于检测和防护，不包含任何攻击工具
 

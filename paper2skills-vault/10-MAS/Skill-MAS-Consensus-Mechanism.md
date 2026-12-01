@@ -157,7 +157,7 @@ MSR 过滤（f=2，截掉最低2个和最高2个）：
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/mas/consensus_mechanism/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 import random

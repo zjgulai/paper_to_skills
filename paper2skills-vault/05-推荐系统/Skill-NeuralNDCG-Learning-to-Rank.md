@@ -106,7 +106,7 @@ NeuralNDCG@k(s, y) = N_k^(-1) * sum_{j=1}^k (scale(P_hat) * g(y))_j * d(j)
 
 ## ③ 代码模板模板
 
-代码位置：`paper2skills-code/recommendation/learning_to_rank/neural_ndcg.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """
@@ -280,12 +280,12 @@ class ScoringModel(nn.Module):
 print("[✓] NeuralNDCG Learning to Ra 测试通过")
 ```
 
-完整可运行代码见 `paper2skills-code/recommendation/learning_to_rank/neural_ndcg.py`。
+完整可运行代码见 本卡 ③「核心算法实现」（历史模块已归档）。
 
 运行测试：
 
 ```bash
-cd paper2skills-code/recommendation/learning_to_rank
+cd 本卡 ③「核心算法实现」（历史模块已归档）
 python neural_ndcg.py
 ```
 

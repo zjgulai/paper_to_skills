@@ -80,7 +80,7 @@ Student 处理新案例时，Teacher 实时检索最相关规则注入 context
 
 ## ③ 代码模板
 
-> 文件路径：`paper2skills-code/llm_agent_engineering/atlas_continual_learning/model.py`
+> 文件路径：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

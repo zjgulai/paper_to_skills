@@ -108,7 +108,7 @@ $$\text{Score} = 0.25 \cdot S + 0.25 \cdot R + 0.25 \cdot A + 0.25 \cdot C$$
 """
 MAA Multi-Agent Actionable Advice 最小骨架
 论文 arXiv:2601.12024 (Bhandari et al., 2026-01)
-完整实现见 paper2skills-code/nlp_voc/maa_actionable_advice/model.py
+完整实现见 本卡 ③「核心算法实现」（历史模块已归档）
 """
 from __future__ import annotations
 from collections import defaultdict

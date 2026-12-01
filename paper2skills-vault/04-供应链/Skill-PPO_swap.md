@@ -134,7 +134,7 @@ $$
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/supply_chain/facility_location_rl_2025/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """PPO-swap 快递站点搬迁（自洽实现，仅用 numpy + 标准库，不依赖 torch）。
@@ -452,4 +452,4 @@ print("[✓] PPO_swap 测试通过")
 ## 参考资料
 - Guo, W., Wang, R., Xu, Y., & Jin, Y. (2025). "Unified and Generalizable Reinforcement Learning for Facility Location Problems on Graphs." *The Web Conference 2025 (WWW 2025)*. 上海交通大学.
 - 萃取来源：`paper2skills-vault/papers/04-供应链/facility_location_rl_2025/extract.md`
-- 代码实现：`paper2skills-code/supply_chain/facility_location_rl_2025/model.py`
+- 代码实现：本卡 ③「核心算法实现」（历史模块已归档）

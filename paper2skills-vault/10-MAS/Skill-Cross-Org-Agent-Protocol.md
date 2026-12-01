@@ -179,7 +179,7 @@ Layer 4 Conflict（假设价格争议）：
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/mas/cross_org_protocol/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 from dataclasses import dataclass, field

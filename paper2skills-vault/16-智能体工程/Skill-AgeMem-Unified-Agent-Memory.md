@@ -105,7 +105,7 @@ LTM 恒为 1 条；② 判同用 `search(observation[:20], top_k=1)`，两条不
 
 ## ③ 代码模板
 
-代码路径：`paper2skills-code/llm_agent_engineering/agemem_unified_memory/model.py`
+代码路径：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

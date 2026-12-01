@@ -88,7 +88,7 @@ LLM 输出完整推理链（"竞品降价 15% + 旺季临近 → 维持价格，
 
 ## ③ 代码模板
 
-代码保存于：[[paper2skills-code/pricing/aigp_dynamic_pricing/model.py]]
+代码保存于：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

@@ -15,7 +15,7 @@ roadmap_phase: phase2
 
 > **论文**：Causal-driven attribution (CDA): Estimating channel influence without user-level data
 > **arXiv**：2512.21211 | 2024年12月
-> **代码**：`paper2skills-code/marketing/cda_causal_attribution/model.py`
+> **代码**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ---
 
@@ -113,7 +113,7 @@ Meta(t-2)   → 转化(t)         # Meta 再营销周期 2 天
 
 ## ③ 代码模板
 
-**文件**：`paper2skills-code/marketing/cda_causal_attribution/model.py`
+**文件**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

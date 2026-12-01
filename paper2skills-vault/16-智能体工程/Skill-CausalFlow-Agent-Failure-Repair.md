@@ -15,7 +15,7 @@ roadmap_phase: phase3
 
 > **论文**：CausalFlow: Causal Attribution and Counterfactual Repair for LLM Agent Failures
 > **arXiv**：2605.25338 | 2026年5月
-> **代码**：`paper2skills-code/llm_agent_engineering/causalflow_agent_repair/model.py`
+> **代码**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ---
 
@@ -125,7 +125,7 @@ CRS(step_2) = 0.94 → 根因：法规查询步骤漏查 CPSC 强制认证
 
 ## ③ 代码模板
 
-**文件**：`paper2skills-code/llm_agent_engineering/causalflow_agent_repair/model.py`
+**文件**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

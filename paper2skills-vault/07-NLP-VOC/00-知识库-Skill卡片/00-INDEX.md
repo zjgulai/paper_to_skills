@@ -108,8 +108,8 @@ source: ai
 
 | Skill | 工作流位置 | 关联代码 |
 |---|---|---|
-| ⭐ [InstructUIE-Unified-Information-Extraction](Skill-InstructUIE-Unified-Information-Extraction.md) | Phase 1: 长文本 → 结构化实体/关系/事件 | `paper2skills-code/nlp_voc/instructuie_unified_ie/` |
-| ⭐ [BERT-SRL-Event-Frame-Extraction](Skill-BERT-SRL-Event-Frame-Extraction.md) | Phase 2: 谓词检测 + 论元分类 → 事件框架 | `paper2skills-code/nlp_voc/bert_srl/` |
+| ⭐ [InstructUIE-Unified-Information-Extraction](Skill-InstructUIE-Unified-Information-Extraction.md) | Phase 1: 长文本 → 结构化实体/关系/事件 | 卡片 ③ 核心实现 |
+| ⭐ [BERT-SRL-Event-Frame-Extraction](Skill-BERT-SRL-Event-Frame-Extraction.md) | Phase 2: 谓词检测 + 论元分类 → 事件框架 | 卡片 ③ 核心实现 |
 | ⭐ [Semantic-Blueprint-Compiler](Skill-Semantic-Blueprint-Compiler.md) | Phase 3: 抽取结果 → 标准化语义蓝图 + Task Blueprint | `paper2skills-code/nlp_voc/semantic_blueprint_compiler/` |
 
 ---

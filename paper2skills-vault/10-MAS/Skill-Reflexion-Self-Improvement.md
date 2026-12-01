@@ -174,7 +174,7 @@ Epoch 3 — 策略: 先属性 → 否定检测 → 再情感
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/mas/reflexion_self_reflect/reflexion_agent.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 核心组件：
 - `Actor`: 执行任务的 Agent
@@ -186,7 +186,7 @@ Epoch 3 — 策略: 先属性 → 否定检测 → 再情感
 运行方式：
 ```python
 # 运行方式（命令行，供本地复现）：
-#   cd paper2skills-code/mas/reflexion_self_reflect
+#   cd 本卡 ③「核心算法实现」（历史模块已归档）
 #   python reflexion_agent.py
 
 from dataclasses import dataclass

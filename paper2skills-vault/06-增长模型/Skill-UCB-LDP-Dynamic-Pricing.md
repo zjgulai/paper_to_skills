@@ -15,7 +15,7 @@ algorithm_summary: 核心思想
 # Skill Card: UCB-LDP Dynamic Pricing（上下文动态定价）
 
 > **论文来源**：Minimax Optimality in Contextual Dynamic Pricing with General Valuation Models（arXiv: 2406.17184, 2025年8月修订）  
-> **代码模板**：`paper2skills-code/growth_model/dynamic_pricing_2025/model.py`
+> **代码模板**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ---
 
@@ -444,7 +444,7 @@ assert rejected == 2, f"两类非法输入应各拒一次，实际拒了 {reject
 print("[✓] UCB LDP Dynamic Pricing 测试通过")
 ```
 
-完整代码见 `paper2skills-code/growth_model/dynamic_pricing_2025/model.py`，含：
+完整代码见 本卡 ③「核心算法实现」（历史模块已归档），含：
 - `LinearRegressionOracle`：内置岭回归，可直接替换为 XGBoost
 - `UCBLDPPricer`：核心定价算法，5个测试用例全通过
 - `ContextualPricingEnvironment`：仿真环境（Buy/No-Buy 反馈模拟）
@@ -492,6 +492,6 @@ skill_id: Skill-UCB-LDP-Dynamic-Pricing
 domain: 06-增长模型
 tags: [动态定价, Contextual Bandit, UCB, 分层数据划分, 回归预言机, Minimax优化]
 paper: "arXiv:2406.17184"
-code: "paper2skills-code/growth_model/dynamic_pricing_2025/model.py"
+code: "本卡 ③「核心算法实现」（历史模块已归档）"
 verified_at: 2026-05-19
 ```

@@ -56,7 +56,7 @@ source: unverified-citation
 
 ## ③ 代码模板
 
-**模块路径**：`paper2skills-code/ai_humanities/emotional_ai/`
+**模块路径**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ### 核心类一览
 

@@ -110,7 +110,7 @@ $$r = \alpha \cdot \text{accuracy} - \beta \cdot \text{token\_cost} - \gamma \cd
 
 ## ③ 代码模板
 
-代码文件：`paper2skills-code/mas/agent_qmix_topology/model.py`
+代码文件：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

@@ -108,7 +108,7 @@ BATNA 硬编码进 Agent prompt，不随谈判轮次改变（保证策略一致�
 
 ## ③ 代码模板
 
-代码文件：`paper2skills-code/mas/agentic_pay_negotiation/model.py`
+代码文件：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

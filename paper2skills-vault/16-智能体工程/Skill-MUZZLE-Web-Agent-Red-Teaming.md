@@ -15,7 +15,7 @@ roadmap_phase: phase3
 
 > **来源**：MUZZLE: Adaptive Agentic Red-Teaming of Web Agents  
 > **arXiv**：2602.09222 | 2026年2月  
-> **代码模板**：`paper2skills-code/llm_agent_engineering/muzzle_red_teaming/model.py`
+> **代码模板**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ---
 

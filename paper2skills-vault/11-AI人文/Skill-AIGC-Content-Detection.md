@@ -48,7 +48,7 @@ AI 生成文本与人类写作在统计层面存在系统性差异，可通过�
 
 ## ③ 代码模板
 
-**模块路径**：`paper2skills-code/ai_humanities/aigc_detection/`
+**模块路径**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ### 核心类一览
 
@@ -308,7 +308,7 @@ print("[✓] AIGC Content Detection 测试通过")
 
 上面的代码块**自洽可运行**（纯标准库）：抽出第一个 python 块，`python3` 直接执行即可，
 无需任何项目内包路径。仓库内另有一份同逻辑的实现
-`paper2skills-code/ai_humanities/aigc_detection/model.py`——注意目录名是 `paper2skills-code`（带横杠），
+本卡 ③「核心算法实现」（历史模块已归档）——注意目录名是 `paper2skills-code`（带横杠），
 `from paper2skills_code...` 这种写法本来就不可导入，卡片不再依赖它。
 
 预期输出：3 条真实评论判 `human`、3 条模板式好评判 `ai`，末行打印

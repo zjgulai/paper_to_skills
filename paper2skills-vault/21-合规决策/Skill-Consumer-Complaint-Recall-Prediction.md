@@ -85,7 +85,7 @@ roadmap_phase: phase1
 
 ## ③ 代码模板
 
-**代码路径**：`paper2skills-code/compliance/complaint_recall_prediction/model.py`
+**代码路径**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """Consumer Complaint Recall Prediction — 投诉主题建模 + 召回风险预测（自洽可运行版）

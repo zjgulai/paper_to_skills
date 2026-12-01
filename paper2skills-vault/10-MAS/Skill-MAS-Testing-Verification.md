@@ -148,7 +148,7 @@ MAESTRO 输出（OpenTelemetry 轨迹聚合）：
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/mas/testing_verification/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

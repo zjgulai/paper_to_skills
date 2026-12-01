@@ -114,7 +114,7 @@ ADVISORY     建议满足   → 提升竞争力或规避潜在风险的可选合
 
 ## ③ 代码模板
 
-**代码路径**：`paper2skills-code/compliance/cross_border_compliance/model.py`
+**代码路径**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 from enum import Enum

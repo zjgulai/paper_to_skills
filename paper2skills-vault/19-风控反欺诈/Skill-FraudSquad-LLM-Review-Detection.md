@@ -536,4 +536,4 @@ if __name__ == "__main__":
 
 **评估依据**：LLM 生成虚假评论是 2024-2025 年 Amazon 卖家面临的新威胁，传统检测方法已失效。FraudSquad 的半监督特性（1%标注）大幅降低落地成本，三方图构建有成熟工具（NetworkX/PyG），6个月可落地。与 WF-E 现有 review 分析 pipeline 直接集成，作为前置过滤层价值倍增。
 
-**代码路径**：`paper2skills-code/risk_fraud/fraudsquad_review_detection/model.py`
+**代码路径**：本卡 ③「核心算法实现」（历史模块已归档）

@@ -166,7 +166,7 @@ dots.mocr（图形提取）
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/data_collection/document_intelligence/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

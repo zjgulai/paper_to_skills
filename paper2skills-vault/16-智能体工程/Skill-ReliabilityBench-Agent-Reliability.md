@@ -133,7 +133,7 @@ surface = evaluator.compute_reliability_surface(supply_chain_agent, tasks)
 
 ## ③ 代码模板
 
-代码路径：`paper2skills-code/llm_agent_engineering/reliability_bench/model.py`
+代码路径：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

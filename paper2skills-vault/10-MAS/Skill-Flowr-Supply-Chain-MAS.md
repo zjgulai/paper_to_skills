@@ -133,7 +133,7 @@ HITL 干预点：阶段 1 首批量确认 / 阶段 4 供应商发函 / 阶段 5 
 
 ## ③ 代码模板
 
-代码路径：`paper2skills-code/mas/flowr_supply_chain/model.py`
+代码路径：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

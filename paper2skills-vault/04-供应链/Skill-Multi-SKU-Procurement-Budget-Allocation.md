@@ -336,7 +336,7 @@ print("[✓] Multi SKU Procurement Bud 测试通过")
 skill_id: Skill-Multi-SKU-Procurement-Budget-Allocation
 domain: supply_chain
 vault_path: paper2skills-vault/04-供应链/Skill-Multi-SKU-Procurement-Budget-Allocation.md
-code_path: paper2skills-code/supply_chain/multi_sku_budget_allocation/
+code_path: 本卡 ③「核心算法实现」（历史模块已归档）
 review_score: 8.5/10
 wf_coverage: [WF-A]
 created: 2026-05-25

@@ -155,7 +155,7 @@ $$\text{DSR}_{DynaTrust} = 92.4\% \quad (\text{baseline AgentShield}: 48.7\%)$$
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/mas/dynamic_trust/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

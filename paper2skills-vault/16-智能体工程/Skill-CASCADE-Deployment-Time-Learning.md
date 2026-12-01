@@ -107,7 +107,7 @@ Case #23:
 
 ## ③ 代码模板
 
-> 文件路径：`paper2skills-code/llm_agent_engineering/cascade_deployment_learning/model.py`
+> 文件路径：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

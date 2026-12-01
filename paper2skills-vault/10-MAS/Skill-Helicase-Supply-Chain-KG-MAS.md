@@ -101,7 +101,7 @@ Coding Agents     → 将推理结论写入 JSON 格式 KG（增量更新）
 
 ## ③ 代码模板
 
-代码文件：`paper2skills-code/mas/helicase_supply_chain_kg/model.py`
+代码文件：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

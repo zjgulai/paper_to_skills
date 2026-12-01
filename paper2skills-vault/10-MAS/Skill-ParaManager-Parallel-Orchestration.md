@@ -96,7 +96,7 @@ ParaManager 协调：
 
 ## ③ 代码模板
 
-以下代码自包含（仅标准库 + `numpy`），内联复现三条核心机制：`AgentAsTool.invoke` 统一契约、`run_batches` 拓扑分层并行、`cross_validate` 并行结果交叉验证。演示用 `time.sleep` 模拟 Agent 耗时，用维度得分相对中位数的偏离替代论文的语义一致性检查；生产实现见 `paper2skills-code/mas/paramanager_parallel/model.py`。直接 `python3 -B -I` 可运行。
+以下代码自包含（仅标准库 + `numpy`），内联复现三条核心机制：`AgentAsTool.invoke` 统一契约、`run_batches` 拓扑分层并行、`cross_validate` 并行结果交叉验证。演示用 `time.sleep` 模拟 Agent 耗时，用维度得分相对中位数的偏离替代论文的语义一致性检查；生产实现见 本卡 ③「核心算法实现」（历史模块已归档）。直接 `python3 -B -I` 可运行。
 
 ```python
 """ParaManager 自包含演示：Agent-as-Tool 统一契约 + 拓扑分层并行 + 交叉验证。"""

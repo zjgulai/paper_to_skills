@@ -211,7 +211,7 @@ Each skill card follows a 5-module structure:
 # - Example data generation functions
 # - Business-specific scenario code
 
-# Example: paper2skills-code/causal_inference/uplift_model/model.py
+# Example: paper2skills-code/causal_inference/uplift_modeling/model.py
 class UpliftModel:
     """Uplift Modeling meta-learner framework"""
     def __init__(self, method='xlearner'): ...
@@ -223,7 +223,7 @@ class UpliftModel:
 
 ```bash
 # Test a specific model
-cd paper2skills-code/causal_inference/uplift_model
+cd paper2skills-code/causal_inference/uplift_modeling
 python model.py
 
 # Or use pytest (if tests are added)

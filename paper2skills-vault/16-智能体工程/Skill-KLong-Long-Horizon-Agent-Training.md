@@ -167,7 +167,7 @@ Progressive RL 课程设计:
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/llm_agent_engineering/klong_long_horizon/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

@@ -15,7 +15,7 @@ source: human+ai
 
 > **论文**：CausalRAG: Integrating Causal Graphs into Retrieval-Augmented Generation
 > **arXiv**：2503.19878 | ACL Findings 2025 | ✅ GitHub: github.com/Pwnb/CausalRAG
-> **代码**：`paper2skills-code/knowledge_graph/causal_rag/model.py`
+> **代码**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ---
 
@@ -110,7 +110,7 @@ CausalRAG 沿"召回 → 根因 → 合规要求"的因果链检索，自动生�
 
 ## ③ 代码模板
 
-**文件**：`paper2skills-code/knowledge_graph/causal_rag/model.py`
+**文件**：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

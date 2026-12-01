@@ -110,7 +110,7 @@ $$\text{Skill}_{t+1} = \text{Merge}(\text{Skill}_t, \text{new\_lesson}) \quad \t
 
 ## ③ 代码模板
 
-代码路径：`paper2skills-code/llm_agent_engineering/xskill_multimodal/model.py`
+代码路径：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

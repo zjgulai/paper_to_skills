@@ -137,7 +137,7 @@ LogisticsAnalyst: "竞品 A 使用海外仓，配送速度比我们快 2 天"
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/mas/autogen_conversation/autogen_mas.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 import numpy as np

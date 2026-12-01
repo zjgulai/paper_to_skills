@@ -129,7 +129,7 @@ Governed Session:
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/llm_agent_engineering/ldp_identity_protocol/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

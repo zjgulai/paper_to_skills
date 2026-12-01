@@ -134,7 +134,7 @@ Top-2 软路由输出:
 
 ## ③ 代码模板
 
-> 完整可运行代码见：`paper2skills-code/knowledge_graph/agentic_kg_2024/model.py`
+> 完整可运行代码见：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """AgentRouter — 知识图谱引导的多智能体路由（自洽实现，仅用 numpy + 标准库）。
@@ -535,4 +535,4 @@ Week 8:   评估 CSAT 和转单率，决定全量放量
 ---
 
 *论文来源：AgentRouter: A Knowledge-Graph-Guided LLM Router for Collaborative Multi-Agent Question Answering (arXiv: 2510.05445)*
-*代码路径：`paper2skills-code/knowledge_graph/agentic_kg_2024/model.py`*
+*代码路径：本卡 ③「核心算法实现」（历史模块已归档）*

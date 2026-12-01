@@ -95,7 +95,7 @@ AutoSkill 提出第三条路：**将交互经验"结晶化"为显式 Skill 文�
 
 ## ③ 代码模板
 
-> 文件路径：`paper2skills-code/llm_agent_engineering/autoskill_lifelong/model.py`
+> 文件路径：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

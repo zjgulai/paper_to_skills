@@ -152,7 +152,7 @@ Phase 5: 验证：价格 89.99 在合理范围内（50-200 USD）✓
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/data_collection/web_crawling/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 from dataclasses import dataclass, field

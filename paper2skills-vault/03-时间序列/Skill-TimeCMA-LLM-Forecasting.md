@@ -98,7 +98,7 @@ $$\mathcal{L} = \mathcal{L}_{MSE}(\hat{y}, y) + \alpha \cdot \mathcal{L}_{align}
 
 ## ③ 代码模板
 
-代码路径: `paper2skills-code/time_series/time_cma_llm_2025/model.py`
+代码路径: `paper2skills-code/time_series/timecma_llm_forecasting/model.py`
 
 ```python
 import hashlib
@@ -115,7 +115,7 @@ def load_template(rel_path: str):
 
     卡片 ③ 原先写的是 `from paper2skills-code.03-时间序列...` —— 目录名含连字符
     且以数字开头，不是合法模块名，整段代码在 import 行就 SyntaxError。
-    真实模板在 `paper2skills-code/time_series/time_cma_llm_2025/model.py`。
+    真实模板在 `paper2skills-code/time_series/timecma_llm_forecasting/model.py`。
     """
     start = pathlib.Path.cwd().resolve()
     for base in [start, *start.parents]:
@@ -129,7 +129,7 @@ def load_template(rel_path: str):
     raise FileNotFoundError('找不到模型模板: ' + rel_path + '（请在仓库根目录下运行）')
 
 
-m, tpl_path = load_template('paper2skills-code/time_series/time_cma_llm_2025/model.py')
+m, tpl_path = load_template('paper2skills-code/time_series/timecma_llm_forecasting/model.py')
 print('模板: ' + str(tpl_path.relative_to(pathlib.Path.cwd())))
 
 

@@ -102,7 +102,7 @@ $\pi_{ui}(j)$ 是 user $u$ × item $i$ 排名第 $j$ 的 statement,$S_{ui}$ 是 
 """
 StaR Statement-level Ranking 最小骨架
 论文 arXiv:2604.03724
-完整实现见 paper2skills-code/nlp_voc/star_statement_ranking/model.py
+完整实现见 本卡 ③「核心算法实现」（历史模块已归档）
 """
 from __future__ import annotations
 from collections import Counter

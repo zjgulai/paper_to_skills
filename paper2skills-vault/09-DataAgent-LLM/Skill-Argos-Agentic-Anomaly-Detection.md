@@ -117,7 +117,7 @@ Top-k规则选择：每次Detection Agent提出多条候选规则，只选最优
 
 ## ③ 代码模板模板
 
-代码位置：`paper2skills-code/data_agent_llm/argos_agent/`
+代码位置：`paper2skills-code/data_agent_llm/argos_agentic_anomaly_detection/`
 
 核心实现：`anomaly_detector.py`
 
@@ -617,7 +617,7 @@ if __name__ == "__main__":
 运行测试：
 
 ```bash
-cd paper2skills-code/data_agent_llm/argos_agent
+cd paper2skills-code/data_agent_llm/argos_agentic_anomaly_detection
 export OPENAI_API_KEY=your_key
 python anomaly_detector.py
 ```

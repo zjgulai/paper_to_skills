@@ -92,7 +92,7 @@ COPPA（美国）规定：面向 13 岁以下儿童收集个人数据须父母�
 
 ## ③ 代码模板
 
-> 完整实现：`paper2skills-code/ai_humanities/ai_consumer_wellbeing/model.py`
+> 完整实现：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """AI Consumer Wellbeing Ethics — 四维度伦理门禁（自洽可运行版）

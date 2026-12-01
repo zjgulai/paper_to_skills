@@ -134,7 +134,7 @@ roadmap_phase: phase1
 
 ## ③ 代码模板
 
-> 完整可运行实现见：`paper2skills-code/advertising/hmmcb_cross_channel/model.py`
+> 完整可运行实现见：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """HMMCB — 跨渠道广告竞价层次化多智能体 Meta-RL（自洽实现，纯标准库）。
@@ -551,5 +551,5 @@ print("[✓] HMMCB Cross Channel Biddi 测试通过")
 
 ---
 
-*代码实现*：`paper2skills-code/advertising/hmmcb_cross_channel/model.py`
+*代码实现*：本卡 ③「核心算法实现」（历史模块已归档）
 *论文原文*：arXiv 2412.19064

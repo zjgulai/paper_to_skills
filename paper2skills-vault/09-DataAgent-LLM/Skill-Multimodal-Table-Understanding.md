@@ -120,7 +120,7 @@ TAT-QA（Table And Text Question Answering）将表格 QA 分为三类：
 
 ## ③ 代码模板
 
-> 完整实现：`paper2skills-code/data_agent_llm/table_understanding/model.py`
+> 完整实现：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """Multimodal Table Understanding — 表格序列化 + 跨单元格/隐含计算查询（自洽可运行版）

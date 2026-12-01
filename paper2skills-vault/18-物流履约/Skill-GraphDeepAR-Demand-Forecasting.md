@@ -123,7 +123,7 @@ $$h_i^{(l+1)} = \text{ReLU}\left(W_1 h_i^{(l)} + W_2 \sum_{j \in \mathcal{N}(i)}
 
 ## ③ 代码模板
 
-> 完整实现：`paper2skills-code/logistics/graphdeepar_demand/model.py`
+> 完整实现：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """GraphDeepAR — 图结构关联商品需求预测（自洽实现，仅用 numpy）。

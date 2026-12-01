@@ -203,7 +203,7 @@ print("[✓] SLM Tool Calling Optimiza 测试通过")
 
 ## ③ 代码模板
 
-代码位置: `paper2skills-code/llm_agent_engineering/slm_tool_calling/slm_tool_caller.py`
+代码位置: 本卡 ③「核心算法实现」（历史模块已归档）
 
 核心组件:
 
@@ -218,7 +218,7 @@ print("[✓] SLM Tool Calling Optimiza 测试通过")
 
 ```python
 # 运行方式（命令行，供本地复现）：
-# cd paper2skills-code/llm_agent_engineering/slm_tool_calling
+# cd 本卡 ③「核心算法实现」（历史模块已归档）
 # python3 slm_tool_caller.py
 
 """SLM 工具调用（ToolBench 格式）最小自洽演示。

@@ -90,7 +90,7 @@ $$\hat{y}_{t+h} = f\left(\text{HistTower}(\mathbf{x}_{1:t}),\ \text{EventTower}(
 
 ## ③ 代码模板
 
-代码位置：`paper2skills-code/time_series/eventcast_llm_forecasting/model.py`
+代码位置：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """

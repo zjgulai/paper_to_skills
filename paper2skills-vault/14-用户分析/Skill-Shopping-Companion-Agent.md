@@ -115,7 +115,7 @@ $$R_{total} = R_{tool} + \lambda \cdot R_{result}$$
 
 ## ③ 代码模板
 
-代码保存于：[[paper2skills-code/user_analytics/shopping_companion/model.py]]
+代码保存于：本卡 ③「核心算法实现」（历史模块已归档）
 
 ```python
 """
