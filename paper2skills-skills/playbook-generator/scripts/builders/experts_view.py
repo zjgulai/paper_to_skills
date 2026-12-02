@@ -27,30 +27,46 @@ def _extract_expert_seats_from_md(vault_dir: pathlib.Path) -> Dict[str, List[str
 
 def _canvas_chain_tags(seat: str) -> List[str]:
     """返回席位在三宝经营网络画布上的主链与共用节点标签."""
-    if seat.startswith("MGT-"):
+    if seat == "MGT-001":
         return ["C-010 经营治理", "跨主链统筹"]
+    if seat == "MGT-002":
+        return ["C-010 经营治理", "跨主链统筹", "C-040 口径与数据", "C-050 经验候选"]
+    if seat == "MGT-003":
+        return ["C-010 经营治理", "跨主链统筹", "C-007/008 原始依据", "C-055/056 使用与变化"]
     num = int(seat.split("-")[1]) if "-" in seat and seat.split("-")[1].isdigit() else 0
     tags: List[str] = []
     if 1 <= num <= 5:
         tags.append("C-010 经营治理")
         if num == 2:
-            tags.append("C-011 异常编排")
+            tags.append("C-011 共同能力")
+        if num == 3:
+            tags.append("C-040 口径与数据")
         if num == 4:
             tags.append("C-017 承接资格")
+        if num == 5:
+            tags.append("C-007/008 原始依据")
     elif 6 <= num <= 13:
         tags.extend(["新品链", "C-050 经验候选"])
+        if num == 13:
+            tags.append("C-054 阶段验证")
     elif 14 <= num <= 20:
         tags.extend(["新品链", "持续链 · 履约交付"])
     elif num in (24, 25, 28):
         tags.extend(["新市场链", "持续链"])
     elif 21 <= num <= 39:
         tags.append("持续链")
+        if num in (21, 35):
+            tags.append("C-040 口径与数据")
+        if num == 31:
+            tags.append("C-053 制作支持")
     elif 40 <= num <= 44:
-        tags.extend(["C-010 经营治理", "财务风控合规"])
+        tags.extend(["C-010 经营治理", "财务风控合规", "C-007/008 原始依据"])
     elif 45 <= num <= 50:
         tags.extend(["C-011 共同能力", "C-051 知识维护", "C-053 制作支持"])
+        if num in (45, 46):
+            tags.append("C-040 口径与数据")
         if num == 48:
-            tags.append("C-050 经验候选")
+            tags.extend(["C-050 经验候选", "C-055/056 使用与变化"])
         if num == 50:
             tags.append("C-016 权限边界")
     return tags
@@ -210,8 +226,25 @@ def render_experts_index_page(
         "if(inp)inp.addEventListener('input',apply);"
         "apply();})();</script>"
     )
+    canvas_matrix = (
+        "<div id='canvas-mechanism-matrix' style='display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0;'>"
+        "<div class='card expert-filter-btn' data-chain='新品链' style='padding:12px;cursor:pointer;'>"
+        "<strong>新品价值主链</strong><div class='muted' style='font-size:12px;margin-top:4px;'>洞察立项 → 工业/结构/软硬研发 → 试产与首批交付（AGT-006..020）</div></div>"
+        "<div class='card expert-filter-btn' data-chain='持续链' style='padding:12px;cursor:pointer;'>"
+        "<strong>持续经营主链</strong><div class='muted' style='font-size:12px;margin-top:4px;'>Amazon/独立站经营 → 内容投放 → 售前售后与会员共创（AGT-021..039）</div></div>"
+        "<div class='card expert-filter-btn' data-chain='新市场链' style='padding:12px;cursor:pointer;'>"
+        "<strong>新市场拓展主链</strong><div class='muted' style='font-size:12px;margin-top:4px;'>新平台/B2B 渠道进入 · 多语种术语与文化语境适配（AGT-024/025/028）</div></div>"
+        "<div class='card expert-filter-btn' data-chain='C-010 经营治理' style='padding:12px;cursor:pointer;'>"
+        "<strong>C-010 经营治理与红线</strong><div class='muted' style='font-size:12px;margin-top:4px;'>组合取舍 · 止损与自涉回避 · 现金跑道与审计节拍（MGT-001..003 / AGT-001..005 / 040..044）</div></div>"
+        "<div class='card expert-filter-btn' data-chain='C-040 口径与数据' style='padding:12px;cursor:pointer;'>"
+        "<strong>C-040 / C-007-008 口径与依据</strong><div class='muted' style='font-size:12px;margin-top:4px;'>统一单位经济 · 反事实增量评估 · 原始结算单对账（MGT-002/003 / AGT-003/021/035/045/046）</div></div>"
+        "<div class='card expert-filter-btn' data-chain='C-050 经验候选' style='padding:12px;cursor:pointer;'>"
+        "<strong>C-050..056 知识与能力闭环</strong><div class='muted' style='font-size:12px;margin-top:4px;'>候选隔离晋升 · 制作(C-053) · 验证(C-054) · 漂移审计(C-055/056) · 权限/资格(C-016/017)</div></div>"
+        "</div>"
+    )
     return (
         header
+        + canvas_matrix
         + filter_bar
         + "<h2>一、管理层经营治理（3 席 · 画布 C-010）</h2>"
         + "".join(mgt_cards)
