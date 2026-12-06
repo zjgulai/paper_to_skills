@@ -17,9 +17,17 @@ def _extract_expert_seats_from_md(vault_dir: pathlib.Path) -> Dict[str, List[str
         except OSError:
             continue
         m = re.search(r"^expert_seats:\s*\[([^\]]+)\]", head, re.M)
-        if not m:
-            continue
-        seats = [s.strip().strip("'\"") for s in m.group(1).split(",") if s.strip()]
+        if m:
+            seats = [s.strip().strip("'\"") for s in m.group(1).split(",") if s.strip()]
+        else:
+            block = re.search(r"^expert_seats:\s*\n((?:[ \t]+-[ \t]*[^\n]+\n?)+)", head, re.M)
+            if not block:
+                continue
+            seats = [
+                line.split("-", 1)[1].strip().strip("'\"")
+                for line in block.group(1).splitlines()
+                if line.strip().startswith("-")
+            ]
         for seat in seats:
             seat_to_skills.setdefault(seat, []).append(md.stem)
     return seat_to_skills
