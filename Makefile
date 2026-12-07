@@ -9,7 +9,21 @@ BUILD   := paper2skills-skills/playbook-generator/scripts/build_playbook.py
 CHECK   := paper2skills-skills/playbook-generator/scripts/check_internal_links.py
 CONTRACT_TESTS := mas/tests paper2skills-services/tests paper2skills-skills/playbook-generator/tests
 
-.PHONY: build lint contract-tests check deploy clean help
+# --- 发布链路（81.68.192.59 上的 paper2skills-workbench 栈，域名 skill.sagegogo.com）---
+# 这是与 AGENTS.md「Build & Deploy SOP」（tencent-lighthouse:/opt/paper2skills/html 静态替换，
+# 域名 skills.lute-tlz-dddd.top）**不同的第二条链路**：本链路 playbook/ 被 COPY 进镜像，
+# 所以回滚点是镜像标签，不是 html 目录的 tar 备份。
+SSH_HOST   ?= root@81.68.192.59
+WORK_DIR   ?= /opt/paper2skills-workbench
+BACKUP_DIR ?= /opt/paper2skills-workbench-backups
+LIVE_URL   ?= https://skill.sagegogo.com
+PKG        := /tmp/p2s-workbench.tar.gz
+# 一次 make 调用内 NOW 只展开一次，所以回滚点名字、反向断言用的探针路径同属一次部署
+NOW        := $(shell date +%Y%m%d-%H%M%S)
+REL_TAG    ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo $(NOW))
+SSH         = ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new $(SSH_HOST)
+
+.PHONY: build lint contract-tests check live-gate deploy clean help
 
 help:
 	@echo "paper2skills 常用命令:"
@@ -17,7 +31,10 @@ help:
 	@echo "  make lint    — 内链完整性检查"
 	@echo "  make contract-tests — 运行 MAS、服务与生成器合同测试"
 	@echo "  make check   — build + lint 完整校验"
-	@echo "  make deploy  — 构建并上传到生产服务器（需设置 P2S_SSH_KEY）"
+	@echo "  make live-gate — 只校验发布授权（P2S_SSH_KEY + P2S_LIVE_GATE），不做任何动作"
+	@echo "  make deploy  — 构建并上传到生产服务器（需 P2S_SSH_KEY，且需显式 P2S_LIVE_GATE=DEPLOY-AUTHORIZED）"
+	@echo "                 可选 P2S_TAG=<标签> 指定发布标签；默认用当前 git 短哈希"
+	@echo "                 顺序：门禁 → 校验 → 打包 → 上传比对 → 建回滚点 → 覆盖 → 发布 → 首跳检查"
 	@echo "  make clean   — 清理 __pycache__ 和 .DS_Store"
 
 build:
@@ -38,30 +55,61 @@ check: lint contract-tests
 	$(PYTHON) -m py_compile paper2skills-services/app.py && echo ">>> app.py OK"
 	@echo ">>> All checks passed ✅"
 
-deploy: check
+# 门禁放在 check 之前：未授权的 `make deploy` 应当立刻退出，而不是先烧掉一次全站构建。
+live-gate:
 	@test -n "$(P2S_SSH_KEY)" || (echo "ERROR: P2S_SSH_KEY not set" && exit 1)
-	@echo ">>> Packaging static site + services + deploy..."
-	tar -czf /tmp/p2s-workbench.tar.gz \
+	@test "$(P2S_LIVE_GATE)" = "DEPLOY-AUTHORIZED" || (echo "ERROR: 写生产需显式授权：P2S_LIVE_GATE=DEPLOY-AUTHORIZED" && exit 1)
+
+# 服务端动作全部走 deploy/release_workbench.sh，并以 `ssh "… bash -s" < 脚本` 从本地流式执行。
+# 不在 Makefile 里内联远端 shell：`$(SSH) "… $$(…)"` 双层引号会让 make 把 $$ 收成 $，
+# 剩下的 $( ) 与 $var 就被**本地** shell 展开——远端拿到的是本地算出来的值。
+REMOTE = $(SSH) "CMD=$1 STAMP=$(NOW) REL_TAG=$(REL_TAG) WORK_DIR=$(WORK_DIR) BACKUP_DIR=$(BACKUP_DIR) PKG=$(PKG) bash -s" < deploy/release_workbench.sh
+
+deploy: live-gate check
+	@echo ">>> [1/7] 打包（COPYFILE_DISABLE=1：macOS 默认把扩展属性打成 ._ 文件，会一起烘进镜像）..."
+	@set -e; COPYFILE_DISABLE=1 tar -czf $(PKG) \
 		--exclude='*.db' --exclude='__pycache__' --exclude='*.pyc' --exclude='.DS_Store' \
 		--exclude='paper2skills-services/tests' --exclude='paper2skills-services/deploy' \
-		deploy/ playbook/ paper2skills-services/ .dockerignore
-	@echo ">>> Uploading to production (81.68.192.59)..."
-	ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
-		root@81.68.192.59 "mkdir -p /opt/paper2skills-workbench/data"
-	RSYNC_RSH="ssh -i $(P2S_SSH_KEY) -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
-		rsync -avz --timeout=60 /tmp/p2s-workbench.tar.gz root@81.68.192.59:/tmp/
-	ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
-		root@81.68.192.59 \
-		"tar -xzf /tmp/p2s-workbench.tar.gz -C /opt/paper2skills-workbench/ && \
-		 rm -f /tmp/p2s-workbench.tar.gz && \
-		 cd /opt/paper2skills-workbench && \
-		 docker compose -f deploy/compose.yml up -d --build --force-recreate"
-	@echo ">>> Verifying..."
-	@python3 -c "\
-import urllib.request, ssl, json; \
-ctx = ssl.create_default_context(); \
-r = json.loads(urllib.request.urlopen('https://skill.sagegogo.com/build-report.json', timeout=10, context=ctx).read()); \
-print(f'✅ Live: {r[\"skill_pages\"]} Skills / {r[\"domains\"]} Domains / {r[\"edges\"]} Edges')"
+		deploy/ playbook/ paper2skills-services/ .dockerignore; \
+		junk=$$(tar -tzf $(PKG) | grep -c '/\._' || true); \
+		test "$$junk" = "0" || { echo "✗ 包内含 $$junk 个 AppleDouble ._ 条目，禁止上传"; exit 1; }; \
+		echo "✓ 包内 ._ 条目 = 0；本地 sha256 = $$(shasum -a 256 $(PKG) | cut -d' ' -f1)"
+	@echo ">>> [2/7] 上传 + 双端 sha 变量比对（不一致即停，不许肉眼比哈希）..."
+	@set -e; \
+		RSYNC_RSH="ssh -i $(P2S_SSH_KEY) -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+			rsync -az --timeout=60 $(PKG) $(SSH_HOST):/tmp/; \
+		L=$$(shasum -a 256 $(PKG) | cut -d' ' -f1); \
+		R=$$($(SSH) "sha256sum $(PKG) | cut -d' ' -f1"); \
+		[ "$$L" = "$$R" ] || { echo "✗ sha 不一致，停止：$$L vs $$R"; exit 1; }; \
+		echo "✓ 双端 sha 一致 $$L"
+	@echo ">>> [3/7] 回滚点（**覆盖任何东西之前**）：给在跑容器的实际镜像打 pre-$(NOW) 并读出旧 build-report 验证，同时备份旧 deploy/"
+	@$(call REMOTE,pre-tag)
+	@echo ">>> [4/7] 落代码（data/ 在卷上，不属于本次覆盖范围）+ AppleDouble 兜底清理..."
+	@$(call REMOTE,extract)
+	@echo ">>> 本地 playbook 文件数 = $$(find playbook -type f | wc -l)（应与上一行服务端计数相等）"
+	@echo ">>> [5/7] 构建并以不可变标签 $(REL_TAG) 发布..."
+	@$(call REMOTE,up)
+	@echo ">>> [6/7] 服务端容器状态..."
+	@$(call REMOTE,status)
+	@echo ">>> [7/7] 公网首跳状态码（不跟随 3xx）..."
+	@set -e; \
+		for u in /healthz /build-report.json /index.html /skills/index.html /assets/graph-data.json; do \
+			c=$$(curl -sS -o /dev/null -w '%{http_code}' "$(LIVE_URL)$$u"); \
+			echo ">>> 首跳 $$c  $$u"; \
+			[ "$$c" = "200" ] || { echo "✗ 期望 200，实际 $$c：$$u"; exit 1; }; \
+		done; \
+		bad=$$(curl -sS -o /dev/null -w '%{http_code}' "$(LIVE_URL)/nope-does-not-exist-$(NOW).html"); \
+		echo ">>> 反向断言（未知路径）= $$bad"; \
+		[ "$$bad" = "404" ] || { echo "✗ 未知路径未返回 404（$$bad）——deploy/nginx.conf 是 try_files ... =404，与本链路另一台（skills.lute-tlz-dddd.top 鉴权 302）口径不同，先核对再放行"; exit 1; }
+	@python3 -c "import json,sys,urllib.request; \
+	l=json.load(open('playbook/build-report.json')); \
+	r=json.load(urllib.request.urlopen('$(LIVE_URL)/build-report.json',timeout=20)); \
+	print('>>> live  : %s Skills / %s Domains / %s Edges / built %s' % (r['skill_pages'],r['domains'],r['edges'],r.get('generated_at'))); \
+	print('>>> local : %s Skills / %s Domains / %s Edges / built %s' % (l['skill_pages'],l['domains'],l['edges'],l.get('generated_at'))); \
+	sys.exit(0 if (r['skill_pages'],r['edges'],r.get('generated_at'))==(l['skill_pages'],l['edges'],l.get('generated_at')) else 1)" \
+		&& echo "✓ 线上构建与本地一致" || { echo "✗ 线上与本地 build-report 不一致——发布未生效，先查回滚标签再重试"; exit 1; }
+	@echo ">>> 已发布标签 $(REL_TAG)。回滚：$(SSH) 'cd $(WORK_DIR) && P2S_TAG=pre-$(NOW) docker compose -f deploy/compose.yml up -d --no-build --force-recreate'"
+	@echo ">>> 若本批同时改了 compose.yml / nginx.conf，先解回滚包再执行上面那条：$(SSH) 'tar -xzf $(BACKUP_DIR)/deploy.pre-$(NOW).tar.gz -C $(WORK_DIR)'"
 
 clean:
 	find . -name "__pycache__" -not -path "*/venv/*" -exec rm -rf {} + 2>/dev/null || true

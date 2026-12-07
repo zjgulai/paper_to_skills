@@ -73,5 +73,65 @@ class ReleaseGuardContractTests(unittest.TestCase):
         self.assertNotIn("docker compose", nginx)
 
 
+class WorkbenchReleaseSafetyTests(unittest.TestCase):
+    """Pins the second release path (81.68.192.59 / skill.sagegogo.com).
+
+    The site is COPY'd into the web image, so the rollback point is an image tag,
+    not a directory tar like rollback_static.sh's path. These assertions keep the
+    Makefile from silently losing that property again.
+    """
+
+    makefile = (PROJECT_ROOT / "Makefile").read_text(encoding="utf-8")
+    script = (PROJECT_ROOT / "deploy" / "release_workbench.sh").read_text(encoding="utf-8")
+
+    def test_deploy_requires_the_live_gate_before_doing_any_build(self):
+        deploy_line = next(
+            line for line in self.makefile.splitlines() if line.startswith("deploy:")
+        )
+        prereqs = deploy_line.split(":", 1)[1].split()
+        self.assertEqual(prereqs[0], "live-gate")
+        self.assertIn("check", prereqs)
+        self.assertIn("P2S_LIVE_GATE", self.makefile)
+        self.assertIn("DEPLOY-AUTHORIZED", self.makefile)
+
+    def test_packaging_suppresses_appledouble_and_fails_on_leftovers(self):
+        self.assertIn("COPYFILE_DISABLE=1 tar", self.makefile)
+        self.assertIn("grep -c '/\\._'", self.makefile)
+        self.assertIn("禁止上传", self.makefile)
+
+    def test_uploaded_package_sha_is_compared_by_variables(self):
+        self.assertIn("L=$$(shasum -a 256 $(PKG)", self.makefile)
+        self.assertIn("R=$$($(SSH) \"sha256sum $(PKG)", self.makefile)
+        self.assertIn('[ "$$L" = "$$R" ]', self.makefile)
+
+    def test_rollback_point_is_established_before_the_overwrite(self):
+        self.assertLess(
+            self.makefile.index("$(call REMOTE,pre-tag)"),
+            self.makefile.index("$(call REMOTE,extract)"),
+        )
+        self.assertIn('docker tag "$id" "${IMAGES[$i]}:pre-$STAMP"', self.script)
+        # 只打标签不算回滚点：必须实测能从旧镜像读出 build-report
+        self.assertIn("build-report.json", self.script)
+        self.assertIn("拒绝部署", self.script)
+        self.assertIn("deploy.pre-$STAMP", self.script)
+
+    def test_release_uses_an_immutable_tag_and_mirrors_latest(self):
+        self.assertIn("P2S_TAG=\"$REL_TAG\" docker compose", self.script)
+        self.assertIn("--force-recreate", self.script)
+        self.assertIn('"$img:$REL_TAG" "$img:latest"', self.script)
+
+    def test_reverse_health_assertion_expects_404_on_this_host(self):
+        # 本链路 nginx 是 `try_files $uri $uri/ =404`，与 skills.lute-tlz-dddd.top 的鉴权 302 不同
+        self.assertIn("nope-does-not-exist-$(NOW).html", self.makefile)
+        self.assertIn('[ "$$bad" = "404" ]', self.makefile)
+
+    def test_remote_steps_are_streamed_rather_than_nested_in_double_quotes(self):
+        self.assertIn("bash -s\" < deploy/release_workbench.sh", self.makefile)
+        for i in ("pre-tag", "extract", "up", "status"):
+            self.assertIn(f"$(call REMOTE,{i})", self.makefile)
+        self.assertNotIn('$(SSH) "set -e;', self.makefile)
+        self.assertIn("set -euo pipefail", self.script)
+
+
 if __name__ == "__main__":
     unittest.main()
