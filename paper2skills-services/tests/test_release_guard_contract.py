@@ -24,6 +24,15 @@ class ReleaseGuardContractTests(unittest.TestCase):
                 workflow,
             )
 
+    def test_ci_builds_static_pages_before_running_contract_tests(self):
+        workflow = (
+            PROJECT_ROOT / ".github" / "workflows" / "build-check.yml"
+        ).read_text(encoding="utf-8")
+        self.assertLess(
+            workflow.index("- name: Build playbook"),
+            workflow.index("- name: Run contract tests"),
+        )
+
     def test_ci_workflow_builds_candidate_without_production_transport(self):
         workflow = (PROJECT_ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
         self.assertIn("Build guarded release candidate", workflow)

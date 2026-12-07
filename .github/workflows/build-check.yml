@@ -30,18 +30,18 @@ jobs:
           python -m pip install \
             -r paper2skills-services/requirements-test.txt \
             -r paper2skills-skills/playbook-generator/requirements.txt
-      - name: Run contract tests
-        run: |
-          python -m pytest -o addopts='' -q \
-            mas/tests \
-            paper2skills-services/tests \
-            paper2skills-skills/playbook-generator/tests
       - name: Build playbook
         run: |
           python paper2skills-skills/playbook-generator/scripts/build_playbook.py \
             --root . --vault paper2skills-vault --out playbook
         env:
           PYTHONPATH: paper2skills-skills/playbook-generator/scripts
+      - name: Run contract tests
+        run: |
+          python -m pytest -o addopts='' -q \
+            mas/tests \
+            paper2skills-services/tests \
+            paper2skills-skills/playbook-generator/tests
       - name: Check internal links
         run: |
           python paper2skills-skills/playbook-generator/scripts/check_internal_links.py playbook \
