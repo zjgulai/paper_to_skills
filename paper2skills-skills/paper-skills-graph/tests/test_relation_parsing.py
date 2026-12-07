@@ -62,3 +62,26 @@ def test_related_and_reference_labels_stop_collection():
     )
     assert buckets["extension"] == ["[[Skill-Ext]]"]
     assert buckets["contrast"] == []
+
+
+def test_directional_relation_labels_are_classified():
+    buckets = _partition(
+        "- **上游主数据**：[[Skill-Upstream]]\n"
+        "- **下游联动**：[[Skill-Downstream]]\n"
+        "- **互补**：[[Skill-Complement]]\n"
+    )
+    assert buckets["prerequisite"] == ["[[Skill-Upstream]]"]
+    assert buckets["extension"] == ["[[Skill-Downstream]]"]
+    assert buckets["combinable"] == ["[[Skill-Complement]]"]
+
+
+def test_uncategorized_skill_link_defaults_to_combinable():
+    buckets = _partition(
+        "- 幻觉防线联动：[Skill-Guard](./Skill-Guard.md)——责任链互补\n"
+    )
+    assert buckets["combinable"] == ["[Skill-Guard](./Skill-Guard.md)——责任链互补"]
+
+
+def test_explicit_related_label_still_does_not_create_graph_edge():
+    buckets = _partition("- **相关阅读**：[[Skill-Related]]\n")
+    assert buckets["combinable"] == []

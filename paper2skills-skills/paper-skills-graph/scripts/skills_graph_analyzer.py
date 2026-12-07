@@ -168,11 +168,17 @@ class SkillsGraph:
 
         normalized = re.sub(r'[`*_#]', '', label).strip().casefold()
         normalized = re.sub(r'\s+', ' ', normalized)
-        if re.match(r'^(?:前置|prerequisites?)', normalized):
+        if re.match(r'^(?:前置|prerequisites?)', normalized) or re.search(
+            r'上游|依赖|输入|锚源', normalized
+        ):
             return 'prerequisite'
-        if re.match(r'^(?:延伸|扩展|拓展|extensions?|extends?)', normalized):
+        if re.match(r'^(?:延伸|扩展|拓展|extensions?|extends?)', normalized) or re.search(
+            r'下游|后续|输出', normalized
+        ):
             return 'extension'
-        if re.match(r'^(?:可?组合|combinable)', normalized):
+        if re.match(r'^(?:可?组合|combinable)', normalized) or re.search(
+            r'联动|互补|协同|同链|同族|配套|联用|闭环|治理', normalized
+        ):
             return 'combinable'
         # 对照/替代描述的是「同一问题的另一种解法」，既不是前置也不是延伸。
         # 之前把它们当成非规范标签直接丢弃（替代）或落到上一个桶（对照），
@@ -266,6 +272,10 @@ class SkillsGraph:
 
             if active:
                 buckets[active].append(raw_line)
+            elif re.search(r'\bSkill-[A-Za-z0-9]', raw_line):
+                # 作者已经把 Skill 链接放进 ④，但没有写规范分类标签时，按最弱的
+                # combinable 收录；显式「相关/参考」仍在上面的分支中排除。
+                buckets['combinable'].append(raw_line)
 
         return buckets
 
