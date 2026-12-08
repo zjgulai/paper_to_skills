@@ -1054,7 +1054,7 @@ def render_domain_index_page(
   <a href='13-广告分析.html' class='domain-tag'>广告&amp;归因</a>
   <a href='06-增长模型.html' class='domain-tag'>用户增长</a>
   <a href='19-风控反欺诈.html' class='domain-tag'>风控&amp;安全</a>
-  <a href='07-NLP-VOC.html' class='domain-tag'>VOC&amp;评论</a>
+  <a href='07-nlp-voc.html' class='domain-tag'>VOC&amp;评论</a>
   <a href='21-合规决策.html' class='domain-tag'>合规&amp;关税</a>
 </div>
 <div class='gallery-grid'>{''.join(domain_index_cards)}</div>"""
