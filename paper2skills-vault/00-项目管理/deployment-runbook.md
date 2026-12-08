@@ -15,7 +15,8 @@ description: paper2skills Playbook 生产部署运维手册。包含服务器信
 |---|---|
 | 服务器 IP | 81.68.192.59 |
 | 用户名 | root |
-| SSH 密钥 | `P2S_SSH_KEY` 指向**仓库外**的已授权私钥绝对路径，权限 `600`（不入库、不打印内容） |
+| SSH 密钥 | `P2S_SSH_KEY` 指向**仓库外**的已授权私钥绝对路径，权限 `600`（不入库、不打印内容）。取值写 `Makefile.local`，见下 |
+| 本机取值文件 | `Makefile.local`（**已 gitignore**，`Makefile` 首行 `-include`）：`PYTHON`、`P2S_SSH_KEY`。⚠ `make` **不读 `.env`** |
 | 域名 | skill.sagegogo.com |
 | Compose 项目 | `paper2skills-workbench` |
 | 工作目录 | /opt/paper2skills-workbench |
@@ -29,6 +30,14 @@ description: paper2skills Playbook 生产部署运维手册。包含服务器信
 ssh -i "$P2S_SSH_KEY" \
   -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new \
   root@81.68.192.59
+```
+
+`Makefile.local` 是给 make 的，**不会自动进当前 shell 的环境**。要在终端里连服务器，
+从那个文件取值即可，不必另存一份（实测可用；`KEY := 值` 与 `KEY = 值` 都能读，值里不要有空格）：
+
+```bash
+P2S_SSH_KEY=$(awk '/^P2S_SSH_KEY[[:space:]]*[:?]*=/{print $NF}' Makefile.local)
+test -r "$P2S_SSH_KEY" && ssh -i "$P2S_SSH_KEY" -o IdentitiesOnly=yes root@81.68.192.59
 ```
 
 ## 架构概述
@@ -70,17 +79,26 @@ python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.
 python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py --self-test
 python3 paper2skills-skills/playbook-generator/scripts/build_taxonomy_baseline.py
 
-# 1. 只校验发布授权，不做任何动作（先确认门禁本身通得过，再决定要不要烧一次部署）
-make live-gate P2S_SSH_KEY=<仓库外私钥绝对路径>
+# 1. 只校验发布授权与发布溯源，不做任何动作、不连服务器
+#    （私钥与解释器来自 Makefile.local；先确认门禁通得过，再决定要不要烧一次部署）
+make live-gate
 
 # 2. 一条命令发布：live-gate → check（build + lint + 三套合同测试 + app.py 语法）
 #    → 打包 → 上传 → 双端 sha 比对 → 建回滚点 → 落代码 → 发布 → 首跳检查
-make deploy P2S_SSH_KEY=<仓库外私钥绝对路径> P2S_LIVE_GATE=DEPLOY-AUTHORIZED
+make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
 
-`P2S_LIVE_GATE=DEPLOY-AUTHORIZED` 是刻意设计的显式写生产开关：缺它即 `exit 1`，
+`P2S_LIVE_GATE=DEPLOY-AUTHORIZED` 是刻意设计的显式写生产开关：缺它即非零退出（实测 `make` 退出码 **2**），
 且 `live-gate` 排在依赖链首位，未授权时不会先跑一次全站构建。
-发布标签默认取 `git rev-parse --short HEAD`，可用 `P2S_TAG=<标签>` 覆盖。
+
+`live-gate` 逐项校验（7 个失败分支逐个实测过，各自报自己的原因；另验了通过路径）：
+私钥已给 → 是绝对路径 → 文件可读 → **不在仓库目录内** → 取得到当前 commit → 工作树干净 → 显式授权词。
+
+发布标签 `REL_TAG` 默认 = `git rev-parse --short=12 HEAD`，工作树有未提交改动时追加 `-dirty`
+并**默认拒绝发布**（确认接受后加 `P2S_ALLOW_DIRTY=1`）。`compose` 会把 `latest` 指向该标签，
+所以标签必须能回指一份确定的代码。本地覆盖用 `make deploy REL_TAG=<标签>`；
+**`P2S_TAG` 是服务端 compose 读的环境变量**，由 `release_workbench.sh` 从 `REL_TAG` 传入，
+在本地 `make` 命令里传 `P2S_TAG=...` 不产生任何效果（实测：`make -n deploy P2S_TAG=probe` 的 recipe 展开里 `probe` 出现 0 次）。
 
 服务端动作全部走 `deploy/release_workbench.sh`，由 Makefile 以
 `ssh "… bash -s" < deploy/release_workbench.sh` 流式执行（四个子命令：`pre-tag` / `extract` / `up` / `status`）。

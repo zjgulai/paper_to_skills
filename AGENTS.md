@@ -422,6 +422,17 @@ systemd 服务：p2s-service.service（开机自启，崩溃自动重启）
 > ② 本地 APFS **大小写不敏感**，`Skill-Foo-Bar.html` 与 `Skill-Foo-bar.html` 本地看都像存在，
 >    只有线上（Linux 大小写敏感）才暴露坏链 → 链接验证必须走 HTTPS，不能只查本地目录。
 
+**机器相关取值写 `Makefile.local`（已 gitignore，`Makefile` 首行 `-include`），不要写进提交文件，也不要在命令行里到处敲绝对路径：**
+
+```makefile
+# Makefile.local 示例
+PYTHON := /absolute/path/to/repo/.venv/bin/python        # 默认 python3 无 pytest → make check 必红
+P2S_SSH_KEY := /absolute/path/outside/repo/key.pem        # 私钥必须在仓库外，live-gate 会拦仓库内的路径
+```
+
+⚠ **`make` 不读 `.env`** —— `.env.example` 里的变量名是给服务进程（`os.environ`）用的，
+给 make 传值只有 `Makefile.local` 与命令行 `VAR=…` 两条路，命令行优先级更高。
+
 ```bash
 # 0. 门禁（改过 config/ 或 P1 资产必跑；不在 make deploy 里，必须手工先跑）
 cd /path/to/paper_to_skills
@@ -429,19 +440,25 @@ python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.
 python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py --self-test
 python3 paper2skills-skills/playbook-generator/scripts/build_taxonomy_baseline.py
 
-# 1. 只校验发布授权，不做任何动作（先确认门禁本身通得过，再决定要不要烧一次部署）
-make live-gate P2S_SSH_KEY=<仓库外私钥绝对路径>
+# 1. 只校验发布授权与发布溯源，不做任何动作、不连服务器
+#    （校验：key 已给 / 绝对路径 / 可读 / 不在仓库内 / 取得到 commit / 工作树干净 / 显式授权词）
+make live-gate
 
 # 2. 一条命令发布：live-gate → check（build + lint + 三套合同测试 + app.py 语法）→ 打包 → 上传
 #    → 双端 sha 变量比对 → 建回滚点 → 落代码 → 以不可变标签发布 → 首跳检查
-make deploy P2S_SSH_KEY=<仓库外私钥绝对路径> P2S_LIVE_GATE=DEPLOY-AUTHORIZED
+make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
+
+**发布标签 `REL_TAG` 默认 = 当前 commit 短哈希（12 位）**，`compose` 同时把 `latest` 指向它，所以标签必须能回指一份确定的代码。
+工作树有未提交改动时标签会追加 `-dirty`，并且**默认拒绝发布**——先提交，或确认接受无 commit 可回溯后加 `P2S_ALLOW_DIRTY=1`。
+原先缺 HEAD 时标签退化成时间戳（与代码来源无关），脏改动则拿 commit 短哈希冒充已提交的代码，这两种情况现在都会被挡下。
 
 `make deploy` 内部已经把旧 SOP 里靠人自觉的几步变成了**代码**，所以不要绕过它手工 rsync：
 
 | 步骤 | 由谁保证 | 失败行为 |
 |---|---|---|
-| 未授权直接退出，且**在构建之前** | `live-gate` 在依赖链首位 | exit 1，不烧一次全站构建 |
+| 未授权直接退出，且**在构建之前** | `live-gate` 在依赖链首位 | `make` 退出码 **2**（实测；recipe 内是 1），不烧一次全站构建 |
+| 标签能回指代码 | `GIT_SHA` 非空 + 脏工作树需 `P2S_ALLOW_DIRTY=1` | 取不到 commit 或工作树脏 → 拒绝发布（实测退出码 2） |
 | 包内无 AppleDouble | `COPYFILE_DISABLE=1` + `tar -tzf \| grep -c '/\._'` | 拒绝上传 |
 | 上传完整 | 本地 `shasum -a 256` vs 远端 `sha256sum`，**变量比较** | 不一致即停，不许肉眼比哈希 |
 | 回滚点先于覆盖 | `pre-tag`：给在跑容器实际镜像打 `pre-$(NOW)`，并实测 `docker run --entrypoint cat` 能读出旧 build-report | 读不出即「这个标签不能当回滚点」，拒绝部署 |

@@ -77,18 +77,21 @@ scripts/config/
 首跳断言都在 `Makefile` 与 `deploy/release_workbench.sh` 里，绕过去就没有回滚路径。
 
 ```bash
-: "${P2S_SSH_KEY:?Set an authorized private-key path outside this repository}"
-
 # 0. 门禁（改过 config/ 或 P1 资产必跑；不在 make deploy 依赖链里）
 python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py
 python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py --self-test
 
-# 1. 只校验发布授权，不做任何动作
-make live-gate P2S_SSH_KEY="$P2S_SSH_KEY"
+# 1. 只校验发布授权与发布溯源，不做任何动作、不连服务器
+#    私钥与解释器取值来自仓库根的 Makefile.local（已 gitignore，Makefile 首行 -include）
+make live-gate
 
-# 2. 一条命令发布（需显式写生产开关）
-make deploy P2S_SSH_KEY="$P2S_SSH_KEY" P2S_LIVE_GATE=DEPLOY-AUTHORIZED
+# 2. 一条命令发布（需显式写生产开关；工作树脏 → 标签追加 -dirty 并拒绝发布）
+make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
+
+`live-gate` 逐项校验：私钥已给 → 绝对路径 → 可读 → **不在仓库目录内** → 取得到 commit → 工作树干净 →
+显式授权词，任一不符即非零退出（实测 `make` 退出码 2），且排在依赖链首位所以不会先烧一次全站构建。
+临时覆盖用命令行传值即可（`make live-gate P2S_SSH_KEY=<仓库外绝对路径>`），优先级高于 `Makefile.local`。
 
 回滚点是**镜像标签**（`make deploy` 最后一行会打印整条回滚命令）。
 `playbook/` 被 COPY 进镜像，不是 bind mount，所以改站点内容必须重新发布，改服务器上的文件无效。

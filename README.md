@@ -36,9 +36,10 @@ export P2S_FEISHU_APP_SECRET="xxx"          # 飞书自建应用 Secret
 export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/xxx"
 uvicorn app:app --host 0.0.0.0 --port 8765
 
-# 一键 build + lint + deploy（需仓库外私钥 + 显式发布授权）
-make live-gate P2S_SSH_KEY=<仓库外私钥绝对路径>          # 只校验授权，不做任何动作
-make deploy P2S_SSH_KEY=<仓库外私钥绝对路径> P2S_LIVE_GATE=DEPLOY-AUTHORIZED
+# 一键 build + lint + deploy
+# 机器相关取值（私钥、解释器）写 Makefile.local —— 已 gitignore，Makefile 首行 -include
+make live-gate                                   # 只校验发布授权与溯源，不做任何动作
+make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
 
 ---
@@ -105,13 +106,15 @@ paper_to_skills/
 
 ```bash
 # 完整校验（build + lint + 三套合同测试 + app.py 语法检查）
+# 解释器取自 Makefile.local 的 PYTHON（默认 python3 无 pytest，本机 contract 测试必红）
 make check
 
-# 发布前先确认门禁本身通得过（不烧一次全站构建）
-make live-gate P2S_SSH_KEY=<仓库外私钥绝对路径>
+# 发布前先确认门禁本身通得过（不烧一次全站构建；实测未授权时 make 退出码 2）
+make live-gate
 
 # 一键部署到唯一生产目标 81.68.192.59 / skill.sagegogo.com
-make deploy P2S_SSH_KEY=<仓库外私钥绝对路径> P2S_LIVE_GATE=DEPLOY-AUTHORIZED
+# 发布标签默认 = 当前 commit 短哈希；工作树脏会追加 -dirty 并拒绝发布（确认后才 P2S_ALLOW_DIRTY=1）
+make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 
 # 验证上线（回读三元组须与本地 build-report 全等；未知路径首跳应为 404，不是旧链路的 302→登录页）
 curl -s https://skill.sagegogo.com/build-report.json | \
@@ -120,6 +123,8 @@ curl -s https://skill.sagegogo.com/build-report.json | \
 
 回滚方式是**镜像标签**（不是 html 目录备份）：`make deploy` 最后一行会打印本次的
 `P2S_TAG=pre-<STAMP> docker compose -f deploy/compose.yml up -d --no-build --force-recreate`。
+`Makefile.local` 只要两行（`PYTHON` 指向本仓库 `.venv/bin/python`、`P2S_SSH_KEY` 指向**仓库外**私钥的绝对路径，
+`live-gate` 会拒收仓库内的私钥路径）；命令行 `make deploy VAR=...` 优先级更高，可临时覆盖。
 详见 `paper2skills-vault/00-项目管理/deployment-runbook.md` 与 AGENTS.md「Build & Deploy SOP」。
 
 ---
