@@ -19,6 +19,10 @@ STATIC_ROOT = PROJECT_ROOT / "playbook"
 DEPLOY_ROOT = SERVICE_ROOT / "deploy"
 DEFAULT_OUTPUT = PROJECT_ROOT / "artifacts" / "p0-6c-local-release-candidate-2026-08-13" / "packages"
 RELEASE_ID = "p0-6c-20260813"
+# Coarse "the corpus is actually here" floor, mirroring the assertion in
+# .github/workflows/build-check.yml. Deliberately not an exact count: the site
+# grows every batch, so pinned totals reject legitimate work and hide stale trees.
+MIN_SKILL_PAGES = 1000
 
 
 def sha256_file(path: Path) -> str:
@@ -74,6 +78,32 @@ def write_reproducible_tar(output: Path, entries: Iterable[tuple[Path, str]]) ->
     return members
 
 
+def _listing_pages(directory: Path) -> list[Path]:
+    if not directory.is_dir():
+        raise SystemExit(f"missing expected directory: {directory}")
+    return [path for path in sorted(directory.glob("*.html")) if path.name != "index.html"]
+
+
+def verify_build_report(static_root: Path, build_report: dict) -> dict:
+    """Assert build-report.json describes the tree that is about to be packaged.
+
+    Every count is derived from the artifact itself rather than compared to a
+    frozen snapshot, so the guard survives content growth while still catching a
+    stale or partial `playbook/` directory.
+    """
+    skill_pages = len(_listing_pages(static_root / "skills"))
+    domains = len(_listing_pages(static_root / "domains"))
+    graph = json.loads((static_root / "assets/graph-data.json").read_text(encoding="utf-8"))
+    derived = {"skill_pages": skill_pages, "domains": domains, "edges": len(graph["links"])}
+    mismatched = {key: (build_report.get(key), value) for key, value in derived.items() if build_report.get(key) != value}
+    if mismatched:
+        detail = ", ".join(f"{key}: report={reported} tree={actual}" for key, (reported, actual) in sorted(mismatched.items()))
+        raise SystemExit(f"build-report disagrees with the tree being packaged: {detail}")
+    if derived["skill_pages"] < MIN_SKILL_PAGES:
+        raise SystemExit(f"skill_pages {derived['skill_pages']} is below the corpus floor {MIN_SKILL_PAGES}: partial build?")
+    return {key: build_report[key] for key in derived}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
@@ -81,12 +111,8 @@ def main() -> int:
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
 
-    build_report_path = STATIC_ROOT / "build-report.json"
-    build_report = json.loads(build_report_path.read_text(encoding="utf-8"))
-    expected = {"skill_pages": 1373, "domains": 25, "edges": 15337}
-    observed = {key: build_report.get(key) for key in expected}
-    if observed != expected:
-        raise SystemExit(f"unexpected build report: {observed}")
+    build_report = json.loads((STATIC_ROOT / "build-report.json").read_text(encoding="utf-8"))
+    observed = verify_build_report(STATIC_ROOT, build_report)
 
     static_entries = [
         (path, str(path.relative_to(STATIC_ROOT)))

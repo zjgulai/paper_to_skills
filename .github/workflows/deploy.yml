@@ -30,7 +30,18 @@ jobs:
       - name: Check links
         run: |
           python paper2skills-skills/playbook-generator/scripts/check_internal_links.py playbook \
-            | python -c "import sys,json;d=json.load(sys.stdin);sys.exit(1 if d['missing_count']>0 else 0)"
+            --json-out /tmp/links.json >/dev/null || true
+          python - <<'PY'
+          import json
+          d = json.load(open("/tmp/links.json"))
+          print(f'{d["references_checked"]} refs across {d["html_files"]} pages')
+          for item in d["missing_unique"][:50]:
+              print(f'BROKEN x{item["count"]} [{item["kind"]}] {item["ref"]} -> {item["resolved"]}')
+          if d["missing_count"]:
+              print(f'FAIL: {d["missing_count"]} broken links ({d["missing_unique_count"]} unique)')
+              raise SystemExit(1)
+          print("OK: no broken internal links")
+          PY
       - name: Package offline candidate
         run: python paper2skills-services/deploy/build_release_candidate.py --output artifacts/ci-p0-6c/packages
       - uses: actions/upload-artifact@v4
