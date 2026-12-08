@@ -35,7 +35,7 @@ import warnings
 warnings.filterwarnings('ignore')
 
 VERSION = "1.0.0"
-SKILL_BASE_URL = "https://skills.lute-tlz-dddd.top/skills"
+SKILL_BASE_URL = "https://skill.sagegogo.com/skills"
 
 
 # ══════════════════════════════════════════════════════
@@ -537,7 +537,7 @@ def print_report(sku: str, channel: str, problem_type: str,
 
     print("\n" + "═" * 68)
     print("  诊断完成。如需深入分析，请访问：")
-    print("  https://skills.lute-tlz-dddd.top/diagnostic.html")
+    print("  https://skill.sagegogo.com/diagnostic.html")
     print("═" * 68)
 
 

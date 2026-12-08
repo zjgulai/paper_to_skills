@@ -9,10 +9,11 @@ BUILD   := paper2skills-skills/playbook-generator/scripts/build_playbook.py
 CHECK   := paper2skills-skills/playbook-generator/scripts/check_internal_links.py
 CONTRACT_TESTS := mas/tests paper2skills-services/tests paper2skills-skills/playbook-generator/tests
 
-# --- 发布链路（81.68.192.59 上的 paper2skills-workbench 栈，域名 skill.sagegogo.com）---
-# 这是与 AGENTS.md「Build & Deploy SOP」（tencent-lighthouse:/opt/paper2skills/html 静态替换，
-# 域名 skills.lute-tlz-dddd.top）**不同的第二条链路**：本链路 playbook/ 被 COPY 进镜像，
-# 所以回滚点是镜像标签，不是 html 目录的 tar 备份。
+# --- 唯一发布链路（2026-12-08 用户裁定：81.68.192.59 上的 paper2skills-workbench 栈，域名 skill.sagegogo.com）---
+# 本链路 playbook/ 被 COPY 进镜像（deploy/Dockerfile.web），所以回滚点是**镜像标签**，
+# 不是 html 目录的 tar 备份。AGENTS.md 里那套 tencent-lighthouse 静态替换链路
+# （域名 skills.lute-tlz-dddd.top）已于同一天退役、不再发布，仅保留为历史站点。
+# P2S_SSH_KEY 必须是仓库外的绝对路径（不入库）；未知路径首跳是 404，不是旧链路的 302→登录页。
 SSH_HOST   ?= root@81.68.192.59
 WORK_DIR   ?= /opt/paper2skills-workbench
 BACKUP_DIR ?= /opt/paper2skills-workbench-backups

@@ -1,8 +1,24 @@
 # paper2skills 生产运行拓扑与 Docker 隔离约束
 
+> ## ⚠ 本页描述的是**已退役链路**，不是当前生产（2026-12-08 裁定）
+>
+> 本页 2026-08-02 盘点、后续 P0-6* 增量复核的对象都是 `101.34.52.232` /
+> `skills.lute-tlz-dddd.top`。该链路自 2026-12-08 起**不再是发布目标**，站点保留可读。
+> 当前唯一发布目标是 `root@81.68.192.59` / `https://skill.sagegogo.com`，
+> 走仓库 `Makefile` + `deploy/compose.yml`，操作手册见
+> [`deployment-runbook.md`](../../paper2skills-vault/00-项目管理/deployment-runbook.md)。
+>
+> **两处本页结论已不适用于当前生产，据此行动会出错：**
+> 1. 「paper2skills **没有独立 Docker Compose 项目**」——**仅对旧链路成立**。当前链路就是
+>    compose 项目 `paper2skills-workbench`（`p2s-api` + `p2s-web` 两个容器，网络 `p2s-net`）。
+> 2. 「公开页面由共享 Portal 鉴权兜底（未知路径 302 → 登录页）」——**当前链路没有任何鉴权层**，
+>    兜底是 `try_files … =404`，未知路径首跳 **404**。别拿旧页面上的鉴权判断套到新链路验收。
+>
+> 保留本页全文是为了让「当时为什么这样隔离」可追溯，**不得据本页执行部署或改配置**。
+
 盘点日期：2026-08-02  
-目标：腾讯云 CVM 上海 `101.34.52.232`  
-域名：`https://skills.lute-tlz-dddd.top/`
+目标：腾讯云 CVM 上海 `101.34.52.232`（**已退役**）  
+域名：`https://skills.lute-tlz-dddd.top/`（**已退役，仅历史站点可读**）
 
 > **2026-08-13 P0-6B 只读复核**：拓扑与只读挂载边界仍成立；`ai_video_nginx` 为 running/healthy，`p2s-service` 为 active/running。但生产仍是 2026-08-09 构建，缺少 P0-6A 能力真值文件与 `/api/capabilities`，Nginx 仍把 Chat/Agent 直接代理到 DeepSeek。当前部署结论为 NO-GO，详见 [`P0-6B_PRODUCTION_READONLY_PREFLIGHT_RECEIPT.md`](../receipts/P0-6B_PRODUCTION_READONLY_PREFLIGHT_RECEIPT.md)。
 

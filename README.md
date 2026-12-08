@@ -2,7 +2,9 @@
 
 > 将顶刊学术论文转化为可落地的母婴跨境电商 AI 决策基础设施
 
-**Live Playbook**: https://skills.lute-tlz-dddd.top
+**Live Playbook**: https://skill.sagegogo.com
+
+> 唯一发布目标（2026-12-08 用户裁定）。旧域名 https://skills.lute-tlz-dddd.top 已退役、不再发布，仅保留可读。
 
 ---
 
@@ -34,8 +36,9 @@ export P2S_FEISHU_APP_SECRET="xxx"          # 飞书自建应用 Secret
 export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/xxx"
 uvicorn app:app --host 0.0.0.0 --port 8765
 
-# 一键 build + lint + deploy（需设置 P2S_SSH_KEY）
-P2S_SSH_KEY=~/.ssh/your-key make deploy
+# 一键 build + lint + deploy（需仓库外私钥 + 显式发布授权）
+make live-gate P2S_SSH_KEY=<仓库外私钥绝对路径>          # 只校验授权，不做任何动作
+make deploy P2S_SSH_KEY=<仓库外私钥绝对路径> P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
 
 ---
@@ -47,9 +50,10 @@ P2S_SSH_KEY=~/.ssh/your-key make deploy
 | **公开体验** | 1357 个 Skill、37 个 Playbook、知识图谱与证据型诊断预览 | 不包含已验收的在线 Agent 分析、自助付款或自动开通 |
 | **企业诊断试点** | 范围评审后接入获授权的数据，约定报告、复核人与验收方法 | 不是固定套餐；价格、周期、SLA、配额和部署方式以书面方案为准 |
 
-当前边界：https://skills.lute-tlz-dddd.top/pricing.html  
-隐私与数据说明：https://skills.lute-tlz-dddd.top/privacy.html  
-飞书数据接入配置：https://skills.lute-tlz-dddd.top/settings.html  
+当前边界：https://skill.sagegogo.com/pricing.html  
+隐私与数据说明：https://skill.sagegogo.com/privacy.html  
+飞书数据接入配置：https://skill.sagegogo.com/settings.html  
+能力状态：https://skill.sagegogo.com/capabilities.html  
 飞书接入完整指南：[docs/ops/feishu-data-integration-guide.md](docs/ops/feishu-data-integration-guide.md)
 
 ---
@@ -58,18 +62,18 @@ P2S_SSH_KEY=~/.ssh/your-key make deploy
 
 ```bash
 # 查询当前角色与能力状态（执行入口必须先以此为准）
-curl "https://skills.lute-tlz-dddd.top/api/capabilities"
+curl "https://skill.sagegogo.com/api/capabilities"
 
 # 搜索 Skill（候选接口，需 Bearer API Key）
 curl -H "Authorization: Bearer p2s_xxxx" \
-  "https://skills.lute-tlz-dddd.top/api/v1/skills/search?q=uplift&limit=10"
+  "https://skill.sagegogo.com/api/v1/skills/search?q=uplift&limit=10"
 
 # 查看 Agent 字段模板（公开，无需鉴权）
-curl "https://skills.lute-tlz-dddd.top/api/feishu-data/schema?agent_id=agent-pnl-analyzer"
+curl "https://skill.sagegogo.com/api/feishu-data/schema?agent_id=agent-pnl-analyzer"
 
 # 拉取获授权的飞书多维表格字段（候选接口，需 Bearer API Key）
 curl -H "Authorization: Bearer p2s_xxxx" \
-  "https://skills.lute-tlz-dddd.top/api/feishu-data?app_token=xxx&table_id=xxx&agent_id=agent-pnl-analyzer"
+  "https://skill.sagegogo.com/api/feishu-data?app_token=xxx&table_id=xxx&agent_id=agent-pnl-analyzer"
 
 ```
 
@@ -100,16 +104,23 @@ paper_to_skills/
 ## Build & Deploy
 
 ```bash
-# 完整校验（build + lint + app.py 语法检查）
+# 完整校验（build + lint + 三套合同测试 + app.py 语法检查）
 make check
 
-# 一键部署到生产服务器
-P2S_SSH_KEY=~/.ssh/paper2skills-production-ed25519 make deploy
+# 发布前先确认门禁本身通得过（不烧一次全站构建）
+make live-gate P2S_SSH_KEY=<仓库外私钥绝对路径>
 
-# 验证上线
-curl -s https://skills.lute-tlz-dddd.top/build-report.json | \
-  python3 -c "import sys,json;r=json.load(sys.stdin);print(f'✅ {r[\"skill_pages\"]} Skills / {r[\"edges\"]} Edges')"
+# 一键部署到唯一生产目标 81.68.192.59 / skill.sagegogo.com
+make deploy P2S_SSH_KEY=<仓库外私钥绝对路径> P2S_LIVE_GATE=DEPLOY-AUTHORIZED
+
+# 验证上线（回读三元组须与本地 build-report 全等；未知路径首跳应为 404，不是旧链路的 302→登录页）
+curl -s https://skill.sagegogo.com/build-report.json | \
+  python3 -c "import sys,json;r=json.load(sys.stdin);print(f'✅ {r[\"skill_pages\"]} Skills / {r[\"edges\"]} Edges / built={r[\"generated_at\"]}')"
 ```
+
+回滚方式是**镜像标签**（不是 html 目录备份）：`make deploy` 最后一行会打印本次的
+`P2S_TAG=pre-<STAMP> docker compose -f deploy/compose.yml up -d --no-build --force-recreate`。
+详见 `paper2skills-vault/00-项目管理/deployment-runbook.md` 与 AGENTS.md「Build & Deploy SOP」。
 
 ---
 

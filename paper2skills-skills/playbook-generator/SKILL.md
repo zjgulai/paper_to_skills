@@ -72,14 +72,29 @@ scripts/config/
 
 ## 部署
 
+唯一发布目标是 `skill.sagegogo.com`（81.68.192.59 上的 `paper2skills-workbench` 栈）。
+**必须在仓库根用 `make`，不要手工 rsync / `rm -rf` 远端目录** —— 打包、双端 sha 比对、回滚点、
+首跳断言都在 `Makefile` 与 `deploy/release_workbench.sh` 里，绕过去就没有回滚路径。
+
 ```bash
-cd playbook && tar -czf /tmp/pb.tar.gz \
-  assets/ domains/ graph/ playbooks/ topics/ workflows/ skills/ \
-  agents.html agent-report.html ai-roadmap.html index.html chat.html \
-  build-report.json README.md
 : "${P2S_SSH_KEY:?Set an authorized private-key path outside this repository}"
-export RSYNC_RSH="ssh -i $P2S_SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
-rsync -avz /tmp/pb.tar.gz ubuntu@101.34.52.232:/tmp/
-ssh -i "$P2S_SSH_KEY" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes ubuntu@101.34.52.232 \
-  "rm -rf /opt/paper2skills/html/* && tar -xzf /tmp/pb.tar.gz -C /opt/paper2skills/html/"
+
+# 0. 门禁（改过 config/ 或 P1 资产必跑；不在 make deploy 依赖链里）
+python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py
+python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py --self-test
+
+# 1. 只校验发布授权，不做任何动作
+make live-gate P2S_SSH_KEY="$P2S_SSH_KEY"
+
+# 2. 一条命令发布（需显式写生产开关）
+make deploy P2S_SSH_KEY="$P2S_SSH_KEY" P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
+
+回滚点是**镜像标签**（`make deploy` 最后一行会打印整条回滚命令）。
+`playbook/` 被 COPY 进镜像，不是 bind mount，所以改站点内容必须重新发布，改服务器上的文件无效。
+细节见 `paper2skills-vault/00-项目管理/deployment-runbook.md`。
+
+> 已退役链路（2026-12-08 起不再发布，仅保留历史站点可读）：
+> `ubuntu@101.34.52.232` / `skills.lute-tlz-dddd.top` 的静态目录替换
+> （`rsync` 后 `rm -rf /opt/paper2skills/html/* && tar -xzf …`，回滚点是 `html.pre-deploy-*.tar.gz`）。
+> 不得再据其执行部署；完整命令保留在 AGENTS.md「历史链路 SOP」一节供追溯。
