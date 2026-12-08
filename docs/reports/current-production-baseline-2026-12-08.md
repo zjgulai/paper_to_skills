@@ -46,14 +46,26 @@ python3 -m json.tool < playbook/build-report.json | head -12
 | `business_axis.stubs_in_map` | 37 | 37 | 41 |
 | `business_axis.unadjudicated_cards` | 12 | 12 | 12 |
 | `business_axis.nodes_with_primary` | 57 | 57 | 51 |
-| `provenance` | commit `47dcd19b` / branch `main` / dirty `false` | **同左** | **无 provenance 字段** |
+| `provenance.vcs_state` | `git` | **同左** | **`unavailable`**（字段存在，值不可解析） |
+| `provenance.commit` / `branch` / `dirty` | `47dcd19b6ef1a8d0…` / `main` / `false` | **同左** | `null` / `null` / `null` |
+| `provenance.generator_sha256` | `40217c9c76b9987e…` | **同左** | `f737a0d520044af5…`（**与 B 不是同一版生成器**） |
 
 要点：
 
-- **sagegogo 就是 `main` 的那次构建**（五个字段全等，含 `provenance` 块）。所以「HEAD 落后生产」
-  这个前提**不成立**；真正落后的是 lute。
-- **lute 的 `build-report.json` 里没有 `provenance`**——它是 `47dcd19` 之前的生成器产物，
-  因此**无法从站点自身判断它是哪个 commit 构建的**。跨链路核对时不能假设两边都有该字段。
+- **sagegogo 就是 `main`（`47dcd19`）的构建**——依据是它自己的 `provenance` 块：
+  `commit=47dcd19b6ef1a8d00ec7c8abbd45c8cfa908b966` / `branch=main` / `dirty=false`，
+  与 `git rev-parse main` 逐字相等。所以「HEAD 落后生产」这个前提**不成立**；真正落后的是 lute。
+- **lute 也有 `provenance` 块**，只是 `vcs_state: "unavailable"`、commit/branch/dirty 全为 `null`
+  ——**「字段存在但值不可解析」和「字段不存在」是两件事**，本文件上一版把前者写成了后者（见 §7 第 5 条）。
+  正确的结论是：**无法从 lute 站点自身判断它是哪个 commit 构建的**，跨链路核对不能假设该字段总能解析出值。
+- **两站的 `generator_sha256` 不同**（`40217c9c…` vs `f737a0d5…`）。即 1,660 与 1,360 的差值
+  同时叠加了「卡片/配置不同」与「生成器不同」两个变量——**不能把整段差异归因给内容**。
+- ⚠ **本节「本地」列的取值时点已过**（2026-12-08 6c 复测）：`playbook/build-report.json` 现为
+  `generated_at=2026-12-08T16:52:27` / `provenance.commit=dc8e80a14030…` / `branch=fix/merge-readiness`
+  / `dirty=true` / 生成器 `40217c9c…` 不变；`skill_pages` 1,660、`edges` 11,879、runtime 8,123、`domains` 25、
+  `adjudicated` 1,648、`cards_effective` 1,611、`stubs_in_map` 37、`unadjudicated_cards` 12、
+  `nodes_with_primary` 57 **九项全等**。也就是说本地磁盘上是**为 `dc8e80a` 且当时有未提交改动**构建的那一份，
+  不是当前 HEAD 的产物；`make check` 重建会改这两个字段，不会改那九项。
 
 ---
 
@@ -306,10 +318,15 @@ gh api repos/zjgulai/paper_to_skills/branches/main/protection
 - 仓库：`/Users/pray/project/paper_to_skills` → `git@github.com:zjgulai/paper_to_skills.git`
 - `main` = `origin/main` = `47dcd19`（PR #4 已于 2026-12-01 MERGED）。
 - **`main` 未启用分支保护**（API 返回 `Branch not protected`）。CI 契约测试转绿前不应启用。
-- 本地工作分支 `fix/merge-readiness` 领先 `main` **3 个提交，均未推送**：
+- 本地工作分支 `fix/merge-readiness` 领先 `main` **7 个提交（`git rev-list --left-right --count main...HEAD`
+  = `0 7`），均未推送**（2026-12-08 6c 复核；本文件上一版此处写的是 3 个，落后于实际）：
   - `bb04e51` fix(ci) — 契约测试前先构建站点 + 论文文本夹具纳入版本控制
   - `f2cc9c7` fix(sync) — 恢复同步前的审核失败关闭门
   - `a770cf8` fix(release) — 发布改为流式远端脚本 + 不可变标签回滚点 + 显式写生产门禁
+  - `4c8a37c` docs(baseline) — 本文件
+  - `d24fb1a` fix(radar) — `roadmap_phase` 按 frontmatter 段判存在性 + 40 张实卡补字段（见 §9）
+  - `dc8e80a` fix(release) — 收敛为单一发布链路 `skill.sagegogo.com`（见 §9）
+  - `828a5d8` chore(release) — live-gate 补溯源守卫，发布取值改走 `Makefile.local`
 - origin 实际有 **4 个 head**：`main`、`gh-pages`、`feat/voc-deep-analysis-mvp`、
   `legacy/main-20260715`。**本地 `git branch -r` 只列得出 `origin/main`**（从未 fetch 过其余），
   所以「某分支不存在」的结论必须由 `git ls-remote` 得出，不能由本地视图得出。
@@ -321,7 +338,8 @@ gh api repos/zjgulai/paper_to_skills/branches/main/protection
 
 ## 7. 本次被推翻的读数（我自己造成的，留作取证纪律）
 
-四条都属同一类病：**尺子的判据和被测对象的真实规则不一致**，而不是数据有问题。
+前四条都属同一类病：**尺子的判据和被测对象的真实规则不一致**，而不是数据有问题。
+第 5–7 条是 6c 复测本文件时新抓到的，同样是我的探针/表述问题（不是站点变了）。
 
 1. **「git 只跟踪 185 张卡，1,475 张不在仓库里」——错的。**
    `git ls-files | grep 'Skill-.*\.md$'` 在 `core.quotePath` 默认开启时把中文路径输出成
@@ -339,6 +357,25 @@ gh api repos/zjgulai/paper_to_skills/branches/main/protection
    ② 我拿「未裁决」三字当检索针，站点的实际字样是「待归属校准」与「正在补充业务节点映射锚点」。
    **结论：判断可见面要按渲染后的实际字样与属性引号形态取针**——这与本仓库已登记的
    「`&gt;` 转义」「卡片侧标题 ≠ 站点显示标签」是同一族错的第 N 次。
+5. **「lute 的 `build-report.json` 里没有 `provenance` 字段」——错的**（本文件 §2 上一版写下的原话）。
+   6c 按**原始字节**与**解析后键**双口径复测：`b"provenance" in raw` 与 `"provenance" in json.loads(raw)`
+   在两站上**都为 True**。lute 的真实值是 `{"vcs_state": "unavailable", "commit": null, "branch": null,
+   "dirty": null, "generator_sha256": "f737a0d5…"}`。
+   错因是把「值为 null / 不可解析」当成了「字段缺失」。**如实说明边界**：产出该结论的那次探针脚本
+   我没有留档，所以无法断定当时是取值方式错还是输出被截断——只能确定**结论本身站不住**。
+   教训：`d.get("x")` 返回 `None` 有两种成因，`"x" in d` 才能分开它们。
+6. **用 `curl -sSI`（HEAD）探 `/api/` 路由得到的一串 405，不能读成「接口未开放」。**
+   HEAD-vs-GET 对照实测（sagegogo）：`/api/capabilities` HEAD **405** / GET **200**；
+   `/api/v1/skills/search` HEAD **405** / GET **401**；`/api/agent` HEAD **405**；
+   只有静态兜底的 `/healthz` HEAD **200**。这些路由只注册了 GET，**405 是方法不匹配，不是可用性结论**。
+   本仓库对状态码的既有纪律是「用不跟随重定向的方式取」，但**「不跟随」不等于「可以换方法」**——
+   链路 A 的 302 陷阱把这条经验错误地推广到了 API 面。
+7. **「B 站 `/api/feishu-data` 无鉴权直接 401」——不完整，因此会误导。**
+   6c 复现裸 GET 得到的是 **422**：`app.py:1670+` 把 `app_token` / `table_id` / `agent_id` 声明为
+   `Query(...)` 必填，FastAPI **在进入函数体之前**就做参数校验，所以 `_check_api_key`（`app.py:1698`）
+   根本没被执行——**422 对鉴权行为不提供任何证据**。补齐参数后才拿到真正的 **401**
+   `{"error":"unauthorized","message":"需要运营方签发的企业试点 API Key。"}`。
+   结论要写成「缺参 422 / 齐参 401」两步行为，而不是一个状态码。
 
 ---
 
@@ -348,12 +385,261 @@ gh api repos/zjgulai/paper_to_skills/branches/main/protection
 - 未启用 `main` 分支保护（等 CI 转绿）。
 - 未修 §5.1 的头部汇总字段（属 `apply_adjudication.py` 写入逻辑，改动影响后续每次落盘），
   未裁决 §5.2 那张卡（业务归属是人的裁定，不由脚本代劳）。
-- 未改动 AGENTS.md 的数字（其 Current State 由 `build_taxonomy_baseline.py` 生成，
-  手改即失效）；**建议**在 AGENTS.md 顶部加一行指向本文档的日期化纠正，待裁定。
+- 未改动 AGENTS.md 的 Current State 数字（该表由 `build_taxonomy_baseline.py` 生成，手改即失效）。**本条的「建议加一行日期化纠正」已落地并需更正时点**：`dc8e80a` + `828a5d8`
+  已在 AGENTS.md 写入「唯一发布目标 = `skill.sagegogo.com`」并把旧链路标注为**已退役/不可再执行**
+  （`git diff main..HEAD -- AGENTS.md` 为 127 增 / 13 删；`grep` 该 diff 中的 1,3xx/1,6xx/10,4xx/11,8xx
+  计数为空，证实**只动口径、未动数字**）。**仍待裁定的是数字本身**：AGENTS.md 的 Current State 表
+  现在写的是 1,357 页 / 10,406 边 / 第三十一批（2026-10-08），与线上 1,660 / 11,879（2026-12-07）差约两个月。
 - 未探测 `POST /api/agent`，因此不对其行为作任何断言。
 - 泄露的 DeepSeek 密钥（前缀已在 `docs/reports/architecture-governance-2026-12-01.md:47-48`
   登记，此处不复述）轮换仍是人工 TODO；
-  根目录 `key_20261027.pem` 未读取、未打印、未提交（`.gitignore:5` 已排除 `*.pem`）。
+  根目录 `key_20261027.pem` 未读取、未打印、未提交（`.gitignore:7` 已排除 `*.pem`）。
+
+---
+
+## 9. 单一发布目标裁定（2026-12-08）
+
+**一句话**：今后只发布到 `root@81.68.192.59` / `https://skill.sagegogo.com`（下称 **B**），
+`skills.lute-tlz-dddd.top`（下称 **A**）退役、不再是发布目标。本节把裁定落地时**两边的实测差值**钉住——
+一旦 A 退役，这张对照表就再无重取的机会。
+
+### 9.1 裁定原文与盘上更正
+
+用户裁定（逐字）：
+
+> 我们今后只推送到已下服务器：我的腾讯云级服务器上相关信息如下：服务器: 81.68.192.59 / 域名: skill.sagegogo.com /
+> 用户名：root / ssh 公网密钥是 /Users/pray/project/Sagehub/developID/ 目录下的 key20261027.pem 文件。
+
+两处取值与盘上不符，已按实测更正后写入 `AGENTS.md` / `Makefile`（`dc8e80a`、`828a5d8`）。
+**只查存在与可读，未读取内容**：
+
+| 项 | 裁定原文 | 盘上实测 | 取证 |
+|---|---|---|---|
+| 目录 | `/Users/pray/project/Sagehub/developID/` | `/Users/pray/project/Sage_hub/developID/` | `ls -d /Users/pray/project/Sagehub` → `No such file or directory` |
+| 文件 | `key20261027.pem` | `key_20261027.pem` | 多一个下划线；`test -r` 通过 |
+
+发布取值落在**仓库外**的 `Makefile.local`（`.gitignore:6` 排除，机器相关取值不提交），实测：
+
+```
+✓ 发布门禁通过：来源 828a5d8db62c 标签 828a5d8db62c → root@81.68.192.59 / https://skill.sagegogo.com
+```
+
+`828a5d8db62c` 无 `-dirty` 后缀 = 工作树干净，标签能回指一份确定的代码。
+
+⚠ 仓库根仍留有一份同内容副本 `./key_20261027.pem`：**未被 git 跟踪**
+（`git ls-files --error-unmatch key_20261027.pem` 报 pathspec 不匹配），靠 `.gitignore:7` 的 `*.pem` 挡住；
+与仓库外那份 **sha256 全等**（均 `bc25f348ca00…`）、**inode 不同**（602905371 vs 636676553），即两份独立文件。
+`Makefile:78` 会拒绝把私钥放在仓库目录内，所以这份副本对发布流程毫无用处、只扩大误提交面。
+**删除属用户侧动作，本轮未动。**
+
+### 9.2 退役时点上两边的实际差值
+
+`build-report.json` 逐字段（本轮重新 GET，非 §2 的旧值；缓存 `/tmp/br_*.json`，取于 18:44:29 / 18:44:31）：
+
+| 字段 | B `skill.sagegogo.com` | A `skills.lute-tlz-dddd.top` |
+|---|---|---|
+| `skill_pages` | **1,660** | **1,360** |
+| `edges`（站点口径） | **11,879** | **10,443** |
+| `skill_graph_runtime.edges`（运行时口径） | 8,123 | 7,300 |
+| `business_axis.adjudicated` | 1,648 | 1,348 |
+| `business_axis.cards_effective` | 1,611 | 1,307 |
+| `business_axis.stubs_in_map` | 37 | 41 |
+| `business_axis.unadjudicated_cards` | 12 | 12 |
+| `business_axis.nodes_with_primary` | 57 | 51 |
+| `generated_at` | 2026-12-07T23:04:58 | 2026-11-11T00:40:14 |
+| `provenance.vcs_state` | `git` | **`unavailable`** |
+| `provenance.commit` / `branch` / `dirty` | `47dcd19b6ef1a8d00ec7…` / `main` / `false` | **`null` / `null` / `null`** |
+| `provenance.generator_sha256` | `40217c9c76b9987e9cbe…` | `f737a0d520044af55c94…` |
+
+三条结论，**其中第二条对本节自己的推论设了边界**：
+
+1. 两边差 300 页 / 1,436 边 / 300 条裁决 / 6 个有主归属节点，差约 **26 天**的构建。
+2. **不能把这 300 页断言为纯内容增长**：`generator_sha256` 两边不同（`40217c9c…` vs `f737a0d5…`），
+   即产出这两个站点的**生成器代码本身就不是同一版**。页面数与边数的口径会随生成器变，
+   差值里混着「代码差」，没有做变量隔离之前不能归因为「内容差」。
+3. A 的 provenance 整块是 `vcs_state: unavailable` + 三个 null —— 这是 §7 第 5 条那次误读的正确版本：
+   **字段两边都在，值不同**。退役 A 之后，「这个站点由哪个 commit 生成」这条可追溯性只在 B 侧成立。
+
+### 9.3 待发面（本地 8 个提交里）的唯一可见变化，实测是看得见的
+
+本轮待发的内容改动集中在 `d24fb1a`：**40 张 `ok` 实卡补 `roadmap_phase`**（`git show --diff-filter=M`
+在 `paper2skills-vault` 下正好 40 个文件；41 个新增文件里 40 个是改前快照 `archive/p6-roadmap-phase-fill-2026-12-08/`、
+1 个是 `artifacts/p6-roadmap-phase-fill-2026-12-08.json`）+ **5 张卡因尺子修正而变**（尺子：
+存在性从 `content[:600]` 窗口改成按 frontmatter 段判）。四把尺子交叉读数（`/tmp/6c-rulers/m.py`）：
+
+| 组合 | D2=3.0 | D2=5.0 |
+|---|---|---|
+| 线上卡片 × 旧尺（= 线上现状） | 111 | 1,549 |
+| 线上卡片 × 新尺（只换尺） | 106 | 1,554 |
+| HEAD 卡片 × 旧尺（只改卡） | 71 | 1,589 |
+| HEAD 卡片 × 新尺（= 待发面） | **66** | **1,594** |
+
+**净变化：45 张上调（3.0→5.0），0 张下调**；换尺带来 5 张、补字段带来 40 张，重叠 **0**。
+换尺那 5 张全部在 `04-供应链`（frontmatter 结束于第 604/617/629/633/641 字符，正好被旧的 600 窗口切掉）：
+`Skill-Dynamic-Lot-Sizing-MOQ`、`Skill-Inventory-Health-Aging-Attribution`、
+`Skill-New-Product-Inventory-Coldstart`、`Skill-Promotion-Demand-Decomposition`、`Skill-Supplier-Capacity-Planning`。
+残存 66 张 @3.0 的构成实测为 **48 张 `stub_prod_sync` + 18 张 `ok` + 0 张 `thin`**——
+即本轮之后仍有 18 张 `ok` 卡没有 `roadmap_phase`（`card_structure.py` 的 `[CARD-ROADMAP-DECLARED]` 棘轮已登记这 66 张，新增即 FAIL）。
+
+**这 45 张卡会不会改变用户看到的东西？会，且只有一处。** 实测两件事：
+
+- `roadmap_phase` 这个字段**本身从不出现在渲染后的 HTML 里**（`grep -c` 在 `playbook/` 的 15 处命中全是代码正文里的巧合字样），
+  它唯一的下游是 Skill 页雷达的 **D2 维度**（`builders/page_shell.py:548`）。
+- 拿同一张卡比线上与本地构建的雷达数组（本地 = `playbook/`，`built=2026-12-08T16:52:27`，
+  provenance `commit=dc8e80a…` + `dirty=true`；`828a5d8` 只改 Makefile/AGENTS/文档、**未改任何生成脚本**，
+  已由 `git show --name-only 828a5d8` 复核，所以这份页面的渲染逻辑与 HEAD 相同）：
+
+| 卡 | 线上（A/B 同源内容） | 本地待发 |
+|---|---|---|
+| `Skill-Dynamic-Lot-Sizing-MOQ` | D2 **3.0**，`待改进 · 63分` | D2 **5.0**，`待改进 · 65分` |
+| `Skill-Inventory-Health-Aging-Attribution` | D2 **3.0**，`中等 · 71分` | D2 **5.0**，`中等 · 73分` |
+| `Skill-Query-Intent-Classification-Routing`（残存 @3.0 的那 66 张之一） | D2 **3.0**，`待改进 · 61分` | **不变** 3.0 / `待改进 · 61分` |
+
+**顺带查出的一条可见面自相矛盾（本轮登记、未修）**：第一行本地徽章写「65分」却仍标「待改进」。
+根因是 `page_shell.py:582` 用**未取整**的总分比阈值（`>= 65` 才判「中等」），而 `:609` 的徽章用
+`{total:.0f}` **取整**显示——该卡各轴实测相加为 **64.9**，显示 65、判定按 64.9。属产品可见面缺陷，
+不是本批引入（本批只是把它推到 64.9 这个恰好跨进取整区的位置）。
+
+### 9.4 退役 A 会一次性失去的接口面与页面面（本轮全部实测）
+
+A 侧 nginx 用逐个前缀的放行清单，未列中的路径落进 `location /` 兜底 = **302 → 登录页**。
+所以 **A 上的 302 不证明文件存在或不存在**，只证明该前缀未放行。B 侧 `deploy/nginx.conf` 是
+`try_files $uri $uri/ =404`，未知路径直接 **404**。注册方法取自 `paper2skills-services/app.py`：
+`/api/capabilities` = GET（:759）、`/api/agent` = POST（:813）、`/api/daily-inspect` = POST（:1088）、
+`/api/feishu-data` = GET（:1670）、`/api/feishu-data/schema` = GET（:1768）。
+
+下表全部用 **GET、不跟随重定向、不用 `-I`** 取（`curl -sS -o /dev/null -w '%{http_code} %{size_download} %{time_total}'`），
+逐格存盘在 `/tmp/6c-curl-probe.json`（取于 `2026-12-08T19:12:51`）。状态码后面的 **B 是响应体字节数**：
+
+同一张表在 19 分钟后复跑了一次，落盘 `/tmp/6c-rerun.json`（`probed_at=2026-12-08T19:31:29`）。复跑覆盖本表 11 行中的 9 行
+（没带 `/api/agent`、`/api/daily-inspect` 两行），**重叠的 18 格状态码与响应体字节数逐格全等、差异 0 格**，只有耗时不同。
+下表里的耗时取自 19:12 那一轮。
+
+| 路径（GET） | B `skill.sagegogo.com` | A `skills.lute-tlz-dddd.top` |
+|---|---|---|
+| `/build-report.json` | 200（2,390 B / 2.78 s） | 200（2,447 B / 3.76 s） |
+| `/healthz` | 200 `ok`（3 B / 1.64 s） | **302 → `login.html?next=…%2Fhealthz`**（145 B / 2.65 s）——健康端点在公网不可观测 |
+| `/api/capabilities` | 200（7,230 B / 3.90 s） | **502**（157 B / 3.75 s） |
+| `/api/feishu-data/schema` | 200（879 B / 2.52 s） | **502**（157 B / 3.29 s） |
+| `/api/feishu-data`（不给参数） | **422**（259 B / 2.80 s）——`app_token`/`table_id`/`agent_id` 是必填 `Query(...)`，**参数校验先于鉴权** | 502（157 B / 4.58 s） |
+| `/api/feishu-data?app_token=probe&table_id=probe&agent_id=probe` | **401**（84 B / 2.27 s，走到 `app.py:1698` 的 `_check_api_key`） | 502（157 B / 4.30 s） |
+| `/api/agent` | 405（31 B / 1.88 s，该路由只注册 POST） | 502（157 B / 1.95 s） |
+| `/api/daily-inspect` | 405（31 B / 3.05 s，该路由只注册 POST） | 502（157 B / 2.79 s） |
+| `/experts/index.html` | **200（208,189 B / 3.84 s）** | 302（145 B / 5.13 s） |
+| `/settings.html` | 200（27,632 B / 2.06 s） | 302（145 B / 4.63 s） |
+| 未知路径 `/nope-does-not-exist-20261208.html` | **404**（146 B / 5.03 s） | **302**（145 B / 7.85 s） |
+
+A 侧 6 个 `/api/*` GET 变体的响应体**全部是同一个 157 B**，即那份 502 是 **nginx 的默认错误页、不是应用产出的**——
+上游 `p2s-service` 此刻就不通。A 侧所有 302 的响应体同样恒为 145 B（跳转页）。这两条 constancy 本身就是证据：
+它们说明这些读数来自边缘层，而不是后端逻辑。
+
+所以「退役 A」不只是少一个静态站：`p2s-service` 的后端接口与**独立一套可观测面**只在 A 上跑着。
+本轮 A 的 `/api/*` 全 502，意味着**这套观测面现在就是坏的**；但 **502 与 B 的 200/401/405/422 是两种不同的信息**，
+退役 A 之后「同一份代码在两套部署下的差异」这一层对照机会就没了。
+**未探测任何 `POST`**：`/api/daily-inspect` 的 POST 会真的推飞书告警，属生产写操作。
+
+另记一条文档缺口：`/experts/index.html`（3+50 数字专家视图）由 `build_playbook.py:704-709` 从
+`config/orgmap_experts_3plus50.json` + `biz_nodes_catalog` + 真值表主归属 + 卡片 `expert_seats` 派生，
+**而 `grep -c experts AGENTS.md` = 0**——一个已上线的整页族没进 AGENTS.md 的页面表。本轮只登记，未补文档。
+
+### 9.5 探针纪律（本轮新增的三条，每条都有盘上凭据）
+
+- **本机走的是代理，所有耗时都不是直达源站的**：`HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY` / `NO_PROXY` 在本 shell 里**都是 SET**
+  （只查存在、未打印值，代理 URL 可能含凭据）。这解释了本轮那次误读：`curl -sSI … | head -1` 打印的是
+  `HTTP/1.1 200 Connection established`——**代理对 CONNECT 的应答，不是源站对路径的应答**，我一度据此判定「HEAD 到处都 200」。
+  推论：**§9.4 表里的秒数只能用于横向比较，不能当作源站延迟**；判状态码一律取 `-w '%{http_code}'`，不要读响应首行。
+- **状态码 000 = 探针没取到，不是路径不可用**：`/tmp/6c-head-probe.json`（19:19:37）里 A `/experts/index.html` 的
+  HEAD 返回 **000**、stderr `curl: (35) Recv failure: Connection reset by peer`（5.79 s），而**同一次运行**里同一路径 GET = 302（12.91 s）；
+  19:12 那轮同路径 GET 只用了 5.13 s。**服务器抖动是事实不是噪声**：`/tmp/6c-probe3.json`（urllib，`probed_at = 2026-12-08T19:01:56`）里有三格超时——
+  B `/api/capabilities` **一次** 21.282 s `TimeoutError`、A `/healthz` 22.416 s、A `/experts/index.html` 22.582 s（该脚本每个路径只请求一次，
+  所以这份 artifact 里每格最多一条超时。**本节初稿此处写过「urllib 在 18:53 连续两次 21 s 超时」，两处都不成立**：次数是 1，
+  而 18:53 在盘上对应不到任何一次探测（本轮四个 artifact 的 `probed_at` 依次是 19:01:56 / 19:12:51 / 19:19:37 / 19:21:22，
+  最早的脚本 mtime 是 18:56:12 的 `/tmp/6c-probe.sh`）——那是我从记忆里敲的时间，与 §7 第 5–7 条同属「先写数再找凭据」这一类错。
+  而 curl 在 19:12 / 19:19 分别 3.90 s / 3.12 s 取到 200 + 7,230 B；A `/healthz` 同一轮（19:12）2.65 s 就取到了 302。
+  **同一格在一轮会话里三种结局**：A `/healthz` 在 19:12 = 302、在 19:21~19:30 之间那次**未落盘**的手工循环里 = `000` + 连接重置、
+  在 19:31 的落盘复跑 `/tmp/6c-rerun.json` 里 = 302 / 145 B / 4.553 s。那次 `000` 没有 artifact，所以我没有把它写成任何结论，
+  只把它当作「为什么每格必须带取数时间」的例子——**这正是 §9 复现脚本一节补记它的用途**。
+  每个格子必须标「取到 / 未取到」，**不许把"这次取到了"外推成"稳定 200"**，也不许把"这次没取到"外推成"该端点坏了"。
+- **「不跟随重定向」不等于「可以换方法」**：B 侧对**注册为 GET 的 `/api/*` 路由** HEAD 返回 **405**、对**静态文件与 `/healthz`** HEAD 返回 **200**
+  （实测 5 条：`/api/capabilities` 405 / `/api/feishu-data/schema` 405 / `/healthz` 200 / `/build-report.json` 200 / `/experts/index.html` 200；
+  对应 GET 全部 200）。A 侧 4 条能答的 HEAD 与 GET 同值（302 / 200 / 502 / 502）。
+  所以**探 `/api/` 必须用 GET**：用 HEAD 会把「活着」读成「报错」，反过来拿 HEAD 的 200 推断「该 API 可用」也不成立。
+  ⚠ 另记一条工具级坑：**`curl -X HEAD` 不可用**——它保留 GET 的语义却按 HEAD 处理响应，对有 body 的路由直接
+  `curl: (18) transfer closed with N bytes remaining to read`，本轮四次尝试**全部**如此。要 HEAD 就用 `curl -I`。
+
+### 9.6 能力可用性仍以 `capabilities.json` 为唯一真值源
+
+`paper2skills-services/capabilities.json`（`schema_version: 2026-08-13.v2`）：
+available **5**（`agent_catalog` / `diagnosis_preview` / `privacy_controls` / `public_knowledge` / `server_report_sync`）、
+unavailable **6**（`agent_analysis` / `chat_analysis` / `feishu_automation` / `feishu_event_ingest` / `feishu_login` / `mas_execution`）、
+pilot_only **2**（`feishu_data_read` / `skill_api`）。
+**状态码不是能力证明**：上表的 200/401/405/422/502 只描述 HTTP 层，某接口通了不等于该能力对用户开放。
+一处需说明的表面矛盾：`/api/feishu-data/schema` 在 B 上无鉴权即 200——
+这是代码里刻意写明的（`app.py:1772` 注释「无需鉴权，方便客户建表」），与 AGENTS.md 的
+「飞书数据接入 = `pilot_only`」不冲突（受 pilot 约束的是**数据行**，不是字段模板；数据行那条路径实测要 Bearer key：401）。
+
+但「刻意公开」的实际覆盖面本轮量出来比注释说的宽（`/tmp/6c-schema-probe.json`，19:21）：
+
+| `agent_id` 取值 | 响应体 | 返回的顶层字段 |
+|---|---|---|
+| 不给参数 | 879 B，`sha256[0:16] = 3cc4d458ed93ff8a` | `all_schemas` / `supported_agents` / `usage` |
+| 给一个**不存在**的 id（`probe`） | 879 B，**与上一行逐字节相同** | 同上 |
+| 给一个**存在**的 id（`agent-pnl-analyzer`） | 326 B | `agent_id` / `required_fields` / `table_template_hint` |
+
+即：**未知 id 不会 404，而是回落到全量目录**，任何人无凭据即可拿到全部 Agent 的字段模板清单。
+本轮只登记这一事实，未改代码——要不要收紧（无效 id 明确报错、`all_schemas` 收进鉴权后）属产品决定，
+且它决定的是「公开目录里露多少业务字段结构」，不在本次合并范围内。
+
+### 9.7 下一步（每一件都需单独授权）
+
+1. 推送 8 个本地提交（`main..HEAD` 现有 7 个 + 本节这个）到 `git@github.com:zjgulai/paper_to_skills.git`。
+2. `make live-gate` → `make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED`，把 §9.3 的 45 张卡发到 B。
+3. 发布后对 B 回读那 45 张卡页面，确认 D2=5.0 与徽章 +2 分真的到了线上（不能只看 build-report 的页数/边数）。
+4. 裁定是否把 AGENTS.md 的 Current State 数字（1,357 / 10,406 / 第三十一批）对齐到 §9.2 的 B 实测（1,660 / 11,879 / 2026-12-07）。
+5. 是否给 `/experts/` 补 AGENTS.md 页面表条目（§9.4 末）。
+6. §9.3 的取整 vs 阈值矛盾要不要修（改一行，但会移动全站徽章文案，属可见面变更）。
+7. §9.6 那条公开面要不要收紧：无效 `agent_id` 明确报错、`all_schemas` 收进鉴权后。这是**改 `app.py` 的行为**，
+   会影响已在用该接口建表的客户，需单独裁定，不在本次合并范围内。
+
+### 9 的复现脚本
+
+```bash
+# §9.2 两边 build-report 逐字段（只读 HTTPS）
+for h in skill.sagegogo.com skills.lute-tlz-dddd.top; do
+  curl -sS --max-time 25 "https://$h/build-report.json" -o "/tmp/br_$h.json"
+done
+python3 -c "
+import json
+for h in ('skill.sagegogo.com','skills.lute-tlz-dddd.top'):
+    d=json.load(open('/tmp/br_%s.json'%h)); b=d.get('business_axis',{})
+    print(h, d['skill_pages'], d['edges'], d['generated_at'], d.get('provenance'), {k:b.get(k) for k in ('adjudicated','cards_effective','stubs_in_map','unadjudicated_cards','nodes_with_primary')})
+"
+
+# §9.3 待发面：两边 vault 各导出一份，四把尺子交叉（脚本见 /tmp/6c-rulers/m.py）
+git -C . archive 47dcd19b6ef1a8d00ec7c8abbd45c8cfa908b966 | tar -x -C /tmp/6c-live
+git -C . archive HEAD | tar -x -C /tmp/6c-head
+
+# §9.4 只读状态码探测（GET、不跟随重定向、绝不 POST）
+# 本轮实际留下五份 artifact，按 probed_at 排列。全部在 /tmp，未入库（6c 的批准范围只有这一份文档）。
+python3 /tmp/6c-probe3.py       # → /tmp/6c-probe3.json        probed_at=2026-12-08T19:01:56，urllib，每路径恰好 1 次请求，timeout=20
+python3 /tmp/6c-curl-probe.py   # → /tmp/6c-curl-probe.json    probed_at=2026-12-08T19:12:51（mtime 19:14:28），12 路径 GET
+python3 /tmp/6c-head-probe.py   # → /tmp/6c-head-probe.json    probed_at=2026-12-08T19:19:37（mtime 19:20:49），HEAD 与 GET 同轮对照
+python3 /tmp/6c-schema-probe.py # → /tmp/6c-schema-probe.json  probed_at=2026-12-08T19:21:22，/api/feishu-data/schema 三种入参
+python3 /tmp/6c-rerun.py        # → /tmp/6c-rerun.json         probed_at=2026-12-08T19:31:29，§9.4 表格复跑（9 路径 × 2 主机）
+# 早期两份 /tmp/6c-probe.sh（mtime 18:56:12）与 /tmp/6c-probe2.sh（18:56:49）是**有缺陷的版本**，
+# 它们用 `curl -sSI | head -1` 取状态码，会把代理的 `HTTP/1.1 200 Connection established` 当成真 200
+# ——§9.5 第 1 条登记的就是这个。不要照它们复现。
+
+# §9.5 第 2 条的抖动证据：在 19:21:32（schema 探测落盘）与 19:30:56（写下这个复跑脚本）之间我手工跑过一次同表循环，
+# **那一次没有落盘**——A `/healthz` 取到 `000` + `curl: (35) Recv failure: Connection reset by peer`，其余 17 格与 §9.4 相同。
+# 补 /tmp/6c-rerun.py 正是为了让这个现象有可查的对照：**19:31:29 的落盘复跑里 A `/healthz` = 302 / 145 B / 4.553 s**。
+# 也就是说同一格在一次会话里既取到过 302、也取到过连接重置——所以只有「取到 / 未取到」，没有「稳定 200」。
+
+# 环境里确有代理，但**只看存在性、不打印值**（值可能含凭据）。这条是实测通过的写法：
+env | sed -n 's/^\([A-Za-z_]*[Pp][Rr][Oo][Xx][Yy][A-Za-z_]*\)=.*/\1=SET/p' | sort
+# 实测输出：ALL_PROXY=SET / HTTPS_PROXY=SET / HTTP_PROXY=SET / NO_PROXY=SET / no_proxy=SET
+# （http_proxy / https_proxy / all_proxy 小写未设置）→ 所有耗时都是经代理测得的，只能横向比，不能当源站延迟。
+```
 
 ---
 
