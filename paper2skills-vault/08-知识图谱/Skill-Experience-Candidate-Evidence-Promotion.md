@@ -8,6 +8,7 @@ expert_seats: ["AGT-048", "MGT-002"]
 tags: [experience-candidate, knowledge-governance, provenance, c-050, c-051, agt-048, mgt-002]
 source: arxiv:2607.02579
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 经营反馈经验候选与证据隔离晋升（Experience Candidate & Evidence-Gated Promotion）

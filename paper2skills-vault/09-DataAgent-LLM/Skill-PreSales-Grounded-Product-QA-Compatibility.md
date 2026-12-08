@@ -8,6 +8,7 @@ expert_seats: ["AGT-036"]
 tags: [graph-rag, product-qa, compatibility-check, hallucination-guard, pre-sales, agt-036]
 source: arxiv:2509.14267
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 售前产品知识库接地问答与配件兼容核验（Grounded Product QA & Compatibility Check）

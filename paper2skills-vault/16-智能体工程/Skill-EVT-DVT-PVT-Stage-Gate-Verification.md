@@ -8,6 +8,7 @@ expert_seats: ["AGT-013"]
 tags: [evt, dvt, pvt, stage-gate, verification, c-054, agt-013]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 研发阶段验证门禁评估（EVT / DVT / PVT Stage-Gate Verification）

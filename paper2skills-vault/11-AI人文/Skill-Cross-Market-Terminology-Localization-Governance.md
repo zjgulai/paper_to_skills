@@ -8,6 +8,7 @@ expert_seats: ["AGT-028"]
 tags: [localization, terminology, translation-qa, market-adaptation, agt-028]
 source: arxiv:2106.11891
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 跨市场术语库治理与本地化语境校准（Cross-Market Terminology & Localization QA）

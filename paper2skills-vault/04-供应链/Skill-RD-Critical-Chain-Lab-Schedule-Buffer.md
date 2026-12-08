@@ -8,6 +8,7 @@ expert_seats: ["AGT-013"]
 tags: [critical-chain, ccpm, buffer-sizing, rcpsp, lab-scheduling, npi, agt-013]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 研发关键链计划与安规实验室排期缓冲（R&D Critical-Chain & Lab Buffer Sizing）

@@ -8,6 +8,7 @@ expert_seats: ["MGT-003", "AGT-048"]
 tags: [skill-drift, capability-audit, state-machine, c-055, c-056, mgt-003, agt-048]
 source: arxiv:2605.24050
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 能力运行漂移审计与事件状态机（Capability Drift Audit & Incident State Machine）

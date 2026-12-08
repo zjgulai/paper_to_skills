@@ -8,6 +8,7 @@ expert_seats: ["AGT-038", "MGT-003"]
 tags: [experience-rca, incident-state-machine, account-health, quality-event, agt-038, mgt-003]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 体验根因分析与质量/账号事件状态机（Experience RCA & Quality-Account Incident State Machine）

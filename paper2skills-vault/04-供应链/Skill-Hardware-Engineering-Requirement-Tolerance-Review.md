@@ -8,6 +8,7 @@ expert_seats: ["AGT-011"]
 tags: [tolerance-analysis, hardware-requirements, drop-test, wca, rss, agt-011]
 source: arxiv:1604.08784
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 硬件工程需求审查与公差/跌落边界校核（Hardware Requirement & Tolerance Review）

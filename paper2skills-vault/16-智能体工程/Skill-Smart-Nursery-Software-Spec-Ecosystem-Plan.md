@@ -8,6 +8,7 @@ expert_seats: ["AGT-012"]
 tags: [iot-interoperability, matter, software-spec, smart-nursery, ecosystem, agt-012]
 source: arxiv:2405.01618
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 智能看护软件需求分析与应用生态互联规划（Smart-Nursery Software Spec & Ecosystem Plan）

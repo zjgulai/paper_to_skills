@@ -8,6 +8,7 @@ expert_seats: ["AGT-036"]
 tags: [conversational-rec, need-elicitation, pre-sales, guided-selling, agt-036]
 source: arxiv:2305.04774
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 售前需求识别与引导式选购推荐（Pre-Sales Need Discovery & Guided Selection）

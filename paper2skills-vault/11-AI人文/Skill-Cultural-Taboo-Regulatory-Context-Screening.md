@@ -8,6 +8,7 @@ expert_seats: ["AGT-028"]
 tags: [cultural-taboo, socio-cultural-alignment, parenting-context, localization, agt-028]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 目标市场文化禁忌与育儿语境审查（Cultural Taboo & Parenting Context Screening）

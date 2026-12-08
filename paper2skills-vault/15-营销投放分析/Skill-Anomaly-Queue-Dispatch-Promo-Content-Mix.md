@@ -8,6 +8,7 @@ expert_seats: ["MGT-002"]
 tags: [anomaly-dispatch, promo-mix, content-allocation, growth-governance, mgt-002]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 增长异常队列类型分派与促销内容组合优化（Anomaly Queue Dispatch & Promo-Content Mix）

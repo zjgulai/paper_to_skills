@@ -8,6 +8,7 @@ expert_seats: ["MGT-002"]
 tags: [synthetic-control, incrementality, counterfactual, geo-lift, c-040, mgt-002]
 source: arxiv:2609.18257
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 增量归因与合成控制反事实基线构造（Counterfactual Incrementality & Holdout Builder）

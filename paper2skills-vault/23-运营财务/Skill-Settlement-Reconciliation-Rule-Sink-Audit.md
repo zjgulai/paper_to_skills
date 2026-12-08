@@ -8,6 +8,7 @@ expert_seats: ["MGT-002", "MGT-003"]
 tags: [settlement-reconciliation, variance-attribution, rule-sink, c-007, c-008, mgt-002, mgt-003]
 source: arxiv:2610.14470
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 促销结算对账差异归因与规则下沉审定（Settlement Reconciliation & Rule-Sink Audit）

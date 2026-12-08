@@ -8,6 +8,7 @@ expert_seats: ["AGT-002"]
 tags: [capability-matching, agent-routing, congestion-aware, orchestration, agt-002]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 跨席位动态能力匹配与拥塞感知路由（Dynamic Capability Matching & Routing）

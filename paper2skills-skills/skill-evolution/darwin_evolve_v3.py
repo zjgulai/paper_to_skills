@@ -83,11 +83,25 @@ def call_llm(prompt: str, max_tokens: int = 6000, temperature: float = 0.3) -> s
         return ""
 
 
+_FM_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
+
+
+def _frontmatter_block(content: str) -> str:
+    """YAML frontmatter 正文；口径与 `darwin_evolve._frontmatter_block` 一致（D2 不能两把尺）。"""
+    m = _FM_RE.match(content)
+    if m:
+        return m.group(1)
+    if content.startswith("---"):
+        return content.split("\n", 1)[1] if "\n" in content else ""
+    return ""
+
+
 def score_auto(content: str) -> dict:
     s = {}
     s["D1_modules"] = round(sum(1 for h in ["## ①","## ②","## ③","## ④","## ⑤"] if h in content) / 5 * 8, 1)
-    has_fm = content.startswith("---\n")
-    s["D2_frontmatter"] = 5.0 if (has_fm and "roadmap_phase:" in content[:600] and "doc_type:" in content[:600]) else (3.0 if has_fm else 0.0)
+    fm = _frontmatter_block(content)          # 按段判，不按 content[:600] 的字符窗口判
+    has_fm = bool(fm)
+    s["D2_frontmatter"] = 5.0 if (has_fm and "roadmap_phase:" in fm and "doc_type:" in fm) else (3.0 if has_fm else 0.0)
     s["D3_paper"] = 10.0 if re.search(r'arXiv|arxiv|\b(NeurIPS|ICML|KDD|ICLR|AAAI|WWW|SIGIR|CIKM|WSDM|ECML|VLDB)\b', content) else 0.0
     v_sec = content[content.find("## ⑤"):content.find("## ⑤")+800] if "## ⑤" in content else content[-800:]
     s["D4_roi"] = 8.0 if re.search(r'\d+\s*(?:万|%|元|亿|\$|pp)', v_sec) else 0.0

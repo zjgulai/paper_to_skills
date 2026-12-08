@@ -8,6 +8,7 @@ expert_seats: ["AGT-010"]
 tags: [out-of-box-experience, assembly-cognitive-load, poka-yoke, industrial-design, agt-010]
 source: arxiv:2109.03627
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 开箱与首次免工具装配零挫败验证（Out-of-Box & First-Assembly Verification）

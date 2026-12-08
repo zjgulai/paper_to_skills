@@ -8,6 +8,7 @@ expert_seats: ["AGT-031"]
 tags: [visual-brief, scene-specification, structured-caption, t2i, advertising, c-053, agt-031]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 结构化视觉简报与场景卖点规范生成（Structured Visual Brief & Scene Spec）
