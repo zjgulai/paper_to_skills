@@ -8,6 +8,7 @@ expert_seats: ["AGT-010"]
 tags: [user-journey, friction-mapping, industrial-design, qfd, voc, agt-010]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 使用旅程摩擦测绘与工业设计简报生成（User Journey Friction & ID Brief）

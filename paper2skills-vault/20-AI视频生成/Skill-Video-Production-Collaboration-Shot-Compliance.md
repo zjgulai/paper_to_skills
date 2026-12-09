@@ -8,6 +8,7 @@ expert_seats: ["AGT-031"]
 tags: [video-production, shot-verification, brand-safety, compliance, c-053, agt-031]
 source: arxiv:2610.33377
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 视频制作协作与母婴镜头合规审查（Video Production & Shot Compliance）

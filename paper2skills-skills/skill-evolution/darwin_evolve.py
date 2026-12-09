@@ -89,6 +89,23 @@ DOMAIN_SCENARIO_HINT = {
 
 # ── 自动检测维度（D1-D5，纯规则，快速）────────────────────
 
+_FM_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
+
+
+def _frontmatter_block(content: str) -> str:
+    """YAML frontmatter 正文（不含两条 `---`）；无开栏则返回空串。
+
+    与 `builders/page_shell.py:frontmatter_block` 同一实现口径——D2 的判据在两处各写一遍，
+    窗口尺寸必须一致，否则进化打分和站点雷达会给出两个不同的「有没有 frontmatter」。
+    """
+    m = _FM_RE.match(content)
+    if m:
+        return m.group(1)
+    if content.startswith("---"):
+        return content.split("\n", 1)[1] if "\n" in content else ""
+    return ""
+
+
 def score_auto(content: str) -> dict:
     scores = {}
 
@@ -97,9 +114,12 @@ def score_auto(content: str) -> dict:
     scores["D1_modules"] = round(mods / 5 * 8, 1)
 
     # D2: Frontmatter 规范
-    has_fm  = content.startswith("---\n")
-    has_rp  = "roadmap_phase:" in content[:600]
-    has_doc = "doc_type:" in content[:600]
+    # 键的存在性按**整段 frontmatter** 判，不按 `content[:600]` 的字符窗口判——
+    # 窗口会把长 frontmatter 的键挤出窗外（实测 5 张 `04-供应链` 卡有此病，字段在 604–641 字符）。
+    fm = _frontmatter_block(content)
+    has_fm  = bool(fm)
+    has_rp  = "roadmap_phase:" in fm
+    has_doc = "doc_type:" in fm
     scores["D2_frontmatter"] = 5.0 if (has_fm and has_rp and has_doc) else (3.0 if has_fm else 0.0)
 
     # D3: 论文引用

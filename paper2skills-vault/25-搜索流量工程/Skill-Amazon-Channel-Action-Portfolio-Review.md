@@ -8,6 +8,7 @@ expert_seats: ["AGT-021"]
 tags: [amazon, action-portfolio, knapsack, multi-lever, channel-review, agt-021]
 source: arxiv:2108.13298
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # Amazon 渠道经营行动组合与复盘优化（Amazon Channel Action Portfolio Review）

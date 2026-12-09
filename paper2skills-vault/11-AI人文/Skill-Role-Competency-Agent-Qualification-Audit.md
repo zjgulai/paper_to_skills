@@ -8,6 +8,7 @@ expert_seats: ["AGT-004"]
 tags: [competency, qualification, capability-matching, hr, c-017, agt-004]
 source: arxiv:2505.06698
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 岗位胜任力与人/Agent 承接资格审查（Role Competency & Agent Qualification Audit）

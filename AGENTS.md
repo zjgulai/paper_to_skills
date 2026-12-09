@@ -9,7 +9,11 @@ This file provides guidance to AI agents (OpenCode/Codex) working with this repo
 4 步内容流水线：论文筛选 → Skill 萃取 → 质量审核 → 同步发布。
 产品形态：静态 Playbook 网站 + 26 个结构化 Agent 能力定义 + 受门禁约束的候选服务。
 
-**Live Playbook**: https://skills.lute-tlz-dddd.top
+**Live Playbook（唯一发布目标，2026-12-08 用户裁定）**: https://skill.sagegogo.com
+发布链路 = 仓库 `Makefile` 的 `make check` → `make deploy`，落到 `root@81.68.192.59:/opt/paper2skills-workbench`
+（compose 项目 `paper2skills-workbench`，容器 `p2s-web` / `p2s-api`）。
+旧链路 `tencent-lighthouse`（`skills.lute-tlz-dddd.top`，静态目录替换）**已退役、不再发布**，
+仅作为历史站点保留可读；相关运维说明见「服务器后端服务（已退役链路）」，**不得再据其执行部署**。
 
 ---
 
@@ -259,6 +263,16 @@ FEISHU_WEBHOOK_URL = os.environ.get("P2S_FEISHU_WEBHOOK_URL", "")
 
 ### nginx 配置注意事项
 
+**当前发布链路（`skill.sagegogo.com`）的 nginx 与下面这套完全不同**：配置在仓库内
+`deploy/nginx.conf` + `deploy/skill.sagegogo.com.conf`，随镜像一起发布，改路由 = 改仓库文件 →
+重新 `make deploy`，**没有任何「单文件 bind mount 的 inode 陷阱」**，也不需要在服务器上手工 reload 共享反代。
+该配置的兜底是 `location / { try_files $uri $uri/ =404; }`，所以**未知路径首跳返回 404，不是 302**；
+`/api/` 与 `/auth/` 走 `proxy_pass http://p2s-api:8765`，`/healthz` 直接返回 `ok`。
+`make deploy` 的第 7 步已经按这个口径做了反向断言，不要拿旧链路的 302 当验收标准。
+
+以下整段是**已退役链路（`skills.lute-tlz-dddd.top`，tencent-lighthouse）**的运维记录，
+保留是为了「当时为什么踩这些坑」可追溯，**不再是可执行的部署指引**：
+
 skills 域名的 nginx 配置存放在**独立文件**，不在主 nginx.conf 里，避免被其他服务部署覆盖：
 
 ```
@@ -312,7 +326,40 @@ vim 默认保存、rsync 不带 `--inplace`）都会让宿主路径指向新 ino
 
 ## 服务器后端服务
 
-### p2s-service（FastAPI，端口 8765）
+### 当前发布链路：81.68.192.59 / skill.sagegogo.com（compose 项目 `paper2skills-workbench`）
+
+```
+宿主 nginx（server block 副本在仓库 deploy/skill.sagegogo.com.conf）
+  ├── 80  → ACME 挑战 + 跳转（deploy/skill.sagegogo.com.http.conf）
+  └── 443 → ssl_certificate /etc/letsencrypt/live/skill.sagegogo.com/
+             proxy_pass http://127.0.0.1:8092
+                   │
+p2s-web（镜像 paper2skills-web:$P2S_TAG，ports 127.0.0.1:8092:8080，read_only）
+  ├── /            → 站点（playbook 由 deploy/Dockerfile.web COPY 进镜像，不是挂载）
+  ├── /api/ /auth/ → proxy_pass http://p2s-api:8765
+  └── /healthz     → ok
+p2s-api（镜像 paper2skills-api:$P2S_TAG，未对外发布端口，只在 p2s-net 内）
+  └── 卷 ../data:/data/paper2skills（reports.db 在这，不随本次覆盖走）
+```
+
+`deploy/release_workbench.sh` 的四个子命令由 Makefile 通过 `ssh "… bash -s" < 脚本` 流式执行：
+`pre-tag`（给**在跑容器实际镜像**打 `pre-<STAMP>` 并实测能 `docker run --rm --entrypoint cat` 读出旧
+build-report 才算回滚点，随后 tar 旧 `deploy/`）→ `extract`（解包到 `/opt/paper2skills-workbench`
++ AppleDouble 兜底清理 + junk 必须为 0）→ `up`（`P2S_TAG=$REL_TAG docker compose up -d --build --force-recreate`，
+并把 `latest` 同步指向本次标签）→ `status`。
+
+**该脚本只往 `$WORK_DIR` 落文件，从不改 `/etc/nginx`**：宿主 server block 要生效需单独安装并重载，
+不属于 `make deploy` 的自动化范围。回滚 = `P2S_TAG=pre-<STAMP> docker compose -f deploy/compose.yml
+up -d --no-build --force-recreate`；若本批同时改了 `compose.yml` / nginx 配置，先解
+`$BACKUP_DIR/deploy.pre-<STAMP>.tar.gz` 覆盖 `$WORK_DIR/deploy` 再 up。
+
+### 已退役链路：tencent-lighthouse / skills.lute-tlz-dddd.top
+
+以下描述的是**旧的那台**（`ubuntu@101.34.52.232`），站点仍在跑但已不作为发布目标；
+`p2s-service` 是宿主机 systemd 服务、不是容器，与上面的 `p2s-api` 是两套独立进程。
+（实测留痕：旧链路 `/api/capabilities` 返回 **502**，新链路同路径返回 200 带 JSON。）
+
+#### p2s-service（FastAPI，端口 8765）
 
 ```
 宿主机路径：/opt/paper2skills/service/app.py
@@ -328,7 +375,7 @@ systemd 服务：p2s-service.service（开机自启，崩溃自动重启）
 | `POST /api/feishu-event` | 飞书事件订阅（文档分享 → Skill 草稿，需飞书开放平台配置） |
 | `POST /api/daily-inspect` | 每日 SKU 巡检，异常推飞书（鉴权仅从服务端 `P2S_INSPECT_SECRET` 读取） |
 
-### cron 每日巡检
+#### cron 每日巡检
 
 ```bash
 # crontab -l 查看
@@ -366,14 +413,86 @@ systemd 服务：p2s-service.service（开机自启，崩溃自动重启）
 
 ## Build & Deploy SOP
 
-> 2026-10-01 按本次真实部署重写。**两个必须遵守的点**：
-> ① macOS 的 `tar` 默认会把扩展属性打成 `._*` AppleDouble 文件（本次实测 1,575 个，
->    会把 web 根目录从 71M 撑到 117M 并把文件数翻倍）→ 打包必须带 `COPYFILE_DISABLE=1`；
+> **2026-12-08 用户裁定：今后只发布到 `81.68.192.59` / `skill.sagegogo.com`**，走仓库 `Makefile` 这条链路。
+> 旧的 `tencent-lighthouse` 静态目录替换链路**不再是发布目标**，其 SOP 挪到本节末尾只作历史保留。
+>
+> **两个跨链路都成立的硬要求**：
+> ① macOS 的 `tar` 默认会把扩展属性打成 `._*` AppleDouble 文件（旧链路实测 1,575 个，把 web 根从 71M 撑到 117M
+>    并把文件数翻倍）→ 打包必须带 `COPYFILE_DISABLE=1`；`make deploy` 已把它写死并**断言包内 `._` 条目 = 0**。
 > ② 本地 APFS **大小写不敏感**，`Skill-Foo-Bar.html` 与 `Skill-Foo-bar.html` 本地看都像存在，
 >    只有线上（Linux 大小写敏感）才暴露坏链 → 链接验证必须走 HTTPS，不能只查本地目录。
 
+**机器相关取值写 `Makefile.local`（已 gitignore，`Makefile` 首行 `-include`），不要写进提交文件，也不要在命令行里到处敲绝对路径：**
+
+```makefile
+# Makefile.local 示例
+PYTHON := /absolute/path/to/repo/.venv/bin/python        # 默认 python3 无 pytest → make check 必红
+P2S_SSH_KEY := /absolute/path/outside/repo/key.pem        # 私钥必须在仓库外，live-gate 会拦仓库内的路径
+```
+
+⚠ **`make` 不读 `.env`** —— `.env.example` 里的变量名是给服务进程（`os.environ`）用的，
+给 make 传值只有 `Makefile.local` 与命令行 `VAR=…` 两条路，命令行优先级更高。
+
 ```bash
-# 0. 门禁（改过 config/ 或 P1 资产必跑）
+# 0. 门禁（改过 config/ 或 P1 资产必跑；不在 make deploy 里，必须手工先跑）
+cd /path/to/paper_to_skills
+python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py
+python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py --self-test
+python3 paper2skills-skills/playbook-generator/scripts/build_taxonomy_baseline.py
+
+# 1. 只校验发布授权与发布溯源，不做任何动作、不连服务器
+#    （校验：key 已给 / 绝对路径 / 可读 / 不在仓库内 / 取得到 commit / 工作树干净 / 显式授权词）
+make live-gate
+
+# 2. 一条命令发布：live-gate → check（build + lint + 三套合同测试 + app.py 语法）→ 打包 → 上传
+#    → 双端 sha 变量比对 → 建回滚点 → 落代码 → 以不可变标签发布 → 首跳检查
+make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
+```
+
+**发布标签 `REL_TAG` 默认 = 当前 commit 短哈希（12 位）**，`compose` 同时把 `latest` 指向它，所以标签必须能回指一份确定的代码。
+工作树有未提交改动时标签会追加 `-dirty`，并且**默认拒绝发布**——先提交，或确认接受无 commit 可回溯后加 `P2S_ALLOW_DIRTY=1`。
+原先缺 HEAD 时标签退化成时间戳（与代码来源无关），脏改动则拿 commit 短哈希冒充已提交的代码，这两种情况现在都会被挡下。
+
+`make deploy` 内部已经把旧 SOP 里靠人自觉的几步变成了**代码**，所以不要绕过它手工 rsync：
+
+| 步骤 | 由谁保证 | 失败行为 |
+|---|---|---|
+| 未授权直接退出，且**在构建之前** | `live-gate` 在依赖链首位 | `make` 退出码 **2**（实测；recipe 内是 1），不烧一次全站构建 |
+| 标签能回指代码 | `GIT_SHA` 非空 + 脏工作树需 `P2S_ALLOW_DIRTY=1` | 取不到 commit 或工作树脏 → 拒绝发布（实测退出码 2） |
+| 包内无 AppleDouble | `COPYFILE_DISABLE=1` + `tar -tzf \| grep -c '/\._'` | 拒绝上传 |
+| 上传完整 | 本地 `shasum -a 256` vs 远端 `sha256sum`，**变量比较** | 不一致即停，不许肉眼比哈希 |
+| 回滚点先于覆盖 | `pre-tag`：给在跑容器实际镜像打 `pre-$(NOW)`，并实测 `docker run --entrypoint cat` 能读出旧 build-report | 读不出即「这个标签不能当回滚点」，拒绝部署 |
+| 落地无垃圾 | `extract`：解包后 `find … -name '._*' -delete` 再计数 | junk ≠ 0 退出 1 |
+| 发布生效 | 首跳 `/healthz` `/build-report.json` `/index.html` `/skills/index.html` `/assets/graph-data.json` 全 200 + **未知路径 404** + 线上 build-report 三元组 `(skill_pages, edges, generated_at)` 与本地**全等** | 任一不符即 exit 1，判「发布未生效」 |
+
+**注意：状态码必须用不跟随重定向的方式取**（`curl -sS -o /dev/null -w '%{http_code}'`）。
+链路的鉴权/兜底行为不同，反向断言的值也不同，**别把一台的期望套到另一台**：
+
+- 当前链路 `skill.sagegogo.com`：`deploy/nginx.conf` 是 `location / { try_files $uri $uri/ =404; }`
+  → 未知路径 **404**。`make deploy` 第 7 步就是按 404 断言的。
+- 旧链路 `skills.lute-tlz-dddd.top`：鉴权层把部分不存在路径 **302 → `login.html?next=…`**，
+  跟随重定向后拿到 200，**会误判为"页面存在"**（2026-10-01 确认 AppleDouble 残留时就踩到：
+  `/_index.html` 显示 200，实为 302 到登录页，磁盘上并没有该文件）。
+
+**回滚（当前链路 = 镜像标签，不是目录 tar）**：
+
+```bash
+ssh -i "$P2S_SSH_KEY" -o IdentitiesOnly=yes root@81.68.192.59 \
+  'cd /opt/paper2skills-workbench && P2S_TAG=pre-<STAMP> \
+   docker compose -f deploy/compose.yml up -d --no-build --force-recreate'
+# 若本批同时改了 compose.yml / nginx 配置，先把 deploy/ 解回来再 up：
+#   tar -xzf /opt/paper2skills-workbench-backups/deploy.pre-<STAMP>.tar.gz -C /opt/paper2skills-workbench
+```
+
+`<STAMP>` 是那次部署 `NOW`（`date +%Y%m%d-%H%M%S`），`make deploy` 的最后一行会直接把整条回滚命令打印出来。
+
+### 历史链路 SOP（tencent-lighthouse，已退役，不可再执行）
+
+> 2026-10-01 按当时的真实部署重写。回滚点是 `html.pre-deploy-YYYYmmdd-HHMM.tar.gz`（**目录备份**），
+> 与当前链路的镜像标签机制**互不通用**；部署历史回执（「部署回执 · 第一~三十一批」）都记的是这套。
+
+```bash
+# 0. 门禁
 cd /path/to/paper_to_skills
 python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py
 python3 paper2skills-skills/playbook-generator/scripts/build_taxonomy_baseline.py
@@ -424,12 +543,7 @@ print(f'✅ {r[\"skill_pages\"]} Skills / {r[\"domains\"]}域 / {r[\"edges\"]}�
 "
 ```
 
-**注意：`curl`/`urllib` 验证时看状态码要用不跟随重定向的方式判断。** 站点鉴权层会把部分
-不存在路径 302 到 `login.html?next=…`，跟随重定向后拿到的是 200，**会误判为"页面存在"**
-（本次确认 AppleDouble 残留时就踩到：`/_index.html` 显示 200，实为 302 到登录页，磁盘上并没有该文件）。
-判断坏链时请用 `curl -sSI`（不跟随 3xx）看首跳状态码，或直接查服务器 `test -f`。
-
-**回滚**：`ssh tencent-lighthouse 'rm -rf /opt/paper2skills/html/* && tar -xzf /opt/paper2skills/html.pre-deploy-<date>.tar.gz -C /opt/paper2skills --warning=no-unknown-keyword'`
+**回滚（旧链路）**：`ssh tencent-lighthouse 'rm -rf /opt/paper2skills/html/* && tar -xzf /opt/paper2skills/html.pre-deploy-<date>.tar.gz -C /opt/paper2skills --warning=no-unknown-keyword'`
 （备份包内是 `html/` 目录本身，所以解到 `/opt/paper2skills`）。
 
 ---

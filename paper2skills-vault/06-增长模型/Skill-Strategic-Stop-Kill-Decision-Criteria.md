@@ -8,6 +8,7 @@ expert_seats: ["MGT-001"]
 tags: [stop-loss, project-termination, escalation-of-commitment, portfolio, mgt-001]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 战略停止评估与沉没成本止损门禁（Strategic Stop & Kill-Criteria Gate）

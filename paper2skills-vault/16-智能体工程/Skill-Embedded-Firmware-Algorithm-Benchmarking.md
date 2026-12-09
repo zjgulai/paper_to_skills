@@ -8,6 +8,7 @@ expert_seats: ["AGT-012"]
 tags: [embedded-ai, firmware, quantization, latency, tinyml, agt-012]
 source: arxiv:2408.00000
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 端侧固件算法基准评估与量化门禁（Embedded Firmware & Edge AI Benchmarking）

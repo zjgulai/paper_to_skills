@@ -839,7 +839,8 @@ def main():
         total_mut += 1
         print(f"    ✗ P3 投影自测执行失败：{type(exc).__name__}: {exc}")
 
-    # 卡片结构自测：三类注入都要被抓到（层级 / 新增缺口 / 新增 frontmatter 缺键），
+    # 卡片结构自测：六类注入都要被抓到（层级 / 新增缺口 / 新增 frontmatter 缺键 /
+    # ③ 里 hash() / ③ 标题未映射 / 缺 roadmap_phase），
     # 并反向断言当前基线本来就没有层级缺陷
     try:
         import card_structure
@@ -853,7 +854,7 @@ def main():
         cand = [k for k, v in scn.items()
                 if not v["missing_modules"] and not v["invisible_modules"]
                 and not v["frontmatter_missing"] and not v.get("hash_call_lines")
-                and not v.get("hash_undetermined")][:1]
+                and not v.get("hash_undetermined") and not v.get("roadmap_absent")][:1]
         if not cand:
             print("    ! 跳过变异「卡片结构」：找不到干净候选卡（**这不是通过**）")
         else:
@@ -865,6 +866,7 @@ def main():
                 "CARD-FM-NEW": (lambda d: d[sid].__setitem__("frontmatter_missing", ["doc_type"])),
                 "CARD-HASH-NEW": (lambda d: d[sid].__setitem__("hash_call_lines", [777])),
                 "CARD-CODE3-UNMAPPED": (lambda d: d[sid].__setitem__("code3_unmapped", True)),
+                "CARD-ROADMAP-NEW": (lambda d: d[sid].__setitem__("roadmap_absent", True)),
             }
             hit = []
             for tag, fn in inj.items():

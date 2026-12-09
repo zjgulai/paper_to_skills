@@ -523,10 +523,29 @@ def _load_evo_score(skill_id: str, root: Path) -> float:
     return score
 
 
+_FM_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
+
+
+def frontmatter_block(content: str) -> str:
+    """返回 YAML frontmatter 正文（不含两条 `---`）；没有则返回空串。
+
+    评分器原先拿 `content[:600]` 当 frontmatter 的窗口，但窗口是**字符数**不是**结构**：
+    键越多、值越长，`roadmap_phase` 就会被挤出 600 之外，卡片明明有这个字段却被判没有。
+    实测 5 张 `04-供应链` 卡即如此（`roadmap_phase:` 分别落在第 604/617/629/633/641 字符）。
+    """
+    m = _FM_RE.match(content)
+    if m:
+        return m.group(1)
+    if content.startswith("---"):          # 只有开栏没有闭栏：整段视作 frontmatter（与旧判据一致）
+        return content.split("\n", 1)[1] if "\n" in content else ""
+    return ""
+
+
 def _compute_skill_radar(skill_id: str, content: str, root: Path) -> dict:
     total = _load_evo_score(skill_id, root)
     mods = sum(1 for h in ["## ①", "## ②", "## ③", "## ④", "## ⑤"] if h in content)
-    has_fm = content.startswith("---\n") and "roadmap_phase:" in content[:600] and "doc_type:" in content[:600]
+    fm = frontmatter_block(content)
+    has_fm = bool(fm) and "roadmap_phase:" in fm and "doc_type:" in fm
     has_paper = bool(re.search(r'arXiv|arxiv|\b(NeurIPS|ICML|KDD|ICLR|AAAI|WWW|SIGIR|CIKM|WSDM)\b', content))
     v_sec = content[content.find("## ⑤"):content.find("## ⑤") + 800] if "## ⑤" in content else content[-800:]
     has_roi = bool(re.search(r'\d+\s*(?:万|%|元|亿|\$)', v_sec))

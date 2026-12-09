@@ -8,6 +8,7 @@ expert_seats: ["AGT-039"]
 tags: [community, co-creation, user-feedback, education, retention, agt-039]
 source: arxiv:2404.09307
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 会员社区反馈与产品共创闭环（Member Community Feedback & Co-Creation Loop）

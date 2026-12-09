@@ -8,6 +8,7 @@ expert_seats: ["AGT-011"]
 tags: [dfm, bom, reliability, hardware-engineering, agt-011]
 source: literature-review
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 硬件结构可制造性与 BOM 材料可靠性分析（DFM & BOM Material Reliability Analysis）

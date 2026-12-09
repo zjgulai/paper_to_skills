@@ -8,6 +8,7 @@ expert_seats: ["AGT-039"]
 tags: [member-campaign, uplift-targeting, fatigue-guardrail, baby-age-stage, crm, agt-039]
 source: arxiv:2604.24533
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 月龄分层会员活动与防打扰私域激活（Tiered Member Campaign & Fatigue-Guarded Activation）

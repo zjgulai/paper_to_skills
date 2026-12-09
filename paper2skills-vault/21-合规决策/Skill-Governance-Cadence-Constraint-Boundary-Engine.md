@@ -8,6 +8,7 @@ expert_seats: ["MGT-003"]
 tags: [governance-cadence, constraint-boundary, policy-enforcement, mgt-003]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 管理节拍运行与约束边界判定引擎（Governance Cadence & Constraint Boundary Engine）

@@ -8,6 +8,7 @@ expert_seats: ["AGT-005"]
 tags: [internal-audit, sampling, conflict-of-interest, governance, agt-005]
 source: arxiv:2604.06116
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 内控抽样审计与利益冲突独立复核（Conflict-of-Interest & Statistical Sampling Audit）

@@ -24,6 +24,7 @@ if str(BASE_DIR) not in sys.path:
 
 from paper2skills_common.assets import card_has_code3, module_name_for_skill
 from paper2skills_common.domains import DomainInferenceError, infer_domain_or_raise, load_domain_registry
+from paper2skills_common.review_gate import evaluate_review_gate, render_report
 
 VAULT_DIR = BASE_DIR / "paper2skills-vault"
 CODE_DIR = BASE_DIR / "paper2skills-code"
@@ -97,6 +98,46 @@ def flush_status():
     if _PENDING_STATUS is not None:
         save_status(_PENDING_STATUS)
         _PENDING_STATUS = None
+
+
+GATE_MODES = ("enforce", "warn", "off")
+
+
+def record_gate_override(skill_name, report, reason):
+    """越门必须留痕：理由 + 被越过的判据，写进同一个状态文件。"""
+    status = _ensure_pending_status()
+    status.setdefault("_gate_override", {})[status_key(skill_name)] = {
+        "reason": reason,
+        "codes": list(report.codes),
+        "bundle": str(report.bundle) if report.bundle else None,
+        "timestamp": datetime.now().isoformat(),
+    }
+
+
+def check_review_gate(skill_name, mode="enforce", reason=None, bundle=None):
+    """同步前的失败关闭门。返回 False 表示本次不得写任何目标。
+
+    必须在 sync_vault/sync_code/sync_feishu 之前调用：那三个都会 update_status，
+    而一次 update_status 就足以让结尾的 flush_status 造出 sync_status.json。
+    """
+    if mode == "off":
+        return True
+
+    report = evaluate_review_gate(BASE_DIR, skill_name, bundle_path=Path(bundle) if bundle else None)
+    if report.allowed:
+        return True
+
+    print(render_report(report))
+    if mode == "warn":
+        print("警告模式：继续同步，但上述判据未满足。")
+        return True
+    if reason:
+        record_gate_override(skill_name, report, reason)
+        print(f"已按 --force-gates 越过审核门，留痕写入 {STATUS_FILE}")
+        return True
+
+    print("同步已阻断：先补审核与证据，或让卡片回到审核时的版本。")
+    return False
 
 
 def sync_vault(skill_name, domain=None):
@@ -262,6 +303,21 @@ def main():
     parser.add_argument("--domain", help="领域名称（可选，自动检测）")
     parser.add_argument("--target", default="vault,github", help="目标：vault,github,feishu,all")
     parser.add_argument("--status", action="store_true", help="查看同步状态")
+    parser.add_argument(
+        "--gate",
+        choices=GATE_MODES,
+        default="enforce",
+        help="审核门禁：enforce（默认，不过即阻断）/ warn（报告但继续）/ off（跳过）",
+    )
+    parser.add_argument("--bundle", help="指定候选 bundle-manifest.json（同名多个 bundle 时使用）")
+    parser.add_argument(
+        "--force-gates",
+        metavar="REASON",
+        action="store",
+        default=None,
+        help="留痕越过审核门；必须给出非空理由",
+    )
+    parser.add_argument("--check-gate", action="store_true", help="只跑审核门禁，不写任何目标")
 
     args = parser.parse_args()
 
@@ -285,6 +341,20 @@ def main():
     if not args.skill:
         print("请指定 --skill 参数")
         return 1
+
+    if args.force_gates is not None and not args.force_gates.strip():
+        print("--force-gates 需要非空理由（谁批准、为什么），否则拒绝执行")
+        return 2
+
+    if args.check_gate:
+        report = evaluate_review_gate(
+            BASE_DIR, args.skill, bundle_path=Path(args.bundle) if args.bundle else None
+        )
+        print(render_report(report))
+        return 0 if report.allowed else 2
+
+    if not check_review_gate(args.skill, args.gate, args.force_gates, args.bundle):
+        return 2
 
     # P0-4: 实现 --target all 派发逻辑
     raw_targets = args.target.split(",") if args.target else ["vault", "github"]

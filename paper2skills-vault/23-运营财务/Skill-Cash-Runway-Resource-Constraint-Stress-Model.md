@@ -8,6 +8,7 @@ expert_seats: ["MGT-003"]
 tags: [cash-runway, liquidity-stress-test, working-capital, resource-constraint, c-010, mgt-003]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 现金流安全跑道与资源硬约束压力建模（Cash Runway & Resource Constraint Stress Model）

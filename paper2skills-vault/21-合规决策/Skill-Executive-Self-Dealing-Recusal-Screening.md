@@ -8,6 +8,7 @@ expert_seats: ["MGT-001", "MGT-003"]
 tags: [self-dealing, conflict-of-interest, recusal, related-party-graph, governance, mgt-001, mgt-003]
 source: arxiv:2605.26984
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 高管自涉争议识别与利益相关性回避筛查（Self-Dealing & Related-Party Recusal Screening）

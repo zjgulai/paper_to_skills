@@ -8,6 +8,7 @@ expert_seats: ["AGT-050"]
 tags: [incident-containment, credential-revocation, blast-radius, security-graph, c-016, agt-050]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 安全事件爆炸半径隔离与跨平台凭证应急吊销（Incident Containment & Credential Revocation）

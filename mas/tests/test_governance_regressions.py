@@ -146,9 +146,9 @@ def test_known_text_assets_are_utf8():
         / "docs"
         / "strategy"
         / "paper2skills-strategic-value-analysis-2026-06-30.md",
-        ROOT / "paper2skills-vault" / "papers" / "mcpagentbench.txt",
-        ROOT / "paper2skills-vault" / "papers" / "slm_tool_calling.txt",
-        ROOT / "paper2skills-vault" / "papers" / "mcp_smelly.txt",
+        ROOT / "mas" / "tests" / "fixtures" / "text_assets" / "mcpagentbench.txt",
+        ROOT / "mas" / "tests" / "fixtures" / "text_assets" / "slm_tool_calling.txt",
+        ROOT / "mas" / "tests" / "fixtures" / "text_assets" / "mcp_smelly.txt",
     ]
 
     for path in paths:

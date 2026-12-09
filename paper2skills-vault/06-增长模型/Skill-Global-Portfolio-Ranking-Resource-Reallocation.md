@@ -8,6 +8,7 @@ expert_seats: ["MGT-001"]
 tags: [portfolio-ranking, resource-reallocation, restless-bandit, marginal-productivity, mgt-001]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 全局组合排序与跨域资源再分配（Global Portfolio Ranking & Resource Reallocation）

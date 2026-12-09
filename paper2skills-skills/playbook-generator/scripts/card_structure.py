@@ -21,12 +21,26 @@ MODULES = "①②③④⑤"
 MODULE_NAMES = {"①": "算法原理", "②": "母婴出海应用案例", "③": "代码模板",
                 "④": "技能关联", "⑤": "商业价值评估"}
 FRONTMATTER_REQUIRED = ("title", "doc_type", "module", "topic")
+ROADMAP_KEY = "roadmap_phase"
 HDR = re.compile(r"(?m)^(#{1,6})[ \t]*([①-⑤])[ \t]*(\S[^\n]*?)[ \t]*$")
 BASELINE_F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config",
                           "card_structure_baseline.json")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 VAULT = os.path.join(ROOT, "paper2skills-vault")
+
+
+def _fm_text(text):
+    """YAML frontmatter 正文（不含两条 `---`）；没有完整开闭栏则返回 None。
+
+    与 `builders/page_shell.py:frontmatter_block` 同一口径——键的存在性必须按**整段**判，
+    不能按 `content[:600]` 的字符窗口判（窗口把长 frontmatter 的键挤出窗外）。
+    """
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
+    return "\n".join(lines[1:end]) if end is not None else None
 
 
 def _fm_keys(text):
@@ -134,6 +148,14 @@ def scan_card(text):
     invisible = sorted(n for n, lv in by.items() if not any(l == 2 for l in lv))
     missing = sorted(n for n in MODULES if n not in by)
     fm_missing = sorted(k for k in FRONTMATTER_REQUIRED if fm is None or k not in fm)
+    rp_absent = bool(fm is not None) and ROADMAP_KEY not in fm
+    # 缺字段的成因分两类，写进基线做凭据（实测 66 张 = 48 + 18，逐条来源见下）：
+    # prod-sync 空壳没有内容可承接生命周期；其余是 2026-07/08/11 的老卡，没有同族先例。
+    rp_reason = ""
+    if rp_absent:
+        fm_src = re.search(r"(?m)^source\s*:\s*(\S+)", _fm_text(text) or "")
+        rp_reason = ("stub_prod_sync" if (fm_src and fm_src.group(1) == "prod-sync")
+                     else "no_family_precedent")
     try:
         hash_lines, hash_unknown = hash_calls_in_code3(text)
         unmapped = code3_unmapped(text)
@@ -144,6 +166,8 @@ def scan_card(text):
     return {"invisible_modules": invisible, "missing_modules": missing,
             "frontmatter_missing": fm_missing,
             "frontmatter_absent": fm is None,
+            "roadmap_absent": rp_absent,
+            "roadmap_reason": rp_reason,
             "modules_found": sorted(by),
             "hash_call_lines": hash_lines,
             "hash_undetermined": hash_unknown,
@@ -178,12 +202,15 @@ def summarize(scn, baseline=None):
     hashed = {sid: r["hash_call_lines"] for sid, r in scn.items() if r.get("hash_call_lines")}
     unknown = sorted(sid for sid, r in scn.items() if r.get("hash_undetermined"))
     unmapped = sorted(sid for sid, r in scn.items() if r.get("code3_unmapped"))
+    roadmap = sorted(sid for sid, r in scn.items() if r.get("roadmap_absent"))
     declared = set((baseline or {}).get("missing_cards", {}))
     new_gaps = {s: m for s, m in gap.items() if s not in declared}
     fm_declared = set((baseline or {}).get("frontmatter_cards", {}))
     fm_new = {s: v for s, v in fm_bad.items() if s not in fm_declared}
     hash_declared = set((baseline or {}).get("hash_cards", {}))
     hash_new = {s: v for s, v in hashed.items() if s not in hash_declared}
+    rp_declared = set((baseline or {}).get("roadmap_cards", {}))
+    rp_new = sorted(set(roadmap) - rp_declared)
     stats = {
         "cards_scanned": len(scn),
         "invisible_module_cards": len(inv),
@@ -196,6 +223,8 @@ def summarize(scn, baseline=None):
         "hash_new": len(hash_new),
         "hash_undetermined": len(unknown),
         "code3_unmapped_cards": len(unmapped),
+        "roadmap_absent_cards": len(roadmap),
+        "roadmap_new": len(rp_new),
     }
     errs = []
     # 层级错误容忍度恒为 0：它等于"内容在页面上整块消失"，不是可以登记的缺口
@@ -216,6 +245,11 @@ def summarize(scn, baseline=None):
     for sid in unmapped:
         errs.append(f"[CARD-CODE3-UNMAPPED] {sid} 有 `## ③ …` 但站点词表不认作代码段"
                     f"→ 该卡页面没有代码区；请把标题写成「## ③ 代码模板」")
+    # roadmap_phase 缺字段：站点雷达 D2 由 5 分降到 3 分（page_shell._compute_skill_radar）。
+    # 存量按棘轮登记（空壳卡与无同族先例的老卡不补），新增即 FAIL。
+    for sid in rp_new:
+        errs.append(f"[CARD-ROADMAP-NEW] {sid} 的 frontmatter 缺 `{ROADMAP_KEY}`"
+                    f"——未登记进基线，新增直接 FAIL（该字段影响站点雷达 D2：5 → 3）")
     hidden = {sid: r["header_only_numbers"] for sid, r in scn.items() if len(r["header_only_numbers"]) >= 2}
     warns = [f"[CARD-ANCHORS] {len(hidden)} 张卡的实测数字只写在首屏 blockquote（页面不投影该段），"
              f"线上看不到该卡最关键的那句话；例：" + "、".join(sorted(hidden)[:3]) +
@@ -245,6 +279,14 @@ def summarize(scn, baseline=None):
         if fixed:
             warns.append(f"[CARD-GAP-CLOSED] 基线里 {len(fixed)} 张已补齐，建议 "
                          f"`card_structure.py --write-baseline` 收紧棘轮")
+        still_rp = sorted(rp_declared & set(roadmap))
+        if still_rp:
+            warns.append(f"[CARD-ROADMAP-DECLARED] 已登记缺 `{ROADMAP_KEY}` 的卡 {len(still_rp)} 张"
+                         f"（棘轮：只降不升；新增计入 FAIL；例：{'、'.join(still_rp[:3])}）")
+        fixed_rp = sorted(rp_declared - set(roadmap))
+        if fixed_rp:
+            warns.append(f"[CARD-ROADMAP-CLOSED] 基线里 {len(fixed_rp)} 张已补上 `{ROADMAP_KEY}`，建议 "
+                         f"`card_structure.py --write-baseline` 收紧棘轮")
     else:
         warns.append("[CARD-GAP] 无棘轮基线：跑 `card_structure.py --write-baseline` 固化当前缺口")
     return errs, warns, stats
@@ -255,12 +297,21 @@ def write_baseline(vault_dir=VAULT, path=BASELINE_F):
     gap = {sid: r["missing_modules"] for sid, r in scn.items() if r["missing_modules"]}
     fmb = {sid: r["frontmatter_missing"] for sid, r in scn.items() if r["frontmatter_missing"]}
     hashed = {sid: r["hash_call_lines"] for sid, r in scn.items() if r.get("hash_call_lines")}
+    roadmap = {sid: r["roadmap_reason"] for sid, r in scn.items() if r.get("roadmap_absent")}
     doc = {"generated_from": "card_structure.py",
            "frontmatter_cards": {k: fmb[k] for k in sorted(fmb)},
            "rule": "缺模块是内容缺口，按棘轮管：登记过的出 WARN，新增的直接 FAIL；"
                    "标题层级/frontmatter 缺陷容忍度恒为 0，不入基线。"
                    "③ 里调用内建 hash() 的卡同样按棘轮管（存量登记，新增 FAIL）——"
                    "str 的 hash 逐进程加盐，这类卡的结论不可跨进程复现",
+           "roadmap_cards": {k: roadmap[k] for k in sorted(roadmap)},
+           "roadmap_rule": "frontmatter 缺 roadmap_phase 的存量登记（值为成因）。"
+                           "补进去的值不是自定义标签：同一批卡（带 expert_seats、created 2026-12）"
+                           "带该字段的 210/210 全是 phase4，零方差，所以补字段只是补齐族内既有约定。"
+                           "不补的两类：stub_prod_sync＝空壳卡没有内容可承接生命周期声明；"
+                           "no_family_precedent＝2026-07/08/11 的老卡，无 expert_seats 同族可比。"
+                           "缺该字段会让站点雷达 D2 从 5 降到 3（page_shell._compute_skill_radar），"
+                           "新卡继续漏则直接 FAIL",
            "gap_slots": sum(len(v) for v in gap.values()),
            "hash_cards": {k: hashed[k] for k in sorted(hashed)},
            "missing_cards": {k: gap[k] for k in sorted(gap)}}
@@ -280,7 +331,11 @@ def main():
     args = ap.parse_args()
     if args.write_baseline:
         doc = write_baseline(args.vault)
+        rp = doc.get("roadmap_cards", {})
         print(f"  ✓ 基线已写入：缺模块 {len(doc['missing_cards'])} 张 / {doc['gap_slots']} 处")
+        print(f"  ✓ roadmap_phase 存量登记 {len(rp)} 张"
+              f"（空壳 {sum(1 for v in rp.values() if v == 'stub_prod_sync')} / "
+              f"无同族先例 {sum(1 for v in rp.values() if v == 'no_family_precedent')}）")
         return 0
     scn = scan(args.vault)
     baseline = None

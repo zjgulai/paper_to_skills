@@ -8,6 +8,7 @@ expert_seats: ["AGT-002"]
 tags: [dependency-coordination, sla-propagation, dag-scheduling, orchestration, agt-002]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 跨主链依赖协调与 SLA 截止期传播（Cross-Chain Dependency Coordination & SLA Propagation）

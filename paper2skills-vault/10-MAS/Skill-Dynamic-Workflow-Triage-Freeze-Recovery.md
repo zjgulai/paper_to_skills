@@ -8,6 +8,7 @@ expert_seats: ["AGT-002"]
 tags: [orchestration, checkpoint, recovery, triage, multi-agent, agt-002]
 source: arxiv:2601.13671
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 场景自主编排需求分诊与异常冻结恢复（Dynamic Workflow Triage & Freeze-Recovery）

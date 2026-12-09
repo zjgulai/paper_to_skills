@@ -8,6 +8,7 @@ expert_seats: ["AGT-010"]
 tags: [industrial-design, ergonomics, usability, fuzzy-ahp, voc, agt-010]
 source: literature-review
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 工业设计人机工学与可用性验证（Industrial Design Ergonomic & Usability Validation）

@@ -8,6 +8,7 @@ expert_seats: ["AGT-011"]
 tags: [food-contact-material, fcm, ficks-diffusion, migration-limit, ppsu, silicone, agt-011]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # 母婴食品接触材料与化学迁移筛查（Baby Food-Contact Material Migration Screening）

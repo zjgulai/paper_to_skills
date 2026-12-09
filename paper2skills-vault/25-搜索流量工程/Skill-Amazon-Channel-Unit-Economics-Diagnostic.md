@@ -8,6 +8,7 @@ expert_seats: ["AGT-021"]
 tags: [amazon, unit-economics, contribution-margin, funnel-decomposition, c-040, agt-021]
 source: literature-review
 created: 2026-12-02
+roadmap_phase: phase4
 ---
 
 # Amazon 渠道单位经济与流量漏斗归因诊断（Amazon Channel Unit-Economics Diagnostic）

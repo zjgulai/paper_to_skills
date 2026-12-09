@@ -8,6 +8,7 @@ expert_seats: ["AGT-050"]
 tags: [least-privilege, authorization, policy-enforcement, security, c-016, agt-050]
 source: arxiv:2504.11703
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 最小权限与行动授权门禁（Least-Privilege Action Authorization Gate）

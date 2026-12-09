@@ -8,6 +8,7 @@ expert_seats: ["AGT-009"]
 tags: [stage-gate, business-case, product-definition, real-options, agt-009]
 source: literature-review
 created: 2026-12-01
+roadmap_phase: phase4
 ---
 
 # 产品定义与商业立项门禁评估（Product Definition & Business Case Gate）
