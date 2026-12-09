@@ -2,6 +2,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -20,7 +21,7 @@ class CommercialHomeDiagnosisContractTests(unittest.TestCase):
     def test_generated_home_uses_real_contract_and_fail_closed_copy(self):
         with tempfile.TemporaryDirectory(prefix="p2s-commercial-contract-") as temp_dir:
             subprocess.run(
-                ["python3", str(PREVIEW_SCRIPT), "--out", temp_dir],
+                [sys.executable, str(PREVIEW_SCRIPT), "--out", temp_dir],
                 cwd=PROJECT_ROOT,
                 check=True,
                 capture_output=True,
@@ -40,7 +41,7 @@ class CommercialHomeDiagnosisContractTests(unittest.TestCase):
     def test_preview_publishes_privacy_and_verified_access_surface(self):
         with tempfile.TemporaryDirectory(prefix="p2s-privacy-surface-") as temp_dir:
             subprocess.run(
-                ["python3", str(PREVIEW_SCRIPT), "--out", temp_dir],
+                [sys.executable, str(PREVIEW_SCRIPT), "--out", temp_dir],
                 cwd=PROJECT_ROOT,
                 check=True,
                 capture_output=True,
@@ -63,7 +64,7 @@ class CommercialHomeDiagnosisContractTests(unittest.TestCase):
     def test_preview_consent_layer_reserves_mobile_space_and_keeps_focus_visible(self):
         with tempfile.TemporaryDirectory(prefix="p2s-mobile-consent-") as temp_dir:
             subprocess.run(
-                ["python3", str(PREVIEW_SCRIPT), "--out", temp_dir],
+                [sys.executable, str(PREVIEW_SCRIPT), "--out", temp_dir],
                 cwd=PROJECT_ROOT,
                 check=True,
                 capture_output=True,
@@ -91,7 +92,7 @@ class CommercialHomeDiagnosisContractTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory(prefix="p2s-consent-behavior-") as temp_dir:
             subprocess.run(
-                ["python3", str(PREVIEW_SCRIPT), "--out", temp_dir],
+                [sys.executable, str(PREVIEW_SCRIPT), "--out", temp_dir],
                 cwd=PROJECT_ROOT,
                 check=True,
                 capture_output=True,
