@@ -7,7 +7,7 @@ DEPLOY_ROOT = PROJECT_ROOT / "paper2skills-services" / "deploy"
 
 
 class ReleaseGuardContractTests(unittest.TestCase):
-    def test_ci_workflows_install_the_pinned_service_test_dependencies(self):
+    def test_ci_workflow_installs_the_pinned_service_test_dependencies(self):
         test_requirements = (
             PROJECT_ROOT / "paper2skills-services" / "requirements-test.txt"
         ).read_text(encoding="utf-8")
@@ -15,29 +15,33 @@ class ReleaseGuardContractTests(unittest.TestCase):
         self.assertIn("httpx==0.28.1", test_requirements)
         self.assertIn("pytest==9.0.3", test_requirements)
 
-        for name in ("build-check.yml", "deploy.yml"):
-            workflow = (
-                PROJECT_ROOT / ".github" / "workflows" / name
-            ).read_text(encoding="utf-8")
-            self.assertIn(
-                "-r paper2skills-services/requirements-test.txt",
-                workflow,
-            )
+        workflow = self._workflow("build-check.yml")
+        self.assertIn(
+            "-r paper2skills-services/requirements-test.txt",
+            workflow,
+        )
 
     def test_ci_builds_static_pages_before_running_contract_tests(self):
-        workflow = (
-            PROJECT_ROOT / ".github" / "workflows" / "build-check.yml"
-        ).read_text(encoding="utf-8")
+        workflow = self._workflow("build-check.yml")
         self.assertLess(
             workflow.index("- name: Build playbook"),
             workflow.index("- name: Run contract tests"),
         )
 
-    def test_ci_workflow_builds_candidate_without_production_transport(self):
-        workflow = (PROJECT_ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
-        self.assertIn("Build guarded release candidate", workflow)
-        self.assertIn("build_release_candidate.py", workflow)
-        for forbidden in ("ssh ", "scp ", "rsync ", "StrictHostKeyChecking=no", "101.34.52.232", "rm -rf"):
+    def _workflow(self, name: str) -> str:
+        return (PROJECT_ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+
+    def test_retired_candidate_workflow_stays_absent(self):
+        # The path-A candidate workflow retired with the tencent-lighthouse chain:
+        # it packaged release artefacts for a host that is no longer a publish target.
+        self.assertFalse(
+            (PROJECT_ROOT / ".github" / "workflows" / "deploy.yml").exists(),
+            "retired .github/workflows/deploy.yml must stay deleted",
+        )
+
+    def test_active_ci_carries_no_production_transport(self):
+        workflow = self._workflow("build-check.yml")
+        for forbidden in ("ssh ", "scp ", "rsync ", "StrictHostKeyChecking=no", "101.34.52.232", "81.68.192.59", "rm -rf"):
             self.assertNotIn(forbidden, workflow)
 
     def test_systemd_candidate_pins_visitor_only(self):
