@@ -33,19 +33,14 @@ from stockout_l4_evidence import (
     validate_stockout_evidence_file,
 )
 
-GA4_MEASUREMENT_ID = "G-N9HJR3G0MR"
 # ③ 代码区显示上限。历史上是 60 行：徽章把「显示行数」当「代码总行数」写，
 # 复制出去是片段却标称可运行。2026-10-02 用户裁定改为**无上限**（0 = 不截断），
 # 徽章只写真实总行数，不再出现「已截断」与「复制不等于完整代码」。
 CODE_PREVIEW_MAX_LINES = 0
-# Webhook secrets must never be embedded in static HTML. Explicit Feishu actions
-# go through same-origin server routes where credentials remain server-side.
-FEISHU_WEBHOOK_URL = ""
-# 站点域名与企业联系邮箱的单一来源。设 P2S_SITE_DOMAIN / P2S_SITE_URL / P2S_ENTERPRISE_EMAIL
-# 即一次替换全站入口，默认指向生产工作台域名 skill.sagegogo.com。
+# 站点域名与站点 URL 的单一来源。设 P2S_SITE_DOMAIN / P2S_SITE_URL 即一次替换
+# 全站入口，默认指向生产工作台域名 skill.sagegogo.com。
 SITE_DOMAIN = os.environ.get("P2S_SITE_DOMAIN", "") or "skill.sagegogo.com"
 SITE_URL = (os.environ.get("P2S_SITE_URL", "") or f"https://{SITE_DOMAIN}").rstrip("/")
-ENTERPRISE_EMAIL = os.environ.get("P2S_ENTERPRISE_EMAIL", "") or f"skills@{SITE_DOMAIN}"
 CAPABILITY_TRUTH_PATH = BASE_DIR / "paper2skills-services" / "capabilities.json"
 
 
@@ -290,7 +285,6 @@ WF_CARD_CONFIG = {
     "WF-AE 搜索流量全链路优化":{"color": "#0369a1", "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8a3 3 0 0 1 3 3"/></svg>', "pattern": "hex"},
     "WF-AF MAS运营财务智能化":{"color": "#065f46", "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 6l4 4M14 14l4 4M6 18l4-4M14 10l4-4"/></svg>', "pattern": "dots"},
 }
-_WF_DEFAULT_COLORS = ["#555","#0369a1","#15803d","#dc2626","#7c3aed","#d97706","#0891b2"]
 _WF_PATTERNS = ["grid", "dots", "wave", "hex", "circuit"]
 
 
@@ -409,6 +403,51 @@ TOPIC_CARD_COLORS = {
     "ESG与绿色供应链":  {"color": "#15803d", "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12"/><path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6"/><path d="M8 2.34A10 10 0 0 0 2.34 8"/></svg>'},
 }
 _TOPIC_PATTERNS = ["dots", "wave", "grid", "hex", "circuit"]
+
+# ── 分类色板（DESIGN.md §1.7）─────────────────────────────────────────
+# 12 色等明度等彩度（oklch 53.5% / 0.085），槽位顺序与 css_builder 的 --domain-1..12 一致。
+# 相邻槽位色相差 ≥30°，所以按渲染顺序取模即可保证同屏相邻分类不撞色——勿按色相重排此表。
+CATEGORY_RAMP = [
+    "#586B9F", "#8C6530", "#357598", "#965D41", "#187C81", "#995857",
+    "#2D7D67", "#925874", "#697437", "#845C8B", "#4B7A4F", "#736298",
+]
+CATEGORY_TINTS = [
+    "#E5F0FF", "#FFEDD5", "#D9F5FF", "#FFE9DB", "#D3F9FA", "#FFE7E5",
+    "#D7F9ED", "#FFE6F4", "#EDF4D8", "#FDE8FF", "#E1F8E1", "#F3EBFF",
+]
+CATEGORY_DEFAULT = CATEGORY_RAMP[0]
+CATEGORY_N = len(CATEGORY_RAMP)
+_RAMP_SLOT = {hexes: i + 1 for i, hexes in enumerate(CATEGORY_RAMP)}
+
+
+def ramp_var(literal: str) -> str:
+    """把色板字面量换成同页可解析的 token；不在色板内就原样返回。
+
+    字面量只该出现在 data-URI SVG 这类独立文档里。宿主页自己的 inline style
+    用 token，暗色主题的 --domain-N 覆盖才会生效。
+    """
+    slot = _RAMP_SLOT.get(str(literal).upper())
+    return f"var(--domain-{slot})" if slot else literal
+
+
+def _apply_category_ramp(cfg: dict, order_key: str | None = None) -> None:
+    """按渲染顺序把一份分类卡片配置的 color/bg 换成 §1.7 色板（in-place）。
+
+    color 必须是字面量而不是 var(--…)：它会进 make_pattern_svg → data-URI SVG，
+    那是独立文档，解析不到宿主页的自定义属性。
+    """
+    keys = sorted(cfg, key=lambda k: str(cfg[k].get(order_key, ""))) if order_key else list(cfg)
+    for i, key in enumerate(keys):
+        cfg[key]["color"] = CATEGORY_RAMP[i % CATEGORY_N]
+        if "bg" in cfg[key]:
+            cfg[key]["bg"] = CATEGORY_TINTS[i % CATEGORY_N]
+
+
+_apply_category_ramp(PB_CARD_CONFIG, "num")
+_apply_category_ramp(WF_CARD_CONFIG)
+_apply_category_ramp(DOMAIN_CARD_CONFIG, "num")
+_apply_category_ramp(TOPIC_CARD_COLORS)
+_WF_DEFAULT_COLORS = list(CATEGORY_RAMP)
 
 WORKFLOW_RULES = {
     "WF-A 智能补货": ["供应链", "库存", "补货", "demand", "forecast", "lead-time", "safety-stock", "logistics"],

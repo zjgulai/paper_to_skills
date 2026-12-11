@@ -1,6 +1,15 @@
 # paper2skills-services
 
-FastAPI 后端服务候选（`p2s-service`），端口 8765。接口是否可用以 `capabilities.json` 为唯一真值；Agent、MAS、飞书自动化和登录当前均不得表述为在线能力。
+FastAPI 后端服务（容器名 `p2s-api`），端口 8765。接口是否可用以 `capabilities.json` 为唯一真值。
+
+> **2026-12-11 商务层下线**：本服务已从「商务后端」收敛为「能力真值 + MAS 执行」两个面。
+> `app.py` 由 **1,789 行 → 340 行**（实测 `git diff --stat`：+59 / −1,508）。
+> 删除的路由组：`/api/diagnosis*`、`/api/chat`、`/api/agent*`、`/api/reports*`、`/api/privacy/*`、
+> `/api/feishu*`、`/api/v1/skills/*`、`/api/daily-inspect`、`/auth/*`（连同 SQLite 会话库、`DEEPSEEK_*` 调用、
+> freemium 配额与 `upgrade_url`、`feishu_oauth.py`、`daily_inspect.sh`、`FEISHU_OAUTH_SETUP.md`）。
+> **现存路由只有** `/healthz`、`/api/capabilities`、`/api/mas/*`；`capabilities.json` 由 13 条降到 **3 条**。
+> 复活上述任何接口都需重新设计并过门禁——`tests/test_capability_truth.py` 的 `RETIRED_ROUTE_PREFIXES`
+> 会把它们逐个判红。
 
 ---
 
@@ -13,11 +22,11 @@ FastAPI 后端服务候选（`p2s-service`），端口 8765。接口是否可用
 | 服务器 | `root@81.68.192.59` |
 | Compose 项目 / 工作目录 | `paper2skills-workbench` / `/opt/paper2skills-workbench` |
 | 服务 | `p2s-api`（镜像 `paper2skills-api:$P2S_TAG`，端口 8765 **只在 `p2s-net` 内**，不对外发布） |
-| 前端 | `p2s-web`（`127.0.0.1:8092→8080`，`read_only` + tmpfs），`/api/` `/auth/` 反代到 `p2s-api:8765` |
+| 前端 | `p2s-web`（`127.0.0.1:8092→8080`，`read_only` + tmpfs），仅 `/api/` 反代到 `p2s-api:8765`（`/auth/` 反代块已随商务层删除，见 `deploy/nginx.conf:38`） |
 | 进程管理 | `docker compose -f deploy/compose.yml`（回滚 = 切 `P2S_TAG` 镜像标签） |
 | 日志 | `docker compose -f deploy/compose.yml logs -f p2s-api` |
-| 数据库 | 容器内 `/data/paper2skills/reports.db`，宿主卷 `/opt/paper2skills-workbench/data/`（**不在发布包内，任何发布动作都不得清空或覆盖**） |
-| 环境变量注入 | `deploy/compose.yml` 的 `environment:`；密钥不入库 |
+| 数据库 | **容器栈内已无数据库**：SQLite 会话库、`/data/paper2skills` 卷与 `P2S_DB_PATH` 随商务层一并删除（实测 `git diff deploy/compose.yml`：`volumes:` 整段与 3 个 env 已移除；`git diff deploy/Dockerfile.api`：`RUN mkdir -p /data/paper2skills` 与 `skill-index.json` COPY 已移除）。宿主上 `/opt/paper2skills-workbench/data/` 若仍存在，属历史遗留数据，**不在发布包内、任何发布动作都不得清空或覆盖**，其去留待单独裁定 |
+| 环境变量注入 | `deploy/compose.yml` 的 `environment:` 现仅 2 项（实测：`P2S_IDENTITY_MODE: visitor_only`、`SITE_URL`）；密钥不入库 |
 
 > 下表是**已退役链路**（`skills.lute-tlz-dddd.top`，2026-12-08 起不再发布，站点仍可读）。
 > `p2s-service` 与上面的 `p2s-api` 是两套独立进程，不要混用其路径与日志命令。
@@ -29,7 +38,7 @@ FastAPI 后端服务候选（`p2s-service`），端口 8765。接口是否可用
 | 进程管理 | `systemd` (`p2s-service.service`) |
 | 日志 | `journalctl -u p2s-service -f` |
 | 源码路径 | `/opt/paper2skills/service/` |
-| 数据库 | `/opt/paper2skills/service/reports.db` (SQLite) |
+| 数据库 | `/opt/paper2skills/service/reports.db` (SQLite)——**仓库侧已无该表的实现**，此为宿主机上的历史数据 |
 
 ---
 
@@ -52,27 +61,22 @@ P2S_IDENTITY_MODE=visitor_only
 # P2S_PORTAL_ASSERTION_AUDIENCE=paper2skills
 # P2S_PORTAL_ASSERTION_ISSUER=lute-portal
 
-# 飞书数据接入（企业试点候选）
-P2S_FEISHU_APP_ID=xxx                            # 飞书自建应用 App ID
-P2S_FEISHU_APP_SECRET=xxx                        # 飞书自建应用 Secret
-FEISHU_TENANT_ACCESS_TOKEN=xxx                   # 静态 Token（有 App ID/Secret 时自动刷新）
+# 能力真值与 CORS（app.py:30-52 读取）
+SITE_URL=https://skill.sagegogo.com              # 进 CORS allow_origins；生产 compose 已显式设同值
+P2S_CAPABILITY_TRUTH_PATH=                       # 留空即用同目录 capabilities.json
+P2S_CORS_ORIGINS=                                # 逗号分隔的额外放行源；留空即不追加
 
-# 当前不要配置为可用承诺
-# DEEPSEEK_API_KEY / FEISHU_WEBHOOK_URL / FEISHU_APP_ID / FEISHU_APP_SECRET
-# 分析、自动推送和飞书登录仍为 unavailable；配置存在也不能绕过 capabilities.json。
-
-# 鉴权
-P2S_INSPECT_SECRET=xxx                           # 每日巡检接口鉴权密钥
-P2S_API_KEY=p2s_xxx                              # 单个企业试点 API Key；未配置时 API 失败关闭
-P2S_API_KEYS=p2s_xxx,p2s_yyy                     # 可选：逗号分隔的轮换 Key 列表
-
-# 可选
-P2S_DB_PATH=/opt/paper2skills/service/reports.db
-P2S_FREE_MONTHLY_LIMIT=10                        # 历史字段；Agent unavailable 时不生效、不展示
-P2S_REPORT_RETENTION_DAYS=30                     # 服务端报告保留天数
-P2S_DIAGNOSIS_RETENTION_DAYS=30                  # 诊断元数据保留天数
-P2S_SKILL_INDEX=/opt/paper2skills/html/assets/skill-index.json
+# MAS 工作流根目录（app.py 读取；容器内未挂载时 _get_mas() 返回 None → 503 MAS not available）
 MAS_ROOT=/opt/paper2skills/mas
+
+# 飞书数据接入 / 每日巡检 / 企业试点 Key —— 2026-12-11 起全部无读取方
+# P2S_FEISHU_APP_ID / P2S_FEISHU_APP_SECRET / FEISHU_TENANT_ACCESS_TOKEN
+# FEISHU_WEBHOOK_URL / P2S_INSPECT_SECRET / P2S_API_KEY / P2S_API_KEYS
+# DEEPSEEK_API_KEY / P2S_DB_PATH / P2S_FREE_MONTHLY_LIMIT
+# P2S_REPORT_RETENTION_DAYS / P2S_DIAGNOSIS_RETENTION_DAYS / P2S_SKILL_INDEX
+# 上述变量在 paper2skills-services 的非测试代码里已 **0 个读取方**（实测 grep），
+# 配置它们不能开启任何能力；能力开关的唯一真值仍是 capabilities.json。
+# （DEEPSEEK_API_KEY / CLIPROXY_* / EVOLVE_MODEL 仍被 skill-evolution 脚本读取，那是离线工具链，不是本服务。）
 ```
 
 ---
@@ -84,6 +88,11 @@ MAS_ROOT=/opt/paper2skills/mas
 - `docs/receipts/P0-6C_LOCAL_RELEASE_CANDIDATE_RECEIPT.md`
 - `artifacts/p0-6c-local-release-candidate-2026-08-13/packages/`
 - `paper2skills-services/deploy/RELEASE_GATE.md`
+
+> ⚠ **以下四段（P0-6C 起至 B5）取证对象是已退役链路那台宿主机上的 systemd `p2s-service` 与共享
+> `skills.conf`，不是 2026-12-08 裁定后的发布目标（`/opt/paper2skills-workbench` 容器栈）。
+> 它们作为门禁历史保留，不得据此执行当前部署；其中提到的 `feishu_user` canary、`enterprise_pilot`
+> 等身份面已随商务层下线（B5 的 24 小时 canary 授权于 2026-08-15 到期）。**
 
 当前三个发布单元必须保持独立：静态目录、`p2s-service`、共享 `skills.conf`。`skills.conf` 候选只能由 `build_skills_conf_candidate.py` 基于新鲜 baseline 和完整 SHA-256 生成；不得复制泛化 Nginx 示例覆盖共享入口。
 
@@ -97,57 +106,64 @@ P0-6I-B5 已在授权生产门禁中完成正式 key/role custody、三份实体
 
 ---
 
-## API 路由速查
+## API 路由速查（2026-12-11 商务层下线后全量）
 
-| 方法 | 路径 | 用途 | 鉴权 |
+`app.py` 现注册 **7 条**路由，实测 `grep -n "@app\.\(get\|post\)" app.py`：
+
+| 方法 | 路径 | 用途 | 鉴权 / 失败关闭 |
 |------|------|------|------|
-| GET | `/api/capabilities` | 返回角色化能力真值；匿名 visitor，B5 唯一 canary 可为 feishu_user | `portal_assertion_v2`；无效/无授权统一失败关闭 |
-| POST | `/api/diagnosis` | 证据绑定诊断；缺数、冲突、超时或模型失败时明确降级 | 请求内数据授权契约 |
-| POST | `/api/diagnosis/{id}/confirm` | 记录人工边界确认；不代表结论审批或自动执行授权 | 诊断 ID + 明确确认 |
-| POST | `/api/agent` | 固定失败关闭，不调用模型；等待独立 Agent 契约 | 当前真值为 unavailable |
-| POST | `/api/chat` | 固定失败关闭，不调用模型；等待独立 Chat 契约 | 当前真值为 unavailable |
-| POST | `/api/agent/check-limit` | Agent 不可用时同步失败关闭 | 当前真值为 unavailable |
-| POST | `/api/agent/record-usage` | Agent 不可用时不记录用量 | 当前真值为 unavailable |
-| POST | `/api/reports` | 显式同意远端同步后保存 Agent 报告；默认 30 天清理 | `remote_sync_consent=true` + session key |
-| GET  | `/api/reports` | 按 session key 查询未过期报告 | session key |
-| DELETE | `/api/reports/{id}` | 删除属于指定 session key 的报告 | session key |
-| GET | `/api/privacy/status` | 查询当前存储默认值、保留期与处理者边界 | 无 |
-| GET | `/api/privacy/export` | 导出当前匿名 session 的报告与用量记录 | session key |
-| DELETE | `/api/privacy/data` | 删除当前匿名 session 的报告与用量记录 | session key |
-| DELETE | `/api/privacy/account` | 登录能力关闭时固定失败；仅未来显式 OAuth 模式可删除账号资料 | 当前 unavailable |
-| GET  | `/api/feishu-data` | 企业试点只读拉取飞书多维表格 | 服务端显式配置的 Bearer Key + 字段白名单 |
-| GET  | `/api/feishu-data/schema` | 查看字段模板 | 无 |
-| GET  | `/api/v1/skills/search` | 企业试点搜索 Skill | 服务端显式配置的 Bearer Key |
-| GET  | `/api/v1/skills/{id}` | 企业试点 Skill 详情 | 服务端显式配置的 Bearer Key |
-| POST | `/api/daily-inspect` | cron 每日巡检 | 必须配置非空 `P2S_INSPECT_SECRET` |
-| POST | `/api/feishu-callback` | 当前固定失败关闭，不创建外部消息或模型任务 | 当前真值为 unavailable |
-| POST | `/api/feishu-event` | 当前固定失败关闭，不读取文档或调用模型 | 当前真值为 unavailable |
-| POST | `/api/mas/run` | 当前固定失败关闭，不触发工作流 | 当前真值为 unavailable |
-| GET  | `/api/mas/run/{id}` | 当前固定失败关闭 | 当前真值为 unavailable |
-| POST | `/api/mas/approve/{id}` | 当前固定失败关闭 | 当前真值为 unavailable |
-| POST | `/api/mas/reject/{id}` | 当前固定失败关闭 | 当前真值为 unavailable |
-| GET  | `/api/mas/workflows` | 当前固定失败关闭 | 当前真值为 unavailable |
-| GET  | `/auth/login` | 当前固定 503；等待身份与 tier 映射独立门禁 | capability unavailable |
-| GET  | `/auth/callback` | 当前固定 503，不交换 token | capability unavailable |
-| GET  | `/auth/me` | visitor-only 模式返回匿名身份 | 不信任 `p2s_auth` Cookie |
+| GET | `/healthz` | 容器健康探针，只回 `status` / `service` / `identity_mode`，不披露密钥 | 无 |
+| GET | `/api/capabilities` | 返回角色化能力真值（现为 3 条：`public_knowledge` / `agent_catalog` / `mas_execution`）；真值源缺失、结构非法、`capabilities` 为空或 `default_role` 不在 `roles` 内 → **503 `capability_truth_unavailable`** | `portal_assertion_v2`；无效/无授权统一回落 visitor |
+| POST | `/api/mas/run` | 排队触发一次 MAS 工作流（后台执行，回 `run_id`） | 先查 `mas_execution`；真值 `unavailable` → **503**，MAS 未挂载 → 503 `MAS not available`，未知工作流 → 400 |
+| GET | `/api/mas/run/{run_id}` | 查询该 run 的状态与结果 | 同上；不在内存表 → 404 |
+| POST | `/api/mas/approve/{run_id}` | HITL 通过后恢复 run | 同上；`resume` 失败 → 400 |
+| POST | `/api/mas/reject/{run_id}` | HITL 拒绝后终止 run | 同上 |
+| GET | `/api/mas/workflows` | 列出可用工作流、运行时模式与待审批项 | 同上 |
+
+> **`/api/mas/*` 目前是失败关闭的**：`capabilities.json` 把 `mas_execution` 记为 `unavailable`，
+> 所以七个路由里只有 `/healthz` 与 `/api/capabilities` 实际可服务。**不要据此声称 Agent 在线执行**。
+> 503 响应体固定含 `capabilities_url` 指向 `/agents.html`（该页在站点上确实存在，是目录页而非执行页）。
+
+### 已删除、且被测试钉住不得复活的路由
+
+| 路由组 | 删除前状态 | 复活需过什么 |
+|---|---|---|
+| `/api/diagnosis`、`/api/diagnosis/{id}/confirm` | 证据绑定诊断 + 人工边界确认 | 需重新设计数据授权契约与 SQLite 存储；`tests/test_capability_truth.py` 的 `RETIRED_ROUTE_PREFIXES` 直接判红 |
+| `/api/chat`、`/api/agent`、`/api/agent/check-limit`、`/api/agent/record-usage` | 固定 503，从未调用模型 | 同上（含 `DEEPSEEK_*` 出网链路） |
+| `/api/reports`（POST/GET/DELETE） | 需 `remote_sync_consent=true` + session key | 需重新定义报告存储、保留期与删除路径 |
+| `/api/privacy/status`、`/export`、`/data`、`/account` | 匿名会话导出/删除 | **注意**：这些路由删除后，站点不再有服务端删除面；隐私承诺需按新现实重写，不得沿用旧 `privacy.html` 文案 |
+| `/api/feishu-data`、`/api/feishu-data/schema`、`/api/feishu-callback`、`/api/feishu-event` | 试点只读拉表 / 卡片回调 / 事件订阅 | 需飞书自建应用凭据注入 + 字段白名单设计（`requests` 依赖已随之下线） |
+| `/api/v1/skills/search`、`/api/v1/skills/{id}` | Bearer Key 企业试点 | 需重新引入 Key 体系与 `P2S_SKILL_INDEX` 装载 |
+| `/api/daily-inspect` | cron 巡检，`P2S_INSPECT_SECRET` 鉴权 | `daily_inspect.sh` 已 `git rm` |
+| `/auth/login`、`/auth/callback`、`/auth/me` | 503 / visitor 匿名身份 | `feishu_oauth.py` 已删；身份模式仍由 `portal_identity*.py` 处理，但不再有登录入口 |
 
 ---
 
 ## 只读运维命令
 
+**发布目标（容器栈，`root@81.68.192.59`）**：
+
 ```bash
-# 查看日志（实时）
-journalctl -u p2s-service -f
+# 日志
+docker compose -f deploy/compose.yml logs --tail 50 p2s-api
+docker compose -f deploy/compose.yml logs -f p2s-api
 
-# 查看最近 50 条日志
-journalctl -u p2s-service -n 50
+# 进程与镜像（回滚点是镜像标签，不是目录）
+docker compose -f deploy/compose.yml ps
+docker image ls paper2skills-api
+docker inspect --format '{{json .Config.Image}}' p2s-api
 
-# 检查服务状态
-sudo systemctl status p2s-service
+# 只读接口回读（在宿主机上，8765 不在公网发布）
+curl -sS http://127.0.0.1:8765/healthz
+curl -sS http://127.0.0.1:8765/api/capabilities | head -c 400
+```
 
-# 查看数据库
-sqlite3 /opt/paper2skills/service/reports.db ".tables"
-sqlite3 /opt/paper2skills/service/reports.db "SELECT count(*) FROM agent_reports;"
+**已退役链路（`ubuntu@101.34.52.232` 宿主机 systemd，2026-12-08 起不再发布）**：
+
+```bash
+journalctl -u p2s-service -n 50          # 只读日志
+sudo systemctl status p2s-service         # 只读状态
+sqlite3 /opt/paper2skills/service/reports.db ".tables"   # 历史库；仓库侧已无该表实现
 ```
 
 重启、接口 POST、Nginx reload、文件替换或清理均不属于只读操作，必须使用对应的独立门禁与回执。
@@ -156,58 +172,40 @@ sqlite3 /opt/paper2skills/service/reports.db "SELECT count(*) FROM agent_reports
 
 ## 回滚 SOP
 
+⚠ **旧版本节写的 `systemctl stop` + `cp app.py.bak` 属已退役链路，且其备份源 `app.py.bak` 对应的仓库实现已删除，照此操作会把一个已下线商务版 app.py 推回线上——不得执行。**
+
+发布目标链路的回滚 = 切回上一个不可变镜像标签。`make deploy` 在覆盖任何东西之前会给在跑容器打 `pre-<STAMP>` 标签（`Makefile:117`），并把旧 `deploy/` 打包备份，回滚命令由同一次发布打印出来（`Makefile:143`）：
+
 ```bash
-# 1. 停止服务
-sudo systemctl stop p2s-service
+# 只回滚应用（未改 compose/nginx 时）
+ssh -i "$P2S_SSH_KEY" -o IdentitiesOnly=yes root@81.68.192.59 \
+  'cd /opt/paper2skills-workbench && P2S_TAG=pre-<STAMP> docker compose -f deploy/compose.yml up -d --no-build --force-recreate'
 
-# 2. 恢复上一版本（从备份）
-cp /opt/paper2skills/service/app.py.bak /opt/paper2skills/service/app.py
-
-# 3. 重启
-sudo systemctl start p2s-service
-
-# 4. 验证
-curl http://localhost:8765/api/mas/workflows
+# 本批若同时改了 compose.yml / nginx.conf，先解回滚包再执行上面那条
+ssh -i "$P2S_SSH_KEY" -o IdentitiesOnly=yes root@81.68.192.59 \
+  'tar -xzf <BACKUP_DIR>/deploy.pre-<STAMP>.tar.gz -C /opt/paper2skills-workbench'
 ```
+
+> **本批特别提醒**：2026-12-11 商务层下线改了 `deploy/compose.yml`（去掉 3 个 env + `volumes:`）与
+> `deploy/nginx.conf`（去掉 `/auth/` 块）。若将来发布这一批，**回滚必须走解包那条**，
+> 只切 `P2S_TAG` 会把新 compose 配旧镜像或反之。发布本身仍未获授权。
 
 ---
 
-## cron 每日巡检
+## 定时任务与每日巡检（仓库侧实现已删除）
 
-> **本仓库对定时器的证据只落在已退役链路上**，且自 2026-12-08 起脚本默认请求
-> `https://skill.sagegogo.com`（唯一发布目标）。在动手前必须回服务器实查，不要照抄下表。
+`paper2skills-services/daily_inspect.sh` 已于 2026-12-11 `git rm`，`/api/daily-inspect` 路由与
+`P2S_INSPECT_SECRET` 读取方同时不存在。**因此本节原先的操作步骤（编辑脚本 `SKUS_JSON`、
+用 `curl -X POST …/api/daily-inspect` 手工触发、`push_feishu_text()` 群通知）在仓库内已不可执行**，
+不再作为可照做的流程保留。
 
-退役链路（`101.34.52.232`）上曾有的配置——`docs/receipts/P0-3_CREDENTIAL_REMEDIATION_RECEIPT.md:98`
-是仓库内唯一一次只读复查记录：
-
-```bash
-# crontab -l 查看
-0 9 * * * /opt/paper2skills/service/daily_inspect.sh
-```
-
-脚本路径：`/opt/paper2skills/service/daily_inspect.sh`（宿主机 systemd 链路的服务副本，
-**不是**本仓库这份 `paper2skills-services/daily_inspect.sh`；两者互不同步）
-
-当前链路（`81.68.192.59`）是否配有 crontab，本仓库**没有留证据**。核对方式（只读）：
+仍成立的两条事实：
+- 退役链路宿主机上是否还挂着 `0 9 * * * /opt/paper2skills/service/daily_inspect.sh` **未复核**——
+  仓库内唯一一次只读复查是 `docs/receipts/P0-3_CREDENTIAL_REMEDIATION_RECEIPT.md:98`。该脚本副本在宿主机上，
+  与本仓库那份不同步；要不要停，属单独授权项。
+- 发布目标侧（`81.68.192.59`）本来就没调度器：`p2s-api` 容器不带 cron，`deploy/compose.yml` 也没有 cron 服务。
+  只读核对方式：
 
 ```bash
 ssh -i "$P2S_SSH_KEY" -o IdentitiesOnly=yes root@81.68.192.59 'crontab -l'
-```
-
-`p2s-api` 容器自身不带调度器，`deploy/compose.yml` 也没有 cron 服务，所以若这里显示为空，
-巡检就不会自动发生——需要手工触发时直接调接口（`app.py:1088`）：
-
-```bash
-curl -sS --fail -X POST https://skill.sagegogo.com/api/daily-inspect \
-  -H "Content-Type: application/json" \
-  --data-binary "{\"secret\":\"$P2S_INSPECT_SECRET\",\"skus\":[{\"id\":\"SKU-001\",\"name\":\"硅胶婴儿餐具\",\"dos\":28,\"acos\":32}]}"
-```
-
-⚠ 接口是**异步**的：回 `{"code":0,...}` 只表示任务已入队，实际产出走 `push_feishu_text()`
-群通知；`skus` 传空数组同样会推一条「无数据」告警，**不要用空列表做连通性探针**。
-另外 `P2S_INSPECT_SECRET` 未配置时直接 401（fail closed），不会执行巡检。
-
-修改巡检 SKU 列表：编辑脚本的 `SKUS_JSON` 变量，格式：
-```json
-[{"name":"暖奶器","id":"SKU-001","dos":28,"acos":32},...]
 ```

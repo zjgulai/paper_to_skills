@@ -31,7 +31,7 @@ This gate changed only the local checkout and local preview. It did not connect 
 - `paper2skills-skills/playbook-generator/scripts/preview_commercial_home.py`
 - `README.md`
 - `paper2skills-services/README.md`
-- `docs/ops/COMMERCIAL_SITE_EXECUTION_TODO.md`
+- `docs/ops/COMMERCIAL_SITE_EXECUTION_TODO.md`（该文件已于 2026-12-11 随商务层删除）
 - generated `playbook/` output, including `privacy.html`
 
 ## Verification

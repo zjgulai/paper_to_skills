@@ -26,14 +26,11 @@ from builders.site_config import (
     AGENT_CATALOG,
     BASE_DIR,
     CODE_PREVIEW_MAX_LINES,
-    ENTERPRISE_EMAIL,
-    GA4_MEASUREMENT_ID,
     KNOWN_SKILL_IDS,
     PlaybookSkill,
     SKILL_HANDBOOK_MAP,
     SITE_DOMAIN,
     SITE_URL,
-    capability_is_actionable,
     load_capability_truth,
 )
 from builders.evidence_audit import _contains_commercial_metric, render_evidence_statement
@@ -41,39 +38,121 @@ from builders.skill_parser import display_title, slugify
 from builders.biz_axis_builder import render_skill_axis_strip
 
 def render_auth_widget(suffix: str = "") -> str:
-    """Render no login route unless the shared truth explicitly enables it."""
-    if not capability_is_actionable("feishu_login"):
-        return (
-            f'<div id="p2s-auth-widget{suffix}" class="p2s-auth-boundary" '
-            'style="margin-left:8px;display:flex;align-items:center;gap:6px;color:var(--muted,#6E5A5E);font-size:12px;white-space:nowrap" '
-            'title="Portal 身份尚未映射到产品角色">'
-            '<span>访客模式</span></div>'
-        )
+    """Render the static identity boundary; the site ships no login surface."""
     return (
-        f'<div id="p2s-auth-widget{suffix}" style="margin-left:8px;display:flex;align-items:center;gap:8px">'
-        f'<span id="p2s-user-avatar{suffix}" style="width:22px;height:22px;border-radius:6px;display:none;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-size:12px;font-weight:700;flex:0 0 auto"></span>'
-        f'<span id="p2s-user-name{suffix}" style="font-size:12px;color:var(--muted);display:none;white-space:nowrap"></span>'
-        f'<a id="p2s-login-btn{suffix}" href="/auth/login" style="font-size:12px;padding:5px 10px;background:var(--accent);color:#fff;border-radius:6px;text-decoration:none;white-space:nowrap">飞书登录</a>'
-        '</div>'
+        f'<div id="p2s-auth-widget{suffix}" class="p2s-auth-boundary" '
+        'style="margin-left:8px;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap" '
+        'title="Portal 身份尚未映射到产品角色">'
+        '<span>访客模式</span></div>'
     )
 
 
-def render_auth_bootstrap(suffix: str = "") -> str:
-    """Ship no auth request code while login is unavailable."""
-    if not capability_is_actionable("feishu_login"):
-        return ""
-    return f"""
-  fetch('/auth/me', {{credentials: 'include', cache: 'no-store'}}).then(function(r){{ return r.json(); }}).then(function(u){{
-    if (u && u.name) {{
-      var nameNode = document.getElementById('p2s-user-name{suffix}');
-      var avatarNode = document.getElementById('p2s-user-avatar{suffix}');
-      var loginNode = document.getElementById('p2s-login-btn{suffix}');
-      if (nameNode) {{ nameNode.textContent = u.name; nameNode.style.display = 'inline'; }}
-      if (avatarNode) {{ avatarNode.textContent = String(u.name).slice(0, 1); avatarNode.style.display = 'inline-flex'; avatarNode.title = u.name; }}
-      if (loginNode) {{ loginNode.textContent = '退出'; loginNode.href = '#'; loginNode.onclick = function(){{ fetch('/auth/logout', {{method: 'POST', credentials: 'include'}}).then(function(){{ location.reload(); }}); return false; }}; }}
-    }}
-  }}).catch(function(){{}});
-"""
+def theme_bootstrap() -> str:
+    """Resolve the theme before first paint so the page never flashes the wrong palette.
+
+    Must stay inline and blocking in <head>: any external script would let the
+    browser paint the light palette first, then repaint dark.
+    """
+    return (
+        '<script>'
+        '(function(){try{'
+        'var s=localStorage.getItem("p2s-theme");'
+        'var m=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;'
+        'var t=(s==="dark"||s==="light")?s:(m?"dark":"light");'
+        'document.documentElement.setAttribute("data-theme",t);'
+        'document.documentElement.style.colorScheme=t;'
+        '}catch(e){document.documentElement.setAttribute("data-theme","light");}})();'
+        '</script>'
+    )
+
+
+def theme_switch_script() -> str:
+    """Wire the toggle button and follow the OS preference until the user chooses.
+
+    Emitted from <body> scripts, so it is a plain string: no f-string brace
+    doubling, and both page shells share one implementation.
+    """
+    return """(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  function apply(next) {
+    root.setAttribute('data-theme', next);
+    root.style.colorScheme = next;
+    // Canvas renderers bake colours at draw time, so they cannot follow the
+    // CSS variables the way DOM surfaces do.
+    document.dispatchEvent(new CustomEvent('p2s:theme', { detail: { theme: next } }));
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem('p2s-theme', next); } catch (e) {}
+    });
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function (e) {
+      try { if (localStorage.getItem('p2s-theme')) return; } catch (err) { return; }
+      apply(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+})();"""
+
+
+def theme_toggle_button() -> str:
+    return (
+        '<button class="theme-toggle" id="theme-toggle" type="button" '
+        'aria-label="切换深浅色主题" title="切换深浅色主题">'
+        '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="4.5"/>'
+        '<path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77'
+        'M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>'
+        '</button>'
+    )
+
+
+def search_trigger() -> str:
+    return (
+        '<button class="search-trigger" id="search-trigger" type="button" '
+        'aria-label="打开搜索面板（⌘K）" aria-haspopup="dialog">'
+        '<span>搜索技能 / 业务节点 / 入口…</span>'
+        '<kbd class="kbd">⌘K</kbd>'
+        '</button>'
+    )
+
+
+def command_palette_markup() -> str:
+    """The ⌘K palette shell. Result rows are rendered by assets/search.js."""
+    return (
+        '<div class="cmdk-backdrop" id="cmdk-backdrop" hidden></div>'
+        '<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" '
+        'aria-label="搜索面板" hidden>'
+        '<div class="cmdk-input-row">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>'
+        '<input class="cmdk-input" id="cmdk-input" type="text" autocomplete="off" '
+        'spellcheck="false" placeholder="搜索技能 / 业务节点 / 常用入口…" '
+        'role="combobox" aria-expanded="false" aria-controls="cmdk-list" '
+        'aria-autocomplete="list" aria-label="搜索技能、业务节点与常用入口">'
+        '<button class="cmdk-clear" id="cmdk-clear" type="button" hidden>清除</button>'
+        '<kbd class="kbd">Esc</kbd>'
+        '</div>'
+        '<div class="cmdk-list" id="cmdk-list" role="listbox" '
+        'aria-label="搜索结果"></div>'
+        '<div class="cmdk-footer">'
+        '<span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> 移动</span>'
+        '<span><kbd class="kbd">↵</kbd> 打开</span>'
+        '<span><kbd class="kbd">Esc</kbd> 关闭</span>'
+        '</div>'
+        '</div>'
+    )
 
 
 def build_capability_gate_js() -> str:
@@ -113,151 +192,6 @@ def build_capability_gate_js() -> str:
 """
 
 
-def privacy_consent_bootstrap(nav: str = "") -> str:
-    """Load optional analytics only after explicit consent."""
-    privacy_url = f"{nav}privacy.html"
-    return f"""
-  <style>
-  .p2s-consent{{position:fixed;z-index:10000;right:20px;bottom:20px;max-width:480px;padding:14px 18px;background:var(--panel,#FFFFFF);color:var(--ink,#23191B);border:1px solid var(--line-strong,#D5BDBB);border-radius:10px;box-shadow:0 12px 32px rgba(35,25,27,.10);display:none;align-items:center;gap:14px;font-size:12.5px;line-height:1.55}}
-  .p2s-consent.is-visible{{display:flex}}
-  body.p2s-consent-visible{{padding-bottom:var(--p2s-consent-reserve,0px);scroll-padding-bottom:var(--p2s-consent-reserve,0px)}}
-  .p2s-consent p{{margin:0;flex:1;color:var(--ink-2,#4A3A3D)}}
-  .p2s-consent a{{color:var(--accent-dark,#863445);font-weight:600;text-underline-offset:3px}}
-  .p2s-consent-actions{{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}}
-  .p2s-consent button{{min-height:34px;padding:6px 12px;border-radius:6px;border:1px solid var(--line-strong,#D5BDBB);background:var(--panel-2,#F7EFEF);color:var(--ink,#23191B);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}}
-  .p2s-consent button[data-consent='granted']{{background:var(--accent,#A8485B);border-color:var(--accent,#A8485B);color:#FFFFFF}}
-  @media(max-width:640px){{.p2s-consent{{left:16px;right:16px;align-items:stretch;flex-direction:column}}.p2s-consent-actions button{{flex:1}}}}
-  </style>
-  <script>
-  (function(){{
-    const consentKey='p2s_analytics_consent';
-    const consentBodyClass='p2s-consent-visible';
-    const consentReserveProperty='--p2s-consent-reserve';
-    const consentGap=16;
-    let consentResizeObserver=null;
-    let consentMeasureFrame=0;
-    let consentLifecycleListenersInstalled=false;
-    let consentVisualViewport=null;
-    window.dataLayer=window.dataLayer||[];
-    window.__p2sAnalyticsEnabled=false;
-    window.gtag=window.gtag||function(){{
-      if(window.__p2sAnalyticsEnabled) window.dataLayer.push(arguments);
-    }};
-    function enableAnalytics(){{
-      if(window.__p2sAnalyticsEnabled) return;
-      window.__p2sAnalyticsEnabled=true;
-      const script=document.createElement('script');
-      script.async=true;
-      script.src='https://www.googletagmanager.com/gtag/js?id={GA4_MEASUREMENT_ID}';
-      document.head.appendChild(script);
-      window.dataLayer.push(['js',new Date()]);
-      window.dataLayer.push(['config','{GA4_MEASUREMENT_ID}',{{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false}}]);
-    }}
-    function getVisibleConsentBanner(){{
-      const banner=document.getElementById('p2s-consent');
-      return banner&&banner.classList.contains('is-visible')?banner:null;
-    }}
-    function updateConsentReserve(){{
-      const banner=getVisibleConsentBanner();
-      if(!banner||!document.body) return;
-      if(consentMeasureFrame) cancelAnimationFrame(consentMeasureFrame);
-      consentMeasureFrame=requestAnimationFrame(function(){{
-        consentMeasureFrame=0;
-        if(!banner.isConnected||!banner.classList.contains('is-visible')) return;
-        const rect=banner.getBoundingClientRect();
-        const bottomOffset=Math.max(0,window.innerHeight-rect.bottom);
-        const reserve=Math.ceil(rect.height+bottomOffset+consentGap);
-        if(Number.isFinite(reserve)&&reserve>0){{
-          document.body.style.setProperty(consentReserveProperty,reserve+'px');
-        }}
-      }});
-    }}
-    function installConsentLifecycleListeners(){{
-      if(consentLifecycleListenersInstalled) return;
-      window.addEventListener('resize',updateConsentReserve,{{passive:true}});
-      window.addEventListener('orientationchange',updateConsentReserve);
-      consentVisualViewport=window.visualViewport||null;
-      if(consentVisualViewport) consentVisualViewport.addEventListener('resize',updateConsentReserve,{{passive:true}});
-      document.addEventListener('focusin',keepFocusedContentVisible);
-      consentLifecycleListenersInstalled=true;
-    }}
-    function removeConsentLifecycleListeners(){{
-      if(!consentLifecycleListenersInstalled) return;
-      window.removeEventListener('resize',updateConsentReserve);
-      window.removeEventListener('orientationchange',updateConsentReserve);
-      if(consentVisualViewport) consentVisualViewport.removeEventListener('resize',updateConsentReserve);
-      document.removeEventListener('focusin',keepFocusedContentVisible);
-      consentVisualViewport=null;
-      consentLifecycleListenersInstalled=false;
-    }}
-    function showConsent(banner){{
-      document.body.classList.add(consentBodyClass);
-      installConsentLifecycleListeners();
-      if(typeof ResizeObserver==='function'){{
-        consentResizeObserver=new ResizeObserver(updateConsentReserve);
-        consentResizeObserver.observe(banner);
-      }}
-      updateConsentReserve();
-    }}
-    function hideConsent(){{
-      removeConsentLifecycleListeners();
-      if(consentResizeObserver){{
-        consentResizeObserver.disconnect();
-        consentResizeObserver=null;
-      }}
-      if(consentMeasureFrame){{
-        cancelAnimationFrame(consentMeasureFrame);
-        consentMeasureFrame=0;
-      }}
-      if(document.body){{
-        document.body.classList.remove(consentBodyClass);
-        document.body.style.removeProperty(consentReserveProperty);
-      }}
-    }}
-    function keepFocusedContentVisible(event){{
-      const banner=getVisibleConsentBanner();
-      const target=event.target;
-      if(!banner||!(target instanceof Element)||banner.contains(target)) return;
-      requestAnimationFrame(function(){{
-        const currentBanner=getVisibleConsentBanner();
-        if(!currentBanner||!target.isConnected) return;
-        const targetRect=target.getBoundingClientRect();
-        const bannerRect=currentBanner.getBoundingClientRect();
-        const overlap=targetRect.bottom-(bannerRect.top-consentGap);
-        if(overlap>0&&targetRect.top<bannerRect.bottom){{
-          window.scrollBy({{top:Math.ceil(overlap),left:0,behavior:'auto'}});
-        }}
-      }});
-    }}
-    function setConsent(value){{
-      localStorage.setItem(consentKey,value);
-      const banner=document.getElementById('p2s-consent');
-      if(banner) banner.classList.remove('is-visible');
-      hideConsent();
-      if(value==='granted') enableAnalytics();
-    }}
-    window.p2sSetAnalyticsConsent=setConsent;
-    const saved=localStorage.getItem(consentKey);
-    if(saved==='granted') enableAnalytics();
-    document.addEventListener('DOMContentLoaded',function(){{
-      if(saved) return;
-      const banner=document.createElement('aside');
-      banner.id='p2s-consent';
-      banner.className='p2s-consent is-visible';
-      banner.setAttribute('role','region');
-      banner.setAttribute('aria-label','分析 Cookie 选择');
-      banner.innerHTML='<p>本站仅在你明确允许后加载 Google Analytics。拒绝不影响核心功能。<a href="{privacy_url}">查看隐私与数据说明</a></p><div class="p2s-consent-actions"><button type="button" data-consent="denied">仅必要功能</button><button type="button" data-consent="granted">允许匿名分析</button></div>';
-      banner.addEventListener('click',function(event){{
-        const button=event.target.closest('button[data-consent]');
-        if(button) setConsent(button.dataset.consent);
-      }});
-      document.body.appendChild(banner);
-      showConsent(banner);
-    }});
-  }})();
-  </script>"""
-
-
 def html_page(title: str, body: str, nav: str = "", active_nav: str = "") -> str:
     def sidebar_link(href: str, label: str, key: str = "", icon: str = "") -> str:
         active = ' aria-current="page" class="active"' if key and key == active_nav else ""
@@ -267,10 +201,13 @@ def html_page(title: str, body: str, nav: str = "", active_nav: str = "") -> str
     def sidebar_section(label: str, links: str) -> str:
         return f'<div class="sb-section"><p class="sb-label">{label}</p><div class="sb-links">{links}</div></div>'
 
-    privacy_bootstrap = privacy_consent_bootstrap(nav)
     chart_snippet = '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>' if "new Chart(" in body else ""
     auth_widget = render_auth_widget()
-    auth_bootstrap = render_auth_bootstrap()
+    theme_head = theme_bootstrap()
+    theme_script = theme_switch_script()
+    theme_button = theme_toggle_button()
+    search_btn = search_trigger()
+    palette = command_palette_markup()
 
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -289,12 +226,13 @@ def html_page(title: str, body: str, nav: str = "", active_nav: str = "") -> str
   <meta name="twitter:description" content="母婴跨境电商 AI 决策知识库与 26 个结构化 Agent 能力定义">
   <meta name="twitter:image" content="{SITE_URL}/assets/og-cover.svg">
   <title>{html.escape(title)} · paper2skills</title>
-  <link rel="stylesheet" href="{nav}assets/style.css">{privacy_bootstrap}
+  {theme_head}
+  <link rel="stylesheet" href="{nav}assets/style.css">
   {chart_snippet}
 </head>
 <body>
   <header class="topbar">
-    <button class="hamburger" id="hamburger" aria-label="菜单" aria-expanded="false">
+    <button class="hamburger" id="hamburger" aria-label="打开导航菜单" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <a class="brand" href="{nav}index.html">
@@ -302,26 +240,24 @@ def html_page(title: str, body: str, nav: str = "", active_nav: str = "") -> str
       <span class="brand-name">paper2skills<span class="brand-tag">Playbook</span></span>
     </a>
     <div class="topbar-right">
-      <input id="global-search" placeholder="搜索技能 / 场景…" autocomplete="off" role="search" aria-label="搜索">
-      <a href="{nav}diagnostic.html" class="topbar-cta{' active' if active_nav == 'diagnostic' else ''}">开始业务诊断</a>
+      {search_btn}
+      {theme_button}
       {auth_widget}
     </div>
   </header>
-  <div id="search-results" class="search-results hidden" role="listbox"></div>
+  {palette}
   <div class="mobile-nav-overlay" id="mobile-overlay"></div>
   <main class="layout">
     <aside class="sidebar" id="sidebar">
        <div class="sb-top">
-         {sidebar_section('决策与诊断',
-           sidebar_link('index.html', '首页诊断台', 'index', '') +
-           sidebar_link('diagnostic.html', '业务诊断中心', 'diagnostic', '') +
+         {sidebar_section('工作台',
+           sidebar_link('index.html', '知识工作台', 'index', '') +
            sidebar_link('chat.html', '知识库检索路由', 'chat', '')
          )}
          {sidebar_section('场景与方案',
            sidebar_link('playbooks/index.html', '场景执行手册', 'playbooks', '') +
            sidebar_link('solutions/index.html', '系统架构方案', 'solutions', '') +
-           sidebar_link('agents.html', '智能体目录', 'agents', '') +
-           sidebar_link('agent-report.html', '分析报告台', 'agent-report', '')
+           sidebar_link('agents.html', '智能体目录', 'agents', '')
          )}
          {sidebar_section('业务价值网络',
            sidebar_link('business/index.html', '业务节点总览', 'business', '') +
@@ -335,25 +271,6 @@ def html_page(title: str, body: str, nav: str = "", active_nav: str = "") -> str
            sidebar_link('graph/overview.html', '技能关系图谱', 'graph', '') +
            sidebar_link('skills/index.html', '全部 Skills', 'skills', '')
          )}
-      </div>
-      <div class="sb-bottom">
-        <a href="{nav}pricing.html" class="sb-upgrade-card">
-          <span class="sb-upgrade-label">企业真实数据试点</span>
-          <span class="sb-upgrade-title">书面确认范围与复核边界</span>
-          <span class="sb-upgrade-sub">查看准入流程与交付规格</span>
-        </a>
-        <a href="{nav}settings.html" class="sb-settings-link{' active' if active_nav == 'settings' else ''}">
-          <span class="sb-settings-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></span>
-          <span>数据接入设置</span>
-        </a>
-        <a href="{nav}capabilities.html" class="sb-settings-link{' active' if active_nav == 'capabilities' else ''}">
-          <span class="sb-settings-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-          <span>能力与角色矩阵</span>
-        </a>
-        <a href="{nav}privacy.html" class="sb-settings-link{' active' if active_nav == 'privacy' else ''}">
-          <span class="sb-settings-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-          <span>隐私与数据说明</span>
-        </a>
       </div>
     </aside>
     <section class="content">{body}</section>
@@ -376,80 +293,7 @@ def html_page(title: str, body: str, nav: str = "", active_nav: str = "") -> str
   hbtn.addEventListener('click', () => toggleMenu(hbtn.getAttribute('aria-expanded') !== 'true'));
   overlay.addEventListener('click', () => toggleMenu(false));
 
-  {auth_bootstrap}
-
-  window.pbShareFeishu = function() {{ return false; }};
-  </script>
-</body>
-</html>"""
-
-
-def marketing_page(title: str, body: str, nav: str = "") -> str:
-    """Render the conversion-focused homepage without the internal app sidebar."""
-    privacy_bootstrap = privacy_consent_bootstrap(nav)
-
-    return f"""<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="paper2skills 为母婴跨境团队提供证据可追溯、边界可复核的 AI 业务诊断。">
-  <title>{html.escape(title)} · paper2skills</title>
-  <link rel="stylesheet" href="{nav}assets/style.css">{privacy_bootstrap}
-</head>
-<body class="commercial-home" data-commercial-landing="diagnostic-v1">
-  <a class="commercial-skip-link" href="#commercial-main">跳到主要内容</a>
-  <header class="commercial-nav" aria-label="主导航">
-    <a class="commercial-brand" href="{nav}index.html" aria-label="paper2skills 首页">
-      <span class="commercial-brand-mark" aria-hidden="true">P</span>
-      <span class="commercial-brand-copy">paper2skills<small>PLAYBOOK</small></span>
-    </a>
-    <nav class="commercial-nav-links" id="commercial-nav-links" aria-label="产品导航">
-      <a href="{nav}diagnostic.html" aria-current="page">业务诊断中心</a>
-      <a href="{nav}playbooks/index.html">场景执行手册</a>
-      <a href="{nav}agents.html">智能体目录</a>
-      <a href="{nav}graph/overview.html">技能关系图谱</a>
-      <a href="{nav}pricing.html">接入方案</a>
-    </nav>
-    <div class="commercial-nav-actions">
-      <a class="commercial-login" href="#diagnosis-form">开始诊断</a>
-      <a class="commercial-enterprise" href="mailto:{ENTERPRISE_EMAIL}?subject=申请企业诊断试点-paper2skills">
-        申请诊断试点 <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
-      </a>
-      <button class="commercial-menu-button" id="commercial-menu-button" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="commercial-nav-links">
-        <i class="ph ph-list" aria-hidden="true"></i>
-      </button>
-    </div>
-  </header>
-  <main id="commercial-main">{body}</main>
-  <footer style="padding:24px 48px;border-top:1px solid var(--line,#E8D8D6);background:var(--bg-warm,#F4ECE9);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted,#6E5A5E)">
-    <span>paper2skills · 母婴跨境电商证据型决策系统</span>
-    <span><a href="{nav}capabilities.html" style="color:var(--ink-2,#4A3A3D)">能力与角色矩阵</a> · <a href="{nav}privacy.html" style="color:var(--ink-2,#4A3A3D)">隐私与数据说明</a> · <a href="mailto:{ENTERPRISE_EMAIL}?subject=paper2skills数据权利请求" style="color:var(--ink-2,#4A3A3D)">数据权利请求</a></span>
-  </footer>
-  <script>
-  (function(){{
-    const menuButton = document.getElementById('commercial-menu-button');
-    const navLinks = document.getElementById('commercial-nav-links');
-    if (!menuButton || !navLinks) return;
-    function setMenu(open){{
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
-      menuButton.innerHTML = '<i class="ph ph-' + (open ? 'x' : 'list') + '" aria-hidden="true"></i>';
-      navLinks.classList.toggle('is-open', open);
-    }}
-    menuButton.addEventListener('click', function(){{
-      setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
-    }});
-    navLinks.addEventListener('click', function(event){{
-      if (event.target.closest('a')) setMenu(false);
-    }});
-    document.addEventListener('keydown', function(event){{
-      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {{
-        setMenu(false);
-        menuButton.focus();
-      }}
-    }});
-  }})();
+  {theme_script}
   </script>
 </body>
 </html>"""
@@ -485,7 +329,7 @@ def render_skill_card(skill: PlaybookSkill, nav: str = "") -> str:
     return f"""<article class="card skill-card anim-fade-in-up" data-domain="{data_domain}" data-diff="{data_diff}">
   <div class="sc-domain">{html.escape(skill.domain_dir)}</div>
   <h3 class="sc-title"><a href="{skill_url(skill.skill_id, nav)}">{html.escape(display_title(skill.title, skill.skill_id))}</a></h3>
-  <div class="sc-id" style="font-size:11px;color:var(--muted,#8a7f82);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin:2px 0 0;letter-spacing:.01em;word-break:break-all">{html.escape(skill.skill_id)}</div>
+  <div class="sc-id" style="font-size:11px;color:var(--muted,#485987);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin:2px 0 0;letter-spacing:.01em;word-break:break-all">{html.escape(skill.skill_id)}</div>
   {evidence}
   {footer_html}
 </article>"""
@@ -580,7 +424,9 @@ def _compute_skill_radar(skill_id: str, content: str, root: Path) -> dict:
 def _render_radar_panel(scores: dict) -> str:
     total = scores["total"]
     quality = "优质" if total >= 85 else ("良好" if total >= 75 else ("中等" if total >= 65 else "待改进"))
-    badge_color = "#266346" if total >= 85 else ("#945016" if total >= 75 else ("#A8323E" if total < 65 else "#7A544B"))
+    badge_color = ("var(--green)" if total >= 85 else
+                   "var(--amber)" if total >= 75 else
+                   "var(--red)" if total < 65 else "var(--muted)")
 
     labels = ["结构完整\nD1", "规范完整\nD2", "论文引用\nD3", "ROI量化\nD4",
               "图谱关联\nD5", "代码可执行\nD6", "算法深度\nD7", "代码论文对应\nD8",
@@ -603,10 +449,10 @@ def _render_radar_panel(scores: dict) -> str:
 
     weak_tip = f"待加强维度：{weakest_label}（{pcts[weakest_idx]:.0f}%）" if pcts[weakest_idx] < 70 else ""
 
-    return f"""<div class="skill-radar-panel" style="margin:12px 0;padding:16px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px">
+    return f"""<div class="skill-radar-panel" style="margin:12px 0;padding:16px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-lg,12px)">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
     <span style="font-size:13px;font-weight:600;color:var(--ink)">Skill 质量评估</span>
-    <span style="font-size:12px;font-weight:600;padding:2px 10px;border-radius:4px;background:{badge_color};color:#FFFFFF">{quality} · {total:.0f}分</span>
+    <span style="font-size:12px;font-weight:600;padding:2px 10px;border-radius:var(--r-sm,6px);background:{badge_color};color:var(--panel)">{quality} · {total:.0f}分</span>
   </div>
   {"<div style='font-size:12px;color:var(--red);margin-bottom:8px'>" + weak_tip + "</div>" if weak_tip else ""}
   <div style="display:flex;justify-content:center">
@@ -624,34 +470,54 @@ def _render_radar_panel(scores: dict) -> str:
     var scores={scores_js};
     var maxes={maxes_js};
     var names={names_js};
-    var colors=pcts.map(function(p){{return p<50?'rgba(168,50,62,0.8)':p<70?'rgba(148,80,22,0.8)':'rgba(38,99,70,0.8)';}});
-    new Chart(c,{{
-      type:'radar',
-      data:{{
-        labels:labels,
-        datasets:[{{
-          label:'得分率%',
-          data:pcts,
-          backgroundColor:'rgba(168,72,91,0.14)',
-          borderColor:'rgba(168,72,91,0.8)',
-          borderWidth:1.5,
-          pointBackgroundColor:colors,
-          pointRadius:3.5,
-          pointHoverRadius:5
-        }}]
-      }},
-      options:{{
-        scales:{{r:{{min:0,max:100,ticks:{{display:false,stepSize:25}},grid:{{color:'rgba(35,25,27,0.08)'}},pointLabels:{{font:{{size:11}},color:'#4A3A3D'}}}}}},
-        plugins:{{
-          legend:{{display:false}},
-          tooltip:{{callbacks:{{label:function(ctx){{
-            var i=ctx.dataIndex;
-            return scores[i]+'/'+maxes[i]+'分 ('+pcts[i]+'%)';
-          }}}}}}
+    // Canvas bakes colours at draw time, so it cannot follow the CSS variables the
+    // rest of the page uses; both palettes are declared here instead.
+    var TIER={{
+      light:['rgba(47,107,74,0.9)','rgba(143,99,38,0.9)','rgba(168,50,62,0.9)'],
+      dark:['rgba(127,176,130,0.9)','rgba(195,153,101,0.9)','rgba(210,140,137,0.9)']
+    }};
+    var SKIN={{
+      light:{{fill:'rgba(88,107,159,0.14)',edge:'rgba(88,107,159,0.8)',grid:'rgba(21,29,50,0.08)',label:'#35436A'}},
+      dark:{{fill:'rgba(138,159,211,0.16)',edge:'rgba(138,159,211,0.9)',grid:'rgba(198,210,241,0.14)',label:'#C6D2F1'}}
+    }};
+    var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function cfg(k){{
+      var s=SKIN[k]||SKIN.light,t=TIER[k]||TIER.light;
+      return {{
+        type:'radar',
+        data:{{
+          labels:labels,
+          datasets:[{{
+            label:'得分率%',
+            data:pcts,
+            backgroundColor:s.fill,
+            borderColor:s.edge,
+            borderWidth:1.5,
+            pointBackgroundColor:pcts.map(function(p){{return t[p<50?2:(p<70?1:0)];}}),
+            pointRadius:3.5,
+            pointHoverRadius:5
+          }}]
         }},
-        responsive:false,
-        animation:{{duration:400}}
-      }}
+        options:{{
+          scales:{{r:{{min:0,max:100,ticks:{{display:false,stepSize:25}},grid:{{color:s.grid}},pointLabels:{{font:{{size:11}},color:s.label}}}}}},
+          plugins:{{
+            legend:{{display:false}},
+            tooltip:{{callbacks:{{label:function(ctx){{
+              var i=ctx.dataIndex;
+              return labels[i]+'：'+scores[i]+'/'+maxes[i]+'分 ('+pcts[i]+'%)';
+            }}}}}}
+          }},
+          responsive:false,
+          animation:{{duration:reduce?0:260}}
+        }}
+      }};
+    }}
+    function readTheme(){{return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';}}
+    var chart=new Chart(c,cfg(readTheme()));
+    document.addEventListener('p2s:theme',function(e){{
+      var k=(e.detail&&e.detail.theme)||readTheme();
+      chart.destroy();
+      chart=new Chart(c,cfg(k==='dark'?'dark':'light'));
     }});
   }})();
   </script>
@@ -788,7 +654,7 @@ def render_skill_page(skill: PlaybookSkill) -> str:
         btns = "".join(
             f"<a href='../agents.html' "
             f"style='display:inline-flex;align-items:center;gap:6px;padding:7px 14px;"
-            f"background:var(--accent);color:#FFFFFF;"
+            f"background:var(--accent);color:var(--panel);"
             f"border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none'>"
             f"{html.escape(ag['name'])}"
             f"</a>"
@@ -830,7 +696,7 @@ def render_skill_page(skill: PlaybookSkill) -> str:
             inner = "\n".join(lines_html)
             agent_cases_html = (
                 f"<div style='margin-top:20px;padding:16px 18px;"
-                f"background:var(--green-bg);border:1px solid rgba(38,99,70,.2);border-radius:10px'>"
+                f"background:var(--green-bg);border:1px solid var(--line-strong);border-radius:var(--r-lg,12px)'>"
                 f"<div style='font-size:13px;font-weight:600;color:var(--green-dark);margin-bottom:8px'>智能体调用案例</div>"
                 f"{inner}"
                 f"<div style='margin-top:8px'><a href='../agents.html' "
@@ -924,7 +790,6 @@ function copyCode(btn) {{
   navigator.clipboard.writeText(text).then(function() {{
     btn.textContent = '已复制';
     btn.classList.add('copied');
-    if(typeof gtag!=='undefined')gtag('event','skill_code_copy',{{skill_id:'{html.escape(skill.skill_id)}',skill_domain:'{html.escape(skill.domain_dir)}'}});
     setTimeout(function() {{
       btn.textContent = '复制';
       btn.classList.remove('copied');
@@ -934,9 +799,6 @@ function copyCode(btn) {{
     setTimeout(function() {{ btn.textContent = '复制'; }}, 1500);
   }});
 }}
-if(typeof gtag!=='undefined')gtag('event','skill_view',{{skill_id:'{html.escape(skill.skill_id)}',skill_domain:'{html.escape(skill.domain_dir)}',skill_difficulty:'{html.escape(skill.difficulty or "")}'}});
-// Conversion: Skill 深度阅读（停留 >30s）
-setTimeout(function(){{if(typeof gtag!=='undefined')gtag('event','skill_deep_read',{{skill_id:'{html.escape(skill.skill_id)}',skill_domain:'{html.escape(skill.domain_dir)}'}});}},30000);
 </script>"""
     return html_page(skill.title, body, nav)
 

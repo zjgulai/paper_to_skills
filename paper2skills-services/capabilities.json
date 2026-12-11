@@ -1,26 +1,26 @@
 {
   "schema_version": "2026-08-13.v2",
-  "updated_at": "2026-08-13",
+  "updated_at": "2026-12-11",
   "default_role": "visitor",
   "roles": {
     "visitor": {
       "label": "访客",
-      "description": "未登录的公开访问者"
+      "description": "未持有可验签身份断言的访问者；本站默认全部按该角色解析"
     },
     "feishu_user": {
-      "label": "飞书登录用户",
-      "description": "已完成飞书 OAuth 登录，但未进入书面企业试点"
+      "label": "Portal 成员",
+      "description": "由 Portal 身份断言解析出的成员角色；本站不再自建登录，只在断言可验签时采纳"
     },
     "enterprise_pilot": {
-      "label": "企业试点用户",
-      "description": "账号 tier 已由服务端标记为 pilot/team/enterprise，仍需满足各能力的附加鉴权与书面范围"
+      "label": "Portal 试点角色",
+      "description": "由 Portal 身份断言解析出的试点角色；本站当前没有仅该角色可用的接口"
     }
   },
   "capabilities": {
     "public_knowledge": {
       "label": "公开知识库",
       "status": "available",
-      "surface": "Skill、领域、主题、图谱、Playbook",
+      "surface": "Skill、领域、主题、图谱、Playbook、分析台本地检索",
       "route": "static",
       "method": "GET",
       "allowed_roles": ["visitor", "feishu_user", "enterprise_pilot"],
@@ -28,19 +28,8 @@
       "data_boundary": "只读取公开静态内容",
       "reason": "全站构建与静态引用契约已通过"
     },
-    "diagnosis_preview": {
-      "label": "证据型诊断预览",
-      "status": "available",
-      "surface": "首页诊断",
-      "route": "/api/diagnosis",
-      "method": "POST",
-      "allowed_roles": ["visitor", "feishu_user", "enterprise_pilot"],
-      "required_auth": "request data authorization contract",
-      "data_boundary": "问题文本仅在请求期处理；数据库不保存问题文本",
-      "reason": "失败关闭契约与来源绑定测试已通过"
-    },
     "agent_catalog": {
-      "label": "26 个 Agent 能力目录",
+      "label": "Agent 能力目录",
       "status": "available",
       "surface": "智能体广场",
       "route": "/agents.html",
@@ -48,117 +37,18 @@
       "allowed_roles": ["visitor", "feishu_user", "enterprise_pilot"],
       "required_auth": "none",
       "data_boundary": "只展示能力、所需输入和关联 Skill，不执行分析",
-      "reason": "Agent 定义可浏览；在线分析契约尚未验收"
-    },
-    "feishu_login": {
-      "label": "飞书 OAuth 登录与角色映射",
-      "status": "unavailable",
-      "surface": "全站登录入口",
-      "route": "/auth/login",
-      "method": "GET",
-      "allowed_roles": [],
-      "required_auth": "Portal signed identity contract or separately accepted Feishu OAuth contract",
-      "data_boundary": "当前不采集飞书身份；生产用户统一按 visitor 失败关闭",
-      "reason": "共享 Portal 尚未向 paper2skills 提供可验证身份与 tier；生产 OAuth/JWT 配置也未验收"
-    },
-    "chat_analysis": {
-      "label": "AI 知识库对话",
-      "status": "unavailable",
-      "surface": "chat.html",
-      "route": "/api/chat",
-      "method": "POST",
-      "allowed_roles": [],
-      "required_auth": "not defined",
-      "data_boundary": "不得提交；服务端固定返回 capability_unavailable",
-      "reason": "当前服务镜像没有已验收的模型、鉴权、配额和证据输出契约"
-    },
-    "agent_analysis": {
-      "label": "Agent 在线分析",
-      "status": "unavailable",
-      "surface": "agents.html、agent-report.html",
-      "route": "/api/agent",
-      "method": "POST",
-      "allowed_roles": [],
-      "required_auth": "not defined",
-      "data_boundary": "不得提交；服务端固定返回 capability_unavailable",
-      "reason": "当前 Agent Catalog 含 26 个结构化定义和历史演示逻辑，尚无统一可交付服务契约"
-    },
-    "feishu_data_read": {
-      "label": "飞书多维表格只读接入",
-      "status": "pilot_only",
-      "surface": "settings.html",
-      "route": "/api/feishu-data",
-      "method": "GET",
-      "allowed_roles": ["enterprise_pilot"],
-      "required_auth": "UI requires enterprise pilot role; API requires an operator-issued Bearer API key + field allowlist",
-      "data_boundary": "只读字段白名单；生产权限和日志仍需单独验收",
-      "reason": "候选接口存在，但不属于公开或普通登录用户能力"
-    },
-    "server_report_sync": {
-      "label": "服务端报告同步",
-      "status": "available",
-      "surface": "隐私与数据控制",
-      "route": "/api/reports",
-      "method": "POST",
-      "allowed_roles": ["visitor", "feishu_user", "enterprise_pilot"],
-      "required_auth": "anonymous session key + remote_sync_consent=true",
-      "data_boundary": "默认浏览器保存；显式同步后服务端默认保留 30 天",
-      "reason": "同意门禁、会话隔离、导出删除与保留测试已通过"
-    },
-    "feishu_automation": {
-      "label": "飞书卡片操作与进度推送",
-      "status": "unavailable",
-      "surface": "历史 Playbook 推送按钮与飞书卡片按钮",
-      "route": "/api/feishu-callback",
-      "method": "POST",
-      "allowed_roles": [],
-      "required_auth": "signed callback verification not implemented",
-      "data_boundary": "不得从公开页面或未验签回调触发外部消息与模型任务",
-      "reason": "回调签名、重放防护、角色授权和副作用审计尚未验收"
-    },
-    "feishu_event_ingest": {
-      "label": "飞书事件订阅入站",
-      "status": "unavailable",
-      "surface": "服务端事件订阅",
-      "route": "/api/feishu-event",
-      "method": "POST",
-      "allowed_roles": [],
-      "required_auth": "event signature verification not implemented",
-      "data_boundary": "不得根据未验签事件访问文档或调用模型",
-      "reason": "事件签名、租户绑定、文档授权和幂等契约尚未验收"
+      "reason": "Agent 定义可浏览；本站不提供在线模型执行接口"
     },
     "mas_execution": {
       "label": "MAS 工作流执行",
       "status": "unavailable",
-      "surface": "历史 Agent 链式调用",
+      "surface": "服务端工作流（无页面入口）",
       "route": "/api/mas/run",
       "method": "POST",
       "allowed_roles": [],
       "required_auth": "not defined",
       "data_boundary": "不得从公开页面触发",
       "reason": "运行时、权限、HITL 和生产副作用边界未完成端到端验收"
-    },
-    "skill_api": {
-      "label": "Skill REST API",
-      "status": "pilot_only",
-      "surface": "服务接口",
-      "route": "/api/v1/skills",
-      "method": "GET",
-      "allowed_roles": ["enterprise_pilot"],
-      "required_auth": "operator-issued Bearer API key; UI eligibility is enterprise pilot only",
-      "data_boundary": "只读公开 Skill 索引；生产权限需另验",
-      "reason": "候选只读接口存在，不作为公开自助 API 承诺"
-    },
-    "privacy_controls": {
-      "label": "隐私导出与删除",
-      "status": "available",
-      "surface": "privacy.html",
-      "route": "/api/privacy",
-      "method": "GET/DELETE",
-      "allowed_roles": ["visitor", "feishu_user", "enterprise_pilot"],
-      "required_auth": "anonymous session key or login cookie by operation",
-      "data_boundary": "按匿名会话或登录账号限定范围",
-      "reason": "本地服务契约测试已通过"
     }
   }
 }

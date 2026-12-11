@@ -243,7 +243,7 @@ paper2skills 已经拥有难以短期复制的知识资产、场景手册、Agen
 - [改造后窄屏首页](artifacts/product-audit-2026-08-04/after-home-mobile.png)
 - [改造后接入方案](artifacts/product-audit-2026-08-04/after-pricing-desktop.png)
 
-详细门禁与负责人清单见 [COMMERCIAL_SITE_EXECUTION_TODO.md](COMMERCIAL_SITE_EXECUTION_TODO.md)。
+详细门禁与负责人清单曾位于 `COMMERCIAL_SITE_EXECUTION_TODO.md`，该文件已于 2026-12-11 随商务层一并删除。
 
 ## 9. 本轮参考的产品原则
 

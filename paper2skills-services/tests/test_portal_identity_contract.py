@@ -157,10 +157,21 @@ class PortalIdentityContractTests(unittest.TestCase):
         self.assertFalse(anonymous["authenticated"])
         self.assertEqual(member["current_role"], "feishu_user")
         self.assertTrue(member["authenticated"])
-        self.assertFalse(member["capabilities"]["skill_api"]["action_enabled"])
+        self.assertFalse(member["capabilities"]["mas_execution"]["action_enabled"])
         self.assertEqual(pilot["current_role"], "enterprise_pilot")
-        self.assertTrue(pilot["capabilities"]["skill_api"]["action_enabled"])
-        self.assertFalse(pilot["capabilities"]["agent_analysis"]["action_enabled"])
+        self.assertFalse(pilot["capabilities"]["mas_execution"]["action_enabled"])
+        truth = json.loads((SERVICE_ROOT / "capabilities.json").read_text(encoding="utf-8"))
+        for role_name, snapshot in (("feishu_user", member), ("enterprise_pilot", pilot)):
+            for capability_id, item in snapshot["capabilities"].items():
+                with self.subTest(role=role_name, capability_id=capability_id):
+                    self.assertEqual(
+                        item["role_allowed"],
+                        role_name in truth["capabilities"][capability_id]["allowed_roles"],
+                    )
+                    self.assertEqual(
+                        item["action_enabled"],
+                        item["role_allowed"] and item["status"] != "unavailable",
+                    )
         self.assertEqual(visitor_assertion["current_role"], "visitor")
         self.assertFalse(visitor_assertion["authenticated"])
         self.assertNotIn(self.MEMBER, json.dumps(member))

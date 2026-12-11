@@ -52,7 +52,8 @@ def _bound_inputs() -> dict[str, dict[str, str]]:
             "sha256": "062622768de9e6823ec8f8f3b61f4b66c8c3ab20208fe9ffcb7981fab3b5b329",
         },
         "capabilities": {
-            "path": "paper2skills-services/capabilities.json",
+            "path": "artifacts/p2s-capability-truth-r3-pin-2026-12-11/capabilities.r3-pinned.json",
+            # R3 (2026-08-22) was evaluated against this truth; the live file drifted on 2026-12-11.
             "sha256": "27caf1936c9b4b2a8995b530954f1c55807aa3f2ac16b87594483f548c6a4068",
         },
         "adapter_source": {
@@ -353,13 +354,43 @@ def test_preflight_rejects_any_public_capability_truth_drift() -> None:
     capabilities = json.loads(
         (ROOT / bindings["capabilities"]["path"]).read_text("utf-8")
     )
-    capabilities["capabilities"]["agent_analysis"]["status"] = "available"
-    capabilities["capabilities"]["agent_analysis"]["allowed_roles"] = ["visitor"]
+    capabilities["capabilities"]["mas_execution"]["status"] = "available"
+    capabilities["capabilities"]["mas_execution"]["allowed_roles"] = ["visitor"]
     bindings["capabilities"] = _write_json_binding(
         test_root,
         label="capabilities-opened",
         value=capabilities,
     )
+
+    with pytest.raises(
+        SkillGraphReleasePreflightError,
+        match="R3 capability truth binding mismatch",
+    ):
+        build_local_release_preflight(**_preflight_arguments(output, bound_inputs=bindings))
+
+    assert not output.exists()
+    repository_temp.cleanup()
+
+
+def test_local_capability_truth_has_drifted_from_the_r3_pin() -> None:
+    # The 2026-12-11 commercial teardown rewrote the public truth, so R3 evidence
+    # must keep refusing rather than be silently re-pinned onto the new file.
+    from paper2skills_common.skill_graph_release_preflight import (
+        SkillGraphReleasePreflightError,
+        build_local_release_preflight,
+    )
+
+    live_bytes = (ROOT / "paper2skills-services" / "capabilities.json").read_bytes()
+    live_sha256 = hashlib.sha256(live_bytes).hexdigest()
+    assert live_sha256 != _bound_inputs()["capabilities"]["sha256"]
+
+    repository_temp = _repository_temp_directory()
+    output = Path(repository_temp.name) / "out"
+    bindings = _bound_inputs()
+    bindings["capabilities"] = {
+        "path": "paper2skills-services/capabilities.json",
+        "sha256": live_sha256,
+    }
 
     with pytest.raises(
         SkillGraphReleasePreflightError,

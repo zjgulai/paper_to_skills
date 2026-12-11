@@ -65,7 +65,7 @@ from stockout_l4_evidence import (
 
 import builders.site_config as _site_config
 from builders.site_config import *  # noqa: F401,F403
-from builders.site_config import _TOPIC_PATTERNS, _WF_DEFAULT_COLORS, _WF_PATTERNS, _norm_title
+from builders.site_config import _TOPIC_PATTERNS, _WF_DEFAULT_COLORS, _WF_PATTERNS, _norm_title, ramp_var
 from builders.evidence_audit import *  # noqa: F401,F403
 from builders.evidence_audit import _contains_commercial_metric
 from builders.skill_parser import *  # noqa: F401,F403
@@ -74,9 +74,7 @@ from builders.page_shell import *  # noqa: F401,F403
 from builders.page_shell import _load_evo_score, _render_code_preview
 from builders.agents_pages import *  # noqa: F401,F403
 from builders.catalog_pages import *  # noqa: F401,F403
-from builders.catalog_pages import _render_playbook_progress_page, _render_roadmap_page_unverified_archive, _render_roi_calculator
-from builders.commercial_pages import *  # noqa: F401,F403
-from builders.commercial_pages import _render_index_legacy, _render_maturity_report_unverified_archive, _render_pricing_page_unverified_archive
+from builders.catalog_pages import _render_playbook_progress_page, _render_roi_calculator
 from builders.interactive_pages import *  # noqa: F401,F403
 from builders.css_builder import build_css
 from builders.graph_js_builder import build_ego_graph_js, build_graph_js
@@ -181,7 +179,7 @@ def _generate_monthly_skill_digest(skills: list, out: "Path", build_ts: str) -> 
     og_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0C0C0C"/><stop offset="100%" stop-color="#1a1a1a"/>
+      <stop offset="0%" stop-color="#151D32"/><stop offset="100%" stop-color="#242F4D"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
@@ -190,23 +188,23 @@ def _generate_monthly_skill_digest(skills: list, out: "Path", build_ts: str) -> 
     <line x1="300" y1="0" x2="300" y2="630"/><line x1="600" y1="0" x2="600" y2="630"/>
     <line x1="900" y1="0" x2="900" y2="630"/>
   </g>
-  <rect x="64" y="64" width="6" height="80" fill="#B5323E" rx="3"/>
-  <text x="84" y="108" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#B5323E" letter-spacing="2">P2S</text>
+  <rect x="64" y="64" width="6" height="80" fill="#8A9FD3" rx="3"/>
+  <text x="84" y="108" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#8A9FD3" letter-spacing="2">P2S</text>
   <text x="64" y="220" font-family="system-ui,sans-serif" font-size="62" font-weight="800" fill="#ffffff" letter-spacing="-2">paper2skills</text>
-  <text x="64" y="300" font-family="system-ui,sans-serif" font-size="30" font-weight="400" fill="#9ca3af">母婴跨境电商 AI 决策基础设施</text>
+  <text x="64" y="300" font-family="system-ui,sans-serif" font-size="30" font-weight="400" fill="#A7B8E4">母婴跨境电商 AI 决策基础设施</text>
   <g transform="translate(64,370)">
     <rect width="200" height="72" rx="8" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
-    <text x="100" y="32" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#B5323E" text-anchor="middle">{len(skills)}</text>
-    <text x="100" y="55" font-family="system-ui,sans-serif" font-size="13" fill="#6b7280" text-anchor="middle">Skill 卡片</text>
+    <text x="100" y="32" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#8A9FD3" text-anchor="middle">{len(skills)}</text>
+    <text x="100" y="55" font-family="system-ui,sans-serif" font-size="13" fill="#A7B8E4" text-anchor="middle">Skill 卡片</text>
     <rect x="220" width="200" height="72" rx="8" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
-    <text x="320" y="32" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#B5323E" text-anchor="middle">26</text>
-    <text x="320" y="55" font-family="system-ui,sans-serif" font-size="13" fill="#6b7280" text-anchor="middle">Agent 能力定义</text>
+    <text x="320" y="32" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#8A9FD3" text-anchor="middle">26</text>
+    <text x="320" y="55" font-family="system-ui,sans-serif" font-size="13" fill="#A7B8E4" text-anchor="middle">Agent 能力定义</text>
     <rect x="440" width="200" height="72" rx="8" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
-    <text x="540" y="32" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#B5323E" text-anchor="middle">25</text>
-    <text x="540" y="55" font-family="system-ui,sans-serif" font-size="13" fill="#6b7280" text-anchor="middle">业务域覆盖</text>
+    <text x="540" y="32" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#8A9FD3" text-anchor="middle">25</text>
+    <text x="540" y="55" font-family="system-ui,sans-serif" font-size="13" fill="#A7B8E4" text-anchor="middle">业务域覆盖</text>
   </g>
-  <rect x="64" y="500" width="340" height="36" rx="6" fill="#B5323E" fill-opacity="0.15" stroke="#B5323E" stroke-opacity="0.4"/>
-  <text x="84" y="523" font-family="system-ui,sans-serif" font-size="14" fill="#B5323E" font-weight="600">{SITE_DOMAIN}</text>
+  <rect x="64" y="500" width="340" height="36" rx="6" fill="#8A9FD3" fill-opacity="0.15" stroke="#8A9FD3" stroke-opacity="0.4"/>
+  <text x="84" y="523" font-family="system-ui,sans-serif" font-size="14" fill="#8A9FD3" font-weight="600">{SITE_DOMAIN}</text>
 </svg>'''
     write_file(out / "assets" / "og-cover.svg", og_svg)
     tmpl_dir = out / "assets" / "templates"
@@ -345,36 +343,8 @@ def render_pages(
     }
     write_file(out / "assets" / "graph-data.json", json.dumps(graph_json, ensure_ascii=False, indent=2))
 
-    _ont = Path(__file__).parent / "config" / "risk_events_ontology.yaml"
-    if _ont.exists():
-        import yaml as _yaml
-        with open(_ont, encoding="utf-8") as _f:
-            _oraw = _yaml.safe_load(_f)
-        _evts = _oraw.get("events", [])
-        _sm = {s.skill_id: {"title": s.title, "problem_solved": s.problem_solved} for s in skills}
-        for _ev in _evts:
-            for _ph in ("diagnose", "treat", "prevent"):
-                for _sk in _ev.get("phases", {}).get(_ph, []):
-                    _d = _sm.get(_sk.get("skill_id", ""), {})
-                    if _d:
-                        _sk.setdefault("title", _d.get("title", ""))
-        _re = {"version": _oraw.get("version", "1.0"), "events": _evts}
-        if BIZ_AXIS:
-            # 症状 → 业务节点绑定：事件成员 Skill 的主归属并集（派生值，不改 ontology 真值）
-            for _ev in _evts:
-                _ids = [_sk.get("skill_id", "")
-                        for _ph in ("diagnose", "treat", "prevent")
-                        for _sk in _ev.get("phases", {}).get(_ph, [])]
-                _ev["member_skill_count"] = len(_ids)
-                _ev["biz_nodes"] = [{"id": nid, "name": nm, "count": cnt}
-                                    for nid, cnt, nm in nodes_for_skills(BIZ_AXIS, _ids)]
-            _re["axis_note"] = ("biz_nodes 由 config/skill_biz_map.yaml 现算；"
-                                "未裁决卡与能力道（cvs/cross_cutting）不产生节点。")
-        write_file(out / "assets" / "risk-events.json", json.dumps(_re, ensure_ascii=False, indent=2))
-        write_file(out / "assets" / "risk-events.js", "window.RISK_EVENTS = " + json.dumps(_re, ensure_ascii=False) + ";")
-
     write_file(out / "assets" / "style.css",  build_css())
-    write_file(out / "assets" / "search.js",  build_search_js())
+    write_file(out / "assets" / "search.js",  build_search_asset())
     write_file(out / "assets" / "graph.js",   build_graph_js())
     write_file(out / "assets" / "ego-graph.js", build_ego_graph_js())
     capability_truth = load_capability_truth()
@@ -382,21 +352,32 @@ def render_pages(
     write_file(out / "assets" / "capability-gate.js", build_capability_gate_js())
     write_file(out / "assets" / "chat-page.js", build_chat_page_js())
     write_file(out / "chat.html", render_chat_page(skill_count=skill_count, graph_build_id=runtime_skill_graph["graph_build_id"]))
-    write_file(out / "capabilities.html", render_capabilities_page())
-    write_file(out / "diagnostic.html", render_diagnostic_page(skill_count=skill_count, build_ts=build_ts))
 
-    # ── Commercial homepage: evidence-first diagnosis ──
-    write_file(out / "index.html", marketing_page(
-        "证据型业务诊断",
-        render_index(
-            skill_count,
-            domain_count,
-            edge_count,
-            domains,
-            skills,
-            len(WORKFLOW_RULES),
-            build_date=build_time.strftime("%Y-%m-%d"),
-        ),
+    # ── 个人知识工作台首页 ──
+    _domain_counts: dict[str, int] = {}
+    for _s in skills:
+        _domain_counts[_s.domain_dir] = _domain_counts.get(_s.domain_dir, 0) + 1
+    domain_rows = []
+    for _d in domains:
+        _t = _d["vault_dir"]
+        _n = _domain_counts.get(_t, 0)
+        if not _n:
+            continue
+        domain_rows.append({
+            "name": _t,
+            "slug": slugify(_t),
+            "count": _n,
+            "color": ramp_var(DOMAIN_CARD_CONFIG.get(_t, {"color": CATEGORY_DEFAULT})["color"]),
+        })
+    write_file(out / "index.html", render_workbench_home(
+        skill_count=skill_count,
+        domain_count=len(domain_rows),
+        edge_count=edge_count,
+        node_count=len(BIZ_AXIS["nodes"]) if BIZ_AXIS else 0,
+        playbook_count=len(TOB_PLAYBOOKS),
+        workflow_count=len(WORKFLOW_RULES),
+        domain_rows=domain_rows,
+        build_date=build_time.strftime("%Y-%m-%d"),
     ))
 
     # ── Skill pages ──
@@ -487,12 +468,12 @@ def render_pages(
 <style>
 .pg-bar{{margin:16px 0 8px}}
 .pg-inner{{display:flex;align-items:center;gap:4px;flex-wrap:wrap}}
-.pg-btn{{min-width:36px;height:32px;padding:0 10px;border:1px solid #E5E5E5;border-radius:4px;background:#fff;color:#555;font-size:12px;cursor:pointer;transition:all .12s}}
-.pg-btn:hover:not([disabled]){{border-color:#0C0C0C;color:#0C0C0C}}
-.pg-btn.pg-active{{background:#0C0C0C;border-color:#0C0C0C;color:#fff;font-weight:600}}
+.pg-btn{{min-width:36px;height:var(--btn-h);padding:0 10px;border:1px solid var(--line);border-radius:var(--r-xs);background:var(--panel);color:var(--muted);font-size:12px;cursor:pointer;transition:all var(--t)}}
+.pg-btn:hover:not([disabled]){{border-color:var(--ink);color:var(--ink)}}
+.pg-btn.pg-active{{background:var(--ink);border-color:var(--ink);color:var(--panel);font-weight:600}}
 .pg-btn[disabled]{{opacity:.35;cursor:not-allowed}}
-.pg-ellipsis{{color:#aaa;padding:0 4px}}
-.pg-info{{font-size:12px;color:#999;margin-left:8px}}
+.pg-ellipsis{{color:var(--muted-subtle);padding:0 4px}}
+.pg-info{{font-size:12px;color:var(--muted-subtle);margin-left:8px}}
 </style>"""
     skill_index_evidence = render_evidence_statement(
         statement_id="skills:index:commercial-scope",
@@ -521,7 +502,7 @@ def render_pages(
         domain_search_bar = f"""
 <div style='display:flex;align-items:center;gap:10px;margin:12px 0 8px'>
   <input id='domain-search' placeholder='在 {html.escape(title)} 中搜索…' autocomplete='off'
-    style='flex:1;max-width:340px;padding:8px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px'>
+    style='flex:1;max-width:340px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel-2);color:var(--ink);font-size:14px'>
   <span class='muted' id='domain-count' style='font-size:13px'></span>
 </div>
 <div id="dom-pg-bar" class="pg-bar"></div>
@@ -586,13 +567,13 @@ def render_pages(
         # DOMAIN_CARD_CONFIG, make_pattern_svg, svg_to_css_bg 已在全局定义
 
         biz_label = DOMAIN_BIZ_LABELS.get(title, "")
-        cfg = DOMAIN_CARD_CONFIG.get(title, {"color": "#A8485B", "bg": "#FAF6F5", "num": "00", "icon": "", "pattern": "dots"})
-        c = cfg["color"]; bg = cfg["bg"]; num = cfg["num"]; icon = cfg["icon"]
+        cfg = DOMAIN_CARD_CONFIG.get(title, {"color": CATEGORY_DEFAULT, "bg": CATEGORY_TINTS[0], "num": "00", "icon": "", "pattern": "dots"})
+        c = cfg["color"]; num = cfg["num"]; icon = cfg["icon"]
         pattern_svg = make_pattern_svg(cfg["pattern"], c)
         bg_svg = svg_to_css_bg(pattern_svg)
         domain_index_cards.append(
             f"<a class='gallery-card domain-gallery-card' href='{slugify(title)}.html' "
-            f"style='--card-color:{c};--card-bg:{bg}'>"
+            f"style='--card-color:{ramp_var(c)}'>"
             f"<div class='gallery-card-bg' style='background-image:{bg_svg}'></div>"
             f"<div class='gallery-card-body'>"
             f"<div class='gallery-card-num'>{num}</div>"
@@ -880,8 +861,9 @@ def render_pages(
         path = f"{slugify(topic)}.html"
         topic_search = (
             "<input id='topic-search' placeholder='在 " + html.escape(topic) + " 中搜索…'"
-            " style='max-width:320px;padding:8px 14px;border:1px solid #e2e8f0;"
-            "border-radius:8px;font-size:14px;margin:10px 0 16px;display:block'>"
+            " style='max-width:320px;padding:8px 14px;border:1px solid var(--line);"
+            "border-radius:var(--r-md);background:var(--panel-2);color:var(--ink);"
+            "font-size:14px;margin:10px 0 16px;display:block'>"
             "<script>(function(){var inp=document.getElementById('topic-search');"
             "var cs=document.querySelectorAll('.cards .skill-card');"
             "if(!inp)return;inp.addEventListener('input',function(){"
@@ -894,13 +876,13 @@ def render_pages(
             f"<h1>{html.escape(topic)}</h1>{topic_search}<h2 style='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)'>主题技能列表</h2><div class='cards'>{cards}</div>",
             "../",
         ))
-        _tcfg = TOPIC_CARD_COLORS.get(topic, {"color": "#A8485B", "icon": ""})
+        _tcfg = TOPIC_CARD_COLORS.get(topic, {"color": CATEGORY_DEFAULT, "icon": ""})
         _tc = _tcfg["color"]; _ticon = _tcfg["icon"]
         _tpat = _TOPIC_PATTERNS[_ti % len(_TOPIC_PATTERNS)]
         _tsvg = make_pattern_svg(_tpat, _tc)
         _tbg  = svg_to_css_bg(_tsvg)
         topic_cards.append(
-            f"<a class='gallery-card topic-gallery-card' href='{path}' style='--card-color:{_tc}'>"
+            f"<a class='gallery-card topic-gallery-card' href='{path}' style='--card-color:{ramp_var(_tc)}'>"
             f"<div class='gallery-card-bg' style='background-image:{_tbg}'></div>"
             f"<div class='gallery-card-body'>"
             f"<div class='gallery-card-icon gallery-card-icon-lg'>{_ticon}</div>"
@@ -955,7 +937,7 @@ def render_pages(
         _wf_num = workflow_name.split(" ")[0] if " " in workflow_name else workflow_name[:4]
         _wf_title = workflow_name.split(" ", 1)[1] if " " in workflow_name else workflow_name
         workflow_cards.append(
-            f"<a class='gallery-card wf-gallery-card' href='{slug_path}' style='--card-color:{_wc}'>"
+            f"<a class='gallery-card wf-gallery-card' href='{slug_path}' style='--card-color:{ramp_var(_wc)}'>"
             f"<div class='gallery-card-bg' style='background-image:{_wbg}'></div>"
             f"<div class='gallery-card-body'>"
             f"<div class='gallery-card-num gallery-card-num-sm'>{_wf_num}</div>"
@@ -976,14 +958,8 @@ def render_pages(
     # ── Skills Graph (Phase 3D: D3 visualisation) ──
     write_file(out / "graph" / "overview.html", render_graph_page(skill_count, edge_count, build_ts))
 
-    # ── CEO Roadmap whitepaper ──
-    write_file(out / "ai-roadmap.html", render_roadmap_page(skill_lookup, skill_count=skill_count))
-    write_file(out / "maturity-report.html", render_maturity_report(skill_count=skill_count, edge_count=edge_count, domain_count=domain_count))
+    # ── 智能体与分析台 ──
     write_file(out / "agents.html", render_agents_page(skill_lookup))
-    write_file(out / "agent-report.html", render_agent_report_page())
-    write_file(out / "pricing.html", render_pricing_page(skill_count=skill_count))
-    write_file(out / "settings.html", render_settings_page())
-    write_file(out / "privacy.html", render_privacy_page())
     write_file(out / "solutions" / "index.html", render_solutions_index(total_skill_count=skill_count))
     for sol in SOLUTIONS_CATALOG:
         write_file(out / "solutions" / f"{sol['id']}.html", render_solution_detail(sol, total_skill_count=skill_count))
@@ -1002,7 +978,7 @@ def render_pages(
         total_steps = len(pb.get("steps", []))
 
         # Gallery卡片配置
-        cfg  = PB_CARD_CONFIG.get(pb_id, {"color": "#555", "pattern": "dots", "num": "??"})
+        cfg  = PB_CARD_CONFIG.get(pb_id, {"color": CATEGORY_DEFAULT, "pattern": "dots", "num": "??"})
         c    = cfg["color"]
         num  = cfg["num"]
         pat  = cfg["pattern"]
@@ -1013,11 +989,11 @@ def render_pages(
 
         return (
             f"<a class='gallery-card pb-gallery-card' href='{pb_id}.html' "
-            f"data-tag='{tag}' style='--card-color:{c}'>"
+            f"data-tag='{tag}' style='--card-color:{ramp_var(c)}'>"
             f"<div class='gallery-card-bg' style='background-image:{bg_svg}'></div>"
             f"<div class='gallery-card-body'>"
             f"<div class='pb-gallery-num'>{num}</div>"
-            f"<div class='pb-gallery-icon' style='color:{c}'>{icon_svg}</div>"
+            f"<div class='pb-gallery-icon'>{icon_svg}</div>"
             f"<div class='gallery-card-title'>{name}</div>"
             f"<div class='pb-gallery-tag'>{tag}</div>"
             f"</div>"
@@ -1032,28 +1008,20 @@ def render_pages(
             f"var el=document.getElementById('prog-{pb_id}');"
             f"if(el&&done.length>0){{"
             f"var pct=Math.round(done.length/{total_steps}*100);"
-            f"el.innerHTML='<div style=\"width:'+pct+'%;height:2px;background:{c};border-radius:2px\"></div>';"
+            f"el.innerHTML='<div style=\"width:'+pct+'%\"></div>';"
             f"}}}})();</script>"
         )
 
     tob_index_cards = "".join(_pb_card(pb) for pb in TOB_PLAYBOOKS)
     pb_search_bar = """<div style='margin:12px 0 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center'>
-  <input id='pb-search' placeholder='搜索手册名称…' autocomplete='off'
-    style='padding:8px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;min-width:200px'>
-  <button class='pb-tag-btn active' data-tag='' onclick='pbFilter("")'
-    style='padding:5px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-size:12px;font-weight:600'>全部</button>
-  <button class='pb-tag-btn' data-tag='供应链' onclick='pbFilter("供应链")'
-    style='padding:5px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-size:12px'>供应链</button>
-  <button class='pb-tag-btn' data-tag='广告' onclick='pbFilter("广告")'
-    style='padding:5px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-size:12px'>广告</button>
-  <button class='pb-tag-btn' data-tag='合规' onclick='pbFilter("合规")'
-    style='padding:5px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-size:12px'>合规风控</button>
-  <button class='pb-tag-btn' data-tag='选品' onclick='pbFilter("选品")'
-    style='padding:5px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-size:12px'>选品增长</button>
-  <button class='pb-tag-btn' data-tag='Agent' onclick='pbFilter("Agent")'
-    style='padding:5px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-size:12px'>AI Agent</button>
-  <button class='pb-tag-btn' data-tag='客服' onclick='pbFilter("客服")'
-    style='padding:5px 14px;border-radius:20px;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;font-size:12px'>客服运营</button>
+  <input id='pb-search' class='pb-index-search' placeholder='搜索手册名称…' autocomplete='off'>
+  <button class='pb-tag-btn active' data-tag='' onclick='pbFilter("")'>全部</button>
+  <button class='pb-tag-btn' data-tag='供应链' onclick='pbFilter("供应链")'>供应链</button>
+  <button class='pb-tag-btn' data-tag='广告' onclick='pbFilter("广告")'>广告</button>
+  <button class='pb-tag-btn' data-tag='合规' onclick='pbFilter("合规")'>合规风控</button>
+  <button class='pb-tag-btn' data-tag='选品' onclick='pbFilter("选品")'>选品增长</button>
+  <button class='pb-tag-btn' data-tag='Agent' onclick='pbFilter("Agent")'>AI Agent</button>
+  <button class='pb-tag-btn' data-tag='客服' onclick='pbFilter("客服")'>客服运营</button>
   <a href='progress.html' style='margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:6px 14px;background:var(--panel);color:var(--ink-2);border:1px solid var(--line-strong);border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none'>本地进度看板</a>
 </div>
 <script>
@@ -1075,10 +1043,7 @@ def render_pages(
   window.pbFilter = function(tag) {
     currentTag = tag;
     document.querySelectorAll('.pb-tag-btn').forEach(function(b) {
-      var isActive = b.dataset.tag === tag;
-      b.style.background = isActive ? 'var(--accent)' : '#f8fafc';
-      b.style.color = isActive ? '#fff' : '';
-      b.style.borderColor = isActive ? 'var(--accent)' : '#e2e8f0';
+      b.classList.toggle('active', b.dataset.tag === tag);
     });
     applyFilter();
   };
@@ -1190,12 +1155,6 @@ def render_pages(
         })
     write_file(out / "assets" / "skill-index.json", json.dumps(skill_index, ensure_ascii=False))
     _generate_monthly_skill_digest(skills, out, build_ts)
-    import shutil as _shutil
-    _seed_src = Path(__file__).parent / "scripts" / "config" / "seed_reports.json"
-    if not _seed_src.exists():
-        _seed_src = Path(__file__).parent / "config" / "seed_reports.json"
-    if _seed_src.exists():
-        _shutil.copy2(_seed_src, out / "assets" / "seed_reports.json")
     return report
 
 
@@ -1244,6 +1203,11 @@ def _post_build_patch(out: "Path") -> None:
     """Post-build patch; all templates are cleanly rendered in render_pages()."""
     del out
     return None
+
+
+def build_search_asset() -> str:
+    """assets/search.js = 旧检索覆盖层 + ⌘K 面板控制器；两者必须同机发布。"""
+    return build_search_js() + "\n" + build_cmdk_js()
 
 
 

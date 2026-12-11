@@ -13,6 +13,7 @@ OUT     := $(ROOT)/playbook
 PYTHON  ?= python3
 BUILD   := paper2skills-skills/playbook-generator/scripts/build_playbook.py
 CHECK   := paper2skills-skills/playbook-generator/scripts/check_internal_links.py
+TOKENS  := paper2skills-skills/playbook-generator/scripts/lint_design_tokens.py
 CONTRACT_TESTS := mas/tests paper2skills-services/tests paper2skills-skills/playbook-generator/tests
 
 # --- 唯一发布链路（2026-12-08 用户裁定：81.68.192.59 上的 paper2skills-workbench 栈，域名 skill.sagegogo.com）---
@@ -35,12 +36,12 @@ GIT_DIRTY  := $(shell git status --porcelain 2>/dev/null | head -1)
 REL_TAG    ?= $(GIT_SHA)$(if $(GIT_DIRTY),-dirty)
 SSH         = ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new $(SSH_HOST)
 
-.PHONY: build lint contract-tests check live-gate deploy clean help
+.PHONY: build lint lint-tokens contract-tests check live-gate deploy clean help
 
 help:
 	@echo "paper2skills 常用命令:"
 	@echo "  make build   — 构建静态网站到 playbook/"
-	@echo "  make lint    — 内链完整性检查"
+	@echo "  make lint    — 设计 token 一致性 + 内链完整性检查（均先 build）"
 	@echo "  make contract-tests — 运行 MAS、服务与生成器合同测试"
 	@echo "  make check   — build + lint 完整校验"
 	@echo "  make live-gate — 只校验发布授权与发布溯源，不做任何动作"
@@ -57,10 +58,17 @@ build:
 	$(PYTHON) $(BUILD) --root $(ROOT) --vault $(VAULT) --out $(OUT)
 	@$(PYTHON) -c "import json;r=json.load(open('$(OUT)/build-report.json'));print('>>> Build complete: %s Skills / %s Domains / %s Edges' % (r['skill_pages'],r['domains'],r['edges']))"
 
-lint: build
+lint: build lint-tokens
 	@echo ">>> Checking internal links..."
-	$(PYTHON) $(CHECK) $(OUT) 2>&1 | python3 -c "import sys,json;d=json.load(sys.stdin);sys.exit(0 if d['missing_count']==0 else 1)" \
+	$(PYTHON) $(CHECK) $(OUT) 2>&1 | $(PYTHON) -c "import sys,json;d=json.load(sys.stdin);sys.exit(0 if d['missing_count']==0 else 1)" \
 		&& echo ">>> Links OK" || (echo ">>> BROKEN LINKS FOUND" && exit 1)
+
+# 设计 token 一致性：只拦 chrome 里的未登记裸色。卡片正文的色值是被讲述的知识
+# （对比度夹具、绘图调色板、品牌色引用），不是样式，所以不参与判定。
+lint-tokens: build
+	@echo ">>> Checking design tokens..."
+	$(PYTHON) $(TOKENS) $(OUT) \
+		&& echo ">>> Design tokens OK" || (echo ">>> 站点 chrome 有未登记的裸色，见上方清单" && exit 1)
 
 contract-tests:
 	$(PYTHON) -m pytest -o addopts='' -q $(CONTRACT_TESTS)

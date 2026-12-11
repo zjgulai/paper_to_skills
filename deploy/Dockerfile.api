@@ -11,7 +11,6 @@ COPY paper2skills-services/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -i https://mirrors.cloud.tencent.com/pypi/simple -r /tmp/requirements.txt && rm -f /tmp/requirements.txt
 
 COPY paper2skills-services/app.py \
-     paper2skills-services/feishu_oauth.py \
      paper2skills-services/portal_identity.py \
      paper2skills-services/portal_identity_v2.py \
      paper2skills-services/portal_identity_http.py \
@@ -19,9 +18,6 @@ COPY paper2skills-services/app.py \
      paper2skills-services/capabilities.json \
      /app/service/
 COPY paper2skills-services/config /app/service/config
-COPY playbook/assets/skill-index.json /app/static/assets/skill-index.json
-
-RUN mkdir -p /data/paper2skills
 
 EXPOSE 8765
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

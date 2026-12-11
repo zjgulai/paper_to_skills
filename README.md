@@ -10,35 +10,43 @@
 
 ## 产品概览
 
+> 数字为 2026-12-11 本地 `make build` 实测（`playbook/build-report.json`，`generated_at=2026-12-11T13:24:39`）。
+
 | 指标 | 数值 |
 |------|------|
-| Skill 卡片 | **1357 个**（25 个领域） |
-| AI Agent | **26 个结构化定义**（公开 `/api/agent` 在线分析契约仍待完成） |
-| 知识图谱 | **10,427 条**有效边 |
-| Playbook 场景手册 | **37 个** |
-| 业务工作流 | **27 个** |
-| ps_override 覆盖 | **1326 条**（当前全量构建仍有 14 条 `dup_ps` 警告待治理） |
+| Skill 卡片 / 页面 | **1,660 个**（25 个领域） |
+| 知识图谱 | **11,879 条**站点口径边（运行时口径 8,123，两个数不可互换） |
+| AI Agent | **26 个结构化只读定义**（`/agents.html`；无在线执行入口，见下） |
+| Playbook 场景手册 | **37 个**（`config/playbooks_data.py` 的 `TOB_PLAYBOOKS`） |
+| 业务工作流 | **32 个**（`paper2skills-skills/paper-workflow/definitions/*.yaml` 实测计数） |
+| ps_override 覆盖 | **1,643 条**（实测：原始 `^Skill-` 键行数 = YAML 解析键数，零重复、零悬挂） |
+
+**本站不再提供商务面**（2026-12-11 起）：`pricing.html`、`privacy.html`、`settings.html`、
+`capabilities.html`、`diagnostic.html`、`ai-roadmap.html`、`maturity-report.html`、`agent-report.html`
+已随商务层删除，**下列文档不再链接它们**。产品形态回归「自己用得顺手的知识工作台」：
+`index.html`（工作台）+ `skills/`（1,660 页）+ `domains/` + `business/` + `roles/` + `value-stream/` +
+`graph/` + `playbooks/` + `workflows/` + `topics/` + `solutions/` + `experts/` + `agents.html` + `chat.html`。
 
 ---
 
 ## 快速开始
 
 ```bash
-# 构建静态网站
+# 构建静态网站（等价于 make build）
 python3 paper2skills-skills/playbook-generator/scripts/build_playbook.py \
   --root . --vault paper2skills-vault --out playbook
 
-# 本地服务后端
+# 本地起后端（仅需 0 个密钥即可启动）
 cd paper2skills-services
-export DEEPSEEK_API_KEY="sk-xxx"
-export P2S_FEISHU_APP_ID="cli_xxx"          # 飞书自建应用 ID
-export P2S_FEISHU_APP_SECRET="xxx"          # 飞书自建应用 Secret
-export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/xxx"
-uvicorn app:app --host 0.0.0.0 --port 8765
+pip install -r requirements.txt
+uvicorn app:app --host 127.0.0.1 --port 8765
+curl -sS http://127.0.0.1:8765/healthz
+curl -sS http://127.0.0.1:8765/api/capabilities
 
 # 一键 build + lint + deploy
 # 机器相关取值（私钥、解释器）写 Makefile.local —— 已 gitignore，Makefile 首行 -include
-make live-gate                                   # 只校验发布授权与溯源，不做任何动作
+make check                                    # build + 设计 token + 内链 + 三套合同测试
+make live-gate                                # 只校验发布授权与溯源，不做任何动作
 make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
 
@@ -48,37 +56,35 @@ make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 
 | 方式 | 当前能力 | 明确边界 |
 |------|---------|---------|
-| **公开体验** | 1357 个 Skill、37 个 Playbook、知识图谱与证据型诊断预览 | 不包含已验收的在线 Agent 分析、自助付款或自动开通 |
-| **企业诊断试点** | 范围评审后接入获授权的数据，约定报告、复核人与验收方法 | 不是固定套餐；价格、周期、SLA、配额和部署方式以书面方案为准 |
+| **公开知识站** | 1,660 个 Skill 页、37 个 Playbook、知识图谱、业务价值流与 `/chat.html` 本地图谱检索路由 | 纯静态；不含在线 Agent 分析、付款、开通或账号体系 |
+| **MAS 工作流接口** | `/api/mas/*` 五条路由已在代码里实现 | 真值 `mas_execution=unavailable` → 一律 **503 失败关闭**，且需服务器挂载 `MAS_ROOT`；**不得表述为在线可用** |
 
-当前边界：https://skill.sagegogo.com/pricing.html  
-隐私与数据说明：https://skill.sagegogo.com/privacy.html  
-飞书数据接入配置：https://skill.sagegogo.com/settings.html  
-能力状态：https://skill.sagegogo.com/capabilities.html  
-飞书接入完整指南：[docs/ops/feishu-data-integration-guide.md](docs/ops/feishu-data-integration-guide.md)
+能力状态以 `GET /api/capabilities` 为唯一真值源（页面侧对应 `assets/capabilities.json` +
+`assets/capability-gate.js`；原独立页 `capabilities.html` 已删）。
 
 ---
 
 ## API
 
 ```bash
-# 查询当前角色与能力状态（执行入口必须先以此为准）
+# 查询当前角色与能力真值（执行入口必须先以此为准）
 curl "https://skill.sagegogo.com/api/capabilities"
 
-# 搜索 Skill（候选接口，需 Bearer API Key）
-curl -H "Authorization: Bearer p2s_xxxx" \
-  "https://skill.sagegogo.com/api/v1/skills/search?q=uplift&limit=10"
-
-# 查看 Agent 字段模板（公开，无需鉴权）
-curl "https://skill.sagegogo.com/api/feishu-data/schema?agent_id=agent-pnl-analyzer"
-
-# 拉取获授权的飞书多维表格字段（候选接口，需 Bearer API Key）
-curl -H "Authorization: Bearer p2s_xxxx" \
-  "https://skill.sagegogo.com/api/feishu-data?app_token=xxx&table_id=xxx&agent_id=agent-pnl-analyzer"
-
+# 健康探针
+curl "https://skill.sagegogo.com/healthz"
 ```
 
-能力是否允许执行以 `GET /api/capabilities` 和生成页 `/capabilities.html` 为准。当前 `/api/chat`、`/api/agent` 与 `/api/mas/*` 均失败关闭；26 个 Agent 仅作为结构化能力目录，不得从历史脚本或路线图推断为在线可用。
+以上两条是当前**唯一存活**的公网只读接口。原先示例里的
+`/api/v1/skills/search`、`/api/feishu-data/schema`、`/api/feishu-data` 已于 2026-12-11 随商务层删除，
+不再给出可照做的调用方式（Bearer Key 体系同批下线）。
+
+能力是否允许执行以 `GET /api/capabilities` 为准：`/api/chat`、`/api/agent` 路由已不存在；
+`/api/mas/*` 存在但失败关闭。26 个 Agent 仅作为结构化能力目录，不得从历史脚本或路线图推断为在线可用。
+
+> ⚠ **线上仍是旧镜像**。发布目标上跑的是 `built=2026-12-07T23:04:58`（发布提交 `47dcd19`）那次构建，
+> 本轮删除未发布（`make deploy` 未获授权）。2026-12-11 只读回读实测：GET `/api/agent` **405**、
+> GET `/api/reports` **422**、GET `/api/diagnosis` **405**、GET `/agent-report.html` **200**
+> ——这些路由在公网**目前还挂着**，405/422 证明存在而非 404。以上描述以仓库 HEAD 为准，公网状态待一次发布后才一致。
 
 ---
 
@@ -87,17 +93,17 @@ curl -H "Authorization: Bearer p2s_xxxx" \
 ```
 paper_to_skills/
 ├── paper2skills-skills/         # AI 工作流（4步流水线）
-│   └── playbook-generator/      # 全站构建 build_playbook.py
-├── paper2skills-vault/          # 知识库（1357 Skill，25 域）
-├── paper2skills-code/           # Python 代码模板（24 英文目录）
-├── paper2skills-services/       # FastAPI 后端（诊断、隐私、飞书与工作流候选接口）
-├── mas/                         # MAS 多智能体（LangGraph，5 工作流）
+│   └── playbook-generator/      # 全站构建 build_playbook.py + builders/
+├── paper2skills-vault/          # 知识库（实测 1,660 张顶层 Skill 卡，25 域）
+├── paper2skills-code/           # Python 代码模板（实测 31 个目录；已降为可选导出，卡片 ③ 为唯一代码真值）
+├── paper2skills-services/       # FastAPI 后端（现只剩能力真值 + MAS 执行；商务接口已 2026-12-11 删除）
+├── mas/                         # MAS 多智能体（LangGraph，实测 MAS.available_workflows() = 9 条）
 ├── docs/
-│   ├── ops/                     # 运维 SOP（含飞书接入指南）
-│   ├── design/                  # Smartisan 设计系统文档
-│   └── strategy/                # 商业化审计 + 项目规划
+│   ├── ops/                     # 运维 SOP 与生产拓扑（飞书接入指南已随商务层删除）
+│   ├── design/                  # Smartisan 设计系统文档（与根目录 DESIGN.md 的 Lapis 色阶配套）
+│   └── strategy/                # 价值网络重映射 + 组织图谱提案 + 商业对抗审计（历史留档）
 ├── logs/                        # 会话摘要（session-summary-*.md）
-└── playbook/                    # Build 输出（勿手动修改）
+└── playbook/                    # Build 输出（gitignore，勿手动修改——改 builders/ 里的函数）
 ```
 
 ---

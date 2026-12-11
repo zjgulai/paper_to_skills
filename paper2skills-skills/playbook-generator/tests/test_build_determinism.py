@@ -40,16 +40,18 @@ class BuildDeterminismTests(unittest.TestCase):
                     build_playbook.resolve_build_time(invalid)
 
     def test_homepage_freshness_uses_the_controlled_build_date(self) -> None:
-        page = build_playbook.render_index(
+        page = build_playbook.render_workbench_home(
             skill_count=0,
             domain_count=0,
             edge_count=0,
-            domains=[],
-            skills=[],
+            node_count=0,
+            playbook_count=0,
+            workflow_count=0,
+            domain_rows=[],
             build_date="2000-01-01",
         )
 
-        self.assertIn("知识更新于 2000-01-01", page)
+        self.assertIn("构建于 <code>2000-01-01</code>", page)
 
     def test_monthly_digest_uses_the_controlled_build_month(self) -> None:
         skill = SimpleNamespace(

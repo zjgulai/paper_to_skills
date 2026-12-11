@@ -51,21 +51,21 @@ This file provides guidance to AI agents (OpenCode/Codex) working with this repo
 | ③ 代码可运行率 | **口径（2026-10-03 换轨，与站点同源）**：量尺 = 站点自己的抽取路径（`section_map` 取 ③ 段 → `_extract_first_code_block` 取第一个围栏块，含「闭栏必须裸写且反引号数 ≥ 开栏」），运行环境 = 仓库根 cwd + `PYTHONPATH=仓库根`，`ok` 还要求 **stdout 含 `[✓]` 且落在被执行的那一段**。**2026-12-10 合并后全库重跑读数：ok 1,660 / 抽到代码块 1,660 = 100%**（`artifacts/p26-code3-sweep-2026-12-10.json`：`kinds={'ok':1660}`、`failures=[]`，量尺与站点同源）。⚠ **此数必须成对引用，单报 100% 即为误导**：48 张 `stub_prod_sync` 空壳**全在扫描内且全部 ok**，各自只贡献一个 144 / 164 / 190 字符的假打印块（`[✓] …已从生产站点同步`），且 `code_chars<300` 的集合与这 48 张**完全重合**——它们「可运行」是因为没有内容可失败，故本仓既有定义下的**真实可运行率 = 实质代码卡 1,612 / 全库 1,660 = 97.1%**（与 2026-10-30 那份的 96.5% 同尺可比；改报「1,612/1,612」恒等于 100%，不构成信息）。分桶干净：48 张薄卡 `code_chars` 落在 **144–190**，1,612 张实质卡**最小 461**，**190–461 区间一张都没有**——300 字符阈值不是任意切点。对账：sweep 名称集 ↔ `card_integrity` 名称集双向差为 0（同一批对象）。⚠ **顺带纠正本行自己的两处陈旧**：此前写「批 25 后读数 ok 1,357 / 1,358 = 99.9%」并断言「合并批 +303 卡至今未重跑全库扫描」，但 `artifacts/p26-code3-sweep-2026-10-30-merged.json`（受跟踪，随 `a68b0d4` 入库）**早在 2026-10-30 就用同一把尺扫过 1,357 张且 `ok_rate_pct=100.0`**——即合并前那个数也是陈旧的，准确的缺口表述是「合并后的语料未重跑」而非「从未重跑」。本轮是合并后 1,660 张的首次同尺重跑；历史读数 ok 1,357 / 1,358 = 99.9%（批 25）**自本行起作废**，原先「不得当作现行可运行率引用」的告警随本次重跑撤销；批 b14/b15 新写的 8 张 ③ 当时**未重跑全库扫描**，而是逐张用同一把尺验过（站点抽取器 + 3 个 `PYTHONHASHSEED` 逐字节一致 + `[✓]` 在执行块内），见 `artifacts/p5-b15-stub-guard-2026-10-07.json` 与批说明；非 ok 只剩 1 张 `lang_bash`——`10-MAS/00-知识库-Skill卡片/Skill-ReAct-Reasoning-Acting` 这份**嵌套版本分叉副本**（站点构建不扫它；**已于 2026-10-29 裁定归档**至 `archive/p5-nested-fork-adjudicated-2026-10-29/`），顶层那张已是 python 首块。**即全库 1,660 张（含 48 张空壳）100% 可运行且打印标记**（2026-12-10 重跑：`ok_no_marker` / `no_code_block` / 缺库 / 超时**全部归零**，覆盖合并批 +303 卡）：19 张缺库卡一律**改卡不装包**（matplotlib→删或改打印、statsmodels→经典分解、econml→手写 DML、shap→置换重要性、optuna→复刻 API 的极简 TPE、openai→离线规则抽取、PIL→ndarray、xgboost→sklearn GBM、torch_geometric/torchvision→torch 手写、librosa→numpy MFCC+F0），7 张超时卡压到 1–20 s（其中两张的「超时」真因是 **HF 权重未缓存 + 断网**，不是规模）。~~87.0% → 92.4% → 96.8%~~ **三个旧数都作废**：前两个量的是「整张卡里第一个 ```python 块」（与页面抽的那一块不是同一个对象），96.8% 是批 21 末读数，被批 22 抬高、批 23 再抬 2 张。⚠ 唯一仍在 `lang_bash` 里的是 `10-MAS/00-知识库-Skill卡片/Skill-ReAct-Reasoning-Acting` 这份**嵌套版本分叉副本**（站点构建不扫它；**已于 2026-10-29 裁定归档**至 `archive/p5-nested-fork-adjudicated-2026-10-29/`），顶层那张已改好。**门禁侧已加固**：`card_structure` 新增两条判据并按棘轮管——`[CARD-HASH-NEW]`（③ 里调用内建 `hash()`：str 的 hash 逐进程加盐，该类卡结论不可跨进程复现，批 22 前存量 27 张已清零）与 `[CARD-CODE3-UNMAPPED]`（有 `## ③` 但站点词表不认作代码段 → 该卡页面**没有代码区**，容忍 0）；self-test 的「卡片结构」类注入从 3 种扩到 **5 种**（层级 / 缺口 / frontmatter / hash / 标题未映射），实测「注入 5 类，抓到 5」。跨进程可复现的验收工具：`verify_reproducibility.py`（3 个 `PYTHONHASHSEED` 下 stdout 逐字节一致 + rc 0 + 标记在执行段）。产物：`artifacts/p26-code3-sweep-2026-12-10.json`（合并后全库 1,660 张，现行口径）；前序 `artifacts/p19-code3-sweep-v4-batch25-finalA.json` / `-finalB.json`（`…-batch24-final.json` / `…-batch23-final.json` / `…-batch22-runA.json` / `-runB.json`）。 |
 | Skill 内容完整性 | **ok 1,590 / thin 22 / 空壳 48（2.9%）**（`card_integrity.scan` 实测，分母 **1,660**；阈值量正文不量整份文件；2026-12-09 合并批基线 `cards_effective=1612 / cards_thin=22 / stub_prod_sync=48`，即 ok = 1,612 − 22）。⚠ **三个空壳口径要分清，别互相顶替**：真值表内 `card_integrity` 实测 **ok 1,589 / thin 22 / 空壳 37**（共 1,648 条裁决记录）；站点 `business_axis.stubs_in_map` = **37** 就是这个数，**不含未裁决卡**；全库 `card_integrity.scan` 才是 **48**。对账恒等式（脚本实测成立）：37 + 未裁的 11 张空壳 = 48，未裁 12 张里另有 1 张 `Skill-Query-Intent-Classification-Routing` 已是 `ok`（所以 ok 侧 1,589 + 1 = 1,590，见上一行的未裁拆解）。历史：原 165 张（2026-10-01）→ 累计重建 **112** 张（13+4+4+4+4+4+4+8+10+17+10+10+12+2+6），批 17 退役 21 张均为 ok 卡、另有一张 thin 因并入内容升为 ok，故 ok 净减 20 |
 | 图谱零度节点 | **45 / 1,660**（2026-12-09 本地 `assets/graph-data.json` 与线上回读同值；合并前第三十一批为 **46 / 1,357**）。空壳重建补齐 ④ 后零度从 105 降到 97；合并会带走退役卡的出边，个别只靠那条边连接的卡因此变零度——仍是同一缺陷的症状，不是缺口信号 |
-| Agents | **26** 个结构化能力定义（514 条 `linked_skills` 引用 / 375 去重，全部可解析；批 17 重指向 12 处并去掉 6 条同列表重复）；`/api/agent` 在线分析当前失败关闭 |
+| Agents | **26** 个结构化能力定义（514 条 `linked_skills` 引用 / 375 去重，全部可解析；批 17 重指向 12 处并去掉 6 条同列表重复）；**仓库侧已无 `/api/agent`**——该路由于 2026-12-11 随商务层从 `app.py` 删除（删除前固定 503，从未调用模型）。⚠ **线上旧镜像里路由仍挂载**（2026-12-11 `curl -w %{http_code}` 只读取证：GET `/api/agent` **405**、GET `/api/reports` **422**、GET `/api/diagnosis` **405**、GET `/agent-report.html` **200**、GET `/api/capabilities` **200**——405/422 都证明路由存在，不是 404）；要对公网消失需一次新发布（未授权）。未对生产发起 POST，故线上 503 行为本身没复测 |
 | Solutions | **19**（`builders/solutions_data.py` 的 `SOLUTIONS_CATALOG`） |
 | ps_override entries | **1,643**（2026-12-10 实测：YAML 解析数 = 原始 `^Skill-\S+:` 键行数 = 唯一键数 = 1,643，**零重复**；且**悬挂 0 条**——每个键都指到 vault 里存在的卡）。⚠ 本行历史值 1341/1349 与 1347 均已被后续批次抬高。**覆盖缺口 17 张卡**（分母 1,660）：`stub_prod_sync` 11 / `thin` 4 / `ok` 2。关键对账：**这 11 张「无 ps 的空壳」与真值表里 12 张未裁决卡完全重合**（另 1 张 `Skill-Query-Intent-Classification-Routing` 已是 `ok` 但未裁）——即 b14 定下的 HR-4 不裁理由（ps 与正文都给不出可引用原文）在今天仍然成立，未裁不是「还没排到」。批 b14 为两张从未裁决的存根**新增** 2 条，按各卡 ②/⑤ 手写而非套模板；批 b15 **重写 6 条**模板残句，其中 CodeRAG 原句含编造的「准确率提升35%/时间降低60%」、标签平滑原句宣称的 F1 提升被该卡 ③ 实测推翻；2026-10-02 累计改写 **16 条**被批量套模板的存根句（12 + 批 11 的 4）。⚠ **装载器仍会分歧**：逐行正则读法与 YAML 解析读法在 **12 条**上给出不同的值（门禁 `[PS-LOADER]` WARN 现值 12，独立复测同数）——同一条 evidence 引用在不同解析器下不是同一条，故所有 ps 相关判定一律以 **YAML 口径**为准 |
 | Playbooks | **37** scene handbooks（`TOB_PLAYBOOKS`；`playbook/playbooks/progress.html` 是工具页，不计入） |
 | Workflows | **32**（`paper2skills-skills/paper-workflow/definitions/*.yaml`） |
 | Topics | **32** topic pages |
 | handbook_map | **699** 卡 / **1,277** 对 Skill → playbook（#43③ 两批重指向后 `sync_handbook_map.py --write` 累计补 4 对，回读校验通过）；**playbook steps 坏引用 = 0**（10-01 登记的 16 条已全部收编：15 个 ID 重指向既存卡，0 条建新卡） |
-| Risk Ontology | **20 events / 208 Skill mappings / 183 去重 Skill**（2026-12-10 按 `risk_events_ontology.yaml` 的 `events[].phases.{diagnose,treat,prevent}[].skill_id` 实测；⚠ **映射不在事件顶层而在 `phases` 里**——按 `skills`/`skill_mappings`/`linked_skills` 取会得 **0**，那个假零本批差点被写成「映射全丢」）；**悬挂 0**、**同事件内重复 0**、**208 − 183 = 25 处重复全部是同一 Skill 跨事件复用**（最多一支用 3 次：`Skill-Brand-Defense-Search-Strategy`），属正常而非缺陷。历史：批 17 曾重指向 8 处并删除同事件内 10 行重复映射，其后并行会话合入使计数由 21/215/187 变为现值；原 **4 条悬挂 Skill ID 已修复**（3 条大小写漂移 + 1 条改名重指向），修复前那 4 条映射在诊断页是静默失效的。站点侧 `playbook/assets/risk-events.json` **不携带 skill 映射列表**，只带 `member_skill_count` 与派生的 `biz_nodes`，故真值只看 YAML |
+| Risk Ontology | **20 events / 208 Skill mappings / 183 去重 Skill**（2026-12-10 按 `risk_events_ontology.yaml` 的 `events[].phases.{diagnose,treat,prevent}[].skill_id` 实测；⚠ **映射不在事件顶层而在 `phases` 里**——按 `skills`/`skill_mappings`/`linked_skills` 取会得 **0**，那个假零本批差点被写成「映射全丢」）；**悬挂 0**、**同事件内重复 0**、**208 − 183 = 25 处重复全部是同一 Skill 跨事件复用**（最多一支用 3 次：`Skill-Brand-Defense-Search-Strategy`），属正常而非缺陷。历史：批 17 曾重指向 8 处并删除同事件内 10 行重复映射，其后并行会话合入使计数由 21/215/187 变为现值；原 **4 条悬挂 Skill ID 已修复**（3 条大小写漂移 + 1 条改名重指向），修复前那 4 条映射在诊断页是静默失效的。站点侧**不再有该资产**：`playbook/assets/risk-events.json` 与 `.js` 自 2026-12-11 起停写（无读者的孤儿资产，见「通用业务诊断 SOP · Web 端」），真值只在这份 YAML |
 | 卡片可溯源 | **分三层看，「有号」和「能回溯」是两件事**（2026-12-10 全库 1,660 张实测，量尺逐条标注）。<br>① **声明层**：frontmatter 有 `source: ar[xX]iv:` 行的卡 **457** 张、含唯一号 **454** 个。⚠ 拼写分裂：`arxiv:` **370** + `arXiv:` **87**（**X 大写、首字母仍小写**，全库无 `ArXiv:` 首字母大写形态——上一版按 `^ArXiv` 计数得「大写 0」是量尺错不是语料错）+ 另有 **24** 张 `arxiv-search:<检索词>`（**不含数字号，天然不可回溯**，与前三者相加得 481 条 arxiv 形态行，别拿 481 当 457）。<br>② **可回溯层（真数）**：`archived_arxiv_ids('.')` 索引 **929** 条，454 个号里只有 **217 在册、237 不在册**；按卡算 **212 张全部号在册 / 213 张至少一个在册 / 244 张（≈53%）一个都不在册**，其中 7 张卡带多个号。⚠ **口径撞车提醒**：旧行写的「唯一 id **212** 个」与本批「**212** 张全号在册」数值相同但**不是同一把尺**（前者是 224 张卡里的 id 去重数，后者是回溯成功率），不得互相顶替。<br>③ **含号层（口径并列）**：正文含号（剥 frontmatter）**1,012** / source 行 ∪ 正文 **1,186** / 整份文件 **1,198**（source ∪ 整份亦 1,198）/ 仅 source 有号而正文无号 **174**。⚠ 旧说法「1,015 张(73.9%) 含 arXiv ID 可溯源」与「256 张可溯源」**均作废**——**正文里出现号 ≠ 号能回溯**。<br>④ **`source:` 取值全量分布**（frontmatter 有 `source` 行 1,638 张 / **无该键 28 张** / **两条 source 行 6 张**：`Skill-Customer-Journey-Decision-Tree`、`Skill-Multi-Currency-PnL-Reconciliation`、`Skill-Search-Query-Performance-Attribution`、`Skill-Account-Association-Risk-Detection`、`Skill-Sales-Velocity-Momentum-Detection`、`Skill-Dynamic-DAG-Orchestration`）：`human+ai` 985 / `arxiv`（含两种拼写）457 / `unverified-citation` **66**（严格行首前缀；宽松「含该串」67，差的一张是 `Skill-Order-Fulfillment-Rate-Dispatch-Timeliness`）/ `prod-sync` 48 / `literature-review` 20 / `ai` 10 / `void-framework` 3 / 其余个例。<br>⑤ **一条对账恒等式（脚本实测）**：`source: prod-sync` 的 **48** 张与 `card_integrity` 判定的 **48** 张空壳**是同一集合（对称差 0）**——即空壳可直接由 frontmatter 认出，无需重扫正文。<br>⑥ **`papers/` 存档侧实测**（替换旧说法「存 712 个 arXiv 目录」）：守卫索引 **929** 条 vs 树内 966 个子目录 / 925 个 id 命名目录 / 972 份 PDF / 28 个写在 PDF 文件名里的号——其中 **7 个号不在索引内**（`2102.07831` `papers/recommendation/NeuralNDCG-2102.07831.pdf`、`2404.03868` `papers/08-知识图谱/2404.03868.pdf`、`2508.09515`/`2510.16551`/`2603.01212` 在 `papers/nlp_voc/`、`2511.11017` `papers/08-知识图谱/`、`2602.16299` `papers/08-知识图谱/dense-retrieval/` 深度 3）。**机制**：`archived_arxiv_ids()` 只认成形目录 `papers/<域>/<id>/`（slug 命名目录退回 `extract.md`/`verification_report.md` 正则），**扁平 PDF 不算已存档记录**；`r16tmp`/`r17tmp` 各 10 份扁平 PDF 之所以全在册，是因为每个号在别处都另有一个成形目录副本，属巧合不是布局正确。散落位置 7 处（`data_agent_llm` 3 目录 / `growth_model` 3 / `nlp_voc` 6 目录+3 扁平 PDF / `r16tmp` 10 扁平 / `r17tmp` 10 扁平 / `recommendation` 1 扁平 / `00-知识库-Skill卡片` 2 目录）——**登记为第 6 步待裁定项，本批不清理**。<br>**遗留**：`artifacts/p5-fabricated-arxiv-ids-2026-10-02.json` 另有 94 张可疑 / 90 张「号与主题无重叠」，需逐张判笔误 vs 错引 |
 | VOID Framework | **运行中** — Q2-2026 Session 完成，8 个问题入库，1 个原型 Skill |
-| GA4 | **G-N9HJR3G0MR**（当前公开能力仅保留已验收事件；Agent 执行事件不得视为可用证据） |
+| GA4 | **已移除（2026-12-11）**：`GA4_MEASUREMENT_ID` 与加载器随商务层删除，4 处 `gtag(...)` 死调用同批清掉；产物里 `googletagmanager` / `G-N9HJR3G0MR` 命中 0 个文件。**站点当前无任何前端埋点** |
 | 飞书集成 | 候选接口存在；是否可用以 `paper2skills-services/capabilities.json` 为唯一真值源 |
 | 生产身份桥 | **`portal_assertion_v2` 单账号 canary**；匿名 visitor，唯一现有账号 `feishu_user` grant 至 2026-08-15 18:37 +08:00；`enterprise_pilot` 未授予 |
-| 飞书数据接入 | `pilot_only`；UI 需企业试点角色，API 需运营方签发 Bearer Key 与字段白名单 |
-| 商业化 | `pricing.html` 仅展示公开体验与范围评审后的企业试点，不承诺固定套餐、自动开通或 SLA |
+| 飞书集成 | **站点侧已无飞书面（2026-12-11 商务层下线）**：`feishu_oauth.py`、`/auth/*`、`/api/feishu*`、`/api/feishu-data*`、`daily_inspect.sh` 与 playbook 页的进度推送按钮全部删除，`requests` 依赖随之移除；`capabilities.json` 里 `feishu_login` / `feishu_automation` / `feishu_data_read` / `feishu_event_ingest` 四条能力已不存在。剩余 13 个 Skill 页正文提到「飞书」是被讲述的知识内容，不是入口 |
+| 商业化 | **页面层与后端接口均已移除（2026-12-11）**：`pricing.html` 等套餐 / 试点 / 升级 CTA 面随商务层删除；`app.py` 由 **1,789 行收敛到 340 行**（实测 `git diff --stat`：+59 / −1,508），只保留 `/healthz`、`/api/capabilities`、`/api/mas/*`（真值 `unavailable` 时 503 失败关闭），SQLite 会话库、`DEEPSEEK_*` 调用、`/api/diagnosis`、`/api/chat`、`/api/agent`、`/api/reports`、`/api/privacy/*`、`/api/v1/skills/*`、freemium 配额与 `upgrade_url` 一并下线；`capabilities.json` 13 条 → **3 条**（`public_knowledge` / `agent_catalog` / `mas_execution`） |
 
 ---
 
@@ -179,9 +179,14 @@ paper_to_skills/
 ├── logs/                        # 会话摘要日志（session-summary-*.md）
 ├── drafts/                      # 论文选题分析草稿
 └── playbook/                    # ⚠️ Build 输出目录（由 build_playbook.py 生成，勿手动修改）
-    ├── assets/
+    ├── assets/                  # 20 项（2026-12-11 实测 `ls playbook/assets | wc -l`），列关键 5 个：
     │   ├── graph-data.json      # 知识图谱数据（节点+有效边）
-    │   └── risk-events.json     # 风险事件 Ontology
+    │   ├── skill-index.json     # 全局搜索索引
+    │   ├── capabilities.json    # 能力真值（前端门禁读，与 `paper2skills-services/capabilities.json` 同源）
+    │   ├── capability-gate.js   # `/agents.html` 的能力门禁脚本
+    │   └── style.css            # 由 `builders/css_builder.py` 生成
+    │       # ⚠ `risk-events.json` / `risk-events.js` 已停写（2026-12-11）：两文件在站点无任何读者，
+    │       #   真值只在 `config/risk_events_ontology.yaml`，见「通用业务诊断 SOP · Web 端」
     └── build-report.json        # 构建摘要（skill_pages/domains/edges）
 ```
 
@@ -228,7 +233,8 @@ paper_to_skills/
 | `assets/graph.js` | `build_graph_js()` |
 | `assets/chat-page.js` | `build_chat_page_js()` |
 | `agents.html` | `render_agents_page()` + 7300 行后的 patch 逻辑 |
-| `diagnostic.html` | `render_diagnostic_page()` |
+| `index.html` | `render_workbench_home()`（`builders/catalog_pages.py:679`，2026-12-11 起；原营销首页 `render_index` 已删） |
+| `experts/index.html` | `render_experts_index_page()`（`builders/experts_view.py:83`，在 `build_playbook.py:713` 被调用） |
 | `chat.html` | `render_chat_page()` |
 
 **Skill 详情页的渲染口径（2026-10-01 起）**：页面**不是**整篇 Markdown，而是按字段抽取后重建 ——
@@ -237,21 +243,23 @@ paper_to_skills/
 所以"某段内容在 vault 里有、页面上没有"通常是**口径问题而非丢失**，判断前先确认它落在哪一节。
 单 `$` 视为金额不做行内数学；公式块不做 LaTeX 排版（未引入 CDN）。
 
-### Agent 系统关键常量（build_playbook.py 顶部）
+### Agent 系统关键常量（**2026-12-11 起在 `builders/site_config.py`，不在 `build_playbook.py` 顶部**）
 
-```python
-GA4_MEASUREMENT_ID = "G-N9HJR3G0MR"        # GA4 埋点 ID，placeholder 时自动跳过注入
-FEISHU_WEBHOOK_URL = os.environ.get("P2S_FEISHU_WEBHOOK_URL", "")
-```
+⚠ 原记在此处的两个常量**都已不存在**：`GA4_MEASUREMENT_ID = "G-N9HJR3G0MR"` 与
+`FEISHU_WEBHOOK_URL = ""`（含其上那段「凭据留在服务端」的注释）均随 2026-12-11 商务层下线删除，
+站点侧不再有飞书推送钩子常量。`site_config.py` 里保留的是**脱敏侧**的正则
+`_GENERATED_SECRET_PATTERNS`（`:925` 起，把 `open.feishu.cn/.../hook/…` 与 `sk-…` 替换为
+`[REDACTED_*]`）——它是防线不是入口，**不要因为「飞书已删」就删它**。
+服务端侧 `app.py` 也不再读 `FEISHU_WEBHOOK_URL`：实测该变量在 `paper2skills-services/*.py`（除测试）中已无读取方。
 
 ### Agent 架构
 
 - **前端**：`agents.html` 展示 26 个只读能力定义，输入与执行控件默认禁用
-- **AI 调用**：`POST /api/agent` 当前固定返回 `503 capability_unavailable`，不得声称模型在线
+- **AI 调用**：**无此链路**。`POST /api/agent` 已于 2026-12-11 随商务层从 `paper2skills-services/app.py` 删除（删除前该路由固定返回 `503 capability_unavailable`，即从未真正调用模型）；`app.py` 现存路由只有 `/healthz`、`/api/capabilities`、`/api/mas/*`。任何页面都不得声称模型在线
 - **本地 Skill Graph Host**：项目级 `.codex/config.toml` 已按 P0-8E-A 注册 exact-pinned、只读 stdio MCP；只在本仓库的新 Codex 会话中暴露 4 个图谱查询工具，不改变公开 Web、MAS、模型或生产能力
-- **结果推送**：当前没有从公开 Agent 页面触发的报告推送链路
-- **系统 prompt**：`AGENT_PROMPTS` dict（build_playbook.py 约 7355 行），每个 Agent 有结构化格式要求
-- **新增/修改 Agent**：改 `config/agents_data.py`（定义卡片），同步更新 `AGENT_PROMPTS`（定义 prompt）
+- **结果推送**：当前没有从公开 Agent 页面触发的报告推送链路（页面侧的 `/api/reports` 与飞书推送钩子已同批删除，历史本地报告页 `/agent-report.html` 已下线）
+- **系统 prompt**：⚠ **`AGENT_PROMPTS` 这个符号在全仓已不存在**（2026-12-11 实测：`grep -rn AGENT_PROMPTS` 仅命中本文件；`git show HEAD:` 取 `build_playbook.py` 与 `builders/agents_pages.py` 计数均为 **0**，即本轮改动前就已陈旧）。此处旧叙述是**文档漂移**，不是本轮删除
+- **新增/修改 Agent**：只改 `config/agents_data.py`（`AGENT_CATALOG`，实测 **26** 条）；页面为纯静态展示，无 prompt 侧需要同步
 
 ### 知识图谱边数说明（2026-10-01 更正）
 
@@ -369,8 +377,11 @@ up -d --no-build --force-recreate`；若本批同时改了 `compose.yml` / nginx
 > 与 `artifacts/p0-6g-static-activation-2026-08-14/rollback_static.sh`（2330 B，`e2b615749c22be57…`，命中同目录 `P0-6G-GATE-MANIFEST.json:66`；同目录另有 `activate_static.sh` 4432 B / `3f564221991bd353…`）。
 > W0 owner-decisions 已把第一份钉为 `role=rollback_unit`、`retain_current_candidate`、`copy_only_after_future_exact_authorization`——**因此「顺手删掉退役工具」会切断一条 manifest 已登记的回滚单元**，去留属用户裁定项，本批不动。
 > 唯一真实缺陷是 `paper2skills-services/deploy/release_workbench.sh:7` 的注释提到 `deploy/rollback_static.sh`：`git log --oneline --all -- deploy/rollback_static.sh` **为空**、`git ls-files deploy/` 的 7 个文件里也没有它——注释指向一个 git 历史中从未存在过的路径。另登记一处遗留：`paper2skills-services/FEISHU_OAUTH_SETUP.md:14,20,40` 仍把退役域名 `https://skills.lute-tlz-dddd.top` 列为 OAuth 回调地址（改它属线上配置，需授权）。
+> **2026-12-11 商务层下线批更新**：上一句提到的 `FEISHU_OAUTH_SETUP.md` **已随商务层整份删除**（`git rm`），该遗留项因此不再存在于仓库侧；**线上 OAuth 回调配置本身没动**（属退役链路线上配置，仍待单独裁定）。
 
-#### p2s-service（FastAPI，端口 8765）
+#### p2s-service（退役链路的宿主机 FastAPI，端口 8765）
+
+⚠ **本节只描述退役链路上那台机器（`ubuntu@101.34.52.232`）的既有状态，不是发布目标，且其仓库侧源码已于 2026-12-11 删除**——下表三个接口在 `paper2skills-services/app.py` 里已不存在，改不到它们；要动线上只能按「服务器后端服务（已退役链路）」的取证方式登服务器，属需授权操作，本轮未执行。
 
 ```
 宿主机路径：/opt/paper2skills/service/app.py
@@ -378,23 +389,22 @@ systemd 服务：p2s-service.service（开机自启，崩溃自动重启）
 日志：journalctl -u p2s-service -f
 ```
 
-提供以下接口（通过 nginx 代理到公网）：
+该进程历史上提供以下接口（通过 nginx 代理到公网）；**仓库侧调用方与实现均已删除，线上进程状态未实测复核**：
 
-| 接口 | 用途 |
-|------|------|
-| `POST /api/feishu-callback` | 飞书卡片按钮回调（确认执行 / 深度分析） |
-| `POST /api/feishu-event` | 飞书事件订阅（文档分享 → Skill 草稿，需飞书开放平台配置） |
-| `POST /api/daily-inspect` | 每日 SKU 巡检，异常推飞书（鉴权仅从服务端 `P2S_INSPECT_SECRET` 读取） |
+| 接口 | 历史用途 | 仓库侧现状（2026-12-11） |
+|------|------|------|
+| `POST /api/feishu-callback` | 飞书卡片按钮回调（确认执行 / 深度分析） | 实现与前端调用方均已删；`test_capability_truth.py` 的 `RETIRED_ROUTE_PREFIXES` 已把 `/auth/`、`/api/feishu` 列入禁止复活清单 |
+| `POST /api/feishu-event` | 飞书事件订阅（文档分享 → Skill 草稿，需飞书开放平台配置） | 同上，已删 |
+| `POST /api/daily-inspect` | 每日 SKU 巡检，异常推飞书（鉴权仅从服务端 `P2S_INSPECT_SECRET` 读取） | `daily_inspect.sh` 已 `git rm`；`P2S_INSPECT_SECRET` 不再被任何仓库代码读取 |
 
-#### cron 每日巡检
+#### cron 每日巡检（仓库侧实现已删）
 
 ```bash
 # crontab -l 查看
 0 9 * * * /opt/paper2skills/service/daily_inspect.sh
 ```
 
-脚本路径：`/opt/paper2skills/service/daily_inspect.sh`
-**修改巡检 SKU 列表**：编辑该脚本的 `SKUS_JSON`，或接入飞书多维表格 Webhook。
+脚本路径：`/opt/paper2skills/service/daily_inspect.sh`——**仓库内那份已删除**，上表所述**修改巡检 SKU 列表**的操作方式（编辑脚本 `SKUS_JSON` 或接飞书多维表格 Webhook）自此**在仓库内不再可执行**；宿主机上如仍在跑属退役链路遗留，去留待裁定。
 
 ---
 
@@ -402,23 +412,27 @@ systemd 服务：p2s-service.service（开机自启，崩溃自动重启）
 
 | Page | URL | Description |
 |------|-----|-------------|
-| `/` | index.html | 总览仪表盘（含 Freemium 升级 CTA） |
-| `/diagnostic.html` | 业务诊断中心 | 症状→Skill链 + BFS路径规划器 + 风险事件 Ontology |
+| `/` | index.html | **知识工作台**（个人使用面，2026-12-11 起；源 `render_workbench_home()`）。原营销首页与 Freemium 升级 CTA 已随商务层删除，`index.html` / `domains/index.html` 实测 `freemium\|pricing\|升级` 命中 **0** |
 | `/chat.html` | AI知识库对话 | 结构预览；在线分析当前未开放，输入与发送禁用 |
-| `/playbooks/` | 场景手册 (37个) | 可执行业务手册 + 飞书进度推送按钮（目录内另有 `progress.html` 工具页，不计入） |
-| `/solutions/` | 方案库 (19个) | 系统架构方案（源：`builders/solutions_data.py` 的 `SOLUTIONS_CATALOG`） |
-| `/agents.html` | 智能体广场 | 26 个结构化能力定义，只读展示 |
-| `/agent-report.html` | 智能体报告 | 仅查看浏览器内已有历史；不生成新报告 |
-| `/ai-roadmap.html` | AI 能力路线图 | CEO-facing 白皮书 |
-| `/skills/` | 全部 Skills (1374页) | 每 Skill 独立详情页（GA4 skill_view 埋点）；2026-10-01 重建后与 vault 卡片数一致 |
-| `/domains/` | 25 个**方法域**页 | 按技术方法浏览（含 Freemium 升级 CTA）；站点文案应改称「方法域」，业务域指 7 个节点域 |
-| `/graph/overview.html` | 技能关系图谱 | D3 可视化（9,708 条关系行 / 9,417 唯一点对；口径见「知识图谱边数说明」） |
-| `/workflows/` | 业务工作流 (32个) | 场景 → Skill 的执行链路（源：`paper-workflow/definitions/*.yaml`） |
-| `/topics/` | 专题页面 (32个) | 跨域主题聚合 |
-| `/maturity-report.html` | AI成熟度报告 | 母婴跨境 AI 能力成熟度白皮书 |
+| `/playbooks/` | 场景手册 (37个) | 可执行业务手册（原「飞书进度推送」按钮与 `window.pbShareFeishu` 桩已于 2026-12-11 随商务层删除，builders 内 `飞书` 命中 **0**；目录内另有 `index.html` 与 `progress.html` 工具页，共 39 个文件，工具页不计入手册数） |
+| `/solutions/` | 方案库 (19个) | 系统架构方案（源：`builders/solutions_data.py` 的 `SOLUTIONS_CATALOG`；目录共 20 个文件含 `index.html`） |
+| `/agents.html` | 智能体能力目录 | 26 个结构化能力定义，只读展示。**原 `/agent-report.html`「分析报告台」已删除（2026-12-11）**：该页的报告列表由 `config/seed_reports.json` 的 19 条**编造样例**（`"seeded": true`，含虚构搜索量/评分/GO 结论）播种，唯一写入者是在线分析流程，两者都随商务层下线，留下即是一处假数据面 |
+| `/skills/` | 全部 Skills (**1,660 页**) | 每 Skill 独立详情页；与 vault 卡片数一致（目录 1,661 个文件 = 1,660 卡 + `index.html`）。⚠ 原记的「1374页」与「GA4 skill_view 埋点」**均作废**：前者是旧批次计数，后者随埋点移除已不存在 |
+| `/domains/` | 25 个**方法域**页 | 按技术方法浏览（目录 26 个文件含 `index.html`）；站点文案应改称「方法域」，业务域指 7 个节点域。**Freemium 升级 CTA 已删** |
+| `/graph/overview.html` | 技能关系图谱 | D3 可视化（**11,879 条关系行 / 11,434 唯一点对**，2026-12-09 实测；口径见「知识图谱边数说明」）。⚠ 原记的「9,708 / 9,417」是合并批之前的旧值。本页**仍保留**旧 `#global-search` + `#search-results` 覆盖层（shell 页已不再渲染那两个元素）与侧栏「Skill 路径规划」BFS 最短路径 |
+| `/workflows/` | 业务工作流 (32个) | 场景 → Skill 的执行链路（源：`paper-workflow/definitions/*.yaml`；目录 33 个文件含 `index.html`） |
+| `/topics/` | 专题页面 (32个) | 跨域主题聚合（目录 33 个文件含 `index.html`） |
+| `/experts/` | 数字专家视图 (1页) | 3+50 专家视图，由 `orgmap_experts_3plus50.json`、`biz_nodes_catalog`、真值表主归属与卡片 `expert_seats` 派生（源 `render_experts_index_page()`） |
 | `/business/`（**P3 已上线**） | 7 业务域 → 59 业务节点（60 个页面） | 节点页列出主/辅 Skill、岗位交付、价值流与经营链；总览页含三车道与未裁决清单 |
-| `/roles/`（**P3 已上线**） | 20 责任节点页 + 15 个无责任节点的簇表 + 48 个被指派岗的能力清单 | "这个岗位能调用什么"；**不复制 50 岗名单**（真值在外部 ROSTER.md） |
-| `/value-stream/`（**P3 已上线**） | 12 流页 + 21 链页 + 26 Agent 落点表 | 关口进度视图；G 级关口未落地按事实标注，不推断进度 |
+| `/roles/`（**P3 已上线**） | 20 责任节点页 + 15 个无责任节点的簇表 + 48 个被指派岗的能力清单 | "这个岗位能调用什么"；**不复制 50 岗名单**（真值在外部 ROSTER.md）。目录 21 个文件 = 20 张 `C-*.html` + `index.html` |
+| `/value-stream/`（**P3 已上线**） | 12 流页 + 21 链页 + 26 Agent 落点表 | 关口进度视图；G 级关口未落地按事实标注，不推断进度。目录 34 个文件 = 8 张 `BVS-*.html` + 4 张 `CVS-*.html` + 21 张 `J-*.html` + `index.html` |
+
+**已删除的页面（2026-12-11 商务层移除，共 8 个顶级页 + 1 个改造）**：`capabilities.html`、`diagnostic.html`、
+`ai-roadmap.html`、`maturity-report.html`、`pricing.html`、`privacy.html`、`settings.html`、`agent-report.html`
+不再由 `build_playbook.py` 写出；`index.html` 从营销首页改为知识工作台。**指向它们的 `a.href` 会被
+`check_internal_links.py` 计为死链**，改页面时必须连引用文本一起清（跨目录引用同理：agents / chat 页
+曾硬链 `capabilities.html`）。后端商务接口已同批下线（见下表「商业化」行）：`app.py` 只剩
+`/healthz` + `/api/capabilities` + `/api/mas/*`。
 
 ---
 
@@ -607,15 +621,18 @@ print(f'✅ {r[\"skill_pages\"]} Skills / {r[\"domains\"]}域 / {r[\"edges\"]}�
 | 搜索 | agent-search-mas-monitor | 搜索MAS监控站 |
 | 合规 | agent-xai-compliance-auditor | XAI合规审计师 |
 
-- **定义文件**：`config/agents_data.py`（输入字段、demo输出、关联Skill）
-- **AI Prompt**：`build_playbook.py` 约 7355 行的 `AGENT_PROMPTS` dict
-- **运行结果**：公开页面不执行；历史本地报告可读，新增在线报告需独立门禁
+- **定义文件**：`config/agents_data.py`（`AGENT_CATALOG`，实测 26 条：输入字段、demo 输出、关联 Skill）
+- **AI Prompt**：⚠ 旧文档写的「`build_playbook.py` 约 7355 行的 `AGENT_PROMPTS` dict」**全仓已无此符号**（2026-12-11 实测：`grep -rn AGENT_PROMPTS` 只命中本文件；`git show HEAD:` 下 `build_playbook.py` 与 `builders/agents_pages.py` 计数均为 0）。属本轮之前就已存在的文档漂移，不要再据此去找 prompt 表
+- **运行结果**：公开页面不执行、不推送；历史报告页 `/agent-report.html` 与其 19 份种子假报告已于 2026-12-11 随商务层一并删除（详见「商业化」行）
 
 ---
 
-## 飞书集成架构
+## 飞书集成架构（已下线；下图为删除前的链路，保留只为防重加）
+
+⚠ **2026-12-11 商务层下线后，仓库内已不存在下列任何一条边的实现**：站点侧 `pushToFeishu()` 钩子与 playbook 页进度推送按钮、`/api/feishu-callback`、`/api/feishu-event`、`/api/daily-inspect` 的前端调用方，以及服务端的 `feishu_oauth.py`、`daily_inspect.sh`、`/auth/*` 全部已删（`capabilities.json` 相应四条能力也已移除，见「飞书集成」行）。**不要按本节恢复任何推送链路。**
 
 ```
+（删除前的形态，仅作历史参照）
 用户行为
   │
   ├─ Agent 运行 ──────────────→ pushToFeishu() ──→ 飞书群（AI分析卡片）
@@ -632,10 +649,13 @@ print(f'✅ {r[\"skill_pages\"]} Skills / {r[\"domains\"]}域 / {r[\"edges\"]}�
   │
   └─ 飞书多维表格自动化（配置后）→ /api/daily-inspect ───→ 飞书群（实时告警）
 
-待办（下次做）：
+当时的待办（随商务层一并作废，未执行）：
   ├─ 飞书多维表格 → 自动触发 Agent（Webhook 自动化规则，无需改代码）
   └─ 飞书文档分享 → Skill 草稿生成（需飞书开放平台事件订阅配置）
 ```
+
+**线上残留（未裁定，勿顺手改）**：退役链路的宿主机 systemd 服务 `p2s-service`（`/opt/paper2skills/service/app.py:8765`）与它的 crontab 仍在那台机器上运行——仓库里对应源码已删，**线上进程未动**。该链路已不是发布目标（唯一发布目标为 `skill.sagegogo.com`），是否停服务、摘 cron、清理 `/opt/paper2skills` 属单独授权项，本轮未执行任何线上操作。
+
 
 ---
 
@@ -649,8 +669,11 @@ print(f'✅ {r[\"skill_pages\"]} Skills / {r[\"domains\"]}域 / {r[\"edges\"]}�
 
 ## 通用业务诊断 SOP
 
-**Web 端**（推荐）：打开 `diagnostic.html` → 输入症状关键词 → 匹配风险事件 → 获取三层 Skill 链。
-支持 BFS Skill 路径规划：侧边栏「Skill 路径规划」折叠区，选起点+终点查找最短路径。
+**Web 端**：⚠ `diagnostic.html` 已随商务层删除（2026-12-11），原「输入症状关键词 → 匹配风险事件 → 三层 Skill 链」的网页入口**不再存在**。现存替代路径：
+
+- `/graph/overview.html` 侧栏「Skill 路径规划」折叠区——选起点 + 终点做 BFS 最短路径（功能**保留**，实测该页仍输出 `.path-finder` 与 `findPath()`，源 `builders/interactive_pages.py:97-102`）。
+- `/business/` 业务节点页按业务问题反查主/辅 Skill，`/skills/` 详情页看完整链路。
+- 风险事件本体真值在 `config/risk_events_ontology.yaml`（2026-12-11 按 YAML 实测：**20 events / 208 Skill 映射 / 183 去重 Skill / 悬挂 0 / 同一事件内重复 0**，最多一支跨事件复用 3 次：`Skill-Brand-Defense-Search-Strategy`；映射嵌在 `events[].phases.{diagnose,treat,prevent}[].skill_id`，按顶层 `skills` 取会得 0）。站点资产 `assets/risk-events.json`（98,581 B）与 `assets/risk-events.js`（74,291 B）——每次构建白写合计 **172,872 B**——**已于 2026-12-11 停写**：`build_playbook.py` 内整段 `risk-events` 资产装配（旧 `:346-372`，含 `RISK_EVENTS` 装载、`biz_nodes` 派生、两次 `write_file`）已删除；删除前实测这两个文件在 `playbook/` 输出内**无任何页面引用**（命中 0 处），且全仓无任何脚本/测试读该资产路径（`grep -rn "assets/risk-events" paper2skills-skills mas paper2skills-services tests` = 0），`nodes_for_skills` 仍被 `build_playbook.py:765` 使用故保留导入；同批清掉 `deploy/nginx.conf:57` 该资产的 `expires -1` 正则分支（该文件 COPY 进 web 镜像，回滚按 `P2S_TAG` 整体换镜像，不会出现新配置配旧产物）。
 
 **CLI 端**：`paper2skills-skills/diagnostic-sop/diagnose.py`
 

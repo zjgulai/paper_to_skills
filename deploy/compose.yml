@@ -10,12 +10,7 @@ services:
     restart: unless-stopped
     environment:
       P2S_IDENTITY_MODE: visitor_only
-      P2S_RETENTION_MUTATION_ENABLED: "0"
-      P2S_DB_PATH: /data/paper2skills/reports.db
-      P2S_SKILL_INDEX: /app/static/assets/skill-index.json
       SITE_URL: https://skill.sagegogo.com
-    volumes:
-      - ../data:/data/paper2skills
     security_opt:
       - no-new-privileges:true
     networks:
