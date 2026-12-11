@@ -116,9 +116,15 @@ deploy: live-gate check
 		echo "✓ 双端 sha 一致 $$L"
 	@echo ">>> [3/7] 回滚点（**覆盖任何东西之前**）：给在跑容器的实际镜像打 pre-$(NOW) 并读出旧 build-report 验证，同时备份旧 deploy/"
 	@$(call REMOTE,pre-tag)
-	@echo ">>> [4/7] 落代码（data/ 在卷上，不属于本次覆盖范围）+ AppleDouble 兜底清理..."
-	@$(call REMOTE,extract)
-	@echo ">>> 本地 playbook 文件数 = $$(find playbook -type f | wc -l)（应与上一行服务端计数相等）"
+	@echo ">>> [4/7] 落代码 + 包外残留剪枝 + 文件数硬门禁..."
+	@set -e; \
+		out=$$($(call REMOTE,extract)); \
+		printf '%s\n' "$$out"; \
+		srv=$$(printf '%s\n' "$$out" | sed -n 's/^PLAYBOOK_COUNT=//p' | tail -n 1); \
+		loc=$$(find playbook -type f ! -name '.DS_Store' ! -name '._*' | wc -l | tr -d ' '); \
+		[ -n "$$srv" ] || { echo "✗ 服务端未回传 PLAYBOOK_COUNT，无法比对文件数"; exit 1; }; \
+		echo ">>> playbook 文件数硬门禁：服务端=$$srv 本地=$$loc"; \
+		[ "$$srv" = "$$loc" ] || { echo "✗ 服务端 $$srv ≠ 本地 $$loc——剪枝未生效或包内清单不完整，禁止构建镜像"; exit 1; }
 	@echo ">>> [5/7] 构建并以不可变标签 $(REL_TAG) 发布..."
 	@$(call REMOTE,up)
 	@echo ">>> [6/7] 服务端容器状态..."
