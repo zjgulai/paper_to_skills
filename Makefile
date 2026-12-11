@@ -49,7 +49,7 @@ help:
 	@echo "                 可选 REL_TAG=<标签> 覆盖发布标签；默认 <commit 短哈希 12 位>，工作树脏时追加 -dirty"
 	@echo "                 （P2S_TAG 是服务端 compose 读的环境变量，由本目标从 REL_TAG 传入，本地传它无效）"
 	@echo "                 工作树脏时须另加 P2S_ALLOW_DIRTY=1，否则拒绝发布"
-	@echo "                 顺序：门禁 → 校验 → 打包 → 上传比对 → 建回滚点 → 覆盖 → 发布 → 首跳检查"
+	@echo "                 顺序：门禁 → 校验 → 打包 → 上传比对 → 建回滚点 → 落代码+剪包外残留+文件数硬门禁 → 发布 → 首跳检查"
 	@echo " 机器相关取值（P2S_SSH_KEY、PYTHON 等）写进仓库外的 Makefile.local，本文件不硬编码个人路径"
 	@echo "  make clean   — 清理 __pycache__ 和 .DS_Store"
 

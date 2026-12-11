@@ -187,8 +187,11 @@ ssh -i "$P2S_SSH_KEY" -o IdentitiesOnly=yes root@81.68.192.59 \
 ```
 
 > **本批特别提醒**：2026-12-11 商务层下线改了 `deploy/compose.yml`（去掉 3 个 env + `volumes:`）与
-> `deploy/nginx.conf`（去掉 `/auth/` 块）。若将来发布这一批，**回滚必须走解包那条**，
-> 只切 `P2S_TAG` 会把新 compose 配旧镜像或反之。发布本身仍未获授权。
+> `deploy/nginx.conf`（去掉 `/auth/` 块）。**这批已于 2026-12-11 21:11 发布**（不可变标签
+> `d8be2d0826d8`，回滚点 `pre-20261211-211110`，旧 `deploy/` 已备份到
+> `/opt/paper2skills-workbench-backups/deploy.pre-20261211-211110.tar.gz`）。
+> 正因为改了 compose 与 nginx，**回滚必须先解那个备份包再切 `P2S_TAG`**——只切标签会把
+> 新 compose 配旧镜像或反之。
 
 ---
 

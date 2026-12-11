@@ -17,22 +17,24 @@ This file provides guidance to AI agents (OpenCode/Codex) working with this repo
 
 ---
 
-## Current State（实测基线由脚本生成；**线上发布产物**是 `built=2026-12-07T23:04:58`（发布提交 `47dcd19`，1,660 卡语料），本地 HEAD 重建同值但未发布——2026-12-09 合并批实测更正，本行原写「站点构建已同步到 2026-10-08T00:31:51，即第三十一批 #43/#44」已过期）
+## Current State（实测基线由脚本生成；**线上发布产物**是 `built=2026-12-11T21:11:10`（不可变标签 `d8be2d0826d8`，1,660 卡语料），`provenance.branch=fix/merge-readiness` / `dirty=false`，与本地构建三元组全等——2026-12-11 实测更正，本行原写 `built=2026-12-07T23:04:58`（发布提交 `47dcd19`）已过期；更早那句「站点构建已同步到 2026-10-08T00:31:51，即第三十一批 #43/#44」已作废两轮）
 
 > **2026-12-01 基线校正（架构治理批）**：本节下方表格的历史数字停留在 2026-10 的口径，以本条与 `artifacts/taxonomy-baseline-2026-12-01.json` 为准——Skill 卡 **1360** / 有效 **1312** / 空壳 **48**（3.5%）/ 站点边 **10,443**（`make build` 实测，`generated_at=2026-12-01T12:22`）/ 业务轴已裁决 1348（有效 1311 + 空壳 37）。`validate_taxonomy_assets.py` 现为 **PASS**：此前 7 项 FAIL 的根因是 4 条 `skill_biz_map.yaml` 记录的 `card_integrity` 仍写旧值 `stub_prod_sync`（卡已重建为 ok）、1 条 `evidence_refs` 锚在已被改写的旧 ps 句上，修后重建站点，投影与真值表对齐。
 > 同批治理：①仓库首次 `git init`，基线提交 `f1a8301`（`.gitignore` 排除 `paper2skills-vault/papers/`、`archive/snapshots/`、`playbook/` 等）——**此前「本仓库不是 git 工作树」的说法自此失效**；②垃圾隔离在 `archive/cleanup-2026-12-01/`（`MANIFEST.json` + `RESTORE.sh`）；③`.preview/full-build-p0-*` 已压缩归档；④报告见 `docs/reports/architecture-governance-2026-12-01.md`。
 > 代码层治理（同日）：**卡片 ③ 为唯一代码真值，`paper2skills-code` 模块层降为可选导出**（契约见 `docs/reports/code-modules-forensics-2026-12-01.md`；资产清单新增 `card_code3` / `code_layer`；`module_name_for_skill` 修复「误删名字中间 skill-」bug）。已归档：孤立模块 135 个（`archive/code-orphans-2026-12-01/`）+ 薄脚手架 766 个（`archive/code-thin-scaffolds-2026-12-01/`），均有 `MANIFEST.json` / `RESTORE.sh`；保留 81 个有模块的卡（6 带测试 / 8 被卡片正文引用 / 14 体量≥200 行 / 其余为与 ③ 近似的副本）。
 >
 > **2026-12-09 合并批校正（发布状态实测——「语料已发布」与「修复已上线」是两件事，必须分开判）**：`main` 语料由 **1,357 → 1,660** 张（并行会话的 UI/内容工作合入 +303 卡）。PR #5 已 squash-merge 为 `ecca758`，`.github/workflows/deploy.yml` 随之退役。
-> ✅ **「语料未发布」作废**：HTTPS 回读 `skill.sagegogo.com/build-report.json` 实测 `skill_pages=1660 / domains=25 / edges=11879 / built=2026-12-07T23:04:58`，运行时边 **8,123**（字段名是 `skill_graph_runtime.audit_result` = `pass_with_quarantine`，不是 `audit`——按 `audit` 取会得 `None`）；线上 `business_axis` 与本地 `playbook/` 构建**逐字段相等**（adjudicated 1,648 / cards_effective 1,611 / stubs_in_map 37 / unadjudicated 12 / nodes_with_primary 57 / by_lane bvs 1140 cvs 430 xc 78）。本节下方表格自此按这个口径同步。
-> ❌ **「修复未上线」成立**：那次发布构建的时间戳**早于** PR #5 合并，所以 `23f92d4`（`domains/index.html` 里 `07-NLP-VOC.html` → slugify 真值 `07-nlp-voc.html`）虽在 HEAD 的祖先链里，**却没进发布产物**。同日实测：线上 `/domains/index.html` 仍含 **1 处**大写 href，该 href 首跳 **404**（小写目标 200）——**线上现在就有一条用户可点的坏链**，要一次新发布才修好（部署未获授权）。判定口径：**「某提交有没有生效」看发布产物的 `provenance.commit`，不看它是不是 HEAD 的祖先**（线上 `provenance.commit=47dcd19…`/`generator_sha256=40217c9c…`，本地 HEAD 那份是 `fb7f0fc…`/`cf948549…`，两者不同即是证据）。
+> ✅ **「语料未发布」作废**：HTTPS 回读 `skill.sagegogo.com/build-report.json` 实测 `skill_pages=1660 / domains=25 / edges=11879 / built=2026-12-07T23:04:58`（该时间戳是 2026-12-09 取证当时的线上发布产物，现已被下面 2026-12-11 那次发布取代；计数口径不变），运行时边 **8,123**（字段名是 `skill_graph_runtime.audit_result` = `pass_with_quarantine`，不是 `audit`——按 `audit` 取会得 `None`）；线上 `business_axis` 与本地 `playbook/` 构建**逐字段相等**（adjudicated 1,648 / cards_effective 1,611 / stubs_in_map 37 / unadjudicated 12 / nodes_with_primary 57 / by_lane bvs 1140 cvs 430 xc 78）。本节下方表格自此按这个口径同步。
+> ❌ ~~**「修复未上线」成立**~~ ——**2026-12-11 已作废，见下一条**。当时的实测是对的：那次发布构建的时间戳**早于** PR #5 合并，所以 `23f92d4`（`domains/index.html` 里 `07-NLP-VOC.html` → slugify 真值 `07-nlp-voc.html`）虽在 HEAD 的祖先链里，**却没进发布产物**；线上 `/domains/index.html` 当时含 **1 处**大写 href，该 href 首跳 **404**。判定口径不变且仍然有效：**「某提交有没有生效」看发布产物的 `provenance.commit`，不看它是不是 HEAD 的祖先**。
+> ✅ **2026-12-11 商务层下线批已发布**（不可变标签 `d8be2d0826d8`，`built=2026-12-11T21:11:10`）。HTTPS 回读实测：`skill_pages=1660 / domains=25 / edges=11879`，`provenance.commit=d8be2d0826d8…` / `branch=fix/merge-readiness` / `dirty=false`，与本地 `playbook/build-report.json` 三元组全等。**上面那条坏链已随之修好**：线上 `/domains/index.html` 大写 href **0 处**，`/domains/07-NLP-VOC.html` **404** 而 `/domains/07-nlp-voc.html` **200**（正是应有结果）。
+> ⚠ **本批的第一次发布踩了一个坑，写在这里当教训**：第一次发布（标签 `a50f20a0f51c`）退出码 0、正向首跳全 200、反向断言 404，自检全绿，但 **11 个已删商务页与 3 个孤儿资产公网仍 200**。根因：`deploy/Dockerfile.web` 是 `COPY playbook /usr/share/nginx/html`（整目录进镜像），而 `tar -xzf` 覆盖式解包**只写不删**，上一轮的残留文件跟着新镜像一起上线。**「发布成功」不等于「已删面消失」**——正向首跳与随机未知路径都拦不住这类残留，验收必须显式 `curl` 每一条被删路径取 `%{http_code}`。修复：`deploy/release_workbench.sh` 的 `extract` 在解包前从包内取 `playbook/` 清单，解包后按清单剪掉包外残留；`Makefile` 第 4 步再用回传的 `PLAYBOOK_COUNT` 与本地计数做**硬门禁**（不等即禁止构建镜像）。本批实测输出：`剪掉包外残留 11 个文件`、`硬门禁：服务端=1957 本地=1957`、被删路径全 **404**。
 > 基线选取实测：门禁 `sorted(glob("taxonomy-baseline-*.json"))[-1]` 当日仍选中 `taxonomy-baseline-2026-12-09.json`；它与本批的 `taxonomy-baseline-2026-12-09-merge-batch.json` 逐字段差分**只差 4 个时间戳/哈希**（`build_report.generated_at`、`generator_sha256`、`graph_build_id`、`build_report_generated_at`），所有计数相等 → 门禁比的是内容等价快照。`-merge-batch` 后缀因 `-`(0x2D) < `.`(0x2E) 排在前面，**这次侥幸没扰动选取**，不是规律（见下方「命名即顺序」那条警告）。两份 12-09 快照目前**均未提交**，是否入库留待裁定。
 
 
 数字由 `build_taxonomy_baseline.py` 从文件实测生成，**不要手工维护**；
 `artifacts/taxonomy-baseline-2026-10-07-b15.json` 是当前权威快照（含批 b15 口径）；
 同日早先那份 `taxonomy-baseline-2026-10-07.json` 是批 b14 口径的冻结参照，脚本拒绝改写已存在基线，所以当天第二次落盘必须换 `--out`。
-下表按 **线上当前口径（`built=2026-12-07T23:04:58`，即发布提交 `47dcd19` 那次构建）** 同步：cards **1,660** / 有效 **1,612** / 空壳 **48** / 站点边 **11,879** / 运行时边 **8,123**（唯一点对 11,434 / 零度 45）。
+下表按 **线上当前口径（`built=2026-12-11T21:11:10`，不可变标签 `d8be2d0826d8`）** 同步：cards **1,660** / 有效 **1,612** / 空壳 **48** / 站点边 **11,879** / 运行时边 **8,123**（唯一点对 11,434 / 零度 45）。计数与 2026-12-09 那批相同（商务层删除的是页面与接口，不是卡片）；变的是发布产物本身——`built` 时间戳与 `provenance.commit` 已从 `47dcd19` 换到 `d8be2d0826d8`。
 合并依据与逐对证据在 `artifacts/p17-dup-adjudication-draft.json`，机械影响面在 `artifacts/p17-dup-impact-2026-10-02.json`。**剩余项已于 2026-10-03 结清**（`artifacts/p17-family-ruling-2026-10-03.json`）：6 组中置信按既有裁定「只做 21 组高置信」排除（同问题不同方法 = 一方法一卡）；14 个待整族判的族**逐族实测 ① 的 char-3gram Jaccard ≤0.061**（无同文卡）→ 全部**保留**，并顺带记下 3 张 ③ 过薄的卡（`Long-Tail-Keyword-Discovery-LLM` 28 行 / `Product-Opportunity-Scoring` 19 行 / `Context-Compression` 38 行）转内容质量队列；8 组存根双胞胎不是待合并项，而是「将来重建时一对最多建一张」的约束（`artifacts/p5-stub-triage-2026-10-02.json`）。
 **基线是冻结参照**：脚本现默认按当天日期落盘，目标文件已存在且内容不同则拒绝写入（需 `--force`）。
 2026-10-01 那份快照曾被旧版脚本的硬编码 `DATE` 覆盖，现状见 `artifacts/taxonomy-baseline-2026-10-01.json` 的说明。
@@ -43,7 +45,7 @@ This file provides guidance to AI agents (OpenCode/Codex) working with this repo
 | Metric | Value |
 |--------|-------|
 | Skill 卡片（vault 唯一） | **1,660**（2026-12-09 合并批实测：`skill_files_top_level=1660 / legacy_nested=0 / unique=1660`，`main` 语料 1,357→1,660，+303 张来自并行会话的 UI/内容工作合入）（2026-10-02 批 17 合并退役 21 张改名重复卡，内容已先并入保留卡 ① 与 ④；1378→1357）（2026-10-02 新建 4 张：`Skill-Dynamic-Pricing`、`Skill-Customer-Lifetime-Value-Prediction`、`Skill-Anomaly-Detection`、`Skill-Prompt-Engineering-LLM`）（子目录内原有 18 张同 ID 版本分叉副本；2026-10-01 逐对取证后**已归档 17 张**到 `archive/version-fork-2026-10-01/`（其中 3 张先摘回实质增量）；**剩 1 张**：`Skill-ReAct-Reasoning-Acting` 经裁定决定不摘，副本保留） |
-| Skill 页面（已发布） | **1,660** = 与卡片数一致（2026-12-09 HTTPS 回读线上 `skill_pages=1660 / domains=25 / edges=11,879 / built=2026-12-07T23:04:58`，即发布提交 `47dcd19` 那次构建；本地 HEAD 重建同值）（历史：第三十一批部署后线上曾回读 `skill_pages=1357 / edges=10,406 / built=2026-10-08T00:31:51`；21 个退役页面首跳仍 **404**，未做跳转） |
+| Skill 页面（已发布） | **1,660** = 与卡片数一致（2026-12-11 HTTPS 回读线上 `skill_pages=1660 / domains=25 / edges=11,879 / built=2026-12-11T21:11:10`，即不可变标签 `d8be2d0826d8` 那次构建；本地重建同值且三元组全等）（历史：2026-12-09 那批发布是 `built=2026-12-07T23:04:58` / `47dcd19`；第三十一批部署后曾回读 `skill_pages=1357 / edges=10,406 / built=2026-10-08T00:31:51`；21 个退役页面首跳仍 **404**，未做跳转） |
 | 方法域（原「业务域」，降级中） | **25** 个含 Skill 的域；`00-项目管理`、`07-资源库` 不含卡片 |
 | 业务节点分类轴 | **7 业务域 × 59 节点**（P1 契约已落地）；**`skill_biz_map.yaml` 已裁决 1,648 条**（**bvs 1140 / cvs 430 / cross_cutting 78**；2026-12-09 合并批按 `doc['skills']` 用工具同款 YAML 装载器实测，与线上/本地 `build-report.business_axis` 逐字段相等。✔ **同文件顶部的自述摘要已于 2026-12-10 校正为 `1648 / 1140 / 508` 并纳入门禁**：此前它是 `1478 / 1133 / 345`，比真实内容少 170 / 7 / 163 条；根因是 `apply_adjudication.serialize()` 的算法本来就对（`lane_capability` = lane≠bvs，即 **cvs + cross_cutting = 508**，不是 cvs 单独），但它只在整篇写入时生效，合并批按行替换 YAML 绕过了它，而当时**没有任何门禁读**这三个键，于是陈旧自述无人报警。现在 `validate_taxonomy_assets.py` 新增 `[MAP-HEADER]`（**FAIL 级**，两边都由 `skills` 实算、不冻结常量）+ self-test 第 30 类整篇级变异覆盖，按行改地图而忘同步头部会直接变红；2026-10-07 批 b15 重建 6 张已在表内空壳（不改归属，只刷 `card_integrity` 并重写 ps + 重切 evidence_refs）；同批查出 **HR-4 的证据可指向 ps 造成自我引用**——当时按「只看记录首条 ref、只在正文段落里找」测得 1,345 条里 **195 锚回正文 / 1,131 只锚 ps / 19 两边都没有**（`artifacts/p2-evidence-circularity-2026-10-07.json`），而门禁自己登记进棘轮基线的读数是 **1,109**（`git show a68b0d4:…/config/evidence-anchor-baseline.json` → `generated_at: 2026-10-07`）。**2026-12-09 按门禁口径重测**（引用门禁自打印的 `biz_map_evid_ps_only`，不另造尺）：**1,648 条里 38 条证据只锚 ps**、`[MAP-HR4]` 与 `[MAP-EVID-QUOTE]` 硬缺陷 **0**、棘轮基线现值 38 且 WARN 自报「已消解 0 条」。<br>⚠ **两把尺不同，数字不可直接比**：门禁判据是「该记录**任一** ref 是整份卡片文件（含 frontmatter/④/⑤）的字面子串」，b15 那句是「首条 ref 且在正文段落」。<br>✔ **但 1,109 → 38 的降幅已逐条验真，不是把缺陷重登记成存量合法**：38 条是旧 1,109 的**严格子集**（新增 0 条），离集的 **1,071 条**按门禁判据复测**全部**已能锚回自己那张卡片文件；基线本身是在 `6dde811`（2026-12-06，标题「九轮萃取 1460→1550」）里被 `--write-evidence-baseline` 重登记的，该子命令在仍有硬缺陷时会拒绝写入，所以登记动作本身不足以解释降幅；b14 给 2 张从未裁决的存根补上裁决（`Skill-Policy-Learning-Observational`→AD-07/J-05、`Skill-DocRE-Document-Level-Relation-Extraction`→IO-07/J-04）并重建，未裁 **14→12**；2026-10-04 两批：P2 盲评复核把 IO-08 的 8 张稳定分歧重挂——1 张改挂 CO-02（IO-08 降辅）、7 张转 cvs，IO-08 主归属 59→**51**、CO-02 22→**23**；空壳重建批 b8 补上原未裁的 `Skill-Schema-Evolution-Data-Contract` 走 cvs/CVS-03、批 b9 补 `Skill-RAG-Production-Observability` 走 cvs/CVS-04、批 b10 补 `Skill-Pricing-Causal-Identification`（→bvs/CO-04）与 `Skill-Data-Agent-Error-Recovery`（→cvs/CVS-03）、批 b11 补 `Skill-Experiment-Logging-Observability`（→cvs/CVS-02）），**有效卡片 1,612 全覆盖且 bvs 1,140 无一条缺主归属**（2026-12-09 门禁实测：`by_lane.bvs=1140` 与 `listed_primary_on_nodes=1140` 相等、`lane=bvs` 而 `biz_primary` 为空的记录 **0** 条），**未裁 12 张** = 11 张 `stub_prod_sync`（无可引用原文）+ 1 张 ok 卡 `Skill-Query-Intent-Classification-Routing`——后者正是「`card_integrity` 口径有效 1,612」与站点 `business_axis.cards_effective` **1,611** 差 1 张的原因（2026-10-07 批 b14 曾把未裁 14→12）；P3 投影记录数现值：`chain_records_total` **1,112** / `stream_records_total` **520**（2026-12-09 门禁与 `build-report.business_axis` 逐字段相等，可任取一处引用）；**P3 两刀均已上线**：`/business/` 60 页 + `/roles/` 21 页 + `/value-stream/` 34 页 + Skill 页业务条带 + 诊断页症状→节点绑定 + 业务节点进全局搜索 |
 | 图谱边·站点口径 | **11,879** 行 / 唯一点对 **11,434** / 零度 **45**（2026-12-09 本地 `assets/graph-data.json` 与线上回读同值。⚠ 该文件的边数组键名是 **`links`** 不是 `edges`——按 `edges` 取会 `KeyError`，同一份 `build-report.json` 里反而叫 `edges`，两把名字混用会造出「读不到」的假缺陷）（历史：第三十一批 **10,406** 行 / 唯一点对 10,081 / 零度 46，合并批 +303 卡抬高）|
@@ -51,7 +53,7 @@ This file provides guidance to AI agents (OpenCode/Codex) working with this repo
 | ③ 代码可运行率 | **口径（2026-10-03 换轨，与站点同源）**：量尺 = 站点自己的抽取路径（`section_map` 取 ③ 段 → `_extract_first_code_block` 取第一个围栏块，含「闭栏必须裸写且反引号数 ≥ 开栏」），运行环境 = 仓库根 cwd + `PYTHONPATH=仓库根`，`ok` 还要求 **stdout 含 `[✓]` 且落在被执行的那一段**。**2026-12-10 合并后全库重跑读数：ok 1,660 / 抽到代码块 1,660 = 100%**（`artifacts/p26-code3-sweep-2026-12-10.json`：`kinds={'ok':1660}`、`failures=[]`，量尺与站点同源）。⚠ **此数必须成对引用，单报 100% 即为误导**：48 张 `stub_prod_sync` 空壳**全在扫描内且全部 ok**，各自只贡献一个 144 / 164 / 190 字符的假打印块（`[✓] …已从生产站点同步`），且 `code_chars<300` 的集合与这 48 张**完全重合**——它们「可运行」是因为没有内容可失败，故本仓既有定义下的**真实可运行率 = 实质代码卡 1,612 / 全库 1,660 = 97.1%**（与 2026-10-30 那份的 96.5% 同尺可比；改报「1,612/1,612」恒等于 100%，不构成信息）。分桶干净：48 张薄卡 `code_chars` 落在 **144–190**，1,612 张实质卡**最小 461**，**190–461 区间一张都没有**——300 字符阈值不是任意切点。对账：sweep 名称集 ↔ `card_integrity` 名称集双向差为 0（同一批对象）。⚠ **顺带纠正本行自己的两处陈旧**：此前写「批 25 后读数 ok 1,357 / 1,358 = 99.9%」并断言「合并批 +303 卡至今未重跑全库扫描」，但 `artifacts/p26-code3-sweep-2026-10-30-merged.json`（受跟踪，随 `a68b0d4` 入库）**早在 2026-10-30 就用同一把尺扫过 1,357 张且 `ok_rate_pct=100.0`**——即合并前那个数也是陈旧的，准确的缺口表述是「合并后的语料未重跑」而非「从未重跑」。本轮是合并后 1,660 张的首次同尺重跑；历史读数 ok 1,357 / 1,358 = 99.9%（批 25）**自本行起作废**，原先「不得当作现行可运行率引用」的告警随本次重跑撤销；批 b14/b15 新写的 8 张 ③ 当时**未重跑全库扫描**，而是逐张用同一把尺验过（站点抽取器 + 3 个 `PYTHONHASHSEED` 逐字节一致 + `[✓]` 在执行块内），见 `artifacts/p5-b15-stub-guard-2026-10-07.json` 与批说明；非 ok 只剩 1 张 `lang_bash`——`10-MAS/00-知识库-Skill卡片/Skill-ReAct-Reasoning-Acting` 这份**嵌套版本分叉副本**（站点构建不扫它；**已于 2026-10-29 裁定归档**至 `archive/p5-nested-fork-adjudicated-2026-10-29/`），顶层那张已是 python 首块。**即全库 1,660 张（含 48 张空壳）100% 可运行且打印标记**（2026-12-10 重跑：`ok_no_marker` / `no_code_block` / 缺库 / 超时**全部归零**，覆盖合并批 +303 卡）：19 张缺库卡一律**改卡不装包**（matplotlib→删或改打印、statsmodels→经典分解、econml→手写 DML、shap→置换重要性、optuna→复刻 API 的极简 TPE、openai→离线规则抽取、PIL→ndarray、xgboost→sklearn GBM、torch_geometric/torchvision→torch 手写、librosa→numpy MFCC+F0），7 张超时卡压到 1–20 s（其中两张的「超时」真因是 **HF 权重未缓存 + 断网**，不是规模）。~~87.0% → 92.4% → 96.8%~~ **三个旧数都作废**：前两个量的是「整张卡里第一个 ```python 块」（与页面抽的那一块不是同一个对象），96.8% 是批 21 末读数，被批 22 抬高、批 23 再抬 2 张。⚠ 唯一仍在 `lang_bash` 里的是 `10-MAS/00-知识库-Skill卡片/Skill-ReAct-Reasoning-Acting` 这份**嵌套版本分叉副本**（站点构建不扫它；**已于 2026-10-29 裁定归档**至 `archive/p5-nested-fork-adjudicated-2026-10-29/`），顶层那张已改好。**门禁侧已加固**：`card_structure` 新增两条判据并按棘轮管——`[CARD-HASH-NEW]`（③ 里调用内建 `hash()`：str 的 hash 逐进程加盐，该类卡结论不可跨进程复现，批 22 前存量 27 张已清零）与 `[CARD-CODE3-UNMAPPED]`（有 `## ③` 但站点词表不认作代码段 → 该卡页面**没有代码区**，容忍 0）；self-test 的「卡片结构」类注入从 3 种扩到 **5 种**（层级 / 缺口 / frontmatter / hash / 标题未映射），实测「注入 5 类，抓到 5」。跨进程可复现的验收工具：`verify_reproducibility.py`（3 个 `PYTHONHASHSEED` 下 stdout 逐字节一致 + rc 0 + 标记在执行段）。产物：`artifacts/p26-code3-sweep-2026-12-10.json`（合并后全库 1,660 张，现行口径）；前序 `artifacts/p19-code3-sweep-v4-batch25-finalA.json` / `-finalB.json`（`…-batch24-final.json` / `…-batch23-final.json` / `…-batch22-runA.json` / `-runB.json`）。 |
 | Skill 内容完整性 | **ok 1,590 / thin 22 / 空壳 48（2.9%）**（`card_integrity.scan` 实测，分母 **1,660**；阈值量正文不量整份文件；2026-12-09 合并批基线 `cards_effective=1612 / cards_thin=22 / stub_prod_sync=48`，即 ok = 1,612 − 22）。⚠ **三个空壳口径要分清，别互相顶替**：真值表内 `card_integrity` 实测 **ok 1,589 / thin 22 / 空壳 37**（共 1,648 条裁决记录）；站点 `business_axis.stubs_in_map` = **37** 就是这个数，**不含未裁决卡**；全库 `card_integrity.scan` 才是 **48**。对账恒等式（脚本实测成立）：37 + 未裁的 11 张空壳 = 48，未裁 12 张里另有 1 张 `Skill-Query-Intent-Classification-Routing` 已是 `ok`（所以 ok 侧 1,589 + 1 = 1,590，见上一行的未裁拆解）。历史：原 165 张（2026-10-01）→ 累计重建 **112** 张（13+4+4+4+4+4+4+8+10+17+10+10+12+2+6），批 17 退役 21 张均为 ok 卡、另有一张 thin 因并入内容升为 ok，故 ok 净减 20 |
 | 图谱零度节点 | **45 / 1,660**（2026-12-09 本地 `assets/graph-data.json` 与线上回读同值；合并前第三十一批为 **46 / 1,357**）。空壳重建补齐 ④ 后零度从 105 降到 97；合并会带走退役卡的出边，个别只靠那条边连接的卡因此变零度——仍是同一缺陷的症状，不是缺口信号 |
-| Agents | **26** 个结构化能力定义（514 条 `linked_skills` 引用 / 375 去重，全部可解析；批 17 重指向 12 处并去掉 6 条同列表重复）；**仓库侧已无 `/api/agent`**——该路由于 2026-12-11 随商务层从 `app.py` 删除（删除前固定 503，从未调用模型）。⚠ **线上旧镜像里路由仍挂载**（2026-12-11 `curl -w %{http_code}` 只读取证：GET `/api/agent` **405**、GET `/api/reports` **422**、GET `/api/diagnosis` **405**、GET `/agent-report.html` **200**、GET `/api/capabilities` **200**——405/422 都证明路由存在，不是 404）；要对公网消失需一次新发布（未授权）。未对生产发起 POST，故线上 503 行为本身没复测 |
+| Agents | **26** 个结构化能力定义（514 条 `linked_skills` 引用 / 375 去重，全部可解析；批 17 重指向 12 处并去掉 6 条同列表重复）；**仓库侧已无 `/api/agent`**——该路由于 2026-12-11 随商务层从 `app.py` 删除（删除前固定 503，从未调用模型）。✅ **公网也已消失**（2026-12-11 21:11 发布 `d8be2d0826d8` 之后回读）：`/api/agent`、`/api/reports`、`/api/diagnosis`、`/auth/login` 首跳全 **404**，8 个商务页与 3 个孤儿资产全 **404**；`/healthz`、`/api/capabilities`、`/agents.html`、`/chat.html`、`/graph/overview.html` 全 **200**。⚠ **发布前的读数不能当现状引用**：当时 `/api/agent` **405**、`/api/reports` **422**、`/api/diagnosis` **405**、`/agent-report.html` **200**——**405/422 只证明路由存在，绝不能读成「已下线」**，只有 404 才算。未对生产发起 POST，故线上 503 行为本身没复测（该路由现已不存在） |
 | Solutions | **19**（`builders/solutions_data.py` 的 `SOLUTIONS_CATALOG`） |
 | ps_override entries | **1,643**（2026-12-10 实测：YAML 解析数 = 原始 `^Skill-\S+:` 键行数 = 唯一键数 = 1,643，**零重复**；且**悬挂 0 条**——每个键都指到 vault 里存在的卡）。⚠ 本行历史值 1341/1349 与 1347 均已被后续批次抬高。**覆盖缺口 17 张卡**（分母 1,660）：`stub_prod_sync` 11 / `thin` 4 / `ok` 2。关键对账：**这 11 张「无 ps 的空壳」与真值表里 12 张未裁决卡完全重合**（另 1 张 `Skill-Query-Intent-Classification-Routing` 已是 `ok` 但未裁）——即 b14 定下的 HR-4 不裁理由（ps 与正文都给不出可引用原文）在今天仍然成立，未裁不是「还没排到」。批 b14 为两张从未裁决的存根**新增** 2 条，按各卡 ②/⑤ 手写而非套模板；批 b15 **重写 6 条**模板残句，其中 CodeRAG 原句含编造的「准确率提升35%/时间降低60%」、标签平滑原句宣称的 F1 提升被该卡 ③ 实测推翻；2026-10-02 累计改写 **16 条**被批量套模板的存根句（12 + 批 11 的 4）。⚠ **装载器仍会分歧**：逐行正则读法与 YAML 解析读法在 **12 条**上给出不同的值（门禁 `[PS-LOADER]` WARN 现值 12，独立复测同数）——同一条 evidence 引用在不同解析器下不是同一条，故所有 ps 相关判定一律以 **YAML 口径**为准 |
 | Playbooks | **37** scene handbooks（`TOB_PLAYBOOKS`；`playbook/playbooks/progress.html` 是工具页，不计入） |
@@ -347,19 +349,35 @@ vim 默认保存、rsync 不带 `--inplace`）都会让宿主路径指向新 ino
   └── 443 → ssl_certificate /etc/letsencrypt/live/skill.sagegogo.com/
              proxy_pass http://127.0.0.1:8092
                    │
-p2s-web（镜像 paper2skills-web:$P2S_TAG，ports 127.0.0.1:8092:8080，read_only）
-  ├── /            → 站点（playbook 由 deploy/Dockerfile.web COPY 进镜像，不是挂载）
-  ├── /api/ /auth/ → proxy_pass http://p2s-api:8765
+p2s-web（镜像 paper2skills-web:$P2S_TAG，ports 127.0.0.1:8092:8080，read_only + tmpfs）
+  ├── /            → 站点（playbook 由 deploy/Dockerfile.web **整目录 COPY** 进镜像，不是挂载）
+  ├── /api/        → proxy_pass http://p2s-api:8765
   └── /healthz     → ok
 p2s-api（镜像 paper2skills-api:$P2S_TAG，未对外发布端口，只在 p2s-net 内）
-  └── 卷 ../data:/data/paper2skills（reports.db 在这，不随本次覆盖走）
+  └── **无卷**：SQLite 会话库、`/data/paper2skills` 挂载与 `P2S_DB_PATH` 随 2026-12-11 商务层下线一并从
+      deploy/compose.yml 删除（实测该文件已无 `volumes:`）。宿主上若仍留着
+      /opt/paper2skills-workbench/data/，那是历史数据、不在发布包内，任何发布动作都不得清空或覆盖它。
 ```
+
+> ⚠ **`/auth/` 反代块已随商务层删除**（`deploy/nginx.conf` 现只有 `/healthz`、`/api/`、静态与
+> `try_files $uri $uri/ =404` 兜底）；本仓库早期拓扑图里那句「`/api/ /auth/ → p2s-api」是删改前的读数。
+> 代理一个不存在的路由只会把死页变成上游 404。
 
 `deploy/release_workbench.sh` 的四个子命令由 Makefile 通过 `ssh "… bash -s" < 脚本` 流式执行：
 `pre-tag`（给**在跑容器实际镜像**打 `pre-<STAMP>` 并实测能 `docker run --rm --entrypoint cat` 读出旧
-build-report 才算回滚点，随后 tar 旧 `deploy/`）→ `extract`（解包到 `/opt/paper2skills-workbench`
-+ AppleDouble 兜底清理 + junk 必须为 0）→ `up`（`P2S_TAG=$REL_TAG docker compose up -d --build --force-recreate`，
+build-report 才算回滚点，随后 tar 旧 `deploy/`）→ `extract`（**解包前**先从包里取 `playbook/` 文件清单
++ 解包到 `/opt/paper2skills-workbench` + AppleDouble 兜底清理 + junk 必须为 0 + **按清单剪掉包外残留**
++ 回传机器可读行 `PLAYBOOK_COUNT=<n>`）→ `up`（`P2S_TAG=$REL_TAG docker compose up -d --build --force-recreate`，
 并把 `latest` 同步指向本次标签）→ `status`。
+
+**为什么 `extract` 必须剪枝**（2026-12-11 实测代价）：`tar -xzf` 是覆盖式解包，**只写不删**；而
+`Dockerfile.web` 是 `COPY playbook /usr/share/nginx/html` 整目录进镜像——镜像内容取自**服务端磁盘目录**，
+不是取自本次上传的包。所以只要不剪枝，上一轮已删的页面会被烘进新镜像继续公网可达。首次发布因此漏掉
+11 个已删商务页，而 `make deploy` 退出码 0、正向首跳全 200、反向断言 404 全都没拦住它。
+只剪 `playbook/`：`Dockerfile.api` 与 `nginx.conf` 都是显式单文件 COPY，解包即覆盖，残留进不了镜像。
+`Makefile` 第 4 步把回传的 `PLAYBOOK_COUNT` 与本地 `find playbook -type f`（排除 `.DS_Store`/`._*`）
+做**硬门禁**，不相等即禁止构建镜像。对比用的两侧路径都必须 `LC_ALL=C sort`：`comm` 是归并算法，
+一路按 locale 排序另一路按 C 排序会错位，实测把包内合法文件 `assets/new.js` 误判成残留删掉过。
 
 **该脚本只往 `$WORK_DIR` 落文件，从不改 `/etc/nginx`**：宿主 server block 要生效需单独安装并重载，
 不属于 `make deploy` 的自动化范围。回滚 = `P2S_TAG=pre-<STAMP> docker compose -f deploy/compose.yml
@@ -470,7 +488,7 @@ python3 paper2skills-skills/playbook-generator/scripts/build_taxonomy_baseline.p
 make live-gate
 
 # 2. 一条命令发布：live-gate → check（build + lint + 三套合同测试 + app.py 语法）→ 打包 → 上传
-#    → 双端 sha 变量比对 → 建回滚点 → 落代码 → 以不可变标签发布 → 首跳检查
+#    → 双端 sha 变量比对 → 建回滚点 → 落代码 + 包外残留剪枝 + 文件数硬门禁 → 以不可变标签发布 → 首跳检查
 make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
 
@@ -488,7 +506,9 @@ make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 | 上传完整 | 本地 `shasum -a 256` vs 远端 `sha256sum`，**变量比较** | 不一致即停，不许肉眼比哈希 |
 | 回滚点先于覆盖 | `pre-tag`：给在跑容器实际镜像打 `pre-$(NOW)`，并实测 `docker run --entrypoint cat` 能读出旧 build-report | 读不出即「这个标签不能当回滚点」，拒绝部署 |
 | 落地无垃圾 | `extract`：解包后 `find … -name '._*' -delete` 再计数 | junk ≠ 0 退出 1 |
+| **删除也真的生效** | `extract` 解包前取包内 `playbook/` 清单、解包后 `comm -23` 剪掉包外残留；`Makefile` 第 4 步用回传的 `PLAYBOOK_COUNT` 与本地 `find playbook -type f` 计数比对 | 两侧不等 → **禁止构建镜像**（这条门禁存在的唯一理由就是下面那行的缺口） |
 | 发布生效 | 首跳 `/healthz` `/build-report.json` `/index.html` `/skills/index.html` `/assets/graph-data.json` 全 200 + **未知路径 404** + 线上 build-report 三元组 `(skill_pages, edges, generated_at)` 与本地**全等** | 任一不符即 exit 1，判「发布未生效」 |
+| ⚠ **「删除生效」不在自动验收内** | `make deploy` 只断言上面那批**应当 200** 的路径与一个**随机未知路径**；它不知道本轮删掉了哪些文件，所以**残留文件能全程通过** | 2026-12-11 实测：首次发布退出码 0、自检全绿，11 个已删商务页仍公网 200。**删除类改动必须人工逐条 `curl -sS -o /dev/null -w '%{http_code}' <被删路径>` 期望 404** |
 
 **注意：状态码必须用不跟随重定向的方式取**（`curl -sS -o /dev/null -w '%{http_code}'`）。
 链路的鉴权/兜底行为不同，反向断言的值也不同，**别把一台的期望套到另一台**：

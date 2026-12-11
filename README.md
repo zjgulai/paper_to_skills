@@ -81,10 +81,18 @@ curl "https://skill.sagegogo.com/healthz"
 能力是否允许执行以 `GET /api/capabilities` 为准：`/api/chat`、`/api/agent` 路由已不存在；
 `/api/mas/*` 存在但失败关闭。26 个 Agent 仅作为结构化能力目录，不得从历史脚本或路线图推断为在线可用。
 
-> ⚠ **线上仍是旧镜像**。发布目标上跑的是 `built=2026-12-07T23:04:58`（发布提交 `47dcd19`）那次构建，
-> 本轮删除未发布（`make deploy` 未获授权）。2026-12-11 只读回读实测：GET `/api/agent` **405**、
-> GET `/api/reports` **422**、GET `/api/diagnosis` **405**、GET `/agent-report.html` **200**
-> ——这些路由在公网**目前还挂着**，405/422 证明存在而非 404。以上描述以仓库 HEAD 为准，公网状态待一次发布后才一致。
+> ✅ **线上已与仓库一致**（2026-12-11 21:11 发布，不可变标签 `d8be2d0826d8`）。HTTPS 回读实测：
+> `build-report.json` = `1660 页 / 25 域 / 11879 边 / built=2026-12-11T21:11:10`，
+> `provenance.commit=d8be2d0826d8…` / `branch=fix/merge-readiness` / `dirty=false`，与本地构建三元组全等。
+> 商务面已真下线：8 个商务页与 3 个孤儿资产（`assets/risk-events.json`、`risk-events.js`、`seed_reports.json`）
+> 首跳全 **404**；`/api/agent`、`/api/reports`、`/api/diagnosis`、`/auth/login` 全 **404**
+> （发布前分别是 200 与 405/422/405——405/422 只证明路由存在，不能当「已下线」读）。
+>
+> ⚠ **别把「发布成功」当「已删面消失」**：第一次发布（`a50f20a0f51c`）退出码 0、首跳全 200、
+> 反向断言 404，但 11 个已删文件因服务端 `playbook/` 目录残留被 `COPY` 进新镜像而仍 200。
+> 根因是 `tar -xzf` 覆盖式解包只写不删。现 `deploy/release_workbench.sh` 的 extract 按包内清单剪枝，
+> Makefile 第 4 步再用回传的 `PLAYBOOK_COUNT` 与本地计数做硬门禁（不等即禁止构建镜像）。
+> 发布后验收必须显式 `curl` 被删路径取 `%{http_code}`，正向首跳与随机未知路径都拦不住这类残留。
 
 ---
 
