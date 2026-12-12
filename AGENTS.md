@@ -29,7 +29,7 @@ This file provides guidance to AI agents (OpenCode/Codex) working with this repo
 > ✅ **2026-12-11 商务层下线批已发布**（不可变标签 `d8be2d0826d8`，`built=2026-12-11T21:11:10`）——**该产物已于 2026-12-13 被下一条的 `053222e0e8d0` 取代，本条只留作该批当时的证据，不得再当作线上现状**。HTTPS 回读实测（2026-12-11 当时）：`skill_pages=1660 / domains=25 / edges=11879`，`provenance.commit=d8be2d0826d8…` / `branch=fix/merge-readiness` / `dirty=false`，与本地 `playbook/build-report.json` 三元组全等。**上面那条坏链已随之修好**：线上 `/domains/index.html` 大写 href **0 处**，`/domains/07-NLP-VOC.html` **404** 而 `/domains/07-nlp-voc.html` **200**（正是应有结果；2026-12-13 在新产物上复测三项读数不变，该修复未被后续批次带回）。
 > ✅ **2026-12-13 详情页缺陷修复批已发布**（不可变标签 `053222e0e8d0`，全 sha `053222e0e8d0adfbb6b3636e0d437b8613d24113`，`built=2026-12-13T05:08:41`，回滚标签 `pre-20261213-050840`）。HTTPS 回读实测：`skill_pages=1660 / domains=25 / edges=11879`、运行时边 **8,123**、零度 **45**、`business_axis` 逐字段与上一批相等，`provenance.branch=fix/merge-readiness` / `dirty=false`——**本批改的是可见面不是语料，所以计数全等是预期结果，不能读成「发布没生效」**；生效判定看 `provenance.commit` 是否等于 `053222e0e8d0`。上线内容：D-1（390 顶栏横溢归零、搜索触发器收成 44×44 图标）、D-6（论文来源接 arXiv 且用本地标题表富化、`is_arxiv_id()` 形状门、空态文案不再指向未发布 vault 路径）、D-2/D-9（`--chip-line` 令牌浅 3.05:1 / 暗 3.93:1、代码区可见滚动条、「完整显示」改「完整收录，窗口内滚动查看」、H1 下重复 slug 段落删除）。线上 `assets/style.css` 实读 `--chip-line` ×8、`min-height: 44px` ×3、`code-preview::-webkit-scrollbar-thumb` ×2；详情页 `skill-skill-id` ×0、`完整显示` ×0。11 条路径状态位复测：`/healthz` `/api/capabilities` `/agents.html` `/chat.html` `/graph/overview.html` **200**，`/api/agent` `/api/reports` `/api/diagnosis` `/auth/login` `/agent-report.html` 与未知路径 **404**。依据与逐条实测在 [`docs/receipts/2026-12-13_skill_detail_page_visual_audit.md`](file:///Users/pray/project/paper_to_skills/docs/receipts/2026-12-13_skill_detail_page_visual_audit.md) 与 [`docs/superpowers/plans/2026-12-13-detail-page-defect-remediation-to-ticket.md`](file:///Users/pray/project/paper_to_skills/docs/superpowers/plans/2026-12-13-detail-page-defect-remediation-to-ticket.md) §六。
 > ✅ **2026-12-13 悬停补丁批已发布，上面那条 `053222e0e8d0` 自此降为历史**（标签 **`3e88200aada6`**，`built=2026-12-13T05:59:45`，回滚标签 `pre-20261213-055944`）。本批只含一件事：`.tag:hover` 描边由 `--line-strong` 改 `--accent`——**那是 D9 自己引入的回归**，静止态抬到 `--chip-line`（3.05/3.93:1）后 hover 反而掉到 **1.23/1.41:1**，等于悬停时描边消失；改后 4.27/3.69:1，且同族另外四个 chip 本就 hover 转 `--accent`。根因是**拿令牌名字比强弱，没拿对底色实算比强弱**——写配色规矩时这条要当判据用。核验：三元组与上一条全等（可见面批，预期如此），线上 `assets/style.css` 与本地构建 **sha256 逐位相等**（`a0bf5c1a…`）。
-> ✅ **`origin/main` 已重新覆盖线上标签**（前进到 `4069ec6`）。在此之前 main 停在 `a421edb`，只含 `d8be2d0826d8`，**不含当时线上的 `053222e0e8d0`**——`a421edb` 的立项目的（「让线上镜像标签对应的提交回到主线」）已因两次从 `fix/merge-readiness` 直接发布而失效。本次合并 `main^{tree}` 与分支树全等（`18d09b1c6eab`），**零文件变更**；`053222e0e8d0` / `d8be2d0826d8` / `3e88200aada6` 三个标签现均从 main 可达。⚠ 但发布动作本身仍是按 `git rev-parse --short=12 HEAD` 取标签、且实际从 `fix/merge-readiness` 出（本次 `provenance.branch=fix/merge-readiness`），所以**下次从分支发布前不并 main，main 又会落后**——要么以后从 main 发，要么把「发布后同步 main」写进流程。
+> ✅ **`origin/main` 已重新覆盖线上标签**（前进到 `4069ec6`）。在此之前 main 停在 `a421edb`，只含 `d8be2d0826d8`，**不含当时线上的 `053222e0e8d0`**——`a421edb` 的立项目的（「让线上镜像标签对应的提交回到主线」）已因两次从 `fix/merge-readiness` 直接发布而失效。本次合并 `main^{tree}` 与分支树全等（`18d09b1c6eab`），**零文件变更**；`053222e0e8d0` / `d8be2d0826d8` / `3e88200aada6` 三个标签现均从 main 可达。⚠ 但发布动作本身仍是按 `git rev-parse --short=12 HEAD` 取标签、且实际从 `fix/merge-readiness` 出（本次 `provenance.branch=fix/merge-readiness`），所以**下次从分支发布前不并 main，main 又会落后**——这条已于 2026-12-13 写成固定步骤收口：`make deploy` 的第 8 步跑 `deploy/sync_main.sh`（也可单独 `make sync-main`），零文件变更的补账合并只动 ref，不切分支不碰工作树，任一前置条件不满足（HEAD 未推上远端 / 合并会带内容 / 冲突 / 脏树或 detached / push 被拒）就退出而不是硬推。
 > ⚠ **本批的第一次发布踩了一个坑，写在这里当教训**：第一次发布（标签 `a50f20a0f51c`）退出码 0、正向首跳全 200、反向断言 404，自检全绿，但 **11 个已删商务页与 3 个孤儿资产公网仍 200**。根因：`deploy/Dockerfile.web` 是 `COPY playbook /usr/share/nginx/html`（整目录进镜像），而 `tar -xzf` 覆盖式解包**只写不删**，上一轮的残留文件跟着新镜像一起上线。**「发布成功」不等于「已删面消失」**——正向首跳与随机未知路径都拦不住这类残留，验收必须显式 `curl` 每一条被删路径取 `%{http_code}`。修复：`deploy/release_workbench.sh` 的 `extract` 在解包前从包内取 `playbook/` 清单，解包后按清单剪掉包外残留；`Makefile` 第 4 步再用回传的 `PLAYBOOK_COUNT` 与本地计数做**硬门禁**（不等即禁止构建镜像）。本批实测输出：`剪掉包外残留 11 个文件`、`硬门禁：服务端=1957 本地=1957`、被删路径全 **404**。
 > 基线选取实测：门禁 `sorted(glob("taxonomy-baseline-*.json"))[-1]` 当日仍选中 `taxonomy-baseline-2026-12-09.json`；它与本批的 `taxonomy-baseline-2026-12-09-merge-batch.json` 逐字段差分**只差 4 个时间戳/哈希**（`build_report.generated_at`、`generator_sha256`、`graph_build_id`、`build_report_generated_at`），所有计数相等 → 门禁比的是内容等价快照。`-merge-batch` 后缀因 `-`(0x2D) < `.`(0x2E) 排在前面，**这次侥幸没扰动选取**，不是规律（见下方「命名即顺序」那条警告）。两份 12-09 快照目前**均未提交**，是否入库留待裁定。
 
@@ -515,7 +515,8 @@ python3 paper2skills-skills/playbook-generator/scripts/build_taxonomy_baseline.p
 make live-gate
 
 # 2. 一条命令发布：live-gate → check（build + lint + 三套合同测试 + app.py 语法）→ 打包 → 上传
-#    → 双端 sha 变量比对 → 建回滚点 → 落代码 + 包外残留剪枝 + 文件数硬门禁 → 以不可变标签发布 → 首跳检查
+#    → 双端 sha 变量比对 → 建回滚点 → 落代码 + 包外残留剪枝 + 文件数硬门禁 → 以不可变标签发布
+#    → 首跳检查 → 同步 origin/main（第 8 步，见 deploy/sync_main.sh）
 make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 ```
 
@@ -535,6 +536,7 @@ make deploy P2S_LIVE_GATE=DEPLOY-AUTHORIZED
 | 落地无垃圾 | `extract`：解包后 `find … -name '._*' -delete` 再计数 | junk ≠ 0 退出 1 |
 | **删除也真的生效** | `extract` 解包前取包内 `playbook/` 清单、解包后 `comm -23` 剪掉包外残留；`Makefile` 第 4 步用回传的 `PLAYBOOK_COUNT` 与本地 `find playbook -type f` 计数比对 | 两侧不等 → **禁止构建镜像**（这条门禁存在的唯一理由就是下面那行的缺口） |
 | 发布生效 | 首跳 `/healthz` `/build-report.json` `/index.html` `/skills/index.html` `/assets/graph-data.json` 全 200 + **未知路径 404** + 线上 build-report 三元组 `(skill_pages, edges, generated_at)` 与本地**全等** | 任一不符即 exit 1，判「发布未生效」 |
+| **主线覆盖线上标签** | 第 8 步 `deploy/sync_main.sh`：`merge-tree --write-tree` 预演 + `commit-tree` 造补账合并 + **非 force** 推 ref，全程**不切分支、不碰工作树** | 五种情况各自退出：HEAD 未推上远端分支 / 合并会带入文件变更（真实分叉，须人工裁定）/ 预演有冲突 / detached HEAD 或工作树脏 / push 被拒。失败**不影响已上线产物**，补账跑 `make sync-main` |
 | ⚠ **「删除生效」不在自动验收内** | `make deploy` 只断言上面那批**应当 200** 的路径与一个**随机未知路径**；它不知道本轮删掉了哪些文件，所以**残留文件能全程通过** | 2026-12-11 实测：首次发布退出码 0、自检全绿，11 个已删商务页仍公网 200。**删除类改动必须人工逐条 `curl -sS -o /dev/null -w '%{http_code}' <被删路径>` 期望 404** |
 
 **注意：状态码必须用不跟随重定向的方式取**（`curl -sS -o /dev/null -w '%{http_code}'`）。
@@ -556,7 +558,7 @@ ssh -i "$P2S_SSH_KEY" -o IdentitiesOnly=yes root@81.68.192.59 \
 #   tar -xzf /opt/paper2skills-workbench-backups/deploy.pre-<STAMP>.tar.gz -C /opt/paper2skills-workbench
 ```
 
-`<STAMP>` 是那次部署 `NOW`（`date +%Y%m%d-%H%M%S`），`make deploy` 的最后一行会直接把整条回滚命令打印出来。
+`<STAMP>` 是那次部署 `NOW`（`date +%Y%m%d-%H%M%S`），`make deploy` 在发布校验通过时会直接把整条回滚命令打印出来（在首跳检查之后、第 8 步同步主线之前）。
 
 ### 历史链路 SOP（tencent-lighthouse，已退役，不可再执行）
 

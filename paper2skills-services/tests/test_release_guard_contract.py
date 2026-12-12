@@ -87,6 +87,17 @@ class WorkbenchReleaseSafetyTests(unittest.TestCase):
 
     makefile = (PROJECT_ROOT / "Makefile").read_text(encoding="utf-8")
     script = (PROJECT_ROOT / "deploy" / "release_workbench.sh").read_text(encoding="utf-8")
+    sync_script = (PROJECT_ROOT / "deploy" / "sync_main.sh").read_text(encoding="utf-8")
+
+    @staticmethod
+    def _code_lines(source: str) -> list[str]:
+        """Non-comment, non-blank lines — the header prose explains the very commands
+        the guards below forbid, so grepping the whole file would find them."""
+        return [
+            line
+            for line in source.splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        ]
 
     def test_deploy_requires_the_live_gate_before_doing_any_build(self):
         deploy_line = next(
@@ -135,6 +146,53 @@ class WorkbenchReleaseSafetyTests(unittest.TestCase):
             self.assertIn(f"$(call REMOTE,{i})", self.makefile)
         self.assertNotIn('$(SSH) "set -e;', self.makefile)
         self.assertIn("set -euo pipefail", self.script)
+
+    def test_syncing_main_is_the_eighth_fixed_step_of_deploy(self):
+        """REL_TAG comes from `rev-parse --short=12 HEAD` while releases go out from a
+        feature branch, so "the live image tag is reachable from main" breaks once per
+        release unless the wrap-up is part of the chain. It was manually patched twice
+        (merge a421edb, then 4069ec6) before becoming step 8."""
+        self.assertIn("sync_main.sh", self.makefile)
+        self.assertIn('$(call REMOTE,up)', self.makefile)
+        self.assertLess(
+            self.makefile.index("$(call REMOTE,up)"),
+            self.makefile.index("bash deploy/sync_main.sh"),
+        )
+        self.assertIn("[8/8] 同步主线", self.makefile)
+        self.assertNotIn("/7]", self.makefile, "deploy step numbering left at /7")
+        phony = next(l for l in self.makefile.splitlines() if l.startswith(".PHONY:"))
+        self.assertIn("sync-main", phony)
+        # runnable on its own: a refused or interrupted step 8 must be recoverable
+        # without re-running a whole deploy.
+        self.assertIn("sync-main:", self.makefile)
+
+    def test_sync_main_moves_only_refs(self):
+        code = self._code_lines(self.sync_script)
+        for forbidden in ("git checkout", "git switch", "git stash", "git reset", "git rm"):
+            self.assertFalse(
+                [l for l in code if forbidden in l],
+                f"sync_main.sh must not touch the worktree ({forbidden}) — it runs "
+                "immediately after deploy, while playbook/ holds the shipped build",
+            )
+        self.assertIn("set -euo pipefail", self.sync_script)
+        self.assertIn("git merge-tree --write-tree", self.sync_script)
+        self.assertIn("git commit-tree", self.sync_script)
+        # a force push here could bury someone else's commit on the trunk
+        self.assertFalse([l for l in code if "git push" in l and "--force" in l])
+
+    def test_sync_main_refuses_to_invent_history_or_carry_content(self):
+        # ① the released commit must already exist on the remote branch
+        self.assertIn('git merge-base --is-ancestor "$HEAD_SHA" "$REMOTE/$BRANCH"', self.sync_script)
+        # ② idempotent re-runs must not create a second merge
+        self.assertIn('git merge-base --is-ancestor "$HEAD_SHA" "$REMOTE/$MAIN_REF"', self.sync_script)
+        # ③ zero-content proof: merged tree has to equal HEAD's tree, else it is a real
+        # divergence and needs adjudication rather than bookkeeping
+        self.assertIn('MERGED_TREE="$(printf \'%s\\n\' "$MERGED" | head -n 1)"', self.sync_script)
+        self.assertIn('HEAD_TREE="$(git rev-parse "${HEAD_SHA}^{tree}")"', self.sync_script)
+        self.assertIn('[ "$MERGED_TREE" != "$HEAD_TREE" ]', self.sync_script)
+        self.assertIn("真实分叉", self.sync_script)
+        # ⑤ read back the remote instead of trusting the local cache
+        self.assertIn('git fetch -q "$REMOTE" "$MAIN_REF"', self.sync_script)
 
 
 if __name__ == "__main__":

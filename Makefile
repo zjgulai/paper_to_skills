@@ -36,7 +36,7 @@ GIT_DIRTY  := $(shell git status --porcelain 2>/dev/null | head -1)
 REL_TAG    ?= $(GIT_SHA)$(if $(GIT_DIRTY),-dirty)
 SSH         = ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new $(SSH_HOST)
 
-.PHONY: build lint lint-tokens contract-tests check live-gate deploy clean help
+.PHONY: build lint lint-tokens contract-tests check live-gate deploy sync-main clean help
 
 help:
 	@echo "paper2skills 常用命令:"
@@ -49,7 +49,8 @@ help:
 	@echo "                 可选 REL_TAG=<标签> 覆盖发布标签；默认 <commit 短哈希 12 位>，工作树脏时追加 -dirty"
 	@echo "                 （P2S_TAG 是服务端 compose 读的环境变量，由本目标从 REL_TAG 传入，本地传它无效）"
 	@echo "                 工作树脏时须另加 P2S_ALLOW_DIRTY=1，否则拒绝发布"
-	@echo "                 顺序：门禁 → 校验 → 打包 → 上传比对 → 建回滚点 → 落代码+剪包外残留+文件数硬门禁 → 发布 → 首跳检查"
+	@echo "                 顺序：门禁 → 校验 → 打包 → 上传比对 → 建回滚点 → 落代码+剪包外残留+文件数硬门禁 → 发布 → 首跳检查 → 同步 origin/main"
+	@echo "  make sync-main — 只跑发布链路的第 8 步：让 origin/main 覆盖当前 HEAD（零文件变更的补账合并，只动 ref）"
 	@echo " 机器相关取值（P2S_SSH_KEY、PYTHON 等）写进仓库外的 Makefile.local，本文件不硬编码个人路径"
 	@echo "  make clean   — 清理 __pycache__ 和 .DS_Store"
 
@@ -98,7 +99,7 @@ live-gate:
 REMOTE = $(SSH) "CMD=$1 STAMP=$(NOW) REL_TAG=$(REL_TAG) WORK_DIR=$(WORK_DIR) BACKUP_DIR=$(BACKUP_DIR) PKG=$(PKG) bash -s" < deploy/release_workbench.sh
 
 deploy: live-gate check
-	@echo ">>> [1/7] 打包（COPYFILE_DISABLE=1：macOS 默认把扩展属性打成 ._ 文件，会一起烘进镜像）..."
+	@echo ">>> [1/8] 打包（COPYFILE_DISABLE=1：macOS 默认把扩展属性打成 ._ 文件，会一起烘进镜像）..."
 	@set -e; COPYFILE_DISABLE=1 tar -czf $(PKG) \
 		--exclude='*.db' --exclude='__pycache__' --exclude='*.pyc' --exclude='.DS_Store' \
 		--exclude='paper2skills-services/tests' --exclude='paper2skills-services/deploy' \
@@ -106,7 +107,7 @@ deploy: live-gate check
 		junk=$$(tar -tzf $(PKG) | grep -c '/\._' || true); \
 		test "$$junk" = "0" || { echo "✗ 包内含 $$junk 个 AppleDouble ._ 条目，禁止上传"; exit 1; }; \
 		echo "✓ 包内 ._ 条目 = 0；本地 sha256 = $$(shasum -a 256 $(PKG) | cut -d' ' -f1)"
-	@echo ">>> [2/7] 上传 + 双端 sha 变量比对（不一致即停，不许肉眼比哈希）..."
+	@echo ">>> [2/8] 上传 + 双端 sha 变量比对（不一致即停，不许肉眼比哈希）..."
 	@set -e; \
 		RSYNC_RSH="ssh -i $(P2S_SSH_KEY) -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
 			rsync -az --timeout=60 $(PKG) $(SSH_HOST):/tmp/; \
@@ -114,9 +115,9 @@ deploy: live-gate check
 		R=$$($(SSH) "sha256sum $(PKG) | cut -d' ' -f1"); \
 		[ "$$L" = "$$R" ] || { echo "✗ sha 不一致，停止：$$L vs $$R"; exit 1; }; \
 		echo "✓ 双端 sha 一致 $$L"
-	@echo ">>> [3/7] 回滚点（**覆盖任何东西之前**）：给在跑容器的实际镜像打 pre-$(NOW) 并读出旧 build-report 验证，同时备份旧 deploy/"
+	@echo ">>> [3/8] 回滚点（**覆盖任何东西之前**）：给在跑容器的实际镜像打 pre-$(NOW) 并读出旧 build-report 验证，同时备份旧 deploy/"
 	@$(call REMOTE,pre-tag)
-	@echo ">>> [4/7] 落代码 + 包外残留剪枝 + 文件数硬门禁..."
+	@echo ">>> [4/8] 落代码 + 包外残留剪枝 + 文件数硬门禁..."
 	@set -e; \
 		out=$$($(call REMOTE,extract)); \
 		printf '%s\n' "$$out"; \
@@ -125,11 +126,11 @@ deploy: live-gate check
 		[ -n "$$srv" ] || { echo "✗ 服务端未回传 PLAYBOOK_COUNT，无法比对文件数"; exit 1; }; \
 		echo ">>> playbook 文件数硬门禁：服务端=$$srv 本地=$$loc"; \
 		[ "$$srv" = "$$loc" ] || { echo "✗ 服务端 $$srv ≠ 本地 $$loc——剪枝未生效或包内清单不完整，禁止构建镜像"; exit 1; }
-	@echo ">>> [5/7] 构建并以不可变标签 $(REL_TAG) 发布..."
+	@echo ">>> [5/8] 构建并以不可变标签 $(REL_TAG) 发布..."
 	@$(call REMOTE,up)
-	@echo ">>> [6/7] 服务端容器状态..."
+	@echo ">>> [6/8] 服务端容器状态..."
 	@$(call REMOTE,status)
-	@echo ">>> [7/7] 公网首跳状态码（不跟随 3xx）..."
+	@echo ">>> [7/8] 公网首跳状态码（不跟随 3xx）..."
 	@set -e; \
 		for u in /healthz /build-report.json /index.html /skills/index.html /assets/graph-data.json; do \
 			c=$$(curl -sS -o /dev/null -w '%{http_code}' "$(LIVE_URL)$$u"); \
@@ -148,6 +149,16 @@ deploy: live-gate check
 		&& echo "✓ 线上构建与本地一致" || { echo "✗ 线上与本地 build-report 不一致——发布未生效，先查回滚标签再重试"; exit 1; }
 	@echo ">>> 已发布标签 $(REL_TAG)。回滚：$(SSH) 'cd $(WORK_DIR) && P2S_TAG=pre-$(NOW) docker compose -f deploy/compose.yml up -d --no-build --force-recreate'"
 	@echo ">>> 若本批同时改了 compose.yml / nginx.conf，先解回滚包再执行上面那条：$(SSH) 'tar -xzf $(BACKUP_DIR)/deploy.pre-$(NOW).tar.gz -C $(WORK_DIR)'"
+	@echo ">>> [8/8] 同步主线：让 origin/main 覆盖刚发布的标签 $(REL_TAG)..."
+	@echo ">>>       （此步失败不动已上线的产物，只说明 main 仍落后；补账跑 make sync-main。"
+	@echo "       脏树发布 P2S_ALLOW_DIRTY=1 时它必定拒绝，须先提交再跑）"
+	@bash deploy/sync_main.sh
+
+# 发布链路的收尾步骤，也可单独重跑（deploy 的第 8 步就是它）。
+# 只动 ref：不切分支、不碰工作树、不 --force。不满足「发布 commit 已推上远端分支 +
+# 合并零内容变更 + 无冲突」就退出，宁可留待办也不把真实分叉当补账推进 main。
+sync-main:
+	@bash deploy/sync_main.sh
 
 clean:
 	find . -name "__pycache__" -not -path "*/venv/*" -exec rm -rf {} + 2>/dev/null || true

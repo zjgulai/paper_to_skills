@@ -253,3 +253,29 @@ DESIGN.md:580 搜索触发器的「hover 描边转 `--accent`」一致。合同�
 其中前两者是门禁 `sorted(glob("taxonomy-baseline-*.json"))[-1]` 的基线选取对象、后者是 `page_shell`
 的构建期输入，删了 `make check` 直接红。可删的实际只剩本轮截图，且散在三处（仓库 976K / `~/.qoder/` 根目录
 一张 / `.playwright-mcp/` 6.8M 且混有其他会话 12-07 起的产物）。范围不明而删除不可逆，已列清单待点名，未动任何文件。
+
+### 6.9 「发布后同步 main」写成固定步骤（2026-12-13 第五批，用户裁定选项二）
+
+上面登记的那个结构性问题按裁定收口为**固定步骤**（不是改成「从 main 发布」）：
+
+- 新增 `deploy/sync_main.sh`，接进 `Makefile` 作为 `make deploy` 的 **第 8 步**（原 7 步编号改为 `[N/8]`），
+  并单列 `make sync-main` 供补账重跑；`help` 与 `.PHONY` 同步。
+- **为什么这一步必须免切分支**：它跑在发布尾巴上，此时 `playbook/` 是刚构建的发布产物，
+  `git checkout main` 会让后续核验对着错的东西。所以整段只用
+  `merge-tree --write-tree` 预演 + `commit-tree` 造补账合并 + 非 force 推 ref，**只动 ref**。
+- **五道拒绝，宁可留待办也不硬推**：① HEAD 不在 `origin/<branch>` 上（否则 main 会收到远端从未有过的代码）；
+  ② 合并树 ≠ HEAD 树 → 说明 main 上有本分支没有的文件改动，那是**真实分叉**不是补账，须人工裁定；
+  ③ 预演有冲突；④ detached HEAD 或工作树脏（脏树发布 `P2S_ALLOW_DIRTY=1` 时必定走到这条）；
+  ⑤ push 被拒（远端 main 期间前进）→ 不 `--force`，改用 `make sync-main`。
+  已覆盖 `origin/main` 时幂等退出 0，不重复造合并。
+- **第 8 步失败不等于发布失败**：产物已上线，它只说明 main 仍落后，补账跑 `make sync-main` 即可。
+  脚本末尾用 `git fetch` + `merge-base --is-ancestor` **回读远端**判定，不看本地缓存。
+- 合同测试 `WorkbenchReleaseSafetyTests` 增 3 条断言（`test_syncing_main_is_the_eighth_fixed_step_of_deploy` /
+  `test_sync_main_moves_only_refs` / `test_sync_main_refuses_to_invent_history_or_carry_content`），
+  按禁改注释行的代码行判定，避开脚本注释里对 `git checkout` 的**反面引用**。
+- **沙箱验证**（`/tmp/p2s-syncmain-sandbox`，一次性 `git init --bare -b main origin.git`，未碰生产远端）7 项：
+  快进成功（树全等 + HEAD 可达）/ 幂等 / 脏树拒 / 未推 HEAD 拒 / 已在 main 上空操作 / detached 拒 /
+  main 带真实内容时拒且 `origin/main` 未变动。
+  反向验红：删掉第 8 步、把 push 改成 `checkout . && push --force`、去掉树比对与 ① 号守卫后，
+  对应 3 条断言各自 **FAIL**，恢复后 470 passed + 202 subtests 全绿（`make check`，2026-12-13）。
+
