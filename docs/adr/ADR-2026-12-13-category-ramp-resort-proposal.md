@@ -27,9 +27,15 @@ A 与 B 的风险性质完全不同，绑在一起评审会让一个可安全自
 
 | 位置 | 内容 | 与 `CATEGORY_RAMP` 关系 |
 |---|---|---|
-| `builders/site_config.py:412-415` | `CATEGORY_RAMP = ["#586B9F", "#8C6530", …]` 12 项 | Python 侧真值 |
+| `builders/site_config.py:410-413` | `CATEGORY_RAMP = ["#586B9F", "#8C6530", …]` 12 项 | Python 侧真值 |
 | `builders/css_builder.py:164-175` | `--domain-1 … --domain-12` **浅色块**，逐条字面量 | 脚本比对：**逐项相等**（`== CATEGORY_RAMP → True`），但是**手抄的，不是生成的** |
 | `builders/css_builder.py:265-276` | `--domain-1 … --domain-12` **暗色块**（`#8BA0D7 … #A896D0`） | **不在 `site_config` 里，只有这一处**，第三份独立真值 |
+
+> ⚠ **行号口径（2026-12-13 实测更正）**：本表行号取自**重构前**的 `23f92d4`（`git show HEAD:… | grep -n` 逐条量过）。
+> 首稿曾把 `CATEGORY_RAMP` 误写成 `:412-415`，实际声明在第 410 行、列表收在第 413 行；同表其余三处
+> （`css_builder.py:164-175` / `:265-276`、`site_config.py:443`、`build_playbook.py:571`）复核后均正确。
+> Ticket A 落地后这些位置已整体位移（工作树里 `CATEGORY_RAMP` 为 `:411-414`、暗色表新增在 `:420`），
+> 因此**引用本表时以符号名为准、行号为辅**；本表描述的是「已消除的那个缺陷」，不是现状。
 
 即浅色值有两个来源、暗色值只有一个来源，且三者之间**没有任何代码级派生关系**。
 

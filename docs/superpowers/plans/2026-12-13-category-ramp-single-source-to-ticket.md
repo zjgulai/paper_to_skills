@@ -20,42 +20,57 @@ source: ai
 
 ---
 
-## Ticket A · 色板单真值化（建议先做，无需产品裁定）
+## Ticket A · 色板单真值化（2026-12-13 已完成）
 
-- [ ] A0 预检：`git status --porcelain` 确认 `builders/site_config.py` 与 `builders/css_builder.py` 干净；
-  HEAD 与分支记入本文件末段。禁 `git add -A`。
-- [ ] A1 `site_config.py` 新增 `CATEGORY_RAMP_DARK`（12 项），值**逐条抄自** `builders/css_builder.py:265-276` 现值，
-  **一个字符都不改**；与 `CATEGORY_RAMP` / `CATEGORY_TINTS` 并列为唯一出处，附注说明暗色值此前只有 CSS 一处、本票只是把它提到真值层。
-- [ ] A2 前量一次基线：`make build` 后把 `playbook/assets/style.css` 复制为 `/tmp/style.before.css`
-  （本票的验收线是它**逐字节不变**，所以必须在改动前取快照，不能事后补）。
-- [ ] A3 `css_builder.py` 浅色块（164-175）与暗色块（265-276）的 24 行字面量改为由三张表 **f-string 生成**；
-  生成的**行文本格式**（两空格缩进、`--domain-N: #HEX;`、行序）必须与抄掉的原文一致，否则 `style.css` 会产生非零 diff 而看不出真因。
-- [ ] A4 新增 `paper2skills-skills/playbook-generator/tests/test_category_ramp_sync_contract.py`：
-  - 生成的 CSS 浅色 12 项 `== CATEGORY_RAMP`，暗色 12 项 `== CATEGORY_RAMP_DARK`；
-  - 浅色与暗色的**槽位号对齐**（`--domain-7` 两侧都是第 7 项，防「值对了槽位错」）；
-  - `ramp_var()` 反查：`CATEGORY_RAMP` 每个字面量都能反查到**自己那一格**的 `var(--domain-N)`；
-  - **变异自测**：临时篡改 `CATEGORY_RAMP` 任一项而不同步另外两处，测试必须变红（这条是本票存在的理由，缺它等于没加门禁）。
-- [ ] A5 验收三件套，全部实测记录进本段：① `make check` 全绿（合同测试基线 424 + 本票新增条数）；
-  ② `diff /tmp/style.before.css playbook/assets/style.css` → **零输出**；③ 变异自测确实抓到注入。
-- [ ] A6 **不做**：不改任何颜色值、不改任何顺序、不动 `var(--domain-N)` 的引用点、不碰 `CATEGORY_TINTS` 的内容。
+- [x] A0 预检：开工时 `git status --porcelain` 干净，HEAD `c8ade51`（`fix/merge-readiness`）；全程未用 `git add -A`。
+- [x] A1 `site_config.py` 新增 `CATEGORY_RAMP_DARK`（12 项，工作树 `:420`），值逐条来自 `css_builder` 原暗色块 `265-276`，一字未改；
+  与 `CATEGORY_RAMP`（`:411`）/ `CATEGORY_TINTS`（`:415`）并列为唯一出处，附注写明暗色值此前只有 CSS 一处。
+- [x] A2 基线：改动前快照 `/tmp/style.before.css` = 80,281 B / md5 `ae445dafbce20579eeba1aff8d574881`。
+- [x] A3 **实现方式与原稿不同，如实记录**：原稿写「f-string 生成」，实际用**哨兵 + `.replace()`**。
+  原因：那段 CSS 是两千余行的**非 f-string 三引号字面量**，改 f-string 要给上千个 `{`/`}` 逐个转义，风险大于收益。
+  哨兵 `/*__P2S_DOMAIN_LIGHT__*/` 与 `/*__P2S_DOMAIN_DARK__*/`，由 `_domain_token_lines()` 产出两空格缩进的 `--domain-N: #HEX;` 行；
+  产物逐字节相等证明行文本格式对齐（md5 相同、残留哨兵 0）。
+- [x] A4 新增 `tests/test_category_ramp_sync_contract.py`，11 条：浅色块 `== CATEGORY_RAMP`、暗色块 `== CATEGORY_RAMP_DARK`、
+  槽位号两侧对齐、`ramp_var()` 反查（含小写输入）、12 项互异且浅暗不相交、builder 源码无手抄字面量；
+  变异自测篡改 `CATEGORY_RAMP[6]` 后 CSS 跟随而暗色块不受影响、还原后无残留；反向注入一块手抄字面量被源码扫描抓到。
+- [x] A5 验收三件套（实测）：
+  ① `make check` 全绿 —— **444 passed / 202 subtests**（基线 433 + 本票 11），随后独立 `make contract-tests` 同值；
+  ② `diff /tmp/style.before.css playbook/assets/style.css` → **零输出**（md5 相同）；
+  ③ 变异自测确实抓到注入（A4 所列）。
+  **并加严到整树**（原稿只要求 style.css）：同一份代码连建两次有 **1,939/1,958** 文件哈希不同 —— 构建自带抖动
+  （`?v=<14 位时间戳>`、`generated_at`、`graph_build_id`、`content_sha256`），所以「树级 md5 全等」这把尺本身不成立。
+  脱戳器（时间戳 / `p2s-sg-[0-9a-f]{16}` / `content_sha256` 64hex）先自证同码两次构建脱戳后 **0 残差**，
+  再把 4 个源文件退回 HEAD 重建与改动后构建比对 → **1,958/1,958 全等**，即 Ticket A+A2 在整个产物树上视觉惰性。
+  ⚠ 图数据本体（`links` 数组）不在脱敏范围内，真改动仍会露出来；源码还原用 EXIT trap + 逐个 md5 复核，未留在 HEAD 状态。
+- [x] A6 **未做**：没改任何颜色值、顺序、`var(--domain-N)` 引用点，没碰 `CATEGORY_TINTS` 内容。
 
-## Ticket A2 · 清掉按槽位硬编码的色引用（与 A 同批）
+## Ticket A2 · 清掉按槽位硬编码的色引用（2026-12-13 已完成）
 
-- [ ] B0 全库清点已实跑过一轮，只有三处命中，逐条判定（见 ADR §2.4 表）：
-  `config/playbooks_data.py:324/350/371` **要改**；`builders/graph_js_builder.py:163-165` 是完整 12 槽数组，**不改**；
-  `tests/test_evidence_residual_contract.py:178` 是 fixture 字面量，**不改**（过一遍确认不消费真值）。
-- [ ] B1 把 `playbooks_data.py` 那三处的 `var(--domain-3/12/7)` 改为**按色名**取槽：走 `ramp_var(<色名>)`，
-  或改成与其他条目一致的实体键取色由 `_apply_category_ramp()` 填充。选哪种以**渲染结果不变**为准。
-- [ ] B2 对账：改前后各渲染一次目标页，`grep` 出的实际 `var(--domain-N)` 槽位号必须相同
-  （这是把「绑槽位」换成「绑色」而不顺手改设计）。
-- [ ] B3 复跑 A5 三件套。
+- [x] B0 三处判定复核无误：`config/playbooks_data.py:324/350/371` 改；`builders/graph_js_builder.py:163-165`（完整 12 槽数组）不改；
+  `tests/test_evidence_residual_contract.py:178`（fixture 字面量）不改。
+- [x] B1 三处改为**按色名**：`#357598` / `#736298` / `#2D7D67`，由 `catalog_pages.py` 两个写入点走 `ramp_var()` 解析；
+  数据层 `grep "var(--domain-[0-9]"` **零命中**。
+- [x] B2 对账：产物里实际槽位 `sc→var(--domain-3)`、`da→var(--domain-12)`、`ad→var(--domain-7)`，与原硬编码**逐个相同**；
+  且被 A5② 的整树对照覆盖（这三处落在 `playbook-data.json/js` 与 `agents.html`，脱戳后全等）。
+- [x] B3 复跑 A5 三件套 → 同 ①②③ 全绿。
 
-## Ticket C · 列数边界守卫（防 §1.7.4 的 4px 回退）
+## Ticket C · 列数边界守卫（2026-12-13 已完成）
 
-- [ ] C1 给 `.grid` 的最大列数加一条断言：由 `minmax(220px,1fr)` + `gap 12px` + `.content` 可用宽 1144px 推出当前 ≤4 列；
-  超过即失败，消息里写明「距离档 5 进入可达集合后，1–5 联合上限 28.56° < 30°，全部色距保证作废」。
-- [ ] C2 该断言并入 `make check`，与本票的 sync 测试同处一套合同。
-- [ ] C3 反向验证：临时把 `.content` 加宽 8px 应让断言变红，改回即绿。
+- [x] C1 `.grid` 最大列数断言：由 `minmax(220px,1fr)` + `gap 12px` + `.content` 可用宽 1144px 推出当前 4 列，超过即失败。
+- [x] C2 断言并入 `make check`（与本票 sync 测试同处 `test_category_ramp_sync_contract.py`），另钉几何基线 `(1144, 220, 12)`。
+- [x] C3 反向验证：内存里把 `max-width` 1240→1248（可用宽 1144→1152，列数 4→5），**两条 grid 测试都变红**，未改仓库源码。
+  ⚠ 顺带修掉自己消息里的两处错：原消息在 ≥6 列分支仍引用 5 列的 28.56°（该常量随分支删除；断言只在列数 >4 时打印，
+  5 列分支不可达）；并删掉未用变量 `threshold`。现消息只陈述「tier N 进入可达集合，§1.7.3 只推导到 1–4 档」。
+
+## 本批附带 · 门禁自测的期望标记去通配符（2026-12-13 已完成）
+
+- [x] `validate_taxonomy_assets.py`：`mk()` 删除 `tag="*"` 默认值（改为必填位置参数），四个仍吃通配符的注入钉死 ——
+  noprim→`[MAP-HR2]`、derive→`[MAP-DERIVE]`、evid→`[MAP-HR4]`、sec→`[MAP-SEC]`；
+  消费循环加 `tag.startswith("[MAP-")` 守卫并删除 `tag == "*"` 分支（`mkh` 本就没有默认值）。
+- [x] 复跑 `--self-test`：32 类注入**各自红在自己钉的标记上**，rc=0 全绿。
+- [x] 取证收窄（如实，不夸大）：逐注入探针显示 noprim / derive / sec 各只产生 **1** 条缺陷、evid 产生 **2** 条
+  （`MAP-HR4` + `MAP-EVID-PS-ONLY`），期望标记都在其中 → **通配符今天并没有掩盖假绿**；
+  钉死是拆掉潜在机制（将来多一个共振检查就会替它应答），不是抓出既有谎报。
 
 ---
 
