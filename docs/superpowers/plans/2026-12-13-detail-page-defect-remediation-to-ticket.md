@@ -220,3 +220,36 @@ DESIGN.md:580 搜索触发器的「hover 描边转 `--accent`」一致。合同�
 ③ §4.5 补 ≤680px 触发器收成 44×44 纯图标的规格与「`min-height` 走视口而非 `(pointer: coarse)`」的理由；
 ④ §4.8 补代码面「滚动必须自我公告」与措辞口径，同时记下 D3 那个被推翻的前提
 （620px 是 74ch 正文可读宽度，右侧 340px 是 ROI/雷达面板，不是空白）。
+
+### 6.8 发布悬停补丁 + main 重新覆盖线上标签（2026-12-13 第四批，用户裁定「1. 需要；2. 需要」）
+
+**推送**：`053222e..3e88200` → `origin/fix/merge-readiness`（推送后 0/0 同步）。
+
+**① 悬停补丁已发布**：标签 **`3e88200aada6`**，`built=2026-12-13T05:59:45`，回滚标签 `pre-20261213-055944`。
+- `live-gate` 七项全过、exit 0；`make deploy` 容器 `p2s-api` healthy / `p2s-web` started，脚本自检
+  `live == local : 1660 Skills / 25 Domains / 11879 Edges`、`/healthz` 首跳 200、未知路径 404。
+- 按 §四.4 的规矩**看发布产物不看 HEAD 祖先**：线上 `provenance.commit=3e88200aada6` /
+  `branch=fix/merge-readiness` / `dirty=false`。
+- 计数与上一批全等是本批预期（只改一条 CSS 悬停声明，不动语料），**不构成「发布没生效」的证据**。
+- 可见面核验取最强口径：不只 grep 规则，而是把线上 `assets/style.css` 与本地构建做 **sha256 全等比对**
+  （`a0bf5c1aa7f2…` 两侧相同），线上实读 `.tag:hover { … border-color: var(--accent); … }`。
+- 13 条路径状态位在新标签上复测：5 个存活面 **200**，5 个已删面 + 未知路径 **404**，
+  `/domains/07-NLP-VOC.html` **404** / 小写 **200**（上一批修复未被带回）。
+
+**② main 已重新覆盖线上标签**：`a421edb..4069ec6`，`--no-ff` 合并，**零文件变更**——
+`main^{tree}` 与分支树全等（`18d09b1c6eab`），且取证 `a421edb` 本身的树也等于其第二父树（`b50f15b84936`），
+说明上次那次合并同样没带内容。`d8be2d0826d8` / `053222e0e8d0` / `3e88200aada6` 三个线上标签现均从 main 可达。
+- 合并前预演：`origin/main` 只比分支多两个 merge 提交（`a421edb`、`ecca758`），`git merge-tree` 冲突标记 **0**。
+
+**⚠ 一个结构性问题登记，留给后续裁定**：发布取标签用的是 `git rev-parse --short=12 HEAD`，
+而实际发布一直从 `fix/merge-readiness` 出（本次 `provenance.branch` 即为此值）。
+所以「main 覆盖线上标签」这个性质**每从分支发一次就失效一次**——`a421edb` 就是这么过期的。
+两种收口方式：以后从 main 发，或把「发布后立即同步 main」写成流程里的固定步骤。本轮只按裁定补了这一次，
+没有擅自改发布流程。
+
+**③ 删除动作未执行**：用户回「不入库，删除」，但核对后发现——`不入库` 这半已成立（`.preview/` 被
+`.gitignore:26` 忽略，从没进过 git），而全仓 **零未跟踪文件**，`artifacts/taxonomy-baseline-2026-12-09*.json`、
+`artifacts/p17-dup-adjudication-draft.json`、`artifacts/local-paper-titles.json` 均**早已入库**，
+其中前两者是门禁 `sorted(glob("taxonomy-baseline-*.json"))[-1]` 的基线选取对象、后者是 `page_shell`
+的构建期输入，删了 `make check` 直接红。可删的实际只剩本轮截图，且散在三处（仓库 976K / `~/.qoder/` 根目录
+一张 / `.playwright-mcp/` 6.8M 且混有其他会话 12-07 起的产物）。范围不明而删除不可逆，已列清单待点名，未动任何文件。
