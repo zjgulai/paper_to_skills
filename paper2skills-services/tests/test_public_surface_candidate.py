@@ -62,7 +62,7 @@ class PublicSurfaceCandidateTests(unittest.TestCase):
         candidate, receipt = MODULE.build_candidate(BASELINE)
         self.assertEqual(
             receipt["protected_exact_routes"],
-            ["/settings.html", "/agent-report.html"],
+            ["/agent-report.html"],
         )
         for route in MODULE.PROTECTED_EXACT_ROUTES:
             self.assertNotIn(f"location = {route}", candidate)
@@ -86,10 +86,19 @@ class PublicSurfaceCandidateTests(unittest.TestCase):
 
     def test_public_policy_covers_truth_declared_visitor_surfaces(self):
         truth = json.loads((SERVICE_ROOT / "capabilities.json").read_text(encoding="utf-8"))
-        self.assertIn("visitor", truth["capabilities"]["public_knowledge"]["allowed_roles"])
-        self.assertIn("visitor", truth["capabilities"]["diagnosis_preview"]["allowed_roles"])
-        self.assertIn("visitor", truth["capabilities"]["agent_catalog"]["allowed_roles"])
-        for route in ("/", "/diagnostic.html", "/agents.html"):
+        visitor_surfaces = sorted(
+            name for name, item in truth["capabilities"].items()
+            if "visitor" in item["allowed_roles"]
+        )
+        self.assertEqual(visitor_surfaces, ["agent_catalog", "public_knowledge"])
+        public_routes = set(MODULE.PUBLIC_EXACT_ROUTES) | set(MODULE.PUBLIC_PREFIX_ROUTES)
+        for name in visitor_surfaces:
+            route = truth["capabilities"][name]["route"]
+            with self.subTest(capability_id=name):
+                if route == "static" or not route.endswith(".html"):
+                    continue
+                self.assertIn(route, public_routes)
+        for route in ("/", "/chat.html", "/agents.html"):
             self.assertIn(route, MODULE.PUBLIC_EXACT_ROUTES)
         for route in ("/skills/", "/domains/", "/topics/", "/graph/", "/playbooks/"):
             self.assertIn(route, MODULE.PUBLIC_PREFIX_ROUTES)

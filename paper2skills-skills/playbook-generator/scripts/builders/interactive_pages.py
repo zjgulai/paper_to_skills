@@ -24,17 +24,15 @@ for _p in (str(BASE_DIR), str(SCRIPTS_DIR)):
 from paper2skills_common.skill_graph import AGENT_NODE_FIELDS, RUNTIME_EDGE_FIELDS
 from builders.site_config import (
     DOMAIN_CARD_CONFIG,
-    ENTERPRISE_EMAIL,
     PlaybookSkill,
     SOLUTIONS_CATALOG,
     TOB_PLAYBOOKS,
     WORKFLOW_RULES,
 )
 from builders.evidence_audit import render_evidence_statement
-from builders.page_shell import html_page, render_auth_bootstrap, render_auth_widget
+from builders.page_shell import html_page
 
 def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> str:
-    dc_js = '''{"supply_chain": "#A8485B", "mas": "#7A544B", "knowledge_graph": "#266346", "llm_agent_engineering": "#863445", "advertising": "#945016", "user_analytics": "#266346", "tag_engineering": "#7A544B", "growth_model": "#A8485B", "marketing": "#945016", "operations_finance": "#5E4B4F", "recommendation": "#7A544B", "ab_testing": "#A8485B", "causal_inference": "#5E4B4F", "time_series": "#266346", "pricing": "#945016", "logistics": "#266346", "risk_fraud": "#A8323E", "visual_content": "#863445", "compliance": "#945016", "data_collection": "#5E4B4F", "ml_fundamentals": "#5E4B4F", "ai_humanities": "#A8485B", "nlp_voc": "#7A544B", "search_traffic": "#945016"}'''
     dl_js = '''{"supply_chain": "供应链", "mas": "多智能体", "knowledge_graph": "知识图谱", "llm_agent_engineering": "LLM/Agent工程", "advertising": "广告分析", "user_analytics": "用户分析", "tag_engineering": "标签工程", "growth_model": "增长模型", "marketing": "营销投放", "operations_finance": "运营财务", "recommendation": "推荐系统", "ab_testing": "A/B实验", "causal_inference": "因果推断", "time_series": "时间序列", "pricing": "价格优化", "logistics": "物流履约", "risk_fraud": "风控反欺诈", "visual_content": "AI内容生成", "compliance": "合规决策", "data_collection": "数据采集", "ml_fundamentals": "ML基础", "ai_humanities": "AI人文", "nlp_voc": "NLP-VOC", "search_traffic": "搜索流量工程"}'''
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -46,7 +44,7 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
   <style>
     .graph-page{{display:flex;flex-direction:column;height:calc(100vh - var(--topbar-height,56px));overflow:hidden}}
     .graph-toolbar{{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line);flex-shrink:0}}
-    .graph-toolbar input[type=text]{{padding:6px 12px;border:1px solid var(--line-strong);border-radius:6px;font-size:13px;width:220px;font-family:inherit;outline:none;background:var(--bg);color:var(--ink)}}
+    .graph-toolbar input[type=text]{{padding:6px 12px;border:1px solid var(--line-strong);border-radius:6px;font-size:13px;width:220px;font-family:inherit;background:var(--bg);color:var(--ink)}}
     .graph-toolbar input[type=text]:focus{{border-color:var(--accent)}}
     .domain-pill{{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:4px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);transition:all .15s;white-space:nowrap}}
     .domain-pill.inactive{{opacity:.35}}
@@ -61,7 +59,7 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
     .gsb-neighbor:hover{{background:var(--accent-bg);border-color:var(--accent)}}
     .path-finder{{padding:14px 16px;border-top:1px solid var(--line)}}
     .path-finder input{{width:100%;padding:6px 10px;border:1px solid var(--line-strong);border-radius:6px;font-size:12.5px;font-family:inherit;margin-bottom:6px;box-sizing:border-box;background:var(--bg);color:var(--ink)}}
-    .path-finder-btn{{width:100%;padding:8px;background:var(--accent);color:#FFFFFF;border:none;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer}}
+    .path-finder-btn{{width:100%;padding:8px;background:var(--accent);color:var(--panel);border:none;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer}}
     .graph-stats{{position:absolute;bottom:12px;left:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--muted);pointer-events:none}}
     .loading-overlay{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);flex-direction:column;gap:12px;z-index:10}}
     .loading-spinner{{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}}
@@ -72,7 +70,7 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
   <header class="topbar">
     <button class="hamburger" id="hamburger" aria-label="菜单" aria-expanded="false"><span></span><span></span><span></span></button>
     <a class="brand" href="../index.html"><span class="brand-icon">P</span><span class="brand-name">paper2skills<span class="brand-tag">Playbook</span></span></a>
-    <div class="topbar-right"><input id="global-search" placeholder="搜索技能 / 场景…" autocomplete="off" role="search" aria-label="搜索"><a href="../diagnostic.html" class="topbar-cta">开始业务诊断</a></div>
+    <div class="topbar-right"><input id="global-search" placeholder="搜索技能 / 场景…" autocomplete="off" role="search" aria-label="搜索"></div>
   </header>
   <div id="search-results" class="search-results hidden" role="listbox"></div>
   <div class="mobile-nav-overlay" id="mobile-overlay"></div>
@@ -111,25 +109,34 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
   <script src="../assets/playbook-data.js?v={build_ts}"></script>
   <script src="../assets/search.js"></script>
   <script>
-  const DOMAIN_COLORS = {dc_js};
+  const DOMAIN_COLORS = {{}};
   const DOMAIN_LABELS = {dl_js};
   let allNodes=[],allLinks=[],simulation,svg,g,zoom,selectedNode=null;
-  let activeDomains=new Set(Object.keys(DOMAIN_COLORS));
+  let activeDomains=new Set();
   async function init(){{
     try{{
       const resp=await fetch('../assets/graph-data.json');
       const data=await resp.json();
       allNodes=data.nodes; allLinks=data.links;
       const dl=document.getElementById('skill-id-options');if(dl){{const fr=document.createDocumentFragment();allNodes.slice().sort((a,b)=>a.id.localeCompare(b.id)).forEach(n=>{{const o=document.createElement('option');o.value=n.id;o.textContent=n.title||n.id;fr.appendChild(o);}});dl.appendChild(fr);}}
+      assignDomainColors();
+      activeDomains=new Set(Object.keys(DOMAIN_COLORS));
       buildDomainPills(); buildGraph();
       document.getElementById('loading').style.display='none';
     }}catch(e){{document.getElementById('loading').textContent='加载失败: '+e.message;}}
+  }}
+  // Slots by render position, not domain key: pills sort count-desc, so a fixed key map can put hues <30 deg apart adjacent (DESIGN.md §1.7).
+  function assignDomainColors(){{
+    const dc={{}};allNodes.forEach(n=>{{dc[n.domain]=(dc[n.domain]||0)+1;}});
+    Object.entries(dc).sort((a,b)=>(b[1]-a[1])||(a[0]<b[0]?-1:1)).forEach(([domain],i)=>{{
+      DOMAIN_COLORS[domain]='var(--domain-'+(i%12+1)+')';
+    }});
   }}
   function buildDomainPills(){{
     const container=document.getElementById('domain-pills');
     const dc={{}};allNodes.forEach(n=>{{dc[n.domain]=(dc[n.domain]||0)+1;}});
     Object.entries(dc).sort((a,b)=>b[1]-a[1]).forEach(([domain,cnt])=>{{
-      const color=DOMAIN_COLORS[domain]||'#6E5A5E',label=DOMAIN_LABELS[domain]||domain;
+      const label=DOMAIN_LABELS[domain]||domain;
       const pill=document.createElement('div');
       pill.className='domain-pill';
       pill.textContent=label+' ('+cnt+')';
@@ -152,7 +159,7 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
     svg=d3.select('#graph-canvas').attr('width',W).attr('height',H);
     zoom=d3.zoom().scaleExtent([0.05,4]).on('zoom',e=>g.attr('transform',e.transform));
     svg.call(zoom);g=svg.append('g');
-    const edgeColor={{prerequisite:'#A8485B',combinable:'#266346',extension:'#945016'}};
+    const edgeColor={{prerequisite:'var(--edge-prerequisite)',combinable:'var(--edge-combinable)',extension:'var(--edge-extension)'}};
     const degree={{}};
     allNodes.forEach(n=>{{degree[n.id]=0;}});
     allLinks.forEach(l=>{{const s=l.source.id||l.source,t=l.target.id||l.target;degree[s]=(degree[s]||0)+1;degree[t]=(degree[t]||0)+1;}});
@@ -169,7 +176,7 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
       .force('collision',d3.forceCollide().radius(d=>nr(d,degree)+3))
       .alphaDecay(0.02);
     const link=g.append('g').selectAll('.link').data(vLinks).enter().append('line').attr('class','link')
-      .style('stroke',d=>edgeColor[d.type]||'#D5BDBB').style('stroke-width',d=>d.type==='prerequisite'?1.5:1)
+      .style('stroke',d=>edgeColor[d.type]||'var(--edge-neutral)').style('stroke-width',d=>d.type==='prerequisite'?1.5:1)
       .style('stroke-opacity',0.45).style('stroke-dasharray',d=>d.type==='extension'?'4,3':null);
     const node=g.append('g').selectAll('.node-group').data(vNodes).enter().append('g').attr('class','node-group')
       .style('cursor','pointer')
@@ -179,12 +186,12 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
       .on('click',(e,d)=>{{e.stopPropagation();selectNode(d,degree,link,node);}})
       .on('mouseover',(e,d)=>highlightNb(d,link,node,true))
       .on('mouseout',(e,d)=>{{if(selectedNode!==d)highlightNb(d,link,node,false);}});
-    node.append('circle').attr('r',d=>nr(d,degree)).style('fill',d=>DOMAIN_COLORS[d.domain]||'#7A544B')
-      .style('fill-opacity',0.88).style('stroke','#FFFFFF').style('stroke-width',2);
+    node.append('circle').attr('r',d=>nr(d,degree)).style('fill',d=>DOMAIN_COLORS[d.domain]||'var(--graph-muted)')
+      .style('fill-opacity',0.88).style('stroke','var(--node-ring)').style('stroke-width',2);
     vNodes.forEach(n=>{{n._hub=(degree[n.id]||0)>=labelMinDeg;}});
     node.append('text').attr('class','node-label').text(d=>sl(d.title||d.id)).attr('dy',d=>nr(d,degree)+12)
-      .style('font-size','11px').style('text-anchor','middle').style('fill','#4A3A3D')
-      .style('pointer-events','none').style('paint-order','stroke').style('stroke','#FAF6F5').style('stroke-width','3px')
+      .style('font-size','11px').style('text-anchor','middle').style('fill','var(--label-neighbor)')
+      .style('pointer-events','none').style('paint-order','stroke').style('stroke','var(--bg)').style('stroke-width','3px')
       .style('opacity',d=>d._hub?1:0);
     simulation.on('tick',()=>{{
       link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
@@ -215,16 +222,16 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
   function selectNode(d,degree,link,node){{
     selectedNode=d;const nid=d.id;const nb={{prerequisite:[],combinable:[],extension:[]}};const nids=new Set([nid]);
     link.each(l=>{{const s=l.source.id||l.source,t=l.target.id||l.target;if(s===nid||t===nid){{const o=s===nid?t:s;nids.add(o);nb[l.type]=nb[l.type]||[];nb[l.type].push({{id:o}});}}}});
-     node.style('opacity',n=>nids.has(n.id)?1:0.1).select('circle').style('stroke',n=>n.id===nid?'#863445':'#FFFFFF').style('stroke-width',n=>n.id===nid?3:2);
+     node.style('opacity',n=>nids.has(n.id)?1:0.1).select('circle').style('stroke',n=>n.id===nid?'var(--node-ring-active)':'var(--node-ring)').style('stroke-width',n=>n.id===nid?3:2);
      node.select('.node-label').style('opacity',n=>nids.has(n.id)?1:(n._hub?1:0));
     link.style('opacity',l=>{{const s=l.source.id||l.source,t=l.target.id||l.target;return(s===nid||t===nid)?0.9:0.04;}}).style('stroke-width',l=>{{const s=l.source.id||l.source,t=l.target.id||l.target;return(s===nid||t===nid)?2.5:1;}});
     renderSidebar(d,degree,nb);
   }}
-  function deselectAll(link,node){{selectedNode=null;node.style('opacity',1).select('circle').style('stroke','#FFFFFF').style('stroke-width',2);node.select('.node-label').style('opacity',n=>n._hub?1:0);link.style('opacity',0.45).style('stroke-width',d=>d.type==='prerequisite'?1.5:1);document.getElementById('gsb-body').textContent='点击图谱中的节点查看详情与关联';}}
+  function deselectAll(link,node){{selectedNode=null;node.style('opacity',1).select('circle').style('stroke','var(--node-ring)').style('stroke-width',2);node.select('.node-label').style('opacity',n=>n._hub?1:0);link.style('opacity',0.45).style('stroke-width',d=>d.type==='prerequisite'?1.5:1);document.getElementById('gsb-body').textContent='点击图谱中的节点查看详情与关联';}}
   function esc(s){{return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}}
   function renderSidebar(d,degree,nb){{
     const DATA=window.PLAYBOOK_DATA||{{}};const sk=(DATA.skills||[]).find(s=>s.skill_id===d.id)||{{}};
-    const color=DOMAIN_COLORS[d.domain]||'#7A544B',label=DOMAIN_LABELS[d.domain]||d.domain;
+    const label=DOMAIN_LABELS[d.domain]||d.domain;
     let html=`<div style="font-size:14px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:8px">${{esc(d.title||d.id)}}</div>
       <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;background:var(--accent-bg);color:var(--accent-dark);margin-bottom:8px">${{label}}</span>
       <div style="font-size:12px;color:var(--muted);margin-bottom:8px">连接度: ${{degree[d.id]||0}}</div>`;
@@ -237,12 +244,12 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
       html+=`<div style="font-size:12px;color:var(--muted);font-weight:600;margin:10px 0 4px">${{tl[type]||type}}</div>`;
       nbs.slice(0,4).forEach(n=>{{
         const nn=allNodes.find(x=>x.id===n.id)||{{title:n.id,domain:'unknown'}};
-        const nc=DOMAIN_COLORS[nn.domain]||'#7A544B';
+        const nc=DOMAIN_COLORS[nn.domain]||'var(--graph-muted)';
         html+=`<div class="gsb-neighbor" onclick="focusById('${{esc(n.id)}}')"><div style="width:6px;height:6px;border-radius:50%;background:${{nc}};flex-shrink:0"></div><span style="font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${{esc((nn.title||n.id).split('—')[0].trim().slice(0,30))}}</span></div>`;
       }});
     }}
     html+='</div>';
-    html+=`<a href="../skills/${{d.id}}.html" target="_blank" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;background:var(--accent,#3b82f6);color:#fff;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;margin-top:10px">→ 查看完整详情</a>`;
+    html+=`<a href="../skills/${{d.id}}.html" target="_blank" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;background:var(--accent,#586B9F);color:var(--panel);border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;margin-top:10px">→ 查看完整详情</a>`;
     document.getElementById('gsb-body').innerHTML=html;
   }}
   function findPath(){{
@@ -273,288 +280,6 @@ def render_graph_page(skill_count: int, edge_count: int, build_ts: str = "") -> 
 </html>"""
 
 
-def render_diagnostic_page(skill_count: int, build_ts: str) -> str:
-    auth_widget = render_auth_widget("-d")
-    auth_bootstrap = render_auth_bootstrap("-d")
-    return f"""<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>业务诊断中心 — paper2skills</title>
-<link rel="stylesheet" href="assets/style.css">
-<style>
-.diag-wrap{{display:flex;gap:0;min-height:calc(100vh - var(--topbar-height,56px));background:var(--bg)}}
-.diag-left{{
-  width:320px;min-width:280px;flex-shrink:0;
-  background:var(--bg-warm);
-  border-right:1px solid var(--line);
-  padding:0;
-  display:flex;flex-direction:column;
-  position:sticky;top:var(--topbar-height,56px);
-  height:calc(100vh - var(--topbar-height,56px));
-  overflow-y:auto;overflow-x:hidden;
-}}
-.diag-left-head{{
-  padding:18px 16px 14px;
-  border-bottom:1px solid var(--line);
-  flex-shrink:0;
-}}
-.diag-title{{font-size:16px;font-weight:700;color:var(--ink);line-height:1.3}}
-.diag-sub{{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}}
-.diag-search-wrap{{padding:12px 16px;border-bottom:1px solid var(--line);flex-shrink:0}}
-.diag-input-row{{display:flex;gap:8px}}
-.diag-input{{
-  flex:1;padding:8px 12px;
-  border:1px solid var(--line-strong);
-  border-radius:var(--r-md,6px);
-  font-size:13px;font-family:var(--font);
-  outline:none;color:var(--ink);
-  background:var(--panel);
-}}
-.diag-input:focus{{border-color:var(--accent);box-shadow:0 0 0 3px rgba(168,72,91,.12)}}
-.diag-input::placeholder{{color:var(--muted);font-size:12.5px}}
-.diag-btn{{
-  padding:8px 14px;
-  background:var(--accent);color:#FFFFFF;
-  border:none;border-radius:var(--r-md,6px);
-  font-size:13px;font-weight:600;cursor:pointer;
-  white-space:nowrap;font-family:var(--font);
-}}
-.diag-btn:hover{{background:var(--accent-dark)}}
-.diag-section-label{{
-  font-size:12px;font-weight:600;
-  color:var(--muted);
-  padding:12px 16px 6px;
-  user-select:none;
-}}
-.diag-events{{display:flex;flex-direction:column;gap:2px;padding:0 8px 12px}}
-.diag-event-btn{{
-  display:flex;align-items:center;gap:10px;
-  padding:9px 12px;
-  background:transparent;
-  border:none;border-radius:var(--r-md,6px);
-  cursor:pointer;text-align:left;font-family:var(--font);
-  transition:background var(--t),color var(--t);
-  position:relative;width:100%;
-}}
-.diag-event-btn:hover{{background:var(--panel-3)}}
-.diag-event-btn.active{{
-  background:var(--accent-bg);
-}}
-.diag-event-info{{min-width:0;flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}}
-.diag-event-name{{font-size:13px;font-weight:500;color:var(--ink);line-height:1.35}}
-.diag-event-btn.active .diag-event-name{{font-weight:600;color:var(--accent-dark)}}
-.diag-event-sev{{
-  font-size:12px;padding:2px 8px;border-radius:4px;
-  display:inline-block;font-weight:600;flex-shrink:0;
-}}
-.sev-critical{{background:var(--red-bg);color:var(--red)}}
-.sev-high{{background:var(--amber-bg);color:var(--amber-dark)}}
-.sev-medium{{background:var(--panel-2);color:var(--ink-2)}}
-.sev-low{{background:var(--green-bg);color:var(--green-dark)}}
-.diag-right{{flex:1;padding:28px 36px;overflow-y:auto;max-width:1040px}}
-.diag-empty{{display:flex;flex-direction:column;align-items:center;justify-content:center;height:260px;color:var(--muted);text-align:center;gap:10px}}
-.diag-empty-text{{font-size:14px;line-height:1.6;max-width:320px}}
-.diag-result{{display:none}}
-.diag-result.visible{{display:block}}
-.diag-result-header{{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:16px}}
-.diag-result-title{{display:flex;align-items:center;gap:10px;margin-bottom:8px}}
-.diag-result-name{{font-size:18px;font-weight:700;color:var(--ink)}}
-.diag-result-summary{{font-size:13.5px;color:var(--ink-2);line-height:1.65}}
-.diag-phases{{display:flex;flex-direction:column;gap:14px}}
-.diag-phase{{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}}
-.diag-phase-header{{padding:12px 18px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);background:var(--bg-warm);color:var(--ink)}}
-.diag-phase-diagnose .diag-phase-header{{background:var(--accent-bg);color:var(--accent-dark)}}
-.diag-phase-treat .diag-phase-header{{background:var(--bg-warm);color:var(--ink)}}
-.diag-phase-prevent .diag-phase-header{{background:var(--green-bg);color:var(--green-dark)}}
-.diag-skill-list{{padding:6px 0}}
-.diag-skill-item{{display:flex;align-items:flex-start;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line)}}
-.diag-skill-item:last-child{{border-bottom:none}}
-.diag-skill-item:hover{{background:var(--panel-2)}}
-.diag-skill-num{{font-size:12px;font-weight:600;color:var(--muted);flex-shrink:0;padding-top:2px;min-width:18px;font-family:var(--font-num)}}
-.diag-skill-body{{min-width:0}}
-.diag-skill-link{{font-size:13.5px;font-weight:600;color:var(--accent-dark);text-decoration:none;display:block}}
-.diag-skill-link:hover{{text-decoration:underline}}
-.diag-skill-role{{font-size:13px;color:var(--ink-2);line-height:1.55;margin-top:2px}}
-.diag-skill-cond{{font-size:12px;background:var(--amber-bg);color:var(--amber-dark);padding:2px 8px;border-radius:4px;display:inline-block;margin-top:4px}}
-.diag-related,.bz-event-nodes{{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}}
-.diag-related-title,.bz-event-nodes-title{{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}}
-.diag-related-links{{display:flex;flex-wrap:wrap;gap:8px}}
-.diag-related-link{{font-size:12.5px;padding:4px 12px;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink-2);font-weight:500}}
-.diag-related-link:hover{{border-color:var(--accent);color:var(--accent-dark);text-decoration:none}}
-@media(max-width:768px){{.diag-wrap{{flex-direction:column}}.diag-left{{width:100%;position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}}.diag-right{{padding:16px}}}}
-</style>
-</head>
-<body>
-<header class="topbar">
-  <button class="hamburger" id="hamburger-diag" aria-label="菜单" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <a class="brand" href="index.html">
-    <span class="brand-icon">P</span>
-    <span class="brand-name">paper2skills<span class="brand-tag">Playbook</span></span>
-  </a>
-  <div class="topbar-right">
-    <input id="global-search-diag" placeholder="搜索技能 / 场景…" autocomplete="off">
-    <span class="topbar-stat">{skill_count} Skills</span>
-    <a href="pricing.html" class="topbar-cta">接入方案</a>
-    {auth_widget}
-  </div>
-</header>
-<div class="diag-wrap">
-  <aside class="diag-left">
-    <div class="diag-left-head">
-      <div class="diag-title">业务风险症状诊断</div>
-      <div class="diag-sub">选择症状，匹配「诊断 → 处置 → 预防」三层技能链</div>
-    </div>
-    <div class="diag-search-wrap">
-      <div class="diag-input-row">
-        <input class="diag-input" id="diag-input" placeholder="例：ASIN 流量下降、ACoS 过高…" />
-        <button class="diag-btn" onclick="runDiag()">诊断</button>
-      </div>
-    </div>
-    <div class="diag-section-label">17 类高频风险症状</div>
-    <div class="diag-events" id="diag-events"></div>
-  </aside>
-  <main class="diag-right" id="diag-right">
-    <div class="diag-empty" id="diag-empty">
-      <div class="diag-empty-title" style="font-size:16px;font-weight:600;color:var(--ink)">选择左侧业务风险症状</div>
-      <div class="diag-empty-text">系统将自动展示对应的根因诊断、应急处置与长效预防 Skill 调用链</div>
-    </div>
-    <div class="diag-result" id="diag-result"></div>
-  </main>
-</div>
-<script src="assets/risk-events.js?v={build_ts}"></script>
-<script>
-(function(){{
-  const SEV_CLASS={{'critical':'sev-critical','high':'sev-high','medium':'sev-medium','low':'sev-low'}};
-  const SEV_LABEL={{'critical':'紧急','high':'高风险','medium':'中风险','low':'低风险'}};
-  const PHASE_CFG={{
-    diagnose:{{label:'第一步：诊断根因',cls:'diag-phase-diagnose'}},
-    treat:{{label:'第二步：处置行动',cls:'diag-phase-treat'}},
-    prevent:{{label:'第三步：长效预防',cls:'diag-phase-prevent'}}
-  }};
-
-  function initButtons(){{
-    const events=(window.RISK_EVENTS||{{}}).events||[];
-    const container=document.getElementById('diag-events');
-    container.innerHTML='';
-    events.forEach(ev=>{{
-      const btn=document.createElement('button');
-      btn.className='diag-event-btn';
-      btn.dataset.id=ev.event_id;
-      const sevCls=SEV_CLASS[ev.severity]||'sev-medium';
-      const sevLabel=SEV_LABEL[ev.severity]||ev.severity;
-      btn.innerHTML=`<div class="diag-event-info"><div class="diag-event-name">${{ev.event_name}}</div><span class="diag-event-sev ${{sevCls}}">${{sevLabel}}</span></div>`;
-      btn.addEventListener('click',()=>showEvent(ev.event_id));
-      container.appendChild(btn);
-    }});
-    if(events.length>0)showEvent(events[0].event_id);
-  }}
-
-  function matchEvent(query){{
-    const events=(window.RISK_EVENTS||{{}}).events||[];
-    const q=query.toLowerCase();
-    let best=null,top=0;
-    events.forEach(ev=>{{
-      let sc=0;
-      (ev.symptom_keywords||[]).forEach(kw=>{{if(q.includes(kw.toLowerCase()))sc++;}});
-      if(sc>top){{top=sc;best=ev;}}
-    }});
-    return top>0?best:null;
-  }}
-
-  function showEvent(eventId){{
-    const events=(window.RISK_EVENTS||{{}}).events||[];
-    const ev=events.find(e=>e.event_id===eventId);
-    if(!ev)return;
-    document.querySelectorAll('.diag-event-btn').forEach(b=>b.classList.remove('active'));
-    const btn=document.querySelector(`.diag-event-btn[data-id="${{eventId}}"]`);
-    if(btn)btn.classList.add('active');
-    const sevCls=SEV_CLASS[ev.severity]||'sev-medium';
-    const sevLabel=SEV_LABEL[ev.severity]||ev.severity;
-    let html=`<div class="diag-result-header"><div class="diag-result-title"><span class="diag-result-name">${{ev.event_name}}</span><span class="diag-event-sev ${{sevCls}}" style="margin-left:8px">${{sevLabel}}</span></div><div class="diag-result-summary">${{ev.summary||''}}</div></div><div class="diag-phases">`;
-    ['diagnose','treat','prevent'].forEach(phase=>{{
-      const skills=(ev.phases||{{}})[phase]||[];
-      if(!skills.length)return;
-      const cfg=PHASE_CFG[phase];
-      let items='';
-      skills.forEach((sk,i)=>{{
-        const cond=sk.condition?`<span class="diag-skill-cond">触发条件：${{sk.condition}}</span>`:'';
-        const title=sk.title?` — ${{sk.title.split('—')[0].trim()}}`:'';
-        items+=`<div class="diag-skill-item"><span class="diag-skill-num">${{i+1}}</span><div class="diag-skill-body"><a class="diag-skill-link" href="skills/${{sk.skill_id}}.html" target="_blank">${{sk.skill_id}}</a><div class="diag-skill-role">${{sk.role||''}}</div>${{cond}}</div></div>`;
-      }});
-      html+=`<div class="diag-phase ${{cfg.cls}}"><div class="diag-phase-header">${{cfg.label}}<span style="margin-left:auto;font-size:11px;font-weight:400;opacity:.7">${{skills.length}} 个 Skills</span></div><div class="diag-skill-list">${{items}}</div></div>`;
-    }});
-    html+='</div>';
-    const bns=(ev.biz_nodes||[]);
-    if(bns.length){{
-      const nchips=bns.map(n=>`<a class="bz-chip" href="business/${{n.id}}.html" target="_blank">${{n.id}} ${{n.name}}<i class="bz-mini">${{n.count}}</i></a>`).join('');
-      html+=`<div class="bz-event-nodes"><div class="bz-event-nodes-title">涉及业务节点（由业务轴真值表派生，共 ${{bns.length}} 个）</div><div class="bz-chips">${{nchips}}</div></div>`;
-    }}else{{
-      html+='<div class="bz-event-nodes"><div class="bz-event-nodes-title">涉及业务节点</div><div class="muted">该事件的成员 Skill 都没有定位到业务节点（未裁决卡或能力道）。</div></div>';
-    }}
-    const pbs=(ev.related_playbooks||[]);
-    if(pbs.length){{
-      const links=pbs.map(id=>`<a class="diag-related-link" href="playbooks/${{id}}.html" target="_blank">${{id.replace('pb-','').replace(/-/g,' ')}}</a>`).join('');
-      html+=`<div class="diag-related"><div class="diag-related-title">相关手册</div><div class="diag-related-links">${{links}}</div></div>`;
-    }}
-     document.getElementById('diag-empty').style.display='none';
-    const res=document.getElementById('diag-result');
-    res.innerHTML=html;
-    res.className='diag-result visible';
-    // GAP-P1: 注入 3 条可执行行动建议闭环
-    const actionMap={{
-      'traffic_drop':['立即对比本周 vs 上周 Impression/Click 趋势，区分搜索流量下滑 vs 推荐流量萎缩','暂停低 CTR 广告组（CTR < 0.2%），预算转移到高转化关键词，7 天监控回弹','用因果森林分析高/低流量用户群差异，定位是算法降权还是竞品侵蚀'],
-      'roas_decline':['拉取关键词维度 ACOS，识别高花费低转化词（花费 > $50、ACOS > 目标 150%），立即否词','检查 Listing CVR：主图/五点/价格与 TOP3 竞品对比，诊断转化漏斗断点','用 DML 双重去偏估计区分广告效率问题 vs 外部需求萎缩，确认根因再动预算'],
-      'repurchase_drop':['分析复购用户 RFM 分层，识别"上月活跃、本月失活"的 At-Risk 群体','聚合近 30 天差评关键词（VOC 分析），定位体验断点（物流/包装/使用体验）','设计复购激励 A/B：订阅折扣 vs 赠品组合，用 Contextual Bandit 7 天快速验证'],
-      'inventory_issue':['立即拉取各仓库覆盖天数 < 14 天的 SKU 清单，触发紧急补货流程','用 TimesFM 对缺货 SKU 做 14 天需求预测，输出补货区间 P10/P50/P90','用 GNN 供应商风险图谱评估当前供应链节点，识别高风险供应商并切换备选'],
-      'account_risk':['立即暂停所有自动化工具，切换人工执行，检查 VPN/IP 是否触发地区限制','拉取近 7 天订单/评论/A-Z claim 日志，用 CVAE 欺诈检测分析异常行为模式','向平台提交预防性申诉：附包装质量证明/发货时效截图/客服响应记录'],
-      'review_attack':['导出近 7 天一星评论，用多模态情感一致性检测标记"五星图片+负面文字"异常评论','对集中时间段评论做账号特征聚类，识别团伙刷评模式（下单时间/账号年龄/购买路径）','向平台提交 Buyer Abuse 申请，附账号异常证据截图和购买路径分析报告']
-    }};
-    const actions=actionMap[ev.event_id]||['查看关联 Skill 代码模板，确认当前数据是否满足最低输入要求','进入首页证据型诊断，登记平台范围和数据缺口','查看企业试点边界；未书面确认前不接入真实数据'];
-    const actHtml=actions.map((a,i)=>`<div style="display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><span style="flex-shrink:0;width:22px;height:22px;background:var(--accent);color:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">${{i+1}}</span><span style="font-size:13.5px;color:var(--ink-2);line-height:1.6">${{a}}</span></div>`).join('');
-    res.insertAdjacentHTML('beforeend',`<div style="margin-top:16px;padding:18px 20px;background:var(--panel);border:1px solid var(--line-accent);border-radius:10px"><div style="font-size:13px;font-weight:600;color:var(--accent-dark);margin-bottom:6px">推荐优先核验动作</div>${{actHtml}}<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap"><a href="pricing.html" onclick="if(typeof gtag!=='undefined')gtag('event','plan_unlock_click',{{plan:'pilot',from:'diagnostic'}})" style="display:inline-flex;align-items:center;padding:7px 14px;background:var(--accent);color:#FFFFFF;border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none">查看企业试点边界</a><a href="capabilities.html" style="display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--line-strong);color:var(--ink);border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none">核验能力状态</a></div></div>`);
-    if(typeof gtag!=='undefined')gtag('event','diagnostic_action_shown',{{event_id:eventId}});
-  }}
-
-
-  window.runDiag=function(){{
-    const q=document.getElementById('diag-input').value.trim();
-    if(!q)return;
-    const ev=matchEvent(q);
-    if(ev){{showEvent(ev.event_id);}}
-    else{{
-      document.getElementById('diag-empty').style.display='none';
-      document.getElementById('diag-result').className='diag-result visible';
-      document.getElementById('diag-result').innerHTML='<div class="diag-empty"><div class="diag-empty-icon">—</div><div class="diag-empty-text">未匹配到具体风险场景<br>请调整症状关键词，或返回 <a href="index.html#diagnosis-form">证据型诊断</a> 登记问题边界</div></div>';
-    }}
-  }};
-
-  document.getElementById('diag-input').addEventListener('keydown',e=>{{if(e.key==='Enter')window.runDiag();}});
-  if(window.RISK_EVENTS)initButtons();
-  else window.addEventListener('load',initButtons);
-}})();
-</script>
-<script src="assets/search.js"></script>
-<script src="assets/playbook-data.js"></script>
-<script>
-(function(){{
-  const hbtn=document.getElementById('hamburger-diag');
-  if(hbtn){{
-    hbtn.addEventListener('click',function(){{
-      const open=hbtn.getAttribute('aria-expanded')!=='true';
-      hbtn.setAttribute('aria-expanded',open);
-      hbtn.classList.toggle('open',open);
-    }});
-  }}
-  {auth_bootstrap}
-}})();
-</script>
-</body>
-</html>"""
-
-
 def render_chat_page(nav: str = "", skill_count: int = 0, graph_build_id: str = "") -> str:
     script_version = hashlib.sha256(build_chat_page_js().encode("utf-8")).hexdigest()[:16]
     chat_evidence = render_evidence_statement(
@@ -576,8 +301,8 @@ def render_chat_page(nav: str = "", skill_count: int = 0, graph_build_id: str = 
 .chat-evidence-scope{{margin:0 0 20px}}
 .chat-search-box{{display:flex;gap:10px;margin:18px 0}}
 .chat-textarea{{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;font-family:var(--font);font-size:16px;color:var(--ink);background:var(--panel);resize:vertical;min-height:44px;line-height:1.5}}
-.chat-textarea:focus{{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(168,72,91,.12)}}
-.chat-send-btn{{padding:0 20px;height:42px;border-radius:6px;background:var(--accent);border:1px solid var(--accent);color:#FFFFFF;font-size:13.5px;font-weight:600;cursor:pointer;font-family:var(--font)}}
+.chat-textarea:focus{{border-color:var(--accent)}}
+.chat-send-btn{{padding:0 20px;height:42px;border-radius:6px;background:var(--accent);border:1px solid var(--accent);color:var(--panel);font-size:13.5px;font-weight:600;cursor:pointer;font-family:var(--font)}}
 .chat-send-btn:hover{{background:var(--accent-dark)}}
 .chat-suggestions{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}}
 .chat-sug-btn{{padding:7px 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--panel);font-size:13px;color:var(--ink-2);cursor:pointer;font-family:var(--font);font-weight:500;transition:all var(--t)}}
@@ -620,7 +345,7 @@ def render_chat_page(nav: str = "", skill_count: int = 0, graph_build_id: str = 
     <p class="lead">输入业务问题，检索 {skill_count} 项方法的来源、数据要求与知识关联。检索命中不代表方法适用或商业效果已验证。</p>
   </div>
   <div class="chat-capability-banner" id="chat-capability-status" role="status">
-    <strong>本地知识检索：</strong>在线生成式对话尚未开放。问题文本仅用于浏览器内检索，不发送到模型或私人记忆服务。<a href="{nav}capabilities.html">查看能力边界</a>。
+    <strong>本地知识检索：</strong>在线生成式对话尚未开放。问题文本仅用于浏览器内检索，不发送到模型或私人记忆服务。
   </div>
   <div class="chat-evidence-scope">{chat_evidence}</div>
 
@@ -1104,6 +829,261 @@ def build_search_js() -> str:
     return String(s||'').replace(/[&<>"']/g, c =>
       ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
+})();
+""".strip()
+
+
+def build_cmdk_js() -> str:
+    """⌘K 面板控制器：顶栏触发器、首页搜索按钮、键盘导航与检索。
+
+    面板 markup 一直由 page_shell 渲染，但此前没有任何脚本绑定它——触发器与
+    ⌘K 都是死键。这里补上控制器，语料直接取 PLAYBOOK_DATA（skills + biz_nodes）
+    加一份常用入口/命令表，不额外拉数据资产。排序按命中字段权重（标题 > ID >
+    标签/主题 > 域 > 正文），命中标题以外字段时补一行带高亮的上下文摘要。
+    """
+    return r"""
+(function(){
+  const palette  = document.getElementById('cmdk');
+  const backdrop = document.getElementById('cmdk-backdrop');
+  const trigger  = document.getElementById('search-trigger');
+  const input    = document.getElementById('cmdk-input');
+  const list     = document.getElementById('cmdk-list');
+  const clearBtn = document.getElementById('cmdk-clear');
+  if (!palette || !input || !list || !window.PLAYBOOK_DATA) return;
+
+  function rootPrefix() {
+    const l = document.querySelector('link[rel="stylesheet"]');
+    const h = l ? (l.getAttribute('href') || '') : '';
+    const i = h.indexOf('assets/style.css');
+    if (i >= 0) return h.slice(0, i);
+    return '../';
+  }
+  const root = rootPrefix();
+  const esc = s => String(s || '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const NAV_ROWS = [
+    ['全部技能卡', '技能索引', 'skills/index.html', '技能 卡 索引 全部 列表'],
+    ['场景手册', '按经营场景组织的打法', 'playbooks/index.html', '手册 场景 playbook 打法 sop'],
+    ['业务价值网络', '业务域与节点归属', 'business/index.html', '业务 节点 价值 网络 归属 域'],
+    ['方法域索引', '按方法域浏览', 'domains/index.html', '方法 域 索引 domain 目录'],
+    ['主题页', '跨域主题聚合', 'topics/index.html', '主题 topic 聚合'],
+    ['关系图谱', '技能之间的引用关系', 'graph/overview.html', '图谱 关系 边 网络 graph'],
+    ['决策工作流', '端到端执行流程', 'workflows/index.html', '工作流 流程 workflow 执行'],
+    ['专家席位', '按专家视角进入', 'experts/index.html', '专家 expert 席位 视角'],
+    ['角色视图', '按岗位职责进入', 'roles/index.html', '角色 岗位 职责 role'],
+    ['价值流视图', '端到端经营流', 'value-stream/index.html', '价值流 stream 经营'],
+    ['方案库', '场景到能力的组合', 'solutions/index.html', '方案 组合 solution'],
+    ['智能体目录', '只读能力规格', 'agents.html', '智能体 agent 能力 规格 目录'],
+    ['分析台', '基于本地图谱的问答', 'chat.html', '问答 分析 chat 对话 检索']
+  ];
+  const ACT_ROWS = [
+    ['切换深色 / 浅色主题', '快捷键也能直接点右上角', '', 'theme', '主题 深色 浅色 夜间 dark light theme']
+  ];
+
+  function row(group, kind, title, sub, href, action, parts) {
+    return {
+      group, kind, title, sub, href, action,
+      f: parts.filter(p => p[1])
+              .map(p => ({ w: p[0], raw: String(p[1]), t: String(p[1]).toLowerCase() }))
+    };
+  }
+
+  const navRows = NAV_ROWS.map(r =>
+    row('常用入口', 'nav', r[0], r[1], root + r[2], '', [[100, r[0]], [8, r[1]], [8, r[3]]])
+  ).concat(ACT_ROWS.map(r =>
+    row('命令', 'act', r[0], r[1], '', r[3], [[100, r[0]], [8, r[1]], [8, r[4]]])
+  ));
+
+  const dataRows = [];
+  (window.PLAYBOOK_DATA.skills || []).forEach(s => dataRows.push(
+    row('技能', 'skill', s.title || s.skill_id,
+        [s.domain_dir, s.difficulty].filter(Boolean).join(' · '),
+        root + 'skills/' + encodeURIComponent(s.skill_id) + '.html', '',
+        [[64, s.title], [32, s.skill_id], [16, (s.tags || []).join(' ')],
+         [16, (s.topics || []).join(' ')], [8, s.domain_dir],
+         [4, s.problem_solved], [2, s.algorithm_summary]])
+  ));
+  (window.PLAYBOOK_DATA.biz_nodes || []).forEach(n => dataRows.push(
+    row('业务节点', 'node', n.name || n.id,
+        [n.domain_name, '主归属 ' + (n.primary_count || 0)].filter(Boolean).join(' · '),
+        root + 'business/' + encodeURIComponent(n.id) + '.html', '',
+        [[64, n.name], [32, n.id], [8, n.domain_name],
+         [4, n.question], [2, n.deliver], [2, n.owner]])
+  ));
+
+  const corpus = navRows.concat(dataRows);
+  const SKILL_N = (window.PLAYBOOK_DATA.skills || []).length;
+  const NODE_N = (window.PLAYBOOK_DATA.biz_nodes || []).length;
+
+  let hits = [];
+  let sel = 0;
+  let q = '';
+
+  function mark(text, q) {
+    if (!q) return esc(text);
+    const i = String(text).toLowerCase().indexOf(q);
+    if (i < 0) return esc(text);
+    return esc(String(text).slice(0, i)) + '<mark>' + esc(String(text).slice(i, i + q.length)) + '</mark>'
+         + esc(String(text).slice(i + q.length));
+  }
+
+  function snippet(h) {
+    if (h.hitAt < 0 || !h.hitField || !q) return '';
+    const start = Math.max(0, h.hitAt - 14);
+    const piece = h.hitField.slice(start, start + 88);
+    return '<span class="cmdk-item-hit">'
+         + (start > 0 ? '…' : '') + mark(piece, q)
+         + (start + 88 < h.hitField.length ? '…' : '') + '</span>';
+  }
+
+  function setActive() {
+    const cur = document.getElementById('cmdk-opt-' + sel);
+    if (cur) cur.setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', cur ? cur.id : '');
+    if (!cur) input.removeAttribute('aria-activedescendant');
+  }
+
+  function render() {
+    if (!hits.length) {
+      list.innerHTML = '<p class="cmdk-empty">没有匹配的入口、技能或业务节点。<br>换个说法，或用更短的关键词。</p>';
+      input.removeAttribute('aria-activedescendant');
+      return;
+    }
+    let html = q ? '' : '<p class="cmdk-hint">输入关键词检索 ' + SKILL_N + ' 张技能卡与 ' + NODE_N + ' 个业务节点，或从下方入口进入。</p>';
+    let group = '';
+    hits.forEach((h, i) => {
+      if (h.group !== group) {
+        group = h.group;
+        html += '<p class="cmdk-group-label">' + esc(group) + '</p>';
+      }
+      html += '<a class="cmdk-item" id="cmdk-opt-' + i + '" href="' + esc(h.href || '#') + '" role="option" tabindex="-1" '
+            + 'aria-selected="' + (i === sel ? 'true' : 'false') + '" data-idx="' + i + '"'
+            + (h.action ? ' data-action="' + esc(h.action) + '"' : '') + '>'
+            + '<span class="cmdk-item-title">' + mark(h.title, q) + '</span>'
+            + '<span class="cmdk-item-sub">' + esc(h.sub) + '</span>'
+            + snippet(h) + '</a>';
+    });
+    list.innerHTML = html;
+    setActive();
+  }
+
+  function search() {
+    q = input.value.trim().toLowerCase();
+    if (clearBtn) clearBtn.hidden = !q;
+    sel = 0;
+    if (!q) {
+      hits = navRows;
+      render();
+      return;
+    }
+    const ranked = [];
+    corpus.forEach(c => {
+      let best = 0, at = -1, field = '';
+      for (const fl of c.f) {
+        const i = fl.t.indexOf(q);
+        if (i < 0) continue;
+        const s = fl.w + (i === 0 ? 1 : 0);
+        if (s > best) { best = s; at = i; field = fl.raw; }
+      }
+      if (best) ranked.push({ c, best, at, field });
+    });
+    ranked.sort((a, b) => b.best - a.best || (a.c.title < b.c.title ? -1 : a.c.title > b.c.title ? 1 : 0));
+    // 先按权重取前 30，再按组聚合：同组相邻，避免「技能 / 业务节点 / 技能」这种来回分组。
+    const order = [];
+    const buckets = {};
+    ranked.slice(0, 30).forEach(r => {
+      if (!buckets[r.c.group]) { buckets[r.c.group] = []; order.push(r.c.group); }
+      buckets[r.c.group].push(r);
+    });
+    hits = order.flatMap(g => buckets[g]).map(r => {
+      r.c.hitAt = q && r.at >= 0 && r.c.title.toLowerCase().indexOf(q) < 0 ? r.at : -1;
+      r.c.hitField = r.field;
+      return r.c;
+    });
+    render();
+  }
+
+  function open() {
+    palette.hidden = false;
+    if (backdrop) backdrop.hidden = false;
+    requestAnimationFrame(() => {
+      palette.classList.add('open');
+      if (backdrop) backdrop.classList.add('open');
+    });
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-expanded', 'true');
+    search();
+    input.focus();
+    input.select();
+  }
+
+  function close() {
+    palette.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    window.setTimeout(() => {
+      palette.hidden = true;
+      if (backdrop) backdrop.hidden = true;
+    }, 200);
+  }
+
+  function move(step) {
+    if (!hits.length) return;
+    sel = (sel + step + hits.length) % hits.length;
+    list.querySelectorAll('.cmdk-item').forEach((el, i) =>
+      el.setAttribute('aria-selected', i === sel ? 'true' : 'false'));
+    const cur = document.getElementById('cmdk-opt-' + sel);
+    if (cur) {
+      if (cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', cur.id);
+    }
+  }
+
+  function activate(h) {
+    close();
+    if (!h) return;
+    if (h.action === 'theme') {
+      const t = document.getElementById('theme-toggle');
+      if (t) t.click();
+      return;
+    }
+    if (h.href) window.location.href = h.href;
+  }
+
+  if (trigger) trigger.addEventListener('click', open);
+  document.querySelectorAll('[data-open-cmdk]').forEach(el => el.addEventListener('click', open));
+  if (backdrop) backdrop.addEventListener('click', close);
+  input.addEventListener('input', search);
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    input.value = ''; search(); input.focus();
+  });
+  list.addEventListener('click', e => {
+    const item = e.target.closest('.cmdk-item');
+    if (!item) return;
+    e.preventDefault();
+    activate(hits[Number(item.dataset.idx)]);
+  });
+  // 选项靠 aria-activedescendant 暴露，Tab 留在输入框，避免焦点掉进面板后面的页面。
+  palette.addEventListener('keydown', e => {
+    if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      palette.classList.contains('open') ? close() : open();
+      return;
+    }
+    if (!palette.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') {
+      if (hits[sel]) { e.preventDefault(); activate(hits[sel]); }
+    }
+  });
 })();
 """.strip()
 

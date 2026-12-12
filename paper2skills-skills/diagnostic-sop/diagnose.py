@@ -536,8 +536,8 @@ def print_report(sku: str, channel: str, problem_type: str,
         print(f"  {SKILL_BASE_URL}/{sk}.html")
 
     print("\n" + "═" * 68)
-    print("  诊断完成。如需深入分析，请访问：")
-    print("  https://skill.sagegogo.com/diagnostic.html")
+    print("  诊断完成。结论由本脚本本地生成；在线诊断页已随商务层下线。")
+    print("  站点工作台：https://skill.sagegogo.com/index.html")
     print("═" * 68)
 
 

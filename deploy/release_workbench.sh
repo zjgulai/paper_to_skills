@@ -64,13 +64,42 @@ case "${CMD:-${1:-}}" in
     ;;
   extract)
     [ -f "$PKG" ] || { echo "✗ 服务端找不到 $PKG（上传未成功？）"; exit 1; }
+    # 剪枝清单必须在解包前从包里取。tar 覆盖式解包只写不删，而 Dockerfile.web 是
+    # `COPY playbook /usr/share/nginx/html` 整目录进镜像，上一轮的残留文件会跟着新镜像
+    # 一起上线——2026-12-11 首次发布实测漏掉 11 个已删商务页，公网仍 200。
+    # 只剪 playbook/：它是唯一被整目录 COPY 的；Dockerfile.api 与 nginx.conf 都是显式
+    # 单文件 COPY，解包即覆盖，残留进不了镜像。
+    manifest="$(mktemp)"
+    ondisk="$(mktemp)"
+    # 两路都必须 LC_ALL=C 排序：comm 是归并算法，一路没排序就会错位，
+    # 把包内合法文件判成残留（本地干跑实测过：manifest 未排序时 assets/new.js 被误删）
+    tar -tzf "$PKG" | LC_ALL=C grep '^playbook/' | LC_ALL=C grep -v '/$' | LC_ALL=C sort > "$manifest" || true
+    if [ ! -s "$manifest" ]; then
+      echo "✗ 包内没有 playbook/ 文件条目，拒绝剪枝（包结构不对，不能继续）"
+      rm -f "$manifest" "$ondisk"; exit 1
+    fi
     tar -xzf "$PKG" -C "$WORK_DIR/" --warning=no-unknown-keyword
     rm -f "$PKG"
     find "$WORK_DIR/playbook" -name '._*' -type f -delete 2>/dev/null || true
     find "$WORK_DIR/playbook" -name '.DS_Store' -type f -delete 2>/dev/null || true
+    if [ -d "$WORK_DIR/playbook" ]; then
+      # 两侧都转成相对路径再比：manifest 是 `playbook/x`，find 绝对路径会全部判成残留
+      ( cd "$WORK_DIR" && find playbook -type f ) | LC_ALL=C sort > "$ondisk"
+      stale="$(LC_ALL=C comm -23 "$ondisk" "$manifest")"
+      if [ -n "$stale" ]; then
+        n="$(printf '%s\n' "$stale" | wc -l | tr -d ' ')"
+        echo ">>> 剪掉包外残留 $n 个文件（前 10）："
+        printf '%s\n' "$stale" | head -10
+        printf '%s\n' "$stale" | while IFS= read -r f; do rm -f "$WORK_DIR/$f"; done
+        find "$WORK_DIR/playbook" -type d -empty -delete 2>/dev/null || true
+      fi
+    fi
+    rm -f "$manifest" "$ondisk"
     junk="$(count_files "$WORK_DIR/playbook")"
     left="$(find "$WORK_DIR/playbook" \( -name '._*' -o -name '.DS_Store' \) -type f | wc -l | tr -d ' ')"
-    echo ">>> 服务端 playbook 文件数=$junk junk=$left"
+    # 机器可读行：Makefile 第 4 步拿它和本地计数做硬门禁，不等就禁止构建镜像
+    echo "PLAYBOOK_COUNT=$junk"
+    echo ">>> 服务端 playbook 文件数=$junk（剪枝后）junk=$left"
     [ "$left" = "0" ] || { echo "✗ 仍有 $left 个 AppleDouble/.DS_Store 文件"; exit 1; }
     ;;
   up)

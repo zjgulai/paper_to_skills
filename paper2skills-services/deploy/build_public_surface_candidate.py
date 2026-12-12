@@ -17,13 +17,7 @@ from pathlib import Path
 PUBLIC_EXACT_ROUTES = (
     "/",
     "/index.html",
-    "/diagnostic.html",
     "/agents.html",
-    "/capabilities.html",
-    "/privacy.html",
-    "/pricing.html",
-    "/ai-roadmap.html",
-    "/maturity-report.html",
     "/chat.html",
 )
 
@@ -38,7 +32,6 @@ PUBLIC_PREFIX_ROUTES = (
 )
 
 PROTECTED_EXACT_ROUTES = (
-    "/settings.html",
     "/agent-report.html",
 )
 

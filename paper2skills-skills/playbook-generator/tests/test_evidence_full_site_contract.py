@@ -89,14 +89,15 @@ def make_solution() -> dict[str, object]:
 
 
 class FullSiteEvidenceContractTests(unittest.TestCase):
-    def test_homepage_publishes_a_shared_diagnosis_scope(self) -> None:
-        document = build_playbook.render_index(
-            1, 1, 1, [], [make_skill()], build_date="2026-08-16"
+    def test_workbench_home_publishes_a_taxonomy_scope(self) -> None:
+        document = build_playbook.render_workbench_home(
+            skill_count=1, domain_count=1, edge_count=1, node_count=1,
+            playbook_count=1, workflow_count=1, domain_rows=[], build_date="2026-08-16",
         )
 
-        self.assertIn('data-statement-id="homepage:diagnosis-contract"', document)
+        self.assertIn('data-statement-id="workbench:index:taxonomy-boundary"', document)
         self.assertIn('data-evidence-contract="paper2skills.statement.v1"', document)
-        self.assertIn('data-evidence-surface="homepage"', document)
+        self.assertIn('data-evidence-surface="workbench-home"', document)
         self.assertIn("来源", document)
         self.assertIn("适用边界", document)
 
@@ -233,8 +234,8 @@ for (const [pathname, stylesheet, prefix] of [
         self.assertEqual(first, second)
         self.assertEqual(first["schema_version"], "paper2skills.commercial-claim-audit.v5")
         self.assertEqual(first["audit_mode"], "full_declared_claim_set")
-        self.assertEqual(first["summary"]["total_claim_count"], 39)
-        self.assertEqual(len(first["claims"]), 39)
+        self.assertEqual(first["summary"]["total_claim_count"], 34)
+        self.assertEqual(len(first["claims"]), 34)
         self.assertNotIn("sample_size", first)
         self.assertIn(
             "static:search-preview-boundary",

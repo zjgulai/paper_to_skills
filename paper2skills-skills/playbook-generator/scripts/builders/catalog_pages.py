@@ -24,7 +24,6 @@ for _p in (str(BASE_DIR), str(SCRIPTS_DIR)):
 import yaml as _yaml
 from builders.site_config import (
     DOMAIN_CARD_CONFIG,
-    ENTERPRISE_EMAIL,
     PB_CARD_CONFIG,
     PlaybookSkill,
     SKILL_HANDBOOK_MAP,
@@ -211,7 +210,7 @@ def render_solutions_index(total_skill_count: int) -> str:
 .sol-title{{font-size:15px;font-weight:600;color:var(--ink);margin:0;line-height:1.38}}
 .sol-subtitle{{font-size:13px;color:var(--muted);margin:0;line-height:1.45}}
 .sol-summary{{font-size:13px;color:var(--ink-2);margin:0;line-height:1.6}}
-.sol-roi{{font-size:12.5px;font-weight:600;color:var(--green-dark);background:var(--green-bg);border:1px solid rgba(38,99,70,.18);border-radius:var(--r-xs);padding:6px 10px}}
+.sol-roi{{font-size:12.5px;font-weight:600;color:var(--green-dark);background:var(--green-bg);border:1px solid var(--line-strong);border-radius:var(--r-xs);padding:6px 10px}}
 .sol-footer{{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}}
 .sol-tags{{display:flex;gap:6px;flex-wrap:wrap}}
 .sol-tag{{font-size:12px;background:var(--panel-2);color:var(--ink-2);padding:2px 8px;border-radius:var(--r-xs);border:1px solid var(--line)}}
@@ -344,7 +343,7 @@ def render_solution_detail(sol: dict, total_skill_count: int) -> str:
 .sd-updated{{font-size:12px;color:var(--muted)}}
 .sd-hero h1{{font-size:24px;font-weight:700;margin:0 0 3px;color:var(--ink)}}
 .sd-subtitle{{font-size:13.5px;color:var(--muted);margin:0}}
-.sd-roi-banner{{background:var(--green-bg);border:1px solid rgba(38,99,70,.2);border-radius:var(--r-md);padding:10px 14px;font-size:13px;font-weight:600;color:var(--green-dark);display:flex;align-items:center;gap:8px;margin-bottom:14px}}
+.sd-roi-banner{{background:var(--green-bg);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:10px 14px;font-size:13px;font-weight:600;color:var(--green-dark);display:flex;align-items:center;gap:8px;margin-bottom:14px}}
 .sd-summary{{font-size:14px;color:var(--ink-2);line-height:1.7;margin-bottom:20px}}
 .sd-grid-2{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}}
 @media(max-width:768px){{.sd-grid-2{{grid-template-columns:1fr}}}}
@@ -366,8 +365,8 @@ def render_solution_detail(sol: dict, total_skill_count: int) -> str:
 .sd-phase-action{{font-size:13px;color:var(--ink-2);margin-bottom:4px}}
 .sd-phase-roi{{font-size:12.5px;color:var(--green-dark);font-weight:600}}
 .sd-traps{{display:flex;flex-direction:column;gap:10px}}
-.sd-trap{{display:flex;gap:10px;padding:14px;background:var(--amber-bg);border:1px solid rgba(148,80,22,.2);border-radius:var(--r-md)}}
-.sd-trap-no{{width:26px;height:26px;background:var(--amber);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;margin-top:2px}}
+.sd-trap{{display:flex;gap:10px;padding:14px;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:var(--r-md)}}
+.sd-trap-no{{width:26px;height:26px;background:var(--amber);color:var(--panel);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;margin-top:2px}}
 .sd-trap strong{{font-size:13.5px;font-weight:600;color:var(--amber-dark);display:block;margin-bottom:3px}}
 .sd-trap p{{font-size:12.5px;color:var(--amber-dark);margin:0;line-height:1.55}}
 .sd-skills{{display:flex;flex-wrap:wrap;gap:6px}}
@@ -376,351 +375,6 @@ def render_solution_detail(sol: dict, total_skill_count: int) -> str:
 </style>
 """
     return html_page(sol['title'], body, nav="../", active_nav="solutions")
-
-
-def _render_roadmap_page_unverified_archive(
-    skill_lookup: dict[str, "PlaybookSkill"], skill_count: int
-) -> str:
-    """Archived pre-P0-7C roadmap retained only for source-level comparison."""
-
-    PHASES = [
-        {
-            "id": "phase1",
-            "label": "Phase 1",
-            "period": "第 1-3 个月",
-            "theme": "立竿见影（Month 1-3）",
-            "color": "#2563eb",
-            "bg": "#eff6ff",
-            "tagline": "30 天内出数字，首月可见 ROI",
-            "roi": "800 - 1,900 万/年",
-            "items": [
-                {
-                    "icon": "SC",
-                    "title": "供应链预测基线",
-                    "story": "某母婴品牌 60+ SKU × 多仓 × 多市场，每月底 2-3 名 PM 纯人工对账三层预测数字——SKU 求和对不上仓库数，仓库数对不上市场总量，相差最高 50%。",
-                    "result": "HiFoReAd 分层调和后：对账人力清零，补货计划冲突率降至 < 5%",
-                    "roi": "800-1,500 万/年",
-                    "skills": ["Skill-Hierarchical-Demand-Forecasting-Reconciliation", "Skill-Demand-Forecasting-Supply-Chain"],
-                },
-                {
-                    "icon": "AI",
-                    "title": "客服智能路由 + 70% 工单自动化",
-                    "story": "某品牌日均 5 万条跨领域工单，人工路由正确率 61%，每天约 1 万条工单需二次转单；新手妈妈咨询「宝宝 3 月夜醒频繁」，人工客服响应平均 72 小时，且有医疗合规风险。",
-                    "result": "AgentRouter 路由正确率 61% → 82%；客服决策树从历史日志自学，70% 工单实现自动化处理，年节省运营成本",
-                    "roi": "1,900 万/年（路由）+ 600 万/年（自动化）",
-                    "skills": ["Skill-AgentRouter-KG-Guided", "Skill-Customer-Journey-Decision-Tree"],
-                },
-                {
-                    "icon": "RA",
-                    "title": "广告归因修正",
-                    "story": "某品牌 TikTok 渠道被 naive 归因分配 45% 贡献，但因果 ITE 分析显示真实增量只有 32%——13% 的购买是用户自然意愿，和广告无关。",
-                    "result": "纠正后 TikTok 预算从 $40K 调至 $30K，节省的 $10K 转投 Google（ITE 更高），预算效率提升",
-                    "roi": "10-20 万/年",
-                    "skills": ["Skill-Causal-Attribution-Bridge"],
-                },
-            ],
-        },
-        {
-            "id": "phase2",
-            "label": "Phase 2",
-            "period": "第 4-6 个月",
-            "theme": "让快赢可持续（Month 4-6）",
-            "color": "#7c3aed",
-            "bg": "#f5f3ff",
-            "tagline": "让 Phase 1 的效果可持续、可复制",
-            "roi": "200 - 500 万/年（新增）",
-            "items": [
-                {
-                    "icon": "KG",
-                    "title": "产品知识图谱",
-                    "story": "AI 在没有结构化产品知识的情况下，给用户推荐「买了吸奶器的用户还需要什么」——它不知道硅胶法兰和乳头霜属于哺乳期刚需配件，推荐准确率极低。",
-                    "result": "构建产品 KG 后：KGQA 查询召回率 52% → 92%，跨品类推荐 CTR +18%",
-                    "roi": "20-35 万/年（推荐层增量）",
-                    "skills": ["Skill-Hierarchical-Product-KG-Construction", "Skill-Ontology-Schema-Design"],
-                },
-                {
-                    "icon": "VP",
-                    "title": "A/B 实验平台",
-                    "story": "某品牌每次调整定价策略或上新 listing，无法区分效果是真实改进还是季节波动。团队争论持续数周，决策依赖「感觉」。",
-                    "result": "Switchback 实验体系搭建后：物流/双边市场实验可信，决策从争论变为数据裁决",
-                    "roi": "1,500 万/年（错误决策避免）",
-                    "skills": ["Skill-Switchback-Experiment-Design", "Skill-CUPED-Variance-Reduction"],
-                },
-                {
-                    "icon": "AA",
-                    "title": "多渠道库存池化",
-                    "story": "Amazon FBA 仓吸奶器缺货（超卖），独立站海外仓还有 200 件积压，TikTok Shop 慢速消化——三渠道不互通，总库存 800 件但某渠道已断货。",
-                    "result": "跨渠道动态调拨后：总库存减少 15-25%，缺货率 8% → 3%",
-                    "roi": "200-400 万/年",
-                    "skills": ["Skill-Multi-Channel-Inventory-Pooling"],
-                },
-            ],
-        },
-        {
-            "id": "phase3",
-            "label": "Phase 3",
-            "period": "第 7-12 个月",
-            "theme": "建立不对称优势（Month 7-12）",
-            "color": "#059669",
-            "bg": "#f0fdf4",
-            "tagline": "竞争对手需要 18 个月才能追上这里",
-            "roi": "5,000 万+ 潜力（战略级）",
-            "items": [
-                {
-                    "icon": "PR",
-                    "title": "AI 定价引擎",
-                    "story": "某品牌大促前手动跟价——降太多伤利润，降太少丢份额。运营靠经验感知，每次大促前都是高压决策，无法同时优化当前销量和品牌长期溢价。",
-                    "result": "AIGP 动态定价 A/B 实测：GMV +13%，实验数据非预测值",
-                    "roi": "1,321 万/年（A/B 实测）",
-                    "skills": ["Skill-AIGP-LLM-Dynamic-Pricing", "Skill-Dynamic-Pricing-Elasticity"],
-                },
-                {
-                    "icon": "TC",
-                    "title": "AI 内容工厂",
-                    "story": "某品牌进入德国/日本市场，需要本地化口播 Review 视频。人工方案：雇本地 KOL 拍摄，周期 3-4 周，单条成本 $2,000+。批量生产 20 个 SKU 的测评视频需要 6 个月预算。",
-                    "result": "Virbo 多语言虚拟人：同等内容量成本降低 80%，生产周期 3 周→ 3 天（实验接入中）",
-                    "roi": "35-150 万/年（视接入程度）",
-                    "skills": ["Skill-Virbo-Multilingual-Avatar-UGC", "Skill-AnchorCrafter-Virtual-Anchor-Demo"],
-                },
-                {
-                    "icon": "TR",
-                    "title": "MAS 多智能体联动",
-                    "story": "大促首日某品牌吸奶器打 7 折卖出 5,000 件，第 3 天库存告急被迫涨价，剩余 7 天流量白白浪费——整个大促周期总利润反而低于平销期。根因：定价和补货是两个团队各自决策，无法实时联动。",
-                    "result": "FSDA-DRL 快慢双 Agent：定价与补货实时联动，大促周期利润最优化，中小卖家（月 GMV 100-500 万）保守估计年化 225-300 万",
-                    "roi": "225-300 万/年（中小规模）· 5,000 万+（GMV > 2 亿规模）",
-                    "skills": ["Skill-FSDA-DRL", "Skill-Event-Driven-Demand-MAS"],
-                },
-                {
-                    "icon": "AG",
-                    "title": "防御性 AI：保护推荐系统不被竞品劫持",
-                    "story": "竞品卖家在商品描述中嵌入恶意 prompt 指令，劫持 AI 导购排名，导致某品牌自营商品在 AI 搜索中的曝光量下降 30-50%——这是 2025 年已出现的真实攻击方式。",
-                    "result": "Agent 支付安全红队：自动检测注入攻击并拦截，保护 AI 推荐系统不被操控",
-                    "roi": "防御价值 > 5,000 万（以被攻击时的流量损失计）",
-                    "skills": ["Skill-Agent-Payment-Security-Red-Team", "Skill-MAS-Adversarial-Defense"],
-                },
-            ],
-        },
-    ]
-
-    def _phase_html(phase: dict[str, Any]) -> str:
-        items_html = ""
-        for item in phase["items"]:
-            skill_chips = ""
-            for sid in item.get("skills", []):
-                sk = skill_lookup.get(sid)
-                if sk:
-                    skill_chips += (
-                        f"<a class='rm-chip' href='skills/{html.escape(sid)}.html'>"
-                        f"{html.escape(sk.title[:36])}{'…' if len(sk.title) > 36 else ''}</a>"
-                    )
-            items_html += f"""
-<div class="rm-item">
-  <div class="rm-item-icon">{item['icon']}</div>
-  <div class="rm-item-body">
-    <h4 class="rm-item-title">{html.escape(item['title'])}</h4>
-    <div class="rm-story">
-      <span class="rm-story-label">真实案例</span>
-      {html.escape(item['story'])}
-    </div>
-    <div class="rm-result">
-      <span class="rm-result-label">[OK] 结果</span>
-      {html.escape(item['result'])}
-    </div>
-    <div class="rm-roi-line">年化 ROI：<strong>{html.escape(item['roi'])}</strong></div>
-    <div class="rm-chips">{skill_chips}</div>
-  </div>
-</div>"""
-
-        return f"""
-<div class="rm-phase" id="{phase['id']}" style="--phase-color:{phase['color']};--phase-bg:{phase['bg']}">
-  <div class="rm-phase-header">
-    <div class="rm-phase-badge">{html.escape(phase['label'])}</div>
-    <div class="rm-phase-meta">
-      <span class="rm-phase-period">{html.escape(phase['period'])}</span>
-      <h3 class="rm-phase-theme">{html.escape(phase['theme'])}</h3>
-      <p class="rm-phase-tagline">{html.escape(phase['tagline'])}</p>
-    </div>
-    <div class="rm-phase-roi">
-      <span class="rm-phase-roi-label">阶段可验证 ROI</span>
-      <strong>{html.escape(phase['roi'])}</strong>
-    </div>
-  </div>
-  <div class="rm-items">{items_html}</div>
-</div>"""
-
-    phases_html = "".join(_phase_html(p) for p in PHASES)
-
-    body = f"""
-<div class="rm-scqa">
-  <div class="rm-scqa-s"><span class="rm-scqa-label">现状</span>2025年，母婴跨境出海品牌平均每月仍有 3 名运营人员全职处理重复性决策——手工对账、等待提数、人工盯价，每天消耗 72 小时以上的宝贵人力。</div>
-  <div class="rm-scqa-c"><span class="rm-scqa-label">冲突</span>而先行品牌已在用 AI 将这些成本清零——AgentRouter 年节省 1,900 万元运营成本，AIGP 定价 A/B 实测 GMV +13%。一旦错过这个窗口，差距将在 18-24 个月内变得不可追赶。</div>
-  <div class="rm-scqa-q"><span class="rm-scqa-label">问题</span>你的品牌应该从哪里开始，才能在首月就看到可验证的 ROI？</div>
-</div>
-<div class="rm-hero">
-  <div class="rm-hero-eyebrow">唯一把顶会 ML 论文翻译为跨境运营决策的平台 · 2025-2026</div>
-  <h1 class="rm-hero-title">12 个月，3 阶段，AI 替代 3 类岗位的重复性决策</h1>
-  <p class="rm-hero-sub">首月可见 ROI，全年可验证收益 > 3,000 万元 | NeurIPS · KDD · ICML 论文背书</p>
-  <div class="rm-hero-cta">
-    <button class="rm-btn-primary" onclick="window.print()">下载 PDF</button>
-    <a class="rm-btn-sec" href="playbooks/index.html">查看场景手册 →</a>
-    <a class="rm-btn-sec" href="mailto:{ENTERPRISE_EMAIL}?subject=预约Demo-AI能力路线图" style="background:#9c5455;color:#fff;border:none">预约 Demo</a>
-  </div>
-  <p class="rm-hero-note">所有 ROI 数字来源于真实 A/B 实验或匿名客户案例，非模型预测 | 与 Northbeam / Jungle Scout / 纯咨询公司的核心差异：我们给你的是「决策算法」，不是「数据报表」</p>
-</div>
-
-<div class="rm-summary-bar">
-  <div class="rm-summary-item">
-    <span class="rm-summary-num">3</span>
-    <span class="rm-summary-label">阶段</span>
-  </div>
-  <div class="rm-summary-sep">→</div>
-  <div class="rm-summary-item">
-    <span class="rm-summary-num">10</span>
-    <span class="rm-summary-label">核心场景</span>
-  </div>
-  <div class="rm-summary-sep">→</div>
-  <div class="rm-summary-item">
-    <span class="rm-summary-num">3,000万+</span>
-    <span class="rm-summary-label">可验证年化 ROI</span>
-  </div>
-  <div class="rm-summary-sep">→</div>
-  <div class="rm-summary-item">
-    <span class="rm-summary-num">3</span>
-    <span class="rm-summary-label">岗位重复性工作被替代</span>
-  </div>
-</div>
-
-<div class="rm-roles-bar">
-  <div class="rm-role">
-    
-    <div>
-      <strong>供应链全链路</strong>
-      <p>从 15 个 Excel 联动 → 1 个 MAS 自动执行</p>
-      <span class="rm-role-roi">ROI 5,000-8,000 万</span>
-    </div>
-  </div>
-  <div class="rm-role">
-    
-    <div>
-      <strong>数据分析师</strong>
-      <p>提数从 72 小时 → 5 分钟，报告从做 → 审</p>
-      <span class="rm-role-roi">ROI 1,600-3,000 万</span>
-    </div>
-  </div>
-  <div class="rm-role">
-    
-    <div>
-      <strong>广告优化师</strong>
-      <p>凌晨 2 点平台调整，Agent 已完成出价</p>
-      <span class="rm-role-roi">ROI 3,000-5,000 万</span>
-    </div>
-  </div>
-</div>
-
-<div class="rm-phases">
-  {phases_html}
-</div>
-
-<div class="rm-footer">
-  <div class="rm-footer-left">
-     <h3>从哪里开始？</h3>
-     <p>根据你的当前痛点选择入口——每个场景手册包含完整操作步骤、所需数据和 ROI 计算模板。</p>
-     <div class="rm-footer-links">
-        <a href="playbooks/pb-risk-defense.html">跨境风险防御作战室</a>
-        <a href="playbooks/pb-agent-replace.html">AI Agent 替人手册</a>
-        <a href="playbooks/pb-tariff-response.html">关税冲击 72h 响应</a>
-        <a href="playbooks/pb-compliance.html">跨境合规全链路</a>
-        <a href="playbooks/pb-voc-product-loop.html">竞品情报 → 产品迭代</a>
-       <a href="playbooks/pb-customer-service-agent.html">客服售后智能体</a>
-       <a href="playbooks/pb-fba-operations.html">FBA 运营全链路</a>
-       <a href="playbooks/pb-pricing-engine.html">AI 定价引擎手册</a>
-       <a href="playbooks/pb-inventory-festival.html">大促备货决策手册</a>
-     </div>
-  </div>
-  <div class="rm-footer-right">
-    <div class="rm-footer-cta">
-      <p>获取 PDF + 预约 30 分钟 ROI 测算</p>
-      <button class="rm-btn-primary" onclick="window.print()" style="margin-bottom:10px">下载 PDF</button>
-      <form class="rm-lead-form" action="mailto:{ENTERPRISE_EMAIL}" method="GET">
-        <input type="email" name="email" placeholder="your@company.com" required style="width:100%;padding:8px 12px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:13px;margin-bottom:8px;box-sizing:border-box">
-        <input type="hidden" name="subject" value="paper2skills ROI测算申请">
-        <button type="submit" style="width:100%;padding:8px;background:#9c5455;color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer">获取定制 ROI 测算（邮件联系）</button>
-      </form>
-    </div>
-    <p class="rm-footer-note">
-      数据来源：{skill_count} 个从顶会论文萃取的业务 Skills，包含真实 A/B 实验与匿名客户案例。<br>
-      所有案例均已脱敏处理，以「某跨境母婴品牌」表述。
-    </p>
-  </div>
-</div>
-"""
-
-
-    return html_page("AI 能力建设路线图", body)
-
-
-def render_roadmap_page(skill_lookup: dict[str, "PlaybookSkill"], skill_count: int) -> str:
-    """Publish an evidence hold until commercial roadmap claims are reproducible."""
-    del skill_lookup
-    roadmap_evidence = render_evidence_statement(
-        statement_id="ai-roadmap:commercial-scope",
-        statement_type="example",
-        text=(
-            "旧版路线图中的量化收益、客户案例、岗位替代和交付时效均已暂停公开，"
-            "等待逐项证据复核。"
-        ),
-        source="build_playbook.py#_render_roadmap_page_unverified_archive",
-        status="review_required",
-        boundary=(
-            "当前页只说明证据缺口，不构成客户结果、收益承诺、实施周期或销售材料。"
-        ),
-        surface="ai-roadmap",
-        commercial=True,
-    )
-    return html_page(
-        "AI 能力路线图证据说明",
-        f"""
-<style>
-.roadmap-hold{{max-width:960px;margin:0 auto;padding:24px 0 56px}}
-.roadmap-hold h1{{max-width:740px;margin:0 0 14px;font-size:clamp(26px,3vw,36px);line-height:1.22}}
-.roadmap-hold-lead{{max-width:720px;margin:0 0 24px;color:var(--ink-2);font-size:15px;line-height:1.75}}
-.roadmap-hold-grid{{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}}
-.roadmap-hold-card h2{{margin:0 0 12px;font-size:17px;font-weight:600}}
-.roadmap-hold-card ul{{margin:0;padding-left:20px;color:var(--ink-2);font-size:13.5px;line-height:1.8}}
-.roadmap-hold-actions{{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}}
-@media(max-width:700px){{.roadmap-hold-grid{{grid-template-columns:1fr}}}}
-</style>
-<main class="roadmap-hold">
-  <h1>证据补齐前，路线图不发布收益承诺</h1>
-  <p class="roadmap-hold-lead">本次构建含 {skill_count} 个 Skill。知识资产规模不能直接折算为客户收益或实施周期，旧版路线图已下线复核。</p>
-  {roadmap_evidence}
-  <div class="roadmap-hold-grid">
-    <section class="roadmap-hold-card">
-      <h2>发布前需补齐</h2>
-      <ul>
-        <li>样本定义与纳入排除规则</li>
-        <li>业务基线与对照口径</li>
-        <li>测量时间窗、币种与换算口径</li>
-        <li>计算方法、原始来源与可复核回执</li>
-      </ul>
-    </section>
-    <section class="roadmap-hold-card">
-      <h2>现在可以使用</h2>
-      <ul>
-        <li>按业务场景查找候选方法与数据要求</li>
-        <li>使用业务诊断中心梳理证据缺口</li>
-        <li>在企业试点前书面确认人工复核与验收标准</li>
-      </ul>
-    </section>
-  </div>
-  <div class="roadmap-hold-actions">
-    <a class="btn-primary" href="diagnostic.html">进入业务诊断中心</a>
-    <a class="btn-secondary" href="playbooks/index.html">浏览场景执行手册</a>
-  </div>
-</main>
-""",
-        active_nav="roadmap",
-    )
 
 
 def _render_roi_calculator(calc: dict[str, Any] | None) -> str:
@@ -894,14 +548,14 @@ def render_tob_playbook(pb: dict[str, Any], skill_lookup: dict[str, "PlaybookSki
       var done=JSON.parse(localStorage.getItem(k)||'[]');
       if(done.includes({i})){{
         var btn=document.getElementById('step-done-{pb_id_safe}-{i}');
-        if(btn){{btn.textContent='已完成';btn.style.background='var(--green-bg)';btn.style.borderColor='rgba(38,99,70,.3)';btn.style.color='var(--green-dark)';}}
+        if(btn){{btn.textContent='已完成';btn.style.background='var(--green-bg)';btn.style.borderColor='var(--line-strong)';btn.style.color='var(--green-dark)';}}
       }}
     }})();
     function markStepDone(pbId,stepNum,totalSteps,btn){{
       var k='pb_progress_'+pbId;
       var done=JSON.parse(localStorage.getItem(k)||'[]');
       if(!done.includes(stepNum)){{done.push(stepNum);localStorage.setItem(k,JSON.stringify(done));}}
-      btn.textContent='已完成';btn.style.background='var(--green-bg)';btn.style.borderColor='rgba(38,99,70,.3)';btn.style.color='var(--green-dark)';
+      btn.textContent='已完成';btn.style.background='var(--green-bg)';btn.style.borderColor='var(--line-strong)';btn.style.color='var(--green-dark)';
       var counter=document.getElementById('pb-step-done-'+pbId);
       if(counter)counter.textContent=done.length;
     }}
@@ -953,23 +607,6 @@ def render_tob_playbook(pb: dict[str, Any], skill_lookup: dict[str, "PlaybookSki
 </div>
 <div class='pb-steps'>{steps_html}</div>
 {calc_html}
-<div class='pb-lead-capture'>
-  <div class='pb-lead-inner'>
-    <div class='pb-lead-text'>
-      <h3>需要在企业真实数据上运行本手册？</h3>
-      <p>申请企业诊断试点——基于您的 SKU 结构、广告预算与业务基线，输出受控复核报告。</p>
-      <ul class='pb-lead-bullets'>
-        <li>书面确认问题边界、字段白名单与数据授权</li>
-        <li>明确优先落地的 1-2 个高优 Skill 与验收标准</li>
-        <li>全程人工复核把关，不自动触发生产副作用</li>
-      </ul>
-    </div>
-    <div class='pb-lead-action'>
-      <a href='mailto:{ENTERPRISE_EMAIL}?subject=预约企业诊断试点-{pb_name_safe}&body=手册:{pb_name_safe}%0A团队规模:%0A主要痛点:' class='pb-lead-btn'>申请企业试点评审 →</a>
-      <p class='pb-lead-note'>通过邮件客户端发送范围确认请求</p>
-    </div>
-  </div>
-</div>
 """
     return html_page(pb["name"], body, nav)
 
@@ -1028,6 +665,114 @@ def render_workflow_page(wf_def: dict[str, Any], skill_lookup: dict[str, "Playbo
     return html_page(wf_def.get("name", "工作流"), body, nav)
 
 
+def _wb_entry(href: str, icon: str, title: str, desc: str, count: str) -> str:
+    count_html = f'<div class="wb-entry-count">{html.escape(count)}</div>' if count else ""
+    return (
+        f'<a class="wb-entry" href="{href}">'
+        f'<div class="wb-entry-icon"><i class="ph {icon}" aria-hidden="true"></i></div>'
+        f'<div class="wb-entry-title">{html.escape(title)}</div>'
+        f'<div class="wb-entry-desc">{html.escape(desc)}</div>'
+        f'{count_html}</a>'
+    )
+
+
+def render_workbench_home(
+    *,
+    skill_count: int,
+    domain_count: int,
+    edge_count: int,
+    node_count: int,
+    playbook_count: int,
+    workflow_count: int,
+    domain_rows: list[dict[str, Any]],
+    build_date: str,
+) -> str:
+    """个人知识工作台首页：检索入口 + 计数条 + 八条主路径 + 方法域直达。"""
+    num = lambda n: f"{n:,}"
+    stats = (
+        ("Skill 卡", num(skill_count)),
+        ("方法域", num(domain_count)),
+        ("关系边", num(edge_count)),
+        ("业务节点", num(node_count)),
+        ("场景手册", num(playbook_count)),
+        ("决策工作流", num(workflow_count)),
+    )
+    stats_html = "".join(
+        f'<div class="wb-stat"><div class="wb-stat-num">{html.escape(v)}</div>'
+        f'<div class="wb-stat-label">{html.escape(k)}</div></div>'
+        for k, v in stats
+    )
+
+    entries = [
+        _wb_entry("skills/index.html", "ph-stack", "全部 Skills",
+                  "按卡片逐张查阅，含来源与可运行代码", num(skill_count)),
+        _wb_entry("playbooks/index.html", "ph-books", "场景执行手册",
+                  "面向具体业务场景的步骤与判定", num(playbook_count)),
+        _wb_entry("chat.html", "ph-file-search", "知识库检索路由",
+                  "用自然语言提问，落到候选技能", ""),
+        _wb_entry("graph/overview.html", "ph-path", "技能关系图谱",
+                  "看前置、组合与扩展关系怎么连", num(edge_count)),
+        _wb_entry("business/index.html", "ph-grid-four", "业务节点总览",
+                  "从业务问题反查承接的 Skill", num(node_count)),
+        _wb_entry("domains/index.html", "ph-list", "按方法域浏览",
+                  "25 个技术领域分类入口", num(domain_count)),
+        _wb_entry("topics/index.html", "ph-sparkle", "按业务主题浏览",
+                  "跨域聚合的主题索引", ""),
+        _wb_entry("workflows/index.html", "ph-check-circle", "业务决策工作流",
+                  "多技能串成的决策流程", num(workflow_count)),
+    ]
+
+    domain_html = "".join(
+        f'<a class="wb-domain" href="domains/{html.escape(r["slug"])}.html" '
+        f'style="--domain-color:{r["color"]}">'
+        f'<span class="wb-domain-dot" aria-hidden="true"></span>'
+        f'<span class="wb-domain-name">{html.escape(r["name"])}</span>'
+        f'<span class="wb-domain-count">{r["count"]}</span></a>'
+        for r in domain_rows
+    )
+
+    taxonomy_evidence = render_evidence_statement(
+        statement_id="workbench:index:taxonomy-boundary",
+        statement_type="fact",
+        text=(
+            f"本次受控构建渲染 {skill_count} 张 Skill 卡、{domain_count} 个方法域、"
+            f"{edge_count} 条关系边、{node_count} 个业务节点。"
+        ),
+        source="build-report.json",
+        status="verified",
+        boundary="计数是构建产物实测，不是客户覆盖率、成熟度或商业效果。",
+        surface="workbench-home",
+        compact=True,
+    )
+
+    body = f"""<div class="wb p2s-icons">
+  <header class="wb-hero">
+    <p class="wb-eyebrow"><i class="ph ph-books" aria-hidden="true"></i>paper2skills · 母婴跨境电商 AI 决策知识库</p>
+    <h1>把论文读成能直接查的决策卡</h1>
+    <p class="wb-lead">{num(skill_count)} 张 Skill 卡由顶刊论文萃取而来，按方法域、业务主题、业务节点与场景手册四条路径组织；每张卡带来源、适用边界和可运行代码。</p>
+  </header>
+  <button class="wb-search" type="button" data-open-cmdk aria-haspopup="dialog" aria-label="打开搜索面板（⌘K）">
+    <i class="ph ph-file-search" aria-hidden="true"></i>
+    <span>搜索技能 / 业务节点 / 入口…</span>
+    <kbd class="kbd">⌘K</kbd>
+  </button>
+  <div class="wb-stats">{stats_html}</div>
+  {taxonomy_evidence}
+  <section class="wb-section">
+    <div class="wb-section-head"><h2>从这里开始</h2><p>八条主路径</p></div>
+    <div class="wb-grid">{''.join(entries)}</div>
+  </section>
+  <section class="wb-section">
+    <div class="wb-section-head"><h2>按方法域进入</h2><p>{domain_count} 个域 · 直达域内卡片</p></div>
+    <div class="wb-domains">{domain_html}</div>
+  </section>
+  <div class="wb-foot">
+    构建于 <code>{html.escape(build_date)}</code> · 另见 <a href="solutions/index.html">系统架构方案</a>、<a href="agents.html">智能体目录</a>、<a href="roles/index.html">岗位与责任节点</a>、<a href="value-stream/index.html">价值流与经营链</a>。
+  </div>
+</div>"""
+    return html_page("知识工作台", body, "", active_nav="index")
+
+
 def render_domain_index_page(
     domain_index_cards: list[str], domain_count: int
 ) -> str:
@@ -1045,10 +790,6 @@ def render_domain_index_page(
     body = f"""<h1>按领域浏览</h1>
 <p class='page-lead'>从技术领域进入，每个领域包含 Skill 卡片、引用关系和业务场景。不熟悉领域名称？按业务方向选择：</p>
 {taxonomy_evidence}
-<div style="margin:20px 0;padding:14px 18px;background:#fff;border:1px solid #e5c7ca;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-  <div><span style="font-size:13px;font-weight:700;color:#B5323E">知识领域当前可公开浏览</span><span style="font-size:12px;color:#6b7280;margin-left:8px">企业真实数据接入、私有范围与交付物需在试点前确认</span></div>
-  <a href="../pricing.html" style="padding:7px 16px;background:#B5323E;color:#fff;border-radius:7px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap">查看接入方案 →</a>
-</div>
 <div class='domain-biz-tags' style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px'>
   <a href='04-供应链.html' class='domain-tag'>供应链&amp;库存</a>
   <a href='13-广告分析.html' class='domain-tag'>广告&amp;归因</a>
@@ -1176,12 +917,12 @@ def _render_playbook_progress_page(playbooks: list) -> str:
   .prog-step{{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:var(--bg)}}
   .prog-step.done{{background:var(--green-bg)}}
   .prog-step-num{{width:20px;height:20px;border-radius:4px;background:var(--panel-2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);flex-shrink:0;font-family:var(--font-num)}}
-  .prog-step.done .prog-step-num{{background:var(--green);color:#FFFFFF}}
+  .prog-step.done .prog-step-num{{background:var(--green);color:var(--panel)}}
   .prog-step-title{{font-size:12.5px;color:var(--ink-2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
   .prog-step-status{{font-size:12px;flex-shrink:0;color:var(--muted)}}
   .prog-step.done .prog-step-status{{color:var(--green-dark);font-weight:600}}
   .prog-actions{{display:flex;gap:8px;flex-wrap:wrap}}
-  .prog-btn-open{{display:inline-flex;align-items:center;padding:6px 14px;background:var(--accent);color:#FFFFFF!important;border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none!important}}
+  .prog-btn-open{{display:inline-flex;align-items:center;padding:6px 14px;background:var(--accent);color:var(--panel)!important;border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none!important}}
   .prog-btn-open:hover{{background:var(--accent-dark)}}
   .prog-btn-export,.prog-btn-reset{{padding:6px 12px;background:var(--panel-2);border:1px solid var(--line-strong);border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink-2);font-family:var(--font)}}
   .prog-btn-export:hover{{border-color:var(--accent);color:var(--accent-dark)}}

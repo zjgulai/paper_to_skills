@@ -12,7 +12,9 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 
-DEFAULT_RUNTIME_ROUTES = ("/auth/login",)
+# The site ships no server-rendered routes, so nothing may be excused from the
+# static link gate by default; pass --allow-runtime-route for a deliberate case.
+DEFAULT_RUNTIME_ROUTES: tuple[str, ...] = ()
 REFERENCE_ATTRIBUTES = {
     "a": ("href",),
     "form": ("action",),

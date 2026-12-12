@@ -74,16 +74,21 @@ def test_static_reference_contract_reports_each_unknown_target():
 
 def test_generated_html_crawler_distinguishes_runtime_route_from_missing_file(tmp_path):
     checker = _load_link_checker()
+    assert checker.DEFAULT_RUNTIME_ROUTES == ()
     (tmp_path / "ok.html").write_text("<p>ok</p>", encoding="utf-8")
     (tmp_path / "index.html").write_text(
         '<a href="ok.html">ok</a>'
         '<a href="missing.html">missing</a>'
-        '<a href="/auth/login?next=/pricing.html">login</a>',
+        '<a href="/server/session">session</a>',
         encoding="utf-8",
     )
 
-    report = checker.check_internal_links(tmp_path)
+    report = checker.check_internal_links(tmp_path, runtime_routes=("/server/session",))
 
     assert report["missing_count"] == 1
     assert report["missing"][0]["resolved"] == "missing.html"
     assert report["skipped"]["runtime_route"] == 1
+
+    unexcused = checker.check_internal_links(tmp_path)
+    assert unexcused["missing_count"] == 2
+    assert unexcused["skipped"].get("runtime_route", 0) == 0

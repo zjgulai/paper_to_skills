@@ -190,10 +190,21 @@ class PortalIdentityBridgeContractTests(unittest.TestCase):
         self.assertEqual(anonymous["current_role"], "visitor")
         self.assertEqual(anonymous["identity_contract"], "portal_assertion_v2_isolated_candidate")
         self.assertEqual(member["current_role"], "feishu_user")
-        self.assertFalse(member["capabilities"]["skill_api"]["action_enabled"])
+        self.assertFalse(member["capabilities"]["mas_execution"]["action_enabled"])
         self.assertEqual(pilot["current_role"], "enterprise_pilot")
-        self.assertTrue(pilot["capabilities"]["skill_api"]["action_enabled"])
-        self.assertFalse(pilot["capabilities"]["agent_analysis"]["action_enabled"])
+        self.assertFalse(pilot["capabilities"]["mas_execution"]["action_enabled"])
+        truth = json.loads((SERVICE_ROOT / "capabilities.json").read_text(encoding="utf-8"))
+        for role_name, snapshot in (("feishu_user", member), ("enterprise_pilot", pilot)):
+            for capability_id, item in snapshot["capabilities"].items():
+                with self.subTest(role=role_name, capability_id=capability_id):
+                    self.assertEqual(
+                        item["role_allowed"],
+                        role_name in truth["capabilities"][capability_id]["allowed_roles"],
+                    )
+                    self.assertEqual(
+                        item["action_enabled"],
+                        item["role_allowed"] and item["status"] != "unavailable",
+                    )
         self.assertNotIn(self.MEMBER, json.dumps(member))
         self.assertNotIn(self.PILOT, json.dumps(pilot))
 

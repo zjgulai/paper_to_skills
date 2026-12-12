@@ -13,6 +13,7 @@ OUT     := $(ROOT)/playbook
 PYTHON  ?= python3
 BUILD   := paper2skills-skills/playbook-generator/scripts/build_playbook.py
 CHECK   := paper2skills-skills/playbook-generator/scripts/check_internal_links.py
+TOKENS  := paper2skills-skills/playbook-generator/scripts/lint_design_tokens.py
 CONTRACT_TESTS := mas/tests paper2skills-services/tests paper2skills-skills/playbook-generator/tests
 
 # --- 唯一发布链路（2026-12-08 用户裁定：81.68.192.59 上的 paper2skills-workbench 栈，域名 skill.sagegogo.com）---
@@ -35,12 +36,12 @@ GIT_DIRTY  := $(shell git status --porcelain 2>/dev/null | head -1)
 REL_TAG    ?= $(GIT_SHA)$(if $(GIT_DIRTY),-dirty)
 SSH         = ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new $(SSH_HOST)
 
-.PHONY: build lint contract-tests check live-gate deploy clean help
+.PHONY: build lint lint-tokens contract-tests check live-gate deploy clean help
 
 help:
 	@echo "paper2skills 常用命令:"
 	@echo "  make build   — 构建静态网站到 playbook/"
-	@echo "  make lint    — 内链完整性检查"
+	@echo "  make lint    — 设计 token 一致性 + 内链完整性检查（均先 build）"
 	@echo "  make contract-tests — 运行 MAS、服务与生成器合同测试"
 	@echo "  make check   — build + lint 完整校验"
 	@echo "  make live-gate — 只校验发布授权与发布溯源，不做任何动作"
@@ -48,7 +49,7 @@ help:
 	@echo "                 可选 REL_TAG=<标签> 覆盖发布标签；默认 <commit 短哈希 12 位>，工作树脏时追加 -dirty"
 	@echo "                 （P2S_TAG 是服务端 compose 读的环境变量，由本目标从 REL_TAG 传入，本地传它无效）"
 	@echo "                 工作树脏时须另加 P2S_ALLOW_DIRTY=1，否则拒绝发布"
-	@echo "                 顺序：门禁 → 校验 → 打包 → 上传比对 → 建回滚点 → 覆盖 → 发布 → 首跳检查"
+	@echo "                 顺序：门禁 → 校验 → 打包 → 上传比对 → 建回滚点 → 落代码+剪包外残留+文件数硬门禁 → 发布 → 首跳检查"
 	@echo " 机器相关取值（P2S_SSH_KEY、PYTHON 等）写进仓库外的 Makefile.local，本文件不硬编码个人路径"
 	@echo "  make clean   — 清理 __pycache__ 和 .DS_Store"
 
@@ -57,10 +58,17 @@ build:
 	$(PYTHON) $(BUILD) --root $(ROOT) --vault $(VAULT) --out $(OUT)
 	@$(PYTHON) -c "import json;r=json.load(open('$(OUT)/build-report.json'));print('>>> Build complete: %s Skills / %s Domains / %s Edges' % (r['skill_pages'],r['domains'],r['edges']))"
 
-lint: build
+lint: build lint-tokens
 	@echo ">>> Checking internal links..."
-	$(PYTHON) $(CHECK) $(OUT) 2>&1 | python3 -c "import sys,json;d=json.load(sys.stdin);sys.exit(0 if d['missing_count']==0 else 1)" \
+	$(PYTHON) $(CHECK) $(OUT) 2>&1 | $(PYTHON) -c "import sys,json;d=json.load(sys.stdin);sys.exit(0 if d['missing_count']==0 else 1)" \
 		&& echo ">>> Links OK" || (echo ">>> BROKEN LINKS FOUND" && exit 1)
+
+# 设计 token 一致性：只拦 chrome 里的未登记裸色。卡片正文的色值是被讲述的知识
+# （对比度夹具、绘图调色板、品牌色引用），不是样式，所以不参与判定。
+lint-tokens: build
+	@echo ">>> Checking design tokens..."
+	$(PYTHON) $(TOKENS) $(OUT) \
+		&& echo ">>> Design tokens OK" || (echo ">>> 站点 chrome 有未登记的裸色，见上方清单" && exit 1)
 
 contract-tests:
 	$(PYTHON) -m pytest -o addopts='' -q $(CONTRACT_TESTS)
@@ -108,9 +116,15 @@ deploy: live-gate check
 		echo "✓ 双端 sha 一致 $$L"
 	@echo ">>> [3/7] 回滚点（**覆盖任何东西之前**）：给在跑容器的实际镜像打 pre-$(NOW) 并读出旧 build-report 验证，同时备份旧 deploy/"
 	@$(call REMOTE,pre-tag)
-	@echo ">>> [4/7] 落代码（data/ 在卷上，不属于本次覆盖范围）+ AppleDouble 兜底清理..."
-	@$(call REMOTE,extract)
-	@echo ">>> 本地 playbook 文件数 = $$(find playbook -type f | wc -l)（应与上一行服务端计数相等）"
+	@echo ">>> [4/7] 落代码 + 包外残留剪枝 + 文件数硬门禁..."
+	@set -e; \
+		out=$$($(call REMOTE,extract)); \
+		printf '%s\n' "$$out"; \
+		srv=$$(printf '%s\n' "$$out" | sed -n 's/^PLAYBOOK_COUNT=//p' | tail -n 1); \
+		loc=$$(find playbook -type f ! -name '.DS_Store' ! -name '._*' | wc -l | tr -d ' '); \
+		[ -n "$$srv" ] || { echo "✗ 服务端未回传 PLAYBOOK_COUNT，无法比对文件数"; exit 1; }; \
+		echo ">>> playbook 文件数硬门禁：服务端=$$srv 本地=$$loc"; \
+		[ "$$srv" = "$$loc" ] || { echo "✗ 服务端 $$srv ≠ 本地 $$loc——剪枝未生效或包内清单不完整，禁止构建镜像"; exit 1; }
 	@echo ">>> [5/7] 构建并以不可变标签 $(REL_TAG) 发布..."
 	@$(call REMOTE,up)
 	@echo ">>> [6/7] 服务端容器状态..."

@@ -3,7 +3,7 @@
 
 用法
     python3 paper2skills-skills/playbook-generator/scripts/validate_taxonomy_assets.py
-    python3 ... --self-test        # 故意注入 24 类违规，确认门禁真的会红
+    python3 ... --self-test        # 逐类注入违规，确认门禁真的会红（类数动态，末行打印 N/N）
 
 退出码 0 = 全部通过；1 = 存在违规。构建期（build_playbook.py）与 CI 均可调用。
 实测耗时（2026-10-01）：主检查 ~2 s，`--self-test` ~30 s。
@@ -329,6 +329,20 @@ def validate_biz_map(node_by_id, role_enum, vs_enum, cards, ps, gold, chain_enum
     if not skills:
         return [], ["[MAP-EMPTY] skill_biz_map.yaml 存在但 skills 为空"], {}
 
+    # 头部三个自述键必须由 skills 实算复核。合并批按行替换 YAML，绕过了 apply_adjudication.serialize()，
+    # 于是头部停在旧值、且此前没有任何门禁读它——这份文件在对自己撒谎而无人报警。
+    # 判 FAIL 而非棘轮 WARN：与自身数据不符的自述不存在「存量合法」可言。
+    n_bvs = sum(1 for v in skills.values() if v.get("lane") == "bvs")
+    hdr_bad = [(k, doc.get(k), want) for k, want in
+               (("adjudicated_total", len(skills)),
+                ("lane_bvs", n_bvs),
+                ("lane_capability", len(skills) - n_bvs))
+               if doc.get(k) != want]
+    if hdr_bad:
+        merr.append("[MAP-HEADER] 头部自述与 skills 实算不符："
+                    + "; ".join(f"{k} 头部 {got!r} vs 实算 {want}" for k, got, want in hdr_bad)
+                    + "（按行改地图须同步这三个键，或走 apply_adjudication.serialize() 整篇写入）")
+
     card_domains = {}
     for dom in sorted(os.listdir(VAULT)):
         dpath = os.path.join(VAULT, dom)
@@ -458,7 +472,7 @@ def validate_biz_map(node_by_id, role_enum, vs_enum, cards, ps, gold, chain_enum
         merr.append("[MAP-GOLD] 与金标准冲突 " + str(len(disagree)) + " 条："
                     + "; ".join(f"{s}: 金标{w} vs 裁决{g}" for s, w, g in disagree[:6]))
 
-    n_bvs = sum(1 for v in skills.values() if v.get("lane") == "bvs")
+    # n_bvs 复用函数开头为 [MAP-HEADER] 算的那一次，避免同一 lane 判据在函数里存两份
     # scan() 会读全库 1374 张卡，必须只扫一次。原来写在 `for k in skills if k in {…scan(VAULT)…}`
     # 里，右侧集合每条记录重新求值一次 → 1353 次全库扫描（实测 186 万次文件读、单次门禁 135 秒、
     # self-test 拖到 45 分钟），数字仍正确但慢到没人愿意每批都跑。
@@ -677,7 +691,11 @@ def main():
         llm_id = pick(lambda v: v.get("label_source") == "llm", "llm 标注记录")
         tgt = bvs_id or next(iter(sorted(sk0)))
         ev_tgt = llm_id or tgt
-        mk("地图·幽灵卡片", "ghost", lambda sk: sk.__setitem__("Skill-Does-Not-Exist", {"lane": "bvs", "biz_primary": "CO-03"}))
+        # tag 必须钉 [MAP-NOSKILL]：这条变异新增了一条记录，头部自述随即不符，
+        # 若沿用 mk() 的默认 tag="*"，本类会红在 [MAP-HEADER] 上而 NOSKILL 是否有效无人知晓。
+        mk("地图·幽灵卡片", "ghost",
+           lambda sk: sk.__setitem__("Skill-Does-Not-Exist", {"lane": "bvs", "biz_primary": "CO-03"}),
+           "[MAP-NOSKILL]")
         if bvs_id:
             mk("地图·bvs缺主节点", "noprim", lambda sk, i=bvs_id: sk[i].__setitem__("biz_primary", None))
             mk("地图·role_node 手填偏离", "derive", lambda sk, i=bvs_id: sk[i].__setitem__("role_node", "C-018"))
@@ -739,6 +757,21 @@ def main():
         mk("地图·与金标准冲突", "gold", lambda sk, g=gold_sid: sk[g].update(
             {"biz_primary": "IO-01", "role_node": "UNMAPPED", "role_basis": "none",
              "role_fallback_agt": "AGT-007"}), "[MAP-GOLD]")
+
+        # 头部变异必须走整篇级夹具：mk() 只改 d["skills"]，够不到 adjudicated_total 这类顶层键，
+        # 复用它来注入的话，[MAP-HEADER] 的「变红」其实是别的变异顺带造成的巧合。
+        def mkh(label, key, fn, tag):
+            d = copy.deepcopy(map_base)
+            fn(d)
+            path = f"/tmp/map_mut_{os.getpid()}_{key}.yaml"
+            with open(path, "w", encoding="utf-8") as fh:
+                yaml.safe_dump(d, fh, allow_unicode=True, sort_keys=False)
+            map_mut.append((label, path, tag))
+        # 只让 adjudicated_total 落后 1 条，skills 与另两个 lane 计数保持自洽
+        # → 变红只能来自头部比对本身，而不是搭 lane 不符的便车（同 trunc 那次的取证思路）。
+        mkh("地图·头部自述陈旧", "hdr",
+            lambda d: d.__setitem__("adjudicated_total", len(d.get("skills") or {}) - 1),
+            "[MAP-HEADER]")
     red = 0
     for name, fn in mutations:
         s2, n2, l2, g2 = (copy.deepcopy(x) for x in (schema, nodes_doc, lex_doc, gold))

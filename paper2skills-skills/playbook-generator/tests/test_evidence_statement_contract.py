@@ -93,15 +93,13 @@ class EvidenceStatementContractTests(unittest.TestCase):
         self.assertIn("config/agents_data.py#agent-example", rendered)
         self.assertIn("Not a live result.", rendered)
 
-    def test_skill_agent_and_maturity_share_one_statement_contract(self) -> None:
+    def test_skill_and_agent_share_one_statement_contract(self) -> None:
         skill_html = build_playbook.render_skill_page(make_skill(0))
         agent_html = build_playbook.render_agents_page({})
-        maturity_html = build_playbook.render_maturity_report(1374, 15347, 25)
 
         for surface, document in (
             ("skill", skill_html),
             ("agent", agent_html),
-            ("maturity", maturity_html),
         ):
             with self.subTest(surface=surface):
                 self.assertIn('data-evidence-contract="paper2skills.statement.v1"', document)

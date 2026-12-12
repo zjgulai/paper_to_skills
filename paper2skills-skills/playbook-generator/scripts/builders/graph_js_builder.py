@@ -1,4 +1,4 @@
-"""Graph JS asset builders for paper2skills Playbook — Warm Rose Editorial Palette."""
+"""Graph JS asset builders for paper2skills Playbook — Lapis Editorial Palette."""
 from __future__ import annotations
 
 
@@ -30,9 +30,9 @@ def build_ego_graph_js() -> str:
     if (!raw) return;
 
     const edgeCfg = {
-      prerequisite: '#A8485B',
-      combinable:   '#266346',
-      extension:    '#945016',
+      prerequisite: 'var(--edge-prerequisite)',
+      combinable:   'var(--edge-combinable)',
+      extension:    'var(--edge-extension)',
     };
 
     const neighborIds = new Set([centerId]);
@@ -48,7 +48,7 @@ def build_ego_graph_js() -> str:
     if (neighborIds.size <= 1) {
       d3.select(svg).append('text')
         .attr('x', W / 2).attr('y', H / 2)
-        .attr('text-anchor', 'middle').attr('fill', '#6E5A5E').attr('font-size', 12)
+        .attr('text-anchor', 'middle').style('fill', 'var(--graph-muted)').attr('font-size', 12)
         .text('无关联 Skill');
       return;
     }
@@ -68,7 +68,7 @@ def build_ego_graph_js() -> str:
     const linkEl = sel.append('g').selectAll('line')
       .data(egoLinks)
       .join('line')
-      .attr('stroke', d => edgeCfg[d.type] || '#D5BDBB')
+      .style('stroke', d => edgeCfg[d.type] || 'var(--edge-neutral)')
       .attr('stroke-width', 1.5)
       .attr('stroke-opacity', 0.75);
 
@@ -82,8 +82,8 @@ def build_ego_graph_js() -> str:
 
     nodeEl.append('circle')
       .attr('r', d => d.id === centerId ? 10 : 7)
-      .attr('fill', d => d.id === centerId ? '#A8485B' : '#7A544B')
-      .attr('stroke', '#FFFFFF')
+      .style('fill', d => d.id === centerId ? 'var(--node-center)' : 'var(--node-neighbor)')
+      .style('stroke', 'var(--node-ring)')
       .attr('stroke-width', 1.5)
       .attr('fill-opacity', d => d.id === centerId ? 1 : 0.85);
 
@@ -91,7 +91,7 @@ def build_ego_graph_js() -> str:
       .attr('dy', d => d.id === centerId ? -13 : -10)
       .attr('text-anchor', 'middle')
       .attr('font-size', 12)
-      .attr('fill', d => d.id === centerId ? '#863445' : '#4A3A3D')
+      .style('fill', d => d.id === centerId ? 'var(--label-center)' : 'var(--label-neighbor)')
       .attr('font-weight', d => d.id === centerId ? '600' : '500')
       .text(d => {
         const label = d.id.replace(/^Skill-/, '').replace(/-/g, ' ');
@@ -126,7 +126,7 @@ def build_ego_graph_js() -> str:
 
 
 def build_graph_js() -> str:
-    """Return the D3 force graph JS bundle with Warm Rose Editorial palette."""
+    """Return the D3 force graph JS bundle with the Lapis Editorial palette."""
     return r"""
 document.addEventListener('DOMContentLoaded', function () {
 (function () {
@@ -157,8 +157,14 @@ document.addEventListener('DOMContentLoaded', function () {
       .filter(l => nodeIdSet.has(l.source) && nodeIdSet.has(l.target));
 
     const domains = [...new Set(nodes.map(n => n.domain))].sort();
-    const warmPalette = ['#A8485B', '#7A544B', '#266346', '#945016', '#5E4B4F', '#863445', '#B85D6F'];
-    const colour = d3.scaleOrdinal(warmPalette).domain(domains);
+    // Tokens, not literals: a theme flip re-colours the canvas with no re-render.
+    // Slots are ordered so adjacent domains differ by >=30 degrees of hue (DESIGN.md §1.7).
+    const domainPalette = [
+      'var(--domain-1)', 'var(--domain-2)', 'var(--domain-3)', 'var(--domain-4)',
+      'var(--domain-5)', 'var(--domain-6)', 'var(--domain-7)', 'var(--domain-8)',
+      'var(--domain-9)', 'var(--domain-10)', 'var(--domain-11)', 'var(--domain-12)',
+    ];
+    const colour = d3.scaleOrdinal(domainPalette).domain(domains);
 
     const degree = {};
     links.forEach(l => {
@@ -177,9 +183,9 @@ document.addEventListener('DOMContentLoaded', function () {
     svg.call(d3.zoom().scaleExtent([0.1, 6]).on('zoom', e => g.attr('transform', e.transform)));
 
     const edgeCfg = {
-      prerequisite: { stroke: '#A8485B', dasharray: null, width: 1.5 },
-      combinable:   { stroke: '#266346', dasharray: '5,3', width: 1 },
-      extension:    { stroke: '#945016', dasharray: '2,4', width: 1 },
+      prerequisite: { stroke: 'var(--edge-prerequisite)', dasharray: null, width: 1.5 },
+      combinable:   { stroke: 'var(--edge-combinable)', dasharray: '5,3', width: 1 },
+      extension:    { stroke: 'var(--edge-extension)', dasharray: '2,4', width: 1 },
     };
 
     const visible = { prerequisite: true, combinable: true, extension: false };
@@ -204,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const linkEl = g.append('g').selectAll('line')
       .data(links)
       .join('line')
-      .attr('stroke', d => (edgeCfg[d.type] || edgeCfg.prerequisite).stroke)
+      .style('stroke', d => (edgeCfg[d.type] || edgeCfg.prerequisite).stroke)
       .attr('stroke-width', d => (edgeCfg[d.type] || edgeCfg.prerequisite).width)
       .attr('stroke-dasharray', d => (edgeCfg[d.type] || edgeCfg.prerequisite).dasharray)
       .attr('stroke-opacity', 0.5)
@@ -214,8 +220,8 @@ document.addEventListener('DOMContentLoaded', function () {
       .data(nodes)
       .join('circle')
       .attr('r', d => rScale(degree[d.id] || 0))
-      .attr('fill', d => colour(d.domain))
-      .attr('stroke', '#FFFFFF')
+      .style('fill', d => colour(d.domain))
+      .style('stroke', 'var(--node-ring)')
       .attr('stroke-width', 1.5)
       .attr('cursor', 'pointer')
       .call(d3.drag()

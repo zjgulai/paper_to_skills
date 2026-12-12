@@ -1015,15 +1015,6 @@ def build_full_commercial_claim_audit(
 
     static_claims = [
         (
-            "static:homepage-diagnosis-contract",
-            "homepage",
-            "首页只组织证据计划、数据缺口与人工确认边界；接口失败时不生成替代结论。",
-            "fact",
-            "paper2skills-services/app.py#DiagnosisRequest",
-            "仅证明本地候选契约；生产可用性仍以能力真值为准。",
-            ["homepage:diagnosis-contract"],
-        ),
-        (
             "static:skill-index-boundary",
             "skill-card",
             "索引卡中的业务映射和量化结果属于待验证内容。",
@@ -1060,20 +1051,11 @@ def build_full_commercial_claim_audit(
             ["solution:index:commercial-scope"],
         ),
         (
-            "static:ai-roadmap-boundary",
-            "ai-roadmap",
-            "旧路线图中的量化收益、客户案例与岗位替代叙事暂停公开。",
-            "example",
-            "build_playbook.py#render_roadmap_page",
-            "恢复发布前必须补齐样本、基线、时间窗、币种、方法与来源。",
-            ["ai-roadmap:commercial-scope"],
-        ),
-        (
             "static:chat-capability-boundary",
             "chat",
             "对话页只展示失败关闭的产品结构。",
             "fact",
-            "paper2skills-services/capabilities.json#chat_analysis",
+            "paper2skills-services/capabilities.json#public_knowledge",
             "只证明受控构建中的能力契约，不证明生产服务可用。",
             ["chat:capability-boundary"],
         ),
@@ -1113,24 +1095,6 @@ def build_full_commercial_claim_audit(
             "不证明服务端执行、客户采用或业务结果。",
             ["playbook-progress:local-state-boundary"],
         ),
-        (
-            "static:pricing-capability-boundary",
-            "pricing",
-            "接入页只陈述当前公开体验和受控试点边界。",
-            "fact",
-            "paper2skills-services/capabilities.json",
-            "不是购买合同、自动开通承诺或 SLA。",
-            ["pricing:capability-boundary"],
-        ),
-        (
-            "static:privacy-retention-contract",
-            "privacy",
-            "隐私页中的应用级保留规则来自受控源代码契约。",
-            "fact",
-            "paper2skills-services/app.py#retention-contract",
-            "不覆盖尚无生产回执的代理、安全或基础设施日志。",
-            ["privacy:retention-contract"],
-        ),
     ]
     for claim_id, surface, text, statement_type, source, boundary, statement_ids in static_claims:
         add_claim(
@@ -1142,18 +1106,6 @@ def build_full_commercial_claim_audit(
             boundary=boundary,
             statement_ids=statement_ids,
         )
-    for playbook in sorted(playbooks, key=lambda item: str(item.get("id", ""))):
-        playbook_id = str(playbook.get("id", "")).strip()
-        if playbook_id:
-            add_claim(
-                claim_id=f"static:playbook:{playbook_id}:lead-capture",
-                surface="playbook",
-                text="预约 30 分钟 ROI 测算与 24h 回复均为接洽流程文案。",
-                statement_type="example",
-                source="build_playbook.py#render_tob_playbook.lead-capture",
-                boundary="不构成免费服务、响应时效或收益承诺。",
-                statement_ids=[f"playbook:{playbook_id}:commercial-scope"],
-            )
     for solution in sorted(solutions, key=lambda item: str(item.get("id", ""))):
         solution_id = str(solution.get("id", "")).strip()
         if solution_id:

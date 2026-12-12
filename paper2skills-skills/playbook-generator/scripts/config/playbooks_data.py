@@ -321,7 +321,7 @@ TOB_PLAYBOOKS = [
                 {
                     "id": "sc",
                     "label": "供应链",
-                    "color": "#2563eb",
+                    "color": "var(--domain-3)",
                     "inputs": [
                         {"id": "sku_count",    "label": "管理 SKU 数量",        "unit": "个",    "default": 60,      "min": 1,    "max": 5000,   "step": 10},
                         {"id": "stockout_rate","label": "当前断货率",            "unit": "%",     "default": 8,       "min": 0,    "max": 50,     "step": 0.5},
@@ -347,7 +347,7 @@ TOB_PLAYBOOKS = [
                 {
                     "id": "da",
                     "label": "数据分析师",
-                    "color": "#7c3aed",
+                    "color": "var(--domain-12)",
                     "inputs": [
                         {"id": "analyst_count",   "label": "数据分析师人数",      "unit": "人",    "default": 3,    "min": 1,   "max": 50,    "step": 1},
                         {"id": "analyst_salary",  "label": "分析师年均成本",      "unit": "万元/人","default": 40,  "min": 10,  "max": 200,   "step": 5},
@@ -368,7 +368,7 @@ TOB_PLAYBOOKS = [
                 {
                     "id": "ad",
                     "label": "广告优化师",
-                    "color": "#059669",
+                    "color": "var(--domain-7)",
                     "inputs": [
                         {"id": "monthly_adspend", "label": "月广告投放额",         "unit": "万元",  "default": 50,    "min": 1,   "max": 10000, "step": 5},
                         {"id": "wasted_pct",      "label": "估算无效消耗比例",     "unit": "%",     "default": 18,    "min": 0,   "max": 60,    "step": 1},

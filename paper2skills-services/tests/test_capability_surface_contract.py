@@ -44,7 +44,7 @@ class CapabilitySurfaceContractTests(unittest.TestCase):
     def test_agent_surface_is_a_read_only_catalog(self):
         html = GENERATOR.render_agents_page({})
 
-        self.assertFalse(GENERATOR.capability_is_actionable("agent_analysis"))
+        self.assertFalse(GENERATOR.capability_is_actionable("mas_execution"))
         self.assertIn("当前为只读规格目录", html)
         self.assertIn("当前静态页不上传或调用远端模型", html)
         self.assertIn("当前页面不发布演示输出，也不执行在线分析", html)
@@ -68,42 +68,35 @@ class CapabilitySurfaceContractTests(unittest.TestCase):
         self.assertNotIn("fetch('/api/agent'", html)
         self.assertNotIn("/api/mas/run", html)
 
-    def test_capability_page_and_settings_use_shared_gate(self):
-        capability_html = GENERATOR.render_capabilities_page()
-        settings_html = GENERATOR.render_settings_page()
-
-        self.assertIn("能力与权限说明", capability_html)
-        self.assertIn("访客", capability_html)
-        self.assertIn("飞书登录用户", capability_html)
-        self.assertIn("企业试点用户", capability_html)
-        self.assertIn("assets/capability-gate.js", capability_html)
-        self.assertIn("仅企业试点可保存", settings_html)
-        self.assertNotIn("/api/agent/check-limit", settings_html)
-
     def test_unavailable_login_surface_ships_no_login_or_identity_request(self):
         shell = GENERATOR.html_page("test", "<p>test</p>")
-        diagnostic = GENERATOR.render_diagnostic_page(1373, "2026-08-13")
+        workbench = GENERATOR.render_workbench_home(
+            skill_count=1373, domain_count=25, edge_count=15347, node_count=59,
+            playbook_count=37, workflow_count=32, domain_rows=[], build_date="2026-12-11",
+        )
 
-        self.assertFalse(GENERATOR.capability_is_actionable("feishu_login"))
-        for suffix, document in (("", shell), ("-d", diagnostic)):
-            with self.subTest(surface=suffix or "shell"):
+        for retired in ("feishu_login", "agent_analysis", "chat_analysis", "skill_api"):
+            with self.subTest(capability_id=retired):
+                self.assertFalse(GENERATOR.capability_is_actionable(retired))
+        for label, document in (("shell", shell), ("workbench", workbench)):
+            with self.subTest(surface=label):
                 elements = SurfaceElements(document).elements
                 widgets = [attrs for _, attrs in elements
-                           if attrs.get("id") == f"p2s-auth-widget{suffix}"]
+                           if attrs.get("id") == "p2s-auth-widget"]
                 self.assertEqual(len(widgets), 1)
                 self.assertIn("p2s-auth-boundary", (widgets[0].get("class") or "").split())
                 self.assertIn(">访客模式<", document)
                 self.assertIn("Portal 身份尚未映射到产品角色", document)
-                self.assertEqual(GENERATOR.render_auth_bootstrap(suffix), "")
                 self.assertFalse(any(tag == "a" and attrs.get("href") == "/auth/login"
                                      for tag, attrs in elements))
                 self.assertNotIn("/auth/login", document)
                 self.assertNotIn("/auth/me", document)
+                self.assertNotIn("/auth/logout", document)
 
     def test_shared_shell_does_not_ship_a_feishu_callback_request(self):
         shell = GENERATOR.html_page("test", "<p>test</p>")
         self.assertNotIn("/api/feishu-callback", shell)
-        self.assertIn("window.pbShareFeishu = function() { return false; };", shell)
+        self.assertNotIn("pbShareFeishu", shell)
 
 
 if __name__ == "__main__":

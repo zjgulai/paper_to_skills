@@ -160,18 +160,18 @@ def render_experts_index_page(
         chain_tags = _canvas_chain_tags(seat)
         if is_saturated:
             sat_badge = (
-                f"<span class='bz-chip' style='background:rgba(22,163,74,0.10);border-color:rgba(22,163,74,0.35);color:#15803d;'>"
+                f"<span class='bz-chip' style='background:var(--green-bg);border-color:var(--line-strong);color:var(--green-dark);'>"
                 f"职责满配 ({len(prim)}/{target_duties})</span>"
             )
             sat_tag = "职责满配"
         else:
             sat_badge = (
-                f"<span class='bz-chip' style='background:rgba(217,119,6,0.10);border-color:rgba(217,119,6,0.35);color:#b45309;'>"
+                f"<span class='bz-chip' style='background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber-dark);'>"
                 f"深化中 ({len(prim)}/{target_duties})</span>"
             )
             sat_tag = "深化中"
         chain_pills = sat_badge + "".join(
-            f"<span class='bz-chip' style='background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.25);'>{html.escape(t)}</span>"
+            f"<span class='bz-chip' style='background:var(--accent-bg);border-color:var(--line-accent);'>{html.escape(t)}</span>"
             for t in chain_tags
         )
         data_chains = html.escape("|".join(chain_tags + [sat_tag]))
@@ -205,7 +205,7 @@ def render_experts_index_page(
     filter_bar = (
         "<div id='expert-chain-filters' style='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;align-items:center;'>"
         "<input id='expert-search-input' type='search' placeholder='搜索席位号 / 花名 / 职责 / Skill…' "
-        "style='padding:5px 10px;border:1px solid rgba(148,163,184,0.5);border-radius:6px;font-size:13px;min-width:220px;' />"
+        "style='padding:5px 10px;border:1px solid var(--line-strong);border-radius:var(--r-sm);font-size:13px;min-width:220px;' />"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='ALL' style='cursor:pointer;font-weight:600;'>全部</button>"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='新品链' style='cursor:pointer;'>新品链</button>"
         "<button type='button' class='bz-chip expert-filter-btn' data-chain='持续链' style='cursor:pointer;'>持续链</button>"

@@ -152,23 +152,7 @@ class ResidualEvidenceContractTests(unittest.TestCase):
             "awaiting_enterprise_validation",
         )
 
-    def test_ai_roadmap_is_an_evidence_hold_not_a_customer_result_page(self) -> None:
-        document = build_playbook.render_roadmap_page({}, skill_count=1373)
-
-        self.assertIn('data-statement-id="ai-roadmap:commercial-scope"', document)
-        self.assertIn('data-evidence-surface="ai-roadmap"', document)
-        self.assertIn('data-evidence-contract="paper2skills.statement.v1"', document)
-        self.assertIn('data-evidence-status="awaiting_enterprise_validation"', document)
-        self.assertIn("待企业数据验证", document)
-        self.assertIn("build_playbook.py#_render_roadmap_page_unverified_archive", document)
-        self.assertIn("不构成客户结果、收益承诺、实施周期或销售材料", document)
-        self.assertIn("样本", document)
-        self.assertIn("基线", document)
-        self.assertNotIn("所有 ROI 数字来源于真实 A/B 实验或匿名客户案例", document)
-        self.assertNotIn("GMV +13%", document)
-        self.assertNotIn("3 名员工、72 小时", document)
-
-    def test_five_semantically_reviewed_pages_publish_visible_scopes(self) -> None:
+    def test_reviewed_pages_publish_visible_scopes(self) -> None:
         pages = {
             "chat:capability-boundary": build_playbook.render_chat_page(skill_count=10),
             "domains:index:taxonomy-boundary": build_playbook.render_domain_index_page(
@@ -187,8 +171,13 @@ class ResidualEvidenceContractTests(unittest.TestCase):
                     ]
                 )
             ),
-            "pricing:capability-boundary": build_playbook.render_pricing_page(10),
-            "privacy:retention-contract": build_playbook.render_privacy_page(),
+            "workbench:index:taxonomy-boundary": build_playbook.render_workbench_home(
+                skill_count=10, domain_count=1, edge_count=20, node_count=3,
+                playbook_count=1, workflow_count=1,
+                domain_rows=[{"name": "01-因果推断", "slug": "01-因果推断",
+                              "count": 4, "color": "var(--domain-1)"}],
+                build_date="2026-12-11",
+            ),
         }
 
         for statement_id, document in pages.items():
