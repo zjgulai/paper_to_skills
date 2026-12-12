@@ -405,8 +405,9 @@ TOPIC_CARD_COLORS = {
 _TOPIC_PATTERNS = ["dots", "wave", "grid", "hex", "circuit"]
 
 # ── 分类色板（DESIGN.md §1.7）─────────────────────────────────────────
-# 12 色等明度等彩度（oklch 53.5% / 0.085），槽位顺序与 css_builder 的 --domain-1..12 一致。
-# 相邻槽位色相差 ≥30°，所以按渲染顺序取模即可保证同屏相邻分类不撞色——勿按色相重排此表。
+# 12 色等明度等彩度（oklch 53.5% / 0.085），这三张表是 --domain-1..12 的**唯一出处**：
+# css_builder 的浅色块与暗色块都由它们生成，不再有手抄副本（见 ADR-2026-12-13 §2.1）。
+# 相邻槽位色相差 ≥30°，所以按渲染顺序取模即可保证同屏相邻分类不撞色——勿按色相重排这三张表。
 CATEGORY_RAMP = [
     "#586B9F", "#8C6530", "#357598", "#965D41", "#187C81", "#995857",
     "#2D7D67", "#925874", "#697437", "#845C8B", "#4B7A4F", "#736298",
@@ -414,6 +415,11 @@ CATEGORY_RAMP = [
 CATEGORY_TINTS = [
     "#E5F0FF", "#FFEDD5", "#D9F5FF", "#FFE9DB", "#D3F9FA", "#FFE7E5",
     "#D7F9ED", "#FFE6F4", "#EDF4D8", "#FDE8FF", "#E1F8E1", "#F3EBFF",
+]
+# 暗色模式下的同槽位提亮版（L 抬高以保住 #151D32 恒暗面板上的 3:1 描底线）。
+CATEGORY_RAMP_DARK = [
+    "#8BA0D7", "#C39965", "#6BAAD0", "#CE9174", "#59B2B6", "#D28C89",
+    "#66B39B", "#CB8CA9", "#9CA96B", "#BB90C1", "#7FB082", "#A896D0",
 ]
 CATEGORY_DEFAULT = CATEGORY_RAMP[0]
 CATEGORY_N = len(CATEGORY_RAMP)

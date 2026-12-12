@@ -1,9 +1,20 @@
 """CSS asset builder for paper2skills Playbook — Warm Rose Editorial System."""
 from __future__ import annotations
 
+from builders.site_config import CATEGORY_RAMP, CATEGORY_RAMP_DARK
+
+
+def _domain_token_lines(hexes: list[str]) -> str:
+    """Render one `--domain-N` declaration per ramp entry, for sentinel substitution.
+
+    The CSS used to hand-copy these 24 values, so reordering the ramp in Python
+    silently desynced the stylesheet with no gate to catch it (ADR-2026-12-13 §2.1).
+    """
+    return "\n".join(f"  --domain-{i + 1}: {value};" for i, value in enumerate(hexes))
+
 
 def build_css() -> str:
-    return """
+    return ("""
 /* ═══════════════════════════════════════════════════════════════════════════
    paper2skills Playbook — Lapis × Stripe Design System (v7)
    Lapis Pigment (#586B9F) · Alabaster Paper (#F1F4FD) · Deep Ink (#151D32)
@@ -161,18 +172,7 @@ def build_css() -> str:
   --label-center:      #485987;
   --label-neighbor:    #35436A;
   --graph-muted:       #485987;
-  --domain-1: #586B9F;
-  --domain-2: #8C6530;
-  --domain-3: #357598;
-  --domain-4: #965D41;
-  --domain-5: #187C81;
-  --domain-6: #995857;
-  --domain-7: #2D7D67;
-  --domain-8: #925874;
-  --domain-9: #697437;
-  --domain-10: #845C8B;
-  --domain-11: #4B7A4F;
-  --domain-12: #736298;
+  /*__P2S_DOMAIN_LIGHT__*/
 }
 
 /* ── Dark mode — Lapis 400 becomes the primary (per the palette card) ──────── */
@@ -262,18 +262,7 @@ def build_css() -> str:
   --label-center:      #F1F4FD;
   --label-neighbor:    #C6D2F1;
   --graph-muted:       #A7B8E4;
-  --domain-1: #8BA0D7;
-  --domain-2: #C39965;
-  --domain-3: #6BAAD0;
-  --domain-4: #CE9174;
-  --domain-5: #59B2B6;
-  --domain-6: #D28C89;
-  --domain-7: #66B39B;
-  --domain-8: #CB8CA9;
-  --domain-9: #9CA96B;
-  --domain-10: #BB90C1;
-  --domain-11: #7FB082;
-  --domain-12: #A896D0;
+  /*__P2S_DOMAIN_DARK__*/
 }
 
 ::selection {
@@ -2050,4 +2039,5 @@ tr:hover td { background: var(--panel-2); }
   body { background: #FFFFFF; }
   .content { padding: 0 !important; max-width: 100% !important; }
 }
-"""
+""".replace("  /*__P2S_DOMAIN_LIGHT__*/", _domain_token_lines(CATEGORY_RAMP))
+    .replace("  /*__P2S_DOMAIN_DARK__*/", _domain_token_lines(CATEGORY_RAMP_DARK)))

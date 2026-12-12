@@ -36,6 +36,7 @@ from builders.site_config import (
     _WF_DEFAULT_COLORS,
     _WF_PATTERNS,
     make_pattern_svg,
+    ramp_var,
     svg_to_css_bg,
 )
 from builders.evidence_audit import render_evidence_statement
@@ -384,11 +385,13 @@ def _render_roi_calculator(calc: dict[str, Any] | None) -> str:
 
     sections = calc.get("sections", [])
 
+    # Sections bind a ramp colour, not a slot number: ramp_var resolves it to the token
+    # whose value follows the theme, and the binding survives any future ramp reorder.
     tabs_html = "".join(
         "<button class='calc-tab{active}' data-sec='{sid}' style='--tc:{color}'>{label}</button>".format(
             active=" active" if i == 0 else "",
             sid=html.escape(sec["id"]),
-            color=html.escape(sec["color"]),
+            color=html.escape(ramp_var(sec["color"])),
             label=html.escape(sec["label"]),
         )
         for i, sec in enumerate(sections)
@@ -424,7 +427,7 @@ def _render_roi_calculator(calc: dict[str, Any] | None) -> str:
         ).format(
             active=active_cls,
             sid=html.escape(sec["id"]),
-            color=html.escape(sec["color"]),
+            color=html.escape(ramp_var(sec["color"])),
             inputs=inputs_html,
         )
 
