@@ -58,6 +58,9 @@ def build_css() -> str:
   --line:         #E2E8F9;
   --line-strong:  #C6D2F1;
   --line-accent:  #A7B8E4;
+  /* chip 描边专用：--line/--line-strong/--line-accent 对底色对比只有 1.11–1.80:1，
+     达不到 WCAG 非文本 3:1；本令牌浅色 3.05:1、暗色 3.93:1（对各自主题底色实算）。 */
+  --chip-line:    #7A8CB8;
 
   --accent:       #586B9F;
   --accent-dark:  #485987;
@@ -194,6 +197,7 @@ def build_css() -> str:
   --line:         #35436A;
   --line-strong:  #485987;
   --line-accent:  #6F84B9;
+  --chip-line:    #8496C2;
 
   --accent:       #8A9FD3;
   --accent-dark:  #A7B8E4;
@@ -751,13 +755,13 @@ p:last-child { margin-bottom: 0; }
 .tag {
   display: inline-flex; align-items: center;
   padding: 3px 9px; background: var(--panel-2);
-  border: 1px solid var(--line); border-radius: var(--r-xs);
+  border: 1px solid var(--chip-line); border-radius: var(--r-xs);
   font-size: 12px; color: var(--ink-2);
   text-decoration: none; font-weight: var(--w-strong); white-space: nowrap;
   transition: background var(--t), border-color var(--t);
 }
 .tag:hover { background: var(--panel-3); border-color: var(--line-strong); text-decoration: none; }
-.tag.topic { background: var(--green-bg); color: var(--green-dark); border-color: var(--line); }
+.tag.topic { background: var(--green-bg); color: var(--green-dark); border-color: var(--chip-line); }
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
 
 /* ── Skill Detail Page (Editorial Two-Column) ── */
@@ -823,7 +827,7 @@ p:last-child { margin-bottom: 0; }
   display: inline-flex; align-items: center;
   padding: 3px 10px;
   background: var(--accent-bg);
-  border: 1px solid var(--line-accent);
+  border: 1px solid var(--chip-line);
   border-radius: var(--r-xs);
   font-size: 12px; font-weight: 600;
   color: var(--accent-dark);
@@ -836,11 +840,6 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.25; color: var(--ink);
   margin: 0 0 8px;
 }
-.skill-skill-id {
-  font-size: 12.5px; color: var(--muted);
-  font-family: var(--font-num);
-  margin: 0;
-}
 .skill-toc {
   display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
 }
@@ -848,7 +847,7 @@ p:last-child { margin-bottom: 0; }
   padding: 4px 11px; border-radius: var(--r-xs);
   font-size: 12.5px; font-weight: 500;
   background: var(--panel-2); color: var(--ink-2);
-  border: 1px solid var(--line); text-decoration: none;
+  border: 1px solid var(--chip-line); text-decoration: none;
 }
 .skill-toc a:hover { background: var(--panel-3); color: var(--ink); }
 
@@ -906,6 +905,15 @@ pre, .code-block, .code-preview {
   white-space: pre;
 }
 .code-wrap .code-preview { border-radius: 0; max-height: 440px; }
+/* 代码区横滚与 440px 窗口此前无任何提示：scrollWidth 992 > clientWidth 620 而读者
+   不知道下面还有内容。可见滚动条是最小且可测的提示手段，不改布局宽度。 */
+.code-preview {
+  scrollbar-color: rgba(241, 244, 253, 0.30) rgba(241, 244, 253, 0.10);
+}
+.code-preview::-webkit-scrollbar { width: 10px; height: 10px; }
+.code-preview::-webkit-scrollbar-track { background: rgba(241, 244, 253, 0.10); }
+.code-preview::-webkit-scrollbar-thumb { background: rgba(241, 244, 253, 0.30); border-radius: 5px; }
+.code-preview::-webkit-scrollbar-thumb:hover { background: rgba(241, 244, 253, 0.45); }
 code {
   background: var(--panel-2);
   border: 1px solid var(--line);
@@ -1270,7 +1278,7 @@ tr:hover td { background: var(--panel-2); }
   display: flex; flex-direction: column;
   background: var(--panel-2); border-radius: var(--r-md);
   padding: 8px 12px; text-decoration: none; color: var(--ink);
-  min-width: 150px; border: 1px solid var(--line);
+  min-width: 150px; border: 1px solid var(--chip-line);
 }
 .wf-skill-chip:hover { border-color: var(--accent); text-decoration: none; }
 .chip-name { font-size: 12.5px; font-weight: 600; color: var(--accent-dark); }
@@ -1466,7 +1474,7 @@ tr:hover td { background: var(--panel-2); }
 .agent-skill-chip {
   font-size: 12px; background: var(--panel-2); color: var(--ink-2);
   padding: 2px 8px; border-radius: var(--r-xs); font-weight: 500;
-  text-decoration: none; border: 1px solid var(--line);
+  text-decoration: none; border: 1px solid var(--chip-line);
 }
 .agent-skill-chip:hover { border-color: var(--accent); color: var(--accent-dark); text-decoration: none; }
 .agent-invoke-btn {

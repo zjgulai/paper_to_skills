@@ -146,3 +146,26 @@ source: ai
 - 未发布：无 `make deploy`；`P2S_LIVE_GATE` 未置位。
 - 截图在仓库内 gitignored `.preview/2026-12-13-after/`（两张：390 顶栏、390 论文来源段）。
 - 本批改动面 = `css_builder.py` / `page_shell.py` / `skill_parser.py` + 一个新测试文件 + 两份文档；**未手改 `playbook/**`**。
+
+---
+
+### 6.5 D-2 与 D-9 执行记录（2026-12-13 第二批，用户放行「D-2 的 D3/D4/D5、D-9 全站 chip」）
+
+用户未逐条选边，按推荐项执行并留可回退提交；选项编号如与用户预期不符，改回是单提交级代价。
+
+| 项 | 选定做法 | 实测结果 |
+|---|---|---|
+| **D9** | 新增 `--chip-line` 令牌（浅 `#7A8CB8` / 暗 `#8496C2`），chip 族全部改走它 | 浅色实算 **3.05:1**、暗色 **3.93:1**（`.skill-toc a` / `.tag` / `.skill-domain-chip` 逐个页内 `getComputedStyle` 复算）；截图两主题描边均肉眼可见 |
+| **D3** | **不加宽**，改给可见滚动条（`scrollbar-color` + `::-webkit-scrollbar*`） | 前提被实测推翻：主列 622 + 右栏 340 + 间隙 162，「600px 空白」是右栏不是空白（见回执 §5.1.4）。`scrollWidth 992 > clientWidth 620` 仍在，但现在有可见滚动条公告 |
+| **D4** | 措辞改「N 行 · 完整收录，窗口内滚动查看」，保留 440px 窗口 | 页内 `.code-meta` 实读：`214 行 · 完整收录，窗口内滚动查看`；`scrollHeight 4798 / clientHeight 440` 由滚动条公告 |
+| **D5** | 删 H1 下 `<p class="skill-skill-id">` 与其 CSS 规则（面包屑末级已承载同一 slug） | 页内 `headerHasSlug = false`；正文剩余 3 次同串是面包屑 1 次 + 证据「来源」文件路径 2 次，**不是重复展示**——原验收「同页出现 ≤1 次」把文件路径也算进去了，该阈值本身不成立 |
+
+新增 5 项合同测试（共 22 项），`make check` **466 passed / 202 subtests** 全绿。
+
+**一处测量教训（差点误报缺陷）**：在同一个 `browser_evaluate` 里先 `setAttribute('data-theme','dark')`
+再立即读 `getComputedStyle`，拿到的是样式重算前的旧值——曾据此以为 `.tag` 在暗色下没跟着换令牌（读出浅色
+`rgb(122,140,184)`）。分两次调用后复测为 `rgb(132,150,194)` / 3.93:1，正常。凡「改主题后取样式」必须跨调用，不能同帧。
+
+**本批仍未做**：D7 内容去重（已改判非缺陷）、O1/O2/O3（字号、暗色 pill 色相、代码语法着色）、
+F-1 伪造号修复（已立项 [`2026-12-13-fabricated-arxiv-id-remediation-batch.md`](file:///Users/pray/project/paper_to_skills/docs/superpowers/plans/2026-12-13-fabricated-arxiv-id-remediation-batch.md)，
+其 §四 三选项仍待裁）、任何 `make deploy`。

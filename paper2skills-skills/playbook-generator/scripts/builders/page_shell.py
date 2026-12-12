@@ -747,7 +747,6 @@ def render_skill_page(skill: PlaybookSkill) -> str:
 <div class="skill-header-block">
   <div class="skill-domain-chip">{html.escape(skill.domain_dir)}</div>
   <h1 class="skill-main-title">{html.escape(skill.title)}</h1>
-  <p class="skill-skill-id">{html.escape(skill.skill_id)}</p>
 </div>
 <div class="skill-toc">
   <a href="#s-problem">1. 问题</a>
@@ -1028,7 +1027,7 @@ def _render_code_preview(code: str) -> str:
     lang = "Python" if "import " in code or "def " in code or "print(" in code else "Code"
     line_count = shown.count("\n") + 1
     meta = (f"{line_count} / {total_lines} 行 · 已截断，复制不等于完整代码"
-            if truncated else f"{line_count} 行 · 完整显示")
+            if truncated else f"{line_count} 行 · 完整收录，窗口内滚动查看")
     return (
         f"<div class='code-wrap'>"
         f"<div class='code-header'>"

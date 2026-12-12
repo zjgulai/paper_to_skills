@@ -175,5 +175,49 @@ class MobileTopbarCssTests(unittest.TestCase):
         )
 
 
+class ChipContrastAndCodeSurfaceTests(unittest.TestCase):
+    """2026-12-13 D-3/D-4/D-5/D-9 batch. Measured facts these lock in:
+
+    - D9: no pre-existing border token reached WCAG 3:1 against its theme background
+      (--line 1.11/1.19, --line-strong 1.38/1.69, --line-accent 1.80/3.13 light/dark),
+      so a dedicated token was added and the chip family must use it.
+    - D3: the detail column's 620px is the 74ch prose measure, not wasted space
+      (main 622 + aside 340 + 162 gap = 1124 measured at 1440); the real defect was
+      an unannounced horizontal scroll (scrollWidth 992 > clientWidth 620), hence a
+      visible scrollbar rather than a width change.
+    - D4: "完整显示" contradicted a 440px window; wording must stay truthful.
+    - D5: the slug under H1 duplicated the breadcrumb's last level.
+    """
+
+    def setUp(self) -> None:
+        self.css = build_css()
+        self.shell_src = (SCRIPTS_DIR / "builders" / "page_shell.py").read_text()
+
+    def test_chip_family_uses_the_dedicated_border_token(self) -> None:
+        for selector in (r"\.skill-toc a \{", r"\.tag \{", r"\.tag\.topic \{",
+                         r"\.skill-domain-chip \{", r"\.wf-skill-chip \{", r"\.agent-skill-chip \{"):
+            rule = re.search(selector + r"([^}]*)\}", self.css)
+            self.assertIsNotNone(rule, selector)
+            self.assertIn("var(--chip-line)", rule.group(1), f"{selector} not on --chip-line")
+
+    def test_chip_line_token_exists_in_both_themes(self) -> None:
+        light = self.css.index(":root")
+        dark = self.css.index('[data-theme="dark"]')
+        self.assertIn("--chip-line:", self.css[light:dark])
+        self.assertIn("--chip-line:", self.css[dark:])
+
+    def test_code_preview_announces_itself_with_a_visible_scrollbar(self) -> None:
+        self.assertIn(".code-preview::-webkit-scrollbar-thumb", self.css)
+        self.assertRegex(self.css, r"\.code-preview \{[^}]*scrollbar-color:")
+
+    def test_code_meta_wording_is_truthful_about_the_window(self) -> None:
+        self.assertNotIn("完整显示", self.shell_src)
+        self.assertIn("窗口内滚动查看", self.shell_src)
+
+    def test_detail_header_does_not_repeat_the_breadcrumb_slug(self) -> None:
+        self.assertNotIn("skill-skill-id", self.shell_src)
+        self.assertNotIn(".skill-skill-id", self.css)
+
+
 if __name__ == "__main__":
     unittest.main()

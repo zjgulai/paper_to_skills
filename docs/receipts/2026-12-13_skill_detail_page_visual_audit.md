@@ -59,6 +59,10 @@
 3. **D6 重分类。** 本文写「零链接是结构性的」——**不准确**。arXiv 链接机器（`extract_papers` → `arxiv.org/abs/`）早已存在；
    真实缺口是三条：① 个别**伪造号**（见 5.2）；② 本地已有权威标题（`artifacts/local-paper-titles.json`，arXiv API 来源）
    却只显裸号；③ 空态文案指向未发布的 vault 路径「请查看原始 Skill 卡片」，是站内死胡同。
+4. **D3 的「约 600px 空白」不成立。** 1440 视口实算：`.content` 1220、栅格 1124 = 主列 **622** + 右侧 `.relation-panel` **340** + 间隙 **162**。
+   代码区的 620px 来自 `.skill-main-col { max-width: 74ch }`（正文可读宽度），**不是浪费空间**——那 600px 里 340px 是装着 ROI/雷达的右栏。
+   真实缺陷只剩「内部横滚无提示」：`.code-preview` `scrollWidth 992 > clientWidth 620`（本文原写 908 是另一张页的读数）。
+   因此修法是**可见滚动条 + 措辞**，不是加宽；加宽主列会连带把正文拉到 74ch 以上。
 
 ### 5.2 新发现：frontmatter `arXiv` 单槽引用存在伪造号（内容完整性，另批处理）
 
