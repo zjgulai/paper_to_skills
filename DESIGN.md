@@ -974,20 +974,20 @@ Agent 分类色不在其列——实测该字段无任何消费者，已随本�
 >
 > **v8 结束时仍待裁定的遗留（均为「登记不动」，不是缺陷漏修）**：
 > ① 分类色按色相重排（§1.7.5）——改变可见面，需单独授权。
-> ② 退役链路的取证工具仍在命名已删面：`build_public_surface_candidate.py:34-36` 的
-> `PROTECTED_EXACT_ROUTES = ("/agent-report.html",)`、`build_skills_conf_candidate.py:18-25` 的
+> ② 退役链路的取证工具仍在命名已删面：`build_public_surface_candidate.py` 的
+> `PROTECTED_EXACT_ROUTES = ("/agent-report.html",)`、`build_skills_conf_candidate.py` 的
 > `TARGET_ROUTES = ("/api/capabilities", "/api/chat", "/api/agent")` 与
 > `UPSTREAM_SOURCE_ROUTES = ("/api/feishu-callback", "/api/reports", "/api/v1/", "/api/")`、
 > `test_nginx_route_contract.py` 整份围绕这些路由的合成 baseline 写（它们目前**仍全绿**，
-> 因为测的是脚本对合成输入的行为，不读真实文件）；`rollback_static.sh` 等被 manifest 精确钉住的
-> 回滚单元同样未动。要不要跟着商务层一起清，属裁定项。
+> 因为测的是脚本对合成输入的行为，不读真实文件）。
+> **2026-12-13 裁定已下：不清，且清不动。** 全量 grep 后确认这类引用**100% 落在 W0 owner-decisions 钉住的范围内**（`rollback_static.sh` 等回滚单元同理），改它们要先做哈希重绑 + owner 确认；仓库侧**已无「可随手清理」的残留**。根因另有一处：`a50f20a` 删的 14 个文件里有 **9 个至今仍被该清单钉为 `retain_current_candidate`**，即清单断言着仓库里已不存在的文件。逐项 rank、`source_status`、理由码与「为何只登记不改写、不回滚」见 `docs/receipts/2026-12-13_POST_TEARDOWN_RECONCILIATION_RECEIPT.md` §B。
 > ③ `paper2skills-skills/playbook-generator/scripts/config/commercial_claim_evidence.json`（实测仅 **84 字节**）
 > 仍是在用的声明登记表——`builders/evidence_audit.py` 与 3 个测试文件（`test_stockout_l4_evidence_contract` /
 > `test_commercial_evidence_admission_contract` / `test_evidence_disposition_contract`）以及
 > `paper2skills_common/git_provenance_b1_*.py` 都读它；名字带 commercial 但**不是**死文件，未删。
 > ④ Skill Graph 发布候选需针对当前 3 条真值重跑一轮 R3 影子评估才能重新可钉（见 ⑬），本轮未执行。
 > ⑤ ~~线上仍有一条可点坏链~~ **已于 2026-12-11 21:11 发布修掉**（不可变标签 `d8be2d0826d8`）：回读 `/domains/index.html` 大写域名 href **0 处**，`/domains/07-NLP-VOC.html` **404** 而 `/domains/07-nlp-voc.html` **200**。修复本身在提交 `23f92d4`（slugify 口径），此前它虽在 HEAD 祖先链里却没进发布产物——**判定「某改动有没有生效」看发布产物的 `provenance.commit`，不看它是不是 HEAD 的祖先**。
-> ⑥ 退役链路宿主机上的 `p2s-service` 进程与 crontab 仍在（仓库侧实现已删），去留待裁定。
+> ⑥ ~~退役链路宿主机上的 `p2s-service` 进程与 crontab 仍在（仓库侧实现已删），去留待裁定~~ **已于 2026-12-13 按授权处置**：`p2s-service` 现 inactive + disabled、8765 无监听、`0 9 * * * daily_inspect.sh` 那行已摘（其余 10 条 cron 逐字保留）。处置前取证推翻了一条旧推断——`skills.lute-tlz-dddd.top/api/*` 的 502 真因是 `ai_video_nginx` 容器**连不到本机 10.0.0.16:8765**（Connection refused），不是上游已删；停服前后该域名逐项读数完全相同，同机 `video`/`kb`/`mas` 与发布目标 `skill.sagegogo.com` 全部照常，**外部零影响**。`/opt/paper2skills` 数据、`skills.conf`、共享 nginx **均未动**，脚本文件保留。见 `docs/receipts/2026-12-13_POST_TEARDOWN_RECONCILIATION_RECEIPT.md` §A。
 
 > `docs/design/SMARTISAN_*.md` 与 `smartisan_design_tokens.md` 描述的是 v5 的 `#0073e6` 品牌蓝，
 > 与现行代码不符，保留仅为历史可追溯。**以本文件为唯一设计真值。**

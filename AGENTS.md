@@ -406,10 +406,11 @@ up -d --no-build --force-recreate`；若本批同时改了 `compose.yml` / nginx
 >
 > 清单第 133 行还把已删的 `feishu_oauth.py` 记成 `current_vs_candidate_state=different`、处置 `current_candidate_requires_hash_rebind_and_owner_confirmation`——即**这份冻结清单断言了一个仓库里已不存在的文件**。
 > 由此得出两条可照做的口径：① 凡是退役链路 `deploy/` 下仍点名已删面（`/api/chat`、`/api/agent`、`/api/feishu-callback`、`/api/reports`、`/settings.html`、`/agent-report.html`）的脚本与测试，**都在钉住范围内**（`build_public_surface_candidate.py:35`、`build_skills_conf_candidate.py:18-22`、`build_service_activation_candidate.py:46`、`build_release_candidate.py:123`、`rollback_service.sh:8,21`、`p0_6i_b3_stage/`、`p0_6i_b4_stage/`、`p0_6i_b5_live/`、`p0_6i_b6_live/rollback_matrix.py:105`、`tests/test_public_surface_candidate.py:65`、`paper2skills_common/git_provenance_b1_owner_decisions.py:721,725`），改它们要先做哈希重绑 + owner 确认，**本轮一个都没动**；② 反过来，**仓库侧已无悬空引用**——按已删页面名与已删路由名全量 grep 源码（排除 `artifacts/ archive/ playbook/ graphify-out/ docs/receipts/` 与测试里的负向断言），命中项 100% 落在上面这批钉住文件里，没有一处属于「可以随手清理」的残留。`playbook/` 被 `.gitignore:22` 忽略，所以那些商务页从来不在 git 里，服务器上的残留已随 `d8be2d0826d8` 那批剪枝清除。
+> **2026-12-13 收口**：这 9 处不一致已连同 rank、`source_status`、钉住理由码与「为何只登记不改写」一起正式记入 `docs/receipts/2026-12-13_POST_TEARDOWN_RECONCILIATION_RECEIPT.md` §B（含后续让清单自洽的两条路及其成本）。**本轮既没改那份 CSV，也没还原任何被钉文件。**
 
 #### p2s-service（退役链路的宿主机 FastAPI，端口 8765）
 
-⚠ **本节只描述退役链路上那台机器（`ubuntu@101.34.52.232`）的既有状态，不是发布目标，且其仓库侧源码已于 2026-12-11 删除**——下表三个接口在 `paper2skills-services/app.py` 里已不存在，改不到它们；要动线上只能按「服务器后端服务（已退役链路）」的取证方式登服务器，属需授权操作，本轮未执行。
+⚠ **本节描述的是退役链路上那台机器（`ubuntu@101.34.52.232`）的历史状态，不是发布目标，其仓库侧源码已于 2026-12-11 删除**——下表三个接口在 `paper2skills-services/app.py` 里已不存在，改不到它们。**2026-12-13 已按授权登服务器处置**：`p2s-service` 停并禁自启、摘掉 `daily_inspect.sh` 那行 cron，下表接口的宿主机进程**已不在运行**；`/opt/paper2skills` 数据、`skills.conf`、共享 nginx 均未动。取证与恢复路径见 `docs/receipts/2026-12-13_POST_TEARDOWN_RECONCILIATION_RECEIPT.md` §A。
 
 ```
 宿主机路径：/opt/paper2skills/service/app.py
@@ -432,7 +433,7 @@ systemd 服务：p2s-service.service（开机自启，崩溃自动重启）
 0 9 * * * /opt/paper2skills/service/daily_inspect.sh
 ```
 
-脚本路径：`/opt/paper2skills/service/daily_inspect.sh`——**仓库内那份已删除**，上表所述**修改巡检 SKU 列表**的操作方式（编辑脚本 `SKUS_JSON` 或接飞书多维表格 Webhook）自此**在仓库内不再可执行**；宿主机上如仍在跑属退役链路遗留，去留待裁定。
+脚本路径：`/opt/paper2skills/service/daily_inspect.sh`——**仓库内那份已删除**，上表所述**修改巡检 SKU 列表**的操作方式（编辑脚本 `SKUS_JSON` 或接飞书多维表格 Webhook）自此**在仓库内不再可执行**；宿主机上那份属退役链路遗留，**2026-12-13 已随 `p2s-service` 一并停用并摘掉调度**（脚本文件本身保留在宿主上，未删）。
 **2026-12-12 实测已确认「仍在跑」，且上表那套改 SKU 的说法对宿主机那份也不适用**：cron `0 9 * * *` 仍装着，宿主机脚本（936 B，Jul 12）里 `SKUS_JSON` 是**写死的假数据** `SKU-001 硅胶婴儿餐具 / dos=0 / acos=0`，没有接任何多维表格 Webhook；作业每天 09:00 触发但**以 `MissingSchema: Invalid URL ''` 失败**（飞书 webhook 为空），所以既没在巡检真实 SKU、也没在推消息。详见下方「线上残留」段的 2026-12-12 实测表。
 
 ---
@@ -701,7 +702,8 @@ print(f'✅ {r[\"skill_pages\"]} Skills / {r[\"domains\"]}域 / {r[\"edges\"]}�
 > | 它成功了吗 | **没有，而且是在报错**。`journalctl -u p2s-service` 里 Dec 11 09:00:01 的栈底是 `requests.exceptions.MissingSchema: Invalid URL '': No scheme supplied`——飞书 webhook URL 为空，所以**并没有每天往群里推消息**。Dec 12 09:00 那次在探测时尚未触发 |
 >
 > 探测口径提醒：本机有 `127.0.0.1:7890` 代理，探公网必须加 `--noproxy '*'`，否则会拿到 `000` / TLS reset 这种**看着像站点出事、其实是本地代理**的假信号（本轮就踩过一次）。
-> **结论**：这是一个「进程活着、对外已死、每日作业每天报错」的退役残留。停它（`systemctl stop` + `disable`）与摘 cron 都是**不可逆的生产动作且需单独授权**，本批未执行；要动之前先确认没人还依赖那台机器上的 `/opt/paper2skills` 历史数据。
+> **结论**：这是一个「进程活着、对外已死、每日作业每天报错」的退役残留。
+> **2026-12-13 已按授权处置完毕**：`p2s-service` 现 **inactive + disabled**（boot 符号链接已移除）、8765 **0 个监听**、cron 只剩其余 10 条。处置前另有一项取证推翻了本表上面的推断——`10.0.0.16` 就是本机 `eth0`，而 `ai_video_nginx` 容器连它 **Connection refused**，所以 `skills.lute-tlz-dddd.top/api/*` 的 502 真因是**网段隔离**而非「上游已删」；停服前后该域名逐项读数完全相同（302/502/502/302/200），同机 `video`/`kb`/`mas` 全 200，发布目标 `skill.sagegogo.com` 全 200，**外部零影响**。**没有删 `/opt/paper2skills`（含 `html/`、`service/`、`staging/` 历史数据），未动 `skills.conf`，未 reload 任何共享 nginx**——这些仍属单独裁定项。快照与恢复方式、逐步验证见 `docs/receipts/2026-12-13_POST_TEARDOWN_RECONCILIATION_RECEIPT.md` §A。
 
 
 ---
