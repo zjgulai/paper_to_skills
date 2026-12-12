@@ -206,6 +206,19 @@ class ChipContrastAndCodeSurfaceTests(unittest.TestCase):
         self.assertIn("--chip-line:", self.css[light:dark])
         self.assertIn("--chip-line:", self.css[dark:])
 
+    def test_tag_hover_does_not_retreat_below_its_resting_border(self) -> None:
+        """D9 follow-up. Once `.tag` sat on --chip-line (3.05:1 light / 3.93:1 dark against
+        its own theme background), the pre-existing hover of --line-strong became the
+        *weaker* state: 1.23:1 on --panel-3 in light, 1.41:1 in dark. Hovering therefore
+        erased the border it was supposed to emphasise. The sibling chips
+        (.wf-skill-chip, .agent-skill-chip, .bz-chip) already hover to --accent
+        (4.27:1 / 3.69:1), so .tag follows that convention rather than adding a token.
+        """
+        rule = re.search(r"\.tag:hover \{([^}]*)\}", self.css)
+        self.assertIsNotNone(rule, "no .tag:hover rule")
+        self.assertIn("border-color: var(--accent)", rule.group(1))
+        self.assertNotIn("border-color: var(--line-strong)", rule.group(1))
+
     def test_code_preview_announces_itself_with_a_visible_scrollbar(self) -> None:
         self.assertIn(".code-preview::-webkit-scrollbar-thumb", self.css)
         self.assertRegex(self.css, r"\.code-preview \{[^}]*scrollbar-color:")

@@ -760,7 +760,10 @@ p:last-child { margin-bottom: 0; }
   text-decoration: none; font-weight: var(--w-strong); white-space: nowrap;
   transition: background var(--t), border-color var(--t);
 }
-.tag:hover { background: var(--panel-3); border-color: var(--line-strong); text-decoration: none; }
+/* hover 描边走 --accent 而不是 --line-strong：静止态已是 --chip-line（3.05/3.93:1），
+   再退回 --line-strong 只有 1.23/1.41:1，等于悬停时描边消失。与 .wf-skill-chip /
+   .agent-skill-chip / .bz-chip 的既有悬停约定一致，不新增颜色。 */
+.tag:hover { background: var(--panel-3); border-color: var(--accent); text-decoration: none; }
 .tag.topic { background: var(--green-bg); color: var(--green-dark); border-color: var(--chip-line); }
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
 

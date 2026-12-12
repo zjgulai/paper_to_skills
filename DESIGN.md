@@ -111,6 +111,7 @@ v6（Warm Rose Editorial）的问题不是不好看，而是**没有系统**：
 | `--line` | `#E2E8F9` | `#35436A` | 常规分隔线 |
 | `--line-strong` | `#C6D2F1` | `#485987` | 强分隔线 |
 | `--line-accent` | `#A7B8E4` | `#6F84B9` | 悬停描边 |
+| `--chip-line` | `#7A8CB8` | `#8496C2` | **chip / 标签描边专用**（2026-12-13 增）。`--line` 只有 1.11/1.19:1、`--line-strong` 1.38/1.69:1、`--line-accent` 1.80/3.13:1，对各自主题底色都够不到 WCAG 非文本 3:1，所以单开一档；本档实算 **3.05:1 浅 / 3.93:1 暗** |
 | `--accent` | `#586B9F` | `#8A9FD3` | 品牌主色 |
 | `--accent-dark` | `#485987` | `#A7B8E4` | 主色按下 |
 | `--accent-bg` | `#F1F4FD` | `#2B3859` | 主色浅底 |
@@ -194,8 +195,9 @@ v6（Warm Rose Editorial）的问题不是不好看，而是**没有系统**：
 | —— | 无 `--green-line` | —— | 绿色没有对应档位。**用 `var(--line-strong)`**（`#C6D2F1` / `#485987`），它本身就是主题成对的强分隔线 |
 | —— | 无 `--red-line` | —— | 同上，用 `var(--line-strong)`；只有需要区分状态时才补 `--amber-line` 那类色线 |
 
-一条 **base → hover 的边框递进**要保留：`.tag.topic` 的静止态用 `var(--line)`、hover 用 `var(--line-strong)`。
-若把静止态直接写成 `--line-strong`，hover 就没有可递进的那一档了。
+一条 **base → hover 的边框递进**要保留，且**方向只能是变强**：`.tag` 族静止态用 `var(--chip-line)`、hover 用 `var(--accent)`（4.27:1 浅 / 3.69:1 暗）。
+原写法「静止 `--line` → hover `--line-strong`」在 chip 静止态升到 `--chip-line` 之后会**反向**——hover 反而掉到 1.23/1.41:1，等于悬停时描边消失（2026-12-13 实测并已改，`.wf-skill-chip` / `.agent-skill-chip` / `.bz-chip` 早就是 hover 转 `--accent`，现在全族统一）。
+判断档位是否成立要看**对底色的实际对比**，不能只看令牌名字里谁「更强」。
 
 状态色**禁止**用于装饰。徽章语义必须能被读成「通过 / 待办 / 阻断」。
 
@@ -578,6 +580,7 @@ v6 的 `--r-md: 6px` / `--r-lg: 10px` 偏小，与 Stripe 的 12px 形体不符�
 - 左侧：汉堡按钮（默认 `display: none`，≤900px 才 `inline-flex`）+ 品牌链接 `.brand`（宽 `--sidebar-w`、右描边 `1px var(--line)`、`padding: 0 20px`），内含品牌标（26px 方块，`--r-sm`，`--accent` 底 / `--panel` 字，13px display 字体）+ 品牌名 `paper2skills` 与 `.brand-tag` 后缀「Playbook」。
 - 右侧（`.topbar-right`，`margin-left: auto`，`gap: 12px`）三件：**搜索触发器 + 主题切换按钮 + 身份控件**。
   - 搜索触发器：外观是输入框、实际是按钮。`width: min(260px, 24vw)`、高 34px、`padding: 0 12px 0 32px`（左侧 32px 留给图标位），`--r-md` + `1px solid var(--line-strong)`，`--panel` 底 / `--ink` 字 / 13px，hover 描边转 `--accent`，尾部 `⌘K` kbd 提示。
+    **≤680px 收成 44×44 纯图标**：`width: 44px; min-height: 44px; padding: 0; background-position: center`，`.search-trigger span` 与 `.kbd` 一并 `display: none`，可访问名由按钮 `aria-label="打开搜索面板（⌘K）"` 承载。原因是 `24vw` 在 390 宽下只有 93.6px，塞 17 字标签必折 3 行并把顶栏撑到横溢 12px（实测 `scrollWidth 402`）。**`min-height` 走视口而非 `(pointer: coarse)`**——桌面 headless 不匹配 coarse，只有视口口径才能让「≥44px」这条验收在可测环境里成立。
   - 主题切换按钮：32px 圆形（`--r-pill`），`1px solid var(--line)`、透明底、`--ink-2` 字，内部 svg 16px，hover 底 `--panel-3` / 字 `--ink` / 描边 `--line-strong`；图标随主题切换（太阳 / 月亮），`aria-label` 说明当前动作。
   - **原「主 CTA 胶囊」已随商务层删除**：`.topbar-cta` 规则块、它在 `:focus-visible` 清单里的项、≤680px 的隐藏项与 reduced-motion 项一并移除；`.topbar-stat` 统计条同批删除（顶栏不再有数字块）。
 
@@ -607,6 +610,8 @@ v6 的 `--r-md: 6px` / `--r-lg: 10px` 偏小，与 Stripe 的 12px 形体不符�
 - 正文：`--lapis-100` 字，`--font-num`，`13px`，行高 1.6，`tab-size: 4`。
 - 复制按钮：默认 `--lapis-300` 字，悬停底 `--lapis-800`；成功后 1.6s 内显示「已复制 ✓」并转 `--green`。
 - 复制失败必须显式提示「无可复制代码」，**不许静默报成功**（历史缺陷：按钮取错节点，复制到空串却显示已复制）。
+- **滚动面必须自我公告**（2026-12-13 补）。`.code-preview` 被 `max-height: 440px` 卡住、长行又超出宽度（实测 `scrollWidth 992 > clientWidth 620`），此前**没有任何提示**，读者不知道下面还有上万像素。改法是给可见滚动条（`scrollbar-color` + `::-webkit-scrollbar{track,thumb,thumb:hover}`），**不改布局宽度**——那 620px 来自 `.skill-main-col { max-width: 74ch }` 的正文可读宽度，右侧 340px 是装着 ROI/雷达的 `.relation-panel`，不是空白（原审计「约 600px 空白」把右栏算成浪费，已更正）。
+- 元信息措辞要跟得上窗口：截断时写「N / M 行 · 已截断，复制不等于完整代码」；未截断但受 440px 窗口限制时写「N 行 · 完整收录，窗口内滚动查看」。**「完整显示」这句话在 440px 窗口下不成立**（页内 578 行 / `scrollHeight 12,897`，视口内只见约 14 行），已从渲染器移除并由合同测试钉住。
 
 ### 4.9 徽章 / 标签
 

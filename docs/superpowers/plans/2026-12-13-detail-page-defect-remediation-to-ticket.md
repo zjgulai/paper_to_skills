@@ -169,3 +169,54 @@ source: ai
 **本批仍未做**：D7 内容去重（已改判非缺陷）、O1/O2/O3（字号、暗色 pill 色相、代码语法着色）、
 F-1 伪造号修复（已立项 [`2026-12-13-fabricated-arxiv-id-remediation-batch.md`](file:///Users/pray/project/paper_to_skills/docs/superpowers/plans/2026-12-13-fabricated-arxiv-id-remediation-batch.md)，
 其 §四 三选项仍待裁）、任何 `make deploy`。
+### 6.6 发布 + 一处自查发现的悬停倒退（2026-12-13 第三批）
+
+**先更正 §6.5 末行**：那句「本批仍未做……任何 `make deploy`」已被后续授权作废。用户「推送，授权发布」后已发布，
+且**上面 §6.1–§6.5 的全部改动都在线上**：
+
+- 推送 `7ff05e2..053222e`（divergence 0/0）；发布产物 = 不可变标签 **`053222e0e8d0`**（全 sha `053222e0e8d0adfbb6b3636e0d437b8613d24113`），
+  `built=2026-12-13T05:08:41`，回滚标签 `pre-20261213-050840`。
+- 生效判定按 §四.4 的规矩看发布产物而不是 HEAD 祖先：线上 `build-report.json` 实测
+  `provenance.commit=053222e0e8d0…` / `branch=fix/merge-readiness` / `dirty=false`，与本地三元组全等。
+- **计数与上一批全等是预期结果**：`skill_pages=1660 / domains=25 / edges=11879`、运行时边 8,123、零度 45、
+  `business_axis` 逐字段相等。本批改可见面不改语料，**不得把「计数没变」读成「发布没生效」**。
+- 可见面逐条实测（HTTPS 回读）：`assets/style.css` 含 `--chip-line` ×8、`min-height: 44px` ×3、
+  `code-preview::-webkit-scrollbar-thumb` ×2；详情页 `skill-skill-id` ×0、`完整显示` ×0、`完整收录，窗口内滚动查看` 在。
+  `Skill-3D-Bin-Packing-Optimization` 渲染出带标题的 arXiv 链接 + 灰色裸号；`Skill-Sequential-AB-Testing` 是真实空态，
+  **`1969.0001` 在全站不再是链接**。
+- 11 条路径状态位复测：`/healthz` `/api/capabilities` `/agents.html` `/chat.html` `/graph/overview.html` **200**；
+  `/api/agent` `/api/reports` `/api/diagnosis` `/auth/login` `/agent-report.html` 未知路径 **404**。
+  `/domains/index.html` 大写 href 仍 **0 处**，`07-NLP-VOC.html` **404** / `07-nlp-voc.html` **200**（上一批的修复没被带回）。
+
+### 6.7 自查发现：D9 把 `.tag` 的悬停态改成了「描边消失」
+
+发布后核对 DESIGN.md 时才看见——**这是我自己在 §6.5 引入的回归，不是既有缺陷**。
+
+`--chip-line` 上线前，`.tag` 静止态是 `--line`、hover 是 `--line-strong`，递进方向正确。
+静止态升到 `--chip-line` 之后，同一个 hover 档位反而**比静止态更弱**：
+
+| 态 | 描边令牌 | 对底色实算（浅 / 暗） | 判定 |
+|---|---|---|---|
+| 静止 | `--chip-line` | **3.05 / 3.93** : 1 | 达标（≥3:1） |
+| hover（改前） | `--line-strong` | **1.23 / 1.41** : 1 | ❌ 悬停时描边几乎消失 |
+| hover（改后） | `--accent` | **4.27 / 3.69** : 1 | ✅ 递进方向恢复 |
+
+根因是**拿令牌名字比强弱，没拿对底色的实际对比比强弱**——`--line-strong` 名字叫「强」，
+但它在 `--panel-3` 上只有 1.23:1。同族另外四个 chip（`.wf-skill-chip:1283`、`.agent-skill-chip:1479`、
+`.bz-chip:1949`、`.bz-axis-chip:1983`）本来就 hover 转 `--accent`，只有 `.tag:763` 用了 `--line-strong`。
+
+修法：`.tag:hover` 描边改 `var(--accent)`——**不新增颜色、不新增令牌**，与既有四族约定和
+DESIGN.md:580 搜索触发器的「hover 描边转 `--accent`」一致。合同测试
+`test_tag_hover_does_not_retreat_below_its_resting_border` 钉住，并按 §四.1 做了先红后绿
+（临时改回 `--line-strong` → 该条 FAILED；恢复 → 全绿）。`make check` **467 passed / 202 subtests**。
+真浏览器分帧实测（本地 8791 起 http 服务，`file:` 协议被 playwright MCP 拒）：
+静止 `rgb(122,140,184)` → 悬停 `rgb(88,107,159)`，与令牌表逐位吻合。
+
+**这条改动尚未发布**，线上 `.tag:hover` 仍是 `--line-strong`。要不要单独起一次发布，等你点头。
+
+顺带把 DESIGN.md 与已上线产物对齐（原文不改写，只补与更正）：
+① 令牌表加 `--chip-line` 行（含四个候选档位的实测对比，说明为什么必须单开一档）；
+② §1.x 那条「静止 `--line` → hover `--line-strong`」的递进规矩改写为**方向只能变强**并给出实测反例；
+③ §4.5 补 ≤680px 触发器收成 44×44 纯图标的规格与「`min-height` 走视口而非 `(pointer: coarse)`」的理由；
+④ §4.8 补代码面「滚动必须自我公告」与措辞口径，同时记下 D3 那个被推翻的前提
+（620px 是 74ch 正文可读宽度，右侧 340px 是 ROI/雷达面板，不是空白）。
