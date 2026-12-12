@@ -34,8 +34,27 @@ from builders.site_config import (
     load_capability_truth,
 )
 from builders.evidence_audit import _contains_commercial_metric, render_evidence_statement
-from builders.skill_parser import display_title, slugify
+from builders.skill_parser import display_title, is_arxiv_id, slugify
 from builders.biz_axis_builder import render_skill_axis_strip
+
+# Mirrors .brand-icon in css_builder. Colors are literal because an SVG served as
+# an icon renders isolated from the document, so var(--accent) never resolves here.
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="paper2skills">
+  <style>
+    .bg { fill: #586B9F } .fg { fill: #FFFFFF }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #8A9FD3 } .fg { fill: #242F4D }
+    }
+  </style>
+  <rect width="32" height="32" rx="7" class="bg"/>
+  <text x="16" y="23.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="800" class="fg">P</text>
+</svg>
+"""
+
+
+def favicon_tags(nav: str = "") -> str:
+    return f'<link rel="icon" type="image/svg+xml" href="{nav}assets/favicon.svg">'
+
 
 def render_auth_widget(suffix: str = "") -> str:
     """Render the static identity boundary; the site ships no login surface."""
@@ -227,6 +246,7 @@ def html_page(title: str, body: str, nav: str = "", active_nav: str = "") -> str
   <meta name="twitter:image" content="{SITE_URL}/assets/og-cover.svg">
   <title>{html.escape(title)} · paper2skills</title>
   {theme_head}
+  {favicon_tags(nav)}
   <link rel="stylesheet" href="{nav}assets/style.css">
   {chart_snippet}
 </head>
@@ -727,7 +747,6 @@ def render_skill_page(skill: PlaybookSkill) -> str:
 <div class="skill-header-block">
   <div class="skill-domain-chip">{html.escape(skill.domain_dir)}</div>
   <h1 class="skill-main-title">{html.escape(skill.title)}</h1>
-  <p class="skill-skill-id">{html.escape(skill.skill_id)}</p>
 </div>
 <div class="skill-toc">
   <a href="#s-problem">1. 问题</a>
@@ -755,7 +774,6 @@ def render_skill_page(skill: PlaybookSkill) -> str:
     {_render_code_preview(skill.code_preview)}
     {agent_cases_html}
     <h2>8. 论文来源</h2>
-    <p class="muted">论文链接用于核验方法来源，不自动证明本页商业结果。</p>
     {render_paper_sources(skill.papers)}
   </section>
   <aside class="relation-panel" id="s-relations">
@@ -949,24 +967,50 @@ def render_items(items: list[str]) -> str:
     return "<ul>" + "".join(f"<li>{_md_inline(html.escape(item))}</li>" for item in items) + "</ul>"
 
 
+@lru_cache(maxsize=1)
+def _paper_titles() -> dict[str, str]:
+    """arXiv id → 标题，取自 `artifacts/local-paper-titles.json`（712 份已下载 PDF）。
+
+    其中 707 条标题的 `title_source` 是 `arxiv_api`，不是「PDF 首页挑最长行」的启发式，
+    所以可以直接当链接文字。文件缺失或损坏时退化为裸号链接，不让构建失败。
+    """
+    path = BASE_DIR / "artifacts" / "local-paper-titles.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {
+        str(entry.get("arxiv_id")): str(entry.get("title")).strip()
+        for entry in payload.get("papers", [])
+        if entry.get("arxiv_id") and entry.get("title")
+    }
+
+
 def render_paper_sources(items: list[str]) -> str:
-    """Render paper references with authoritative arXiv links when an ID exists."""
+    """Render paper references: local title when one exists, otherwise the bare arXiv id."""
     if not items:
-        return "<p class='muted'>未自动抽取；请查看原始 Skill 卡片。</p>"
+        return "<p class='muted'>本卡未登记论文来源。</p>"
+    titles = _paper_titles()
     rendered = []
     for item in items:
         safe_item = html.escape(item)
-        match = re.search(r"(?<!\d)(\d{4}\.\d{4,5}(?:v\d+)?)(?!\d)", item)
-        if match:
-            paper_id = match.group(1)
-            safe_id = html.escape(paper_id)
-            link = (
-                f"<a href='https://arxiv.org/abs/{safe_id}' "
-                f"target='_blank' rel='noopener noreferrer'>{safe_id}</a>"
+        if not is_arxiv_id(item):
+            rendered.append(f"<li>{safe_item}</li>")
+            continue
+        link = (
+            f"<a href='https://arxiv.org/abs/{safe_item}' "
+            f"target='_blank' rel='noopener noreferrer'>"
+        )
+        title = titles.get(item)
+        if title:
+            rendered.append(
+                f"<li>{link}{html.escape(title)}</a> "
+                f"<span class='muted'>{safe_item}</span></li>"
             )
-            safe_item = safe_item.replace(safe_id, link, 1)
-        rendered.append(f"<li>{_md_inline(safe_item)}</li>")
-    return "<ul>" + "".join(rendered) + "</ul>"
+        else:
+            rendered.append(f"<li>{link}{safe_item}</a></li>")
+    disclaimer = "<p class='muted'>论文链接用于核验方法来源，不自动证明本页商业结果。</p>"
+    return disclaimer + "<ul>" + "".join(rendered) + "</ul>"
 
 
 def _render_code_preview(code: str) -> str:
@@ -983,7 +1027,7 @@ def _render_code_preview(code: str) -> str:
     lang = "Python" if "import " in code or "def " in code or "print(" in code else "Code"
     line_count = shown.count("\n") + 1
     meta = (f"{line_count} / {total_lines} 行 · 已截断，复制不等于完整代码"
-            if truncated else f"{line_count} 行 · 完整显示")
+            if truncated else f"{line_count} 行 · 完整收录，窗口内滚动查看")
     return (
         f"<div class='code-wrap'>"
         f"<div class='code-header'>"

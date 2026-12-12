@@ -111,6 +111,7 @@ v6（Warm Rose Editorial）的问题不是不好看，而是**没有系统**：
 | `--line` | `#E2E8F9` | `#35436A` | 常规分隔线 |
 | `--line-strong` | `#C6D2F1` | `#485987` | 强分隔线 |
 | `--line-accent` | `#A7B8E4` | `#6F84B9` | 悬停描边 |
+| `--chip-line` | `#7A8CB8` | `#8496C2` | **chip / 标签描边专用**（2026-12-13 增）。`--line` 只有 1.11/1.19:1、`--line-strong` 1.38/1.69:1、`--line-accent` 1.80/3.13:1，对各自主题底色都够不到 WCAG 非文本 3:1，所以单开一档；本档实算 **3.05:1 浅 / 3.93:1 暗** |
 | `--accent` | `#586B9F` | `#8A9FD3` | 品牌主色 |
 | `--accent-dark` | `#485987` | `#A7B8E4` | 主色按下 |
 | `--accent-bg` | `#F1F4FD` | `#2B3859` | 主色浅底 |
@@ -194,8 +195,9 @@ v6（Warm Rose Editorial）的问题不是不好看，而是**没有系统**：
 | —— | 无 `--green-line` | —— | 绿色没有对应档位。**用 `var(--line-strong)`**（`#C6D2F1` / `#485987`），它本身就是主题成对的强分隔线 |
 | —— | 无 `--red-line` | —— | 同上，用 `var(--line-strong)`；只有需要区分状态时才补 `--amber-line` 那类色线 |
 
-一条 **base → hover 的边框递进**要保留：`.tag.topic` 的静止态用 `var(--line)`、hover 用 `var(--line-strong)`。
-若把静止态直接写成 `--line-strong`，hover 就没有可递进的那一档了。
+一条 **base → hover 的边框递进**要保留，且**方向只能是变强**：`.tag` 族静止态用 `var(--chip-line)`、hover 用 `var(--accent)`（4.27:1 浅 / 3.69:1 暗）。
+原写法「静止 `--line` → hover `--line-strong`」在 chip 静止态升到 `--chip-line` 之后会**反向**——hover 反而掉到 1.23/1.41:1，等于悬停时描边消失（2026-12-13 实测并已改，`.wf-skill-chip` / `.agent-skill-chip` / `.bz-chip` 早就是 hover 转 `--accent`，现在全族统一）。
+判断档位是否成立要看**对底色的实际对比**，不能只看令牌名字里谁「更强」。
 
 状态色**禁止**用于装饰。徽章语义必须能被读成「通过 / 待办 / 阻断」。
 
@@ -351,6 +353,31 @@ lapis, amber, cyan, green, rose, violet, orange, azure, lime, teal, magenta, cri
 另外 `site_config.py:412` 的注释本身就写着「**勿按色相重排此表**」。这属于产品可见的身份重分配，**需要用户明确授权**，本轮不做。
 
 顺带记录一条被测量推翻的旧顾虑：**重排不会带来对比度风险**。这套色板是等亮度等彩度（实测 oklch L 53.37–53.61%、C 0.0841–0.0862），12 个浅色值在白底一律 4.95–5.43:1、在恒暗面板 `#151D32` 上一律 3.09–3.38:1，深色值在 `#151D32` 上 6.26–6.77:1。**任何置换都同时保住 §8 的 4.5:1 文本线与 3:1 描边线**，所以重排的决策依据只有「色相分离」与「身份稳定性」两项，与可达性无关。
+
+> **⚠ 2026-12-13 实测更正（本条不改写上面的裁定，只撤回其中一处前提）**
+>
+> 上面那句「代价是**纯位置置换**、零逻辑改动」中，**「零逻辑改动」不成立**，本轮取证如下（完整数据见
+> [`docs/adr/ADR-2026-12-13-category-ramp-resort-proposal.md`](file:///Users/pray/project/paper_to_skills/docs/adr/ADR-2026-12-13-category-ramp-resort-proposal.md)）：
+>
+> 1. **色板有三份互不派生的字面副本**：`site_config.py:412-415` 的 `CATEGORY_RAMP`（Python 真值）、
+>    `css_builder.py:164-175` 的 `--domain-1…12` **浅色块**（逐条手抄，脚本比对当前逐项相等，但**不是生成的**）、
+>    `css_builder.py:265-276` 的**暗色块**（**唯一出处，`site_config` 里没有对应表**）。
+> 2. **没有任何门禁守住这个同步**：`lint_design_tokens.py` 全文对 `domain` / `RAMP` 零引用，只判「未登记裸色」。
+>    只改 Python 侧而忘改 CSS → 构建、token lint、链接门禁、424 条合同测试**全绿静默上线**。
+> 3. **影响面量化**：代表解下 **126 个实体-颜色绑定有 93 个换色（74%）**，只有 `i % 12 ∈ {0,1,8}`（槽位 1/2/9）保持不变。
+>    分桶 PB 27/37、WF 24/32、DOMAIN 18/25、TOPIC 24/32。
+> 4. **另有一条不经过 `_apply_category_ramp()` 的旁路**：`config/playbooks_data.py:324/350/371` 直接写
+>    `var(--domain-3)` / `var(--domain-12)` / `var(--domain-7)`——绑的是**槽位**不是**色**，重排后静默指向别的颜色。
+>
+> **因此裁定需要拆成两个独立决定**（原裁定把两者当一个，是「零逻辑改动」这句话造成的）：
+>
+> - **Ticket A（不受本轮授权限制、无视觉风险，建议先做）**：把三份副本收敛成单真值 + 加同步合同测试。
+>   纯内部重构，验收线是重建后 `playbook/assets/style.css` **逐字节不变**。它修的是今天真实存在的那个风险——
+>   **没人守着的色板副本**——而不是色距本身。
+> - **Ticket B（重排本身，仍需用户明确授权，且必须排在 A 之后并单独一批发布）**：原裁定「本轮不做」继续有效。
+>
+> 附带结论：§1.7.4 的 4px 列数边界（1144 → 1148 即变 5 列、1–5 档联合上限 28.56° < 30°）**不因重排而解除**，
+> 重排收益绑定在当前列数上，建议同步加一条列数守卫。
 
 
 ---
@@ -553,6 +580,7 @@ v6 的 `--r-md: 6px` / `--r-lg: 10px` 偏小，与 Stripe 的 12px 形体不符�
 - 左侧：汉堡按钮（默认 `display: none`，≤900px 才 `inline-flex`）+ 品牌链接 `.brand`（宽 `--sidebar-w`、右描边 `1px var(--line)`、`padding: 0 20px`），内含品牌标（26px 方块，`--r-sm`，`--accent` 底 / `--panel` 字，13px display 字体）+ 品牌名 `paper2skills` 与 `.brand-tag` 后缀「Playbook」。
 - 右侧（`.topbar-right`，`margin-left: auto`，`gap: 12px`）三件：**搜索触发器 + 主题切换按钮 + 身份控件**。
   - 搜索触发器：外观是输入框、实际是按钮。`width: min(260px, 24vw)`、高 34px、`padding: 0 12px 0 32px`（左侧 32px 留给图标位），`--r-md` + `1px solid var(--line-strong)`，`--panel` 底 / `--ink` 字 / 13px，hover 描边转 `--accent`，尾部 `⌘K` kbd 提示。
+    **≤680px 收成 44×44 纯图标**：`width: 44px; min-height: 44px; padding: 0; background-position: center`，`.search-trigger span` 与 `.kbd` 一并 `display: none`，可访问名由按钮 `aria-label="打开搜索面板（⌘K）"` 承载。原因是 `24vw` 在 390 宽下只有 93.6px，塞 17 字标签必折 3 行并把顶栏撑到横溢 12px（实测 `scrollWidth 402`）。**`min-height` 走视口而非 `(pointer: coarse)`**——桌面 headless 不匹配 coarse，只有视口口径才能让「≥44px」这条验收在可测环境里成立。
   - 主题切换按钮：32px 圆形（`--r-pill`），`1px solid var(--line)`、透明底、`--ink-2` 字，内部 svg 16px，hover 底 `--panel-3` / 字 `--ink` / 描边 `--line-strong`；图标随主题切换（太阳 / 月亮），`aria-label` 说明当前动作。
   - **原「主 CTA 胶囊」已随商务层删除**：`.topbar-cta` 规则块、它在 `:focus-visible` 清单里的项、≤680px 的隐藏项与 reduced-motion 项一并移除；`.topbar-stat` 统计条同批删除（顶栏不再有数字块）。
 
@@ -582,6 +610,8 @@ v6 的 `--r-md: 6px` / `--r-lg: 10px` 偏小，与 Stripe 的 12px 形体不符�
 - 正文：`--lapis-100` 字，`--font-num`，`13px`，行高 1.6，`tab-size: 4`。
 - 复制按钮：默认 `--lapis-300` 字，悬停底 `--lapis-800`；成功后 1.6s 内显示「已复制 ✓」并转 `--green`。
 - 复制失败必须显式提示「无可复制代码」，**不许静默报成功**（历史缺陷：按钮取错节点，复制到空串却显示已复制）。
+- **滚动面必须自我公告**（2026-12-13 补）。`.code-preview` 被 `max-height: 440px` 卡住、长行又超出宽度（实测 `scrollWidth 992 > clientWidth 620`），此前**没有任何提示**，读者不知道下面还有上万像素。改法是给可见滚动条（`scrollbar-color` + `::-webkit-scrollbar{track,thumb,thumb:hover}`），**不改布局宽度**——那 620px 来自 `.skill-main-col { max-width: 74ch }` 的正文可读宽度，右侧 340px 是装着 ROI/雷达的 `.relation-panel`，不是空白（原审计「约 600px 空白」把右栏算成浪费，已更正）。
+- 元信息措辞要跟得上窗口：截断时写「N / M 行 · 已截断，复制不等于完整代码」；未截断但受 440px 窗口限制时写「N 行 · 完整收录，窗口内滚动查看」。**「完整显示」这句话在 440px 窗口下不成立**（页内 578 行 / `scrollHeight 12,897`，视口内只见约 14 行），已从渲染器移除并由合同测试钉住。
 
 ### 4.9 徽章 / 标签
 
@@ -620,6 +650,31 @@ v6 的 `--r-md: 6px` / `--r-lg: 10px` 偏小，与 Stripe 的 12px 形体不符�
 - 图标只用自托管 `P2S Phosphor` 子集，且容器必须带 `.p2s-icons`（规则写成 `.p2s-icons .ph…`）；
   漏掉这个类会让全部图标变豆腐块——本轮实测踩过一次。
 - 计数一律由构建参数注入，首页不写死数字，也不出现未经核验的效果指标。
+
+### 4.12 站点图标（favicon）
+
+品牌标在 32px 方形上的复刻，与 §4.5 的 `.brand-icon` 同一形状语言：圆角方块 + 居中 `P`。
+
+| 参数 | 取值 | 依据 |
+|---|---|---|
+| 画布 | `viewBox="0 0 32 32"` | 单一矢量源，倍率无关 |
+| 圆角 | `rx="7"` | `.brand-icon` 是 26px 方块 + `--r-sm: 6px`，等比放大到 32 即 7.4 → 取 7 |
+| 浅色 | 底 `#586B9F` / 字 `#FFFFFF` | `--accent` / `--panel`（§1.5） |
+| 深色 | 底 `#8A9FD3` / 字 `#242F4D` | 同组 token 的暗值，经 SVG 内 `@media (prefers-color-scheme: dark)` 生效 |
+
+三条实现约束：
+
+1. **色值必须写成字面量**。作为图标加载的 SVG 与文档隔离，`var(--accent)` 在它内部不解析——这不是风格选择，是渲染前提。
+2. **只有 SVG，没有 `.ico` / PNG**。声明 `<link rel="icon" type="image/svg+xml">` 后，Chrome 不再隐式探测 `/favicon.ico`（实测：页面资源计时里只有 `assets/favicon.svg`，访问日志中唯一的 `favicon.ico` 记录来自人为 `curl`）。代价是**不支持 SVG 图标的旧客户端直接访问 `/favicon.ico` 仍得 404**——这是已知且被接受的边界，没有为此新增栅格化资产。
+3. **两个 head 模板都要挂**。站点有 `page_shell.html_page` 与 `interactive_pages.render_graph_page` 两套 head；只改前者会漏掉图谱页。实测重建后 **1,932 / 1,932** 页均含且仅含一个 `rel="icon"`。
+
+### 4.13 静态引用门禁（图标为什么不会再悄悄丢掉）
+
+`check_internal_links.py` 原先只读 `a / form / link / script` 四类引用，并把**任何带 scheme 的 URL 一律记为 external 跳过**——所以社交卡图 `og:image`、`twitter:image` 指向 `{SITE_URL}/assets/og-cover.svg` 完全不在检查范围内。
+
+现在改为：**以页面自己声明的 `og:url` 主机名作为同源基准**，同源绝对 URL 与相对引用一样解析到构建根并验存在性；外域仍然跳过。这样不需要新增 CLI 参数、环境变量或 `build-report` 字段，判定也不依赖构建器之外的第二处配置。实测（本仓全量重建）：`same_origin_absolute_checked = 3,862`（≈1,931×2），`missing_count = 0`。
+
+反证也已固化为合同测试（`tests/test_static_reference_lint_contract.py`，9 例）：同源死链必报、外域同类 URL 仍不纳入、缺 `favicon.svg` 资产时该引用出现在 `missing` 里、补上即消失。
 
 ---
 
@@ -953,7 +1008,8 @@ Agent 分类色不在其列——实测该字段无任何消费者，已随本�
       是 2026-10-08 第三十一批的口径）。本轮**验收断言一律取当场构建的 `build-report.json`**，
       不引用 `AGENTS.md` 的历史数字；差值 `+303 页 / +1,473 边` 属那次文档冻结之后的内容批次累积，
       **未逐批对账，不要当成异常，也不要反过来用它判断本次迁移有没有生效**。
-- [x] 首页（浅色 / 深色）+ ⌘K 面板截图人工过目（本轮已做，见 §9 v8）；Skill 详情页截图**仍未做**；
+- [x] 首页（浅色 / 深色）+ ⌘K 面板截图人工过目（本轮已做，见 §9 v8）；Skill 详情页截图**已做**（2026-12-13，
+      缺陷清单 D1–D10 + 观察项 O1–O3 见 `docs/receipts/2026-12-13_skill_detail_page_visual_audit.md`，只取证未改可见面）；
       「商业首页」一项随商务层删除而作废
 
 ---
@@ -974,20 +1030,20 @@ Agent 分类色不在其列——实测该字段无任何消费者，已随本�
 >
 > **v8 结束时仍待裁定的遗留（均为「登记不动」，不是缺陷漏修）**：
 > ① 分类色按色相重排（§1.7.5）——改变可见面，需单独授权。
-> ② 退役链路的取证工具仍在命名已删面：`build_public_surface_candidate.py:34-36` 的
-> `PROTECTED_EXACT_ROUTES = ("/agent-report.html",)`、`build_skills_conf_candidate.py:18-25` 的
+> ② 退役链路的取证工具仍在命名已删面：`build_public_surface_candidate.py` 的
+> `PROTECTED_EXACT_ROUTES = ("/agent-report.html",)`、`build_skills_conf_candidate.py` 的
 > `TARGET_ROUTES = ("/api/capabilities", "/api/chat", "/api/agent")` 与
 > `UPSTREAM_SOURCE_ROUTES = ("/api/feishu-callback", "/api/reports", "/api/v1/", "/api/")`、
 > `test_nginx_route_contract.py` 整份围绕这些路由的合成 baseline 写（它们目前**仍全绿**，
-> 因为测的是脚本对合成输入的行为，不读真实文件）；`rollback_static.sh` 等被 manifest 精确钉住的
-> 回滚单元同样未动。要不要跟着商务层一起清，属裁定项。
+> 因为测的是脚本对合成输入的行为，不读真实文件）。
+> **2026-12-13 裁定已下：不清，且清不动。** 全量 grep 后确认这类引用**100% 落在 W0 owner-decisions 钉住的范围内**（`rollback_static.sh` 等回滚单元同理），改它们要先做哈希重绑 + owner 确认；仓库侧**已无「可随手清理」的残留**。根因另有一处：`a50f20a` 删的 14 个文件里有 **9 个至今仍被该清单钉为 `retain_current_candidate`**，即清单断言着仓库里已不存在的文件。逐项 rank、`source_status`、理由码与「为何只登记不改写、不回滚」见 `docs/receipts/2026-12-13_POST_TEARDOWN_RECONCILIATION_RECEIPT.md` §B。
 > ③ `paper2skills-skills/playbook-generator/scripts/config/commercial_claim_evidence.json`（实测仅 **84 字节**）
 > 仍是在用的声明登记表——`builders/evidence_audit.py` 与 3 个测试文件（`test_stockout_l4_evidence_contract` /
 > `test_commercial_evidence_admission_contract` / `test_evidence_disposition_contract`）以及
 > `paper2skills_common/git_provenance_b1_*.py` 都读它；名字带 commercial 但**不是**死文件，未删。
 > ④ Skill Graph 发布候选需针对当前 3 条真值重跑一轮 R3 影子评估才能重新可钉（见 ⑬），本轮未执行。
 > ⑤ ~~线上仍有一条可点坏链~~ **已于 2026-12-11 21:11 发布修掉**（不可变标签 `d8be2d0826d8`）：回读 `/domains/index.html` 大写域名 href **0 处**，`/domains/07-NLP-VOC.html` **404** 而 `/domains/07-nlp-voc.html` **200**。修复本身在提交 `23f92d4`（slugify 口径），此前它虽在 HEAD 祖先链里却没进发布产物——**判定「某改动有没有生效」看发布产物的 `provenance.commit`，不看它是不是 HEAD 的祖先**。
-> ⑥ 退役链路宿主机上的 `p2s-service` 进程与 crontab 仍在（仓库侧实现已删），去留待裁定。
+> ⑥ ~~退役链路宿主机上的 `p2s-service` 进程与 crontab 仍在（仓库侧实现已删），去留待裁定~~ **已于 2026-12-13 按授权处置**：`p2s-service` 现 inactive + disabled、8765 无监听、`0 9 * * * daily_inspect.sh` 那行已摘（其余 10 条 cron 逐字保留）。处置前取证推翻了一条旧推断——`skills.lute-tlz-dddd.top/api/*` 的 502 真因是 `ai_video_nginx` 容器**连不到本机 10.0.0.16:8765**（Connection refused），不是上游已删；停服前后该域名逐项读数完全相同，同机 `video`/`kb`/`mas` 与发布目标 `skill.sagegogo.com` 全部照常，**外部零影响**。`/opt/paper2skills` 数据、`skills.conf`、共享 nginx **均未动**，脚本文件保留。见 `docs/receipts/2026-12-13_POST_TEARDOWN_RECONCILIATION_RECEIPT.md` §A。
 
 > `docs/design/SMARTISAN_*.md` 与 `smartisan_design_tokens.md` 描述的是 v5 的 `#0073e6` 品牌蓝，
 > 与现行代码不符，保留仅为历史可追溯。**以本文件为唯一设计真值。**

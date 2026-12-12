@@ -667,7 +667,9 @@ def main():
             map_base = yaml.safe_load(fh) or {}
     map_mut = []
     if map_base and map_base.get("skills"):
-        def mk(label, key, fn, tag="*"):
+        # tag 无默认值：曾经默认 tag="*"，于是「任一检查变红」都算这一类抓到了，
+        # 四条注入实际上一直红在邻居身上（NOPRIM 红在 HEADER、EVID 红在 QUOTE……）。
+        def mk(label, key, fn, tag):
             d = copy.deepcopy(map_base)
             fn(d["skills"])
             # 变异夹具按进程隔离：两个 self-test 并发时共用 /tmp/map_mut_<key>.yaml
@@ -697,9 +699,14 @@ def main():
            lambda sk: sk.__setitem__("Skill-Does-Not-Exist", {"lane": "bvs", "biz_primary": "CO-03"}),
            "[MAP-NOSKILL]")
         if bvs_id:
-            mk("地图·bvs缺主节点", "noprim", lambda sk, i=bvs_id: sk[i].__setitem__("biz_primary", None))
-            mk("地图·role_node 手填偏离", "derive", lambda sk, i=bvs_id: sk[i].__setitem__("role_node", "C-018"))
-        mk("地图·证据引用造假", "evid", lambda sk, i=ev_tgt: sk[i].__setitem__("evidence_refs", ["这句原文根本不存在于任何文件"]))
+            # 钉 [MAP-HR2] 而非按名字猜：lane=bvs 缺 biz_primary 由 HR2 判，标签名与检查名不同
+            mk("地图·bvs缺主节点", "noprim",
+               lambda sk, i=bvs_id: sk[i].__setitem__("biz_primary", None), "[MAP-HR2]")
+            mk("地图·role_node 手填偏离", "derive",
+               lambda sk, i=bvs_id: sk[i].__setitem__("role_node", "C-018"), "[MAP-DERIVE]")
+        mk("地图·证据引用造假", "evid",
+           lambda sk, i=ev_tgt: sk[i].__setitem__("evidence_refs", ["这句原文根本不存在于任何文件"]),
+           "[MAP-HR4]")
 
         # 证据锚定两类：目标必须按「当前能锚回卡片正文」这个属性挑，否则注入的是合法值、
         # 门禁不反应，self-test 会像历史上那样从 N/N 悄悄掉到 N-2/N。
@@ -739,7 +746,9 @@ def main():
                 print("    ! 跳过变异「证据句子截断」：找不到含逗号且可锚卡片的记录（这不是通过）")
         else:
             print("    ! 跳过变异「证据只锚 ps」与「裸引号」：找不到可锚卡片的记录（这不是通过）")
-        mk("地图·辅标签越界", "sec", lambda sk, i=tgt: sk[i].__setitem__("biz_secondary", ["IO-01", "IO-02", "IO-03", "IO-06"]))
+        mk("地图·辅标签越界", "sec",
+           lambda sk, i=tgt: sk[i].__setitem__("biz_secondary", ["IO-01", "IO-02", "IO-03", "IO-06"]),
+           "[MAP-SEC]")
         integ_tgt = tgt
         mk("地图·integrity 手填造假", "integ", lambda sk, i=integ_tgt: sk[i].__setitem__("card_integrity", "thin"),
             "[MAP-INTEG]")
@@ -786,6 +795,9 @@ def main():
         print(f"    {'✓ 变红' if ok else '✗ 漏网'} {name}: {errs[0][:96] if errs else '门禁完全没反应'}")
     total_mut = len(mutations)
     for label, path, tag in map_mut:
+        # 期望标记必须是具体检查名。允许 "*" 就等于允许「别的检查变红，算作这一类抓到了」。
+        if not tag.startswith("[MAP-"):
+            raise AssertionError(f"{label} 的期望标记不是具体检查名：{tag!r}")
         keep = MAP_F
         MAP_F = path
         try:
@@ -797,7 +809,7 @@ def main():
                 os.remove(path)
             except OSError:
                 pass
-        hit = [x for x in e2 if tag == "*" or tag in x]
+        hit = [x for x in e2 if tag in x]
         ok = bool(hit)
         red += ok
         total_mut += 1

@@ -22,17 +22,32 @@ REFERENCE_ATTRIBUTES = {
     "script": ("src",),
 }
 
+# Social-card images are the one meta-carried asset reference the builder emits
+# unconditionally; a typo there is a broken share preview nobody notices.
+META_ASSET_FIELDS = {"og:image", "twitter:image"}
+
 
 class _ReferenceParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.references: list[tuple[str, str]] = []
+        # The site's own origin, self-declared by the canonical URL every page
+        # emits, so same-origin absolute asset URLs need no external config.
+        self.declared_origin: str = ""
 
     def _collect(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = {key.lower(): value for key, value in attrs}
+        if tag.lower() == "meta":
+            key = (attr_map.get("property") or attr_map.get("name") or "").lower()
+            value = attr_map.get("content")
+            if key in META_ASSET_FIELDS and value:
+                self.references.append((f"meta.{key}", value))
+            if key == "og:url" and value:
+                self.declared_origin = (urlsplit(value).netloc or "").lower()
+            return
         wanted = REFERENCE_ATTRIBUTES.get(tag.lower())
         if not wanted:
             return
-        attr_map = {key.lower(): value for key, value in attrs}
         for attribute in wanted:
             value = attr_map.get(attribute)
             if value is not None:
@@ -72,6 +87,7 @@ def check_internal_links(
     html_files = sorted(root.rglob("*.html"))
     references_by_kind: Counter[str] = Counter()
     skipped: Counter[str] = Counter()
+    same_origin_checked = 0
     missing: list[dict[str, str]] = []
 
     for page in html_files:
@@ -84,9 +100,12 @@ def check_internal_links(
             reference = raw_reference.strip()
             parsed = urlsplit(reference)
 
-            if parsed.scheme or parsed.netloc or reference.startswith("//"):
+            same_origin = bool(parser.declared_origin) and parsed.netloc.lower() == parser.declared_origin
+            if (parsed.scheme or parsed.netloc or reference.startswith("//")) and not same_origin:
                 skipped["external"] += 1
                 continue
+            if same_origin:
+                same_origin_checked += 1
 
             path = unquote(parsed.path)
             if not path:
@@ -129,6 +148,7 @@ def check_internal_links(
         "html_files": len(html_files),
         "references_checked": sum(references_by_kind.values()),
         "references_by_kind": dict(sorted(references_by_kind.items())),
+        "same_origin_absolute_checked": same_origin_checked,
         "runtime_routes": list(runtime_routes),
         "skipped": dict(sorted(skipped.items())),
         "missing_count": len(missing),

@@ -487,8 +487,24 @@ def _extract_first_code_block(code_section: str) -> str:
 extract_first_code_block = _extract_first_code_block
 
 
+def is_arxiv_id(value: str) -> bool:
+    """新式 arXiv 编号是 `YYMM.NNNNN`（2007-04 起），月份非法的就不是编号。
+
+    卡片正文里混着伪造占位号：`Skill-Sequential-AB-Testing` 的 `source: arxiv:1969.0001`
+    指的是 Wald 1945 / O'Brien & Fleming 1979，比 arXiv 早二十多年，编号是编的
+    （全库 1,366 个号里只有这 1 个形态不成立）。渲染成 arxiv.org 链接会指向不存在的页面，
+    比不给链接更糟，所以闸门放在抽取处，让解析与渲染共用同一条规则。
+    """
+    yymm, _, seq = value.partition(".")
+    if len(yymm) != 4 or not yymm.isdigit():
+        return False
+    if not 4 <= len(seq) <= 5 or not seq.isdigit():
+        return False
+    return 1 <= int(yymm[2:]) <= 12
+
+
 def extract_papers(text: str) -> list[str]:
-    ids = sorted(set(re.findall(r"\b\d{4}\.\d{4,5}\b", text)))
+    ids = sorted({i for i in re.findall(r"\b\d{4}\.\d{4,5}\b", text) if is_arxiv_id(i)})
     return ids[:12]
 
 
