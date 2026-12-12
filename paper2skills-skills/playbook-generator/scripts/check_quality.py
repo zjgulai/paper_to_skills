@@ -44,7 +44,7 @@ def check_workflow_yamls(wf_dir: Path) -> list[str]:
 
 def check_required_pages(playbook_dir: Path) -> list[str]:
     required = [
-        "index.html", "agents.html", "ai-roadmap.html",
+        "index.html", "agents.html",
         "assets/style.css", "assets/graph-data.json", "assets/ego-graph.js",
     ]
     return [f"missing_page: {p}" for p in required

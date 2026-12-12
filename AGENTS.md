@@ -394,8 +394,18 @@ up -d --no-build --force-recreate`；若本批同时改了 `compose.yml` / nginx
 > `paper2skills-services/deploy/rollback_static.sh`（958 B，sha256 `cfda60337cbfcf51…`，命中 `artifacts/p0-6c-local-release-candidate-2026-08-13/packages/release-manifest.json:27`）
 > 与 `artifacts/p0-6g-static-activation-2026-08-14/rollback_static.sh`（2330 B，`e2b615749c22be57…`，命中同目录 `P0-6G-GATE-MANIFEST.json:66`；同目录另有 `activate_static.sh` 4432 B / `3f564221991bd353…`）。
 > W0 owner-decisions 已把第一份钉为 `role=rollback_unit`、`retain_current_candidate`、`copy_only_after_future_exact_authorization`——**因此「顺手删掉退役工具」会切断一条 manifest 已登记的回滚单元**，去留属用户裁定项，本批不动。
-> 唯一真实缺陷是 `paper2skills-services/deploy/release_workbench.sh:7` 的注释提到 `deploy/rollback_static.sh`：`git log --oneline --all -- deploy/rollback_static.sh` **为空**、`git ls-files deploy/` 的 7 个文件里也没有它——注释指向一个 git 历史中从未存在过的路径。另登记一处遗留：`paper2skills-services/FEISHU_OAUTH_SETUP.md:14,20,40` 仍把退役域名 `https://skills.lute-tlz-dddd.top` 列为 OAuth 回调地址（改它属线上配置，需授权）。
+> **2026-12-12 更正：上一段那条「唯一真实缺陷」不成立，它是把两个路径混成了一个。** 实测本身没错——`git log --oneline --all -- deploy/rollback_static.sh` 为空、根 `deploy/` 受跟踪的就是 7 个文件且不含它——但**根 `deploy/` 从来就不该有那份脚本**：真实的那份在 `paper2skills-services/deploy/rollback_static.sh`（958 B，受跟踪，历史 `f1a8301` → `a68b0d4`），并被 `paper2skills-services/tests/test_release_guard_contract.py:70-72` 钉住要求含 `P0-6D-ROLLBACK-AUTHORIZED`（该测试的 `DEPLOY_ROOT` 就是 `paper2skills-services/deploy`，424 项合同测试全绿即它的存活证据）。而 `deploy/release_workbench.sh:7` 那句「rollback_static.sh 那条链路（tencent-lighthouse 的静态替换）才用目录 tar」是**拿脚本名指代退役链路的取态方式**，不是在指向某个文件路径；`test_release_guard_contract.py:84` 的 docstring 同样只把它用作对比。**所以这里没有悬空引用可修，也没有工具需要还原。** 同一处误判也写进了 `docs/adr/ADR-2026-12-10-post-merge-corpus-health-check.md:21` 与 12-10 那批 spec/ticket；按日期记录一律不改写，以本段为准。
+> 另登记一处遗留（**已于 12-11 作废，见下一句**）：`paper2skills-services/FEISHU_OAUTH_SETUP.md:14,20,40` 曾把退役域名 `https://skills.lute-tlz-dddd.top` 列为 OAuth 回调地址。
 > **2026-12-11 商务层下线批更新**：上一句提到的 `FEISHU_OAUTH_SETUP.md` **已随商务层整份删除**（`git rm`），该遗留项因此不再存在于仓库侧；**线上 OAuth 回调配置本身没动**（属退役链路线上配置，仍待单独裁定）。
+>
+> **2026-12-12 新登记：治理清单与仓库现状已经对不上了，这是「退役工具不能顺手删」的根因，不是谁的疏忽。** 把 `a50f20a`（商务层全量下线）删掉的 **14 个文件**逐个回查 `artifacts/p0-open-capability-w0-source-capacity-2026-09-01/owner-decisions/w0-owner-decisions.csv`（798 行），结果是 **9 个仍被钉为 `retain_current_candidate`**，只有 5 个未被钉住：
+>
+> | 仍被钉住（9） | 未被钉住（5） |
+> |---|---|
+> | `paper2skills-services/feishu_oauth.py`、`daily_inspect.sh`、`playbook-generator/scripts/preview_commercial_home.py`、`tests/test_commercial_home_diagnosis_contract.py`、`test_diagnosis_contract.py`、`test_privacy_contract.py`、`playbook-generator/tests/test_ops_markdown_links_contract.py`、`docs/ops/COMMERCIAL_SITE_EXECUTION_TODO.md`、`docs/ops/feishu-data-integration-guide.md` | `builders/commercial_pages.py`、`scripts/diagnostic_generator.py`、`config/seed_reports.json`、`config/seed_reports_b64.txt`、`FEISHU_OAUTH_SETUP.md` |
+>
+> 清单第 133 行还把已删的 `feishu_oauth.py` 记成 `current_vs_candidate_state=different`、处置 `current_candidate_requires_hash_rebind_and_owner_confirmation`——即**这份冻结清单断言了一个仓库里已不存在的文件**。
+> 由此得出两条可照做的口径：① 凡是退役链路 `deploy/` 下仍点名已删面（`/api/chat`、`/api/agent`、`/api/feishu-callback`、`/api/reports`、`/settings.html`、`/agent-report.html`）的脚本与测试，**都在钉住范围内**（`build_public_surface_candidate.py:35`、`build_skills_conf_candidate.py:18-22`、`build_service_activation_candidate.py:46`、`build_release_candidate.py:123`、`rollback_service.sh:8,21`、`p0_6i_b3_stage/`、`p0_6i_b4_stage/`、`p0_6i_b5_live/`、`p0_6i_b6_live/rollback_matrix.py:105`、`tests/test_public_surface_candidate.py:65`、`paper2skills_common/git_provenance_b1_owner_decisions.py:721,725`），改它们要先做哈希重绑 + owner 确认，**本轮一个都没动**；② 反过来，**仓库侧已无悬空引用**——按已删页面名与已删路由名全量 grep 源码（排除 `artifacts/ archive/ playbook/ graphify-out/ docs/receipts/` 与测试里的负向断言），命中项 100% 落在上面这批钉住文件里，没有一处属于「可以随手清理」的残留。`playbook/` 被 `.gitignore:22` 忽略，所以那些商务页从来不在 git 里，服务器上的残留已随 `d8be2d0826d8` 那批剪枝清除。
 
 #### p2s-service（退役链路的宿主机 FastAPI，端口 8765）
 
@@ -423,6 +433,7 @@ systemd 服务：p2s-service.service（开机自启，崩溃自动重启）
 ```
 
 脚本路径：`/opt/paper2skills/service/daily_inspect.sh`——**仓库内那份已删除**，上表所述**修改巡检 SKU 列表**的操作方式（编辑脚本 `SKUS_JSON` 或接飞书多维表格 Webhook）自此**在仓库内不再可执行**；宿主机上如仍在跑属退役链路遗留，去留待裁定。
+**2026-12-12 实测已确认「仍在跑」，且上表那套改 SKU 的说法对宿主机那份也不适用**：cron `0 9 * * *` 仍装着，宿主机脚本（936 B，Jul 12）里 `SKUS_JSON` 是**写死的假数据** `SKU-001 硅胶婴儿餐具 / dos=0 / acos=0`，没有接任何多维表格 Webhook；作业每天 09:00 触发但**以 `MissingSchema: Invalid URL ''` 失败**（飞书 webhook 为空），所以既没在巡检真实 SKU、也没在推消息。详见下方「线上残留」段的 2026-12-12 实测表。
 
 ---
 
@@ -675,6 +686,22 @@ print(f'✅ {r[\"skill_pages\"]} Skills / {r[\"domains\"]}域 / {r[\"edges\"]}�
 ```
 
 **线上残留（未裁定，勿顺手改）**：退役链路的宿主机 systemd 服务 `p2s-service`（`/opt/paper2skills/service/app.py:8765`）与它的 crontab 仍在那台机器上运行——仓库里对应源码已删，**线上进程未动**。该链路已不是发布目标（唯一发布目标为 `skill.sagegogo.com`），是否停服务、摘 cron、清理 `/opt/paper2skills` 属单独授权项，本轮未执行任何线上操作。
+
+> **2026-12-12 只读实测（`ssh tencent-lighthouse`，全程只读，未改任何东西）——把上面这段从「推测还在跑」变成有据可查的现状：**
+>
+> | 项 | 实测 |
+> |---|---|
+> | 服务状态 | `systemctl is-active p2s-service` = **active**，`is-enabled` = **enabled**（开机自启），`ActiveEnterTimestamp = Sat 2026-09-05 18:33:41 CST` |
+> | 进程 | `ExecStart = /home/ubuntu/.local/bin/uvicorn app:app --host 0.0.0.0 --port 8765`——**绑 0.0.0.0**，比发布目标宽（`p2s-api` 的 8765 只在 `p2s-net` 内） |
+> | 是否对外可达 | **否**。`curl http://101.34.52.232:8765/healthz` 直接 connection refused（云防火墙挡着），所以那个宽绑定目前被网络层兜住 |
+> | 跑的是哪份代码 | **不是仓库代码**。宿主机 `127.0.0.1:8765/healthz` → **404** `{"detail":"Not Found"}`（仓库 `app.py` 是有 `/healthz` 的），而 `/api/daily-inspect` → **405**（按本仓口径，405 只证明路由存在）。即那是商务层下线**之前**的构建 |
+> | 公网面 | 经域名全部失效：`/healthz` **302**、`/api/capabilities` **502**、`/api/daily-inspect` **502**、`/agent-report.html` **302**。对外等于已死，只是进程还活着 |
+> | cron | `0 9 * * * /opt/paper2skills/service/daily_inspect.sh` **仍装着**；脚本在宿主机上 936 B、`0700`、Jul 12 00:23，与仓库那份（已 `git rm`）**不同步** |
+> | 那个作业在干什么 | POST `127.0.0.1:8765/api/daily-inspect`，SKU 是**写死的假数据**（`SKU-001 硅胶婴儿餐具, dos=0, acos=0`），密钥从 `/opt/paper2skills/service/.p2s-service.env` 读 `P2S_INSPECT_SECRET` |
+> | 它成功了吗 | **没有，而且是在报错**。`journalctl -u p2s-service` 里 Dec 11 09:00:01 的栈底是 `requests.exceptions.MissingSchema: Invalid URL '': No scheme supplied`——飞书 webhook URL 为空，所以**并没有每天往群里推消息**。Dec 12 09:00 那次在探测时尚未触发 |
+>
+> 探测口径提醒：本机有 `127.0.0.1:7890` 代理，探公网必须加 `--noproxy '*'`，否则会拿到 `000` / TLS reset 这种**看着像站点出事、其实是本地代理**的假信号（本轮就踩过一次）。
+> **结论**：这是一个「进程活着、对外已死、每日作业每天报错」的退役残留。停它（`systemctl stop` + `disable`）与摘 cron 都是**不可逆的生产动作且需单独授权**，本批未执行；要动之前先确认没人还依赖那台机器上的 `/opt/paper2skills` 历史数据。
 
 
 ---
