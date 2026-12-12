@@ -34,7 +34,7 @@ from builders.site_config import (
     load_capability_truth,
 )
 from builders.evidence_audit import _contains_commercial_metric, render_evidence_statement
-from builders.skill_parser import display_title, slugify
+from builders.skill_parser import display_title, is_arxiv_id, slugify
 from builders.biz_axis_builder import render_skill_axis_strip
 
 # Mirrors .brand-icon in css_builder. Colors are literal because an SVG served as
@@ -775,7 +775,6 @@ def render_skill_page(skill: PlaybookSkill) -> str:
     {_render_code_preview(skill.code_preview)}
     {agent_cases_html}
     <h2>8. 论文来源</h2>
-    <p class="muted">论文链接用于核验方法来源，不自动证明本页商业结果。</p>
     {render_paper_sources(skill.papers)}
   </section>
   <aside class="relation-panel" id="s-relations">
@@ -969,24 +968,50 @@ def render_items(items: list[str]) -> str:
     return "<ul>" + "".join(f"<li>{_md_inline(html.escape(item))}</li>" for item in items) + "</ul>"
 
 
+@lru_cache(maxsize=1)
+def _paper_titles() -> dict[str, str]:
+    """arXiv id → 标题，取自 `artifacts/local-paper-titles.json`（712 份已下载 PDF）。
+
+    其中 707 条标题的 `title_source` 是 `arxiv_api`，不是「PDF 首页挑最长行」的启发式，
+    所以可以直接当链接文字。文件缺失或损坏时退化为裸号链接，不让构建失败。
+    """
+    path = BASE_DIR / "artifacts" / "local-paper-titles.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {
+        str(entry.get("arxiv_id")): str(entry.get("title")).strip()
+        for entry in payload.get("papers", [])
+        if entry.get("arxiv_id") and entry.get("title")
+    }
+
+
 def render_paper_sources(items: list[str]) -> str:
-    """Render paper references with authoritative arXiv links when an ID exists."""
+    """Render paper references: local title when one exists, otherwise the bare arXiv id."""
     if not items:
-        return "<p class='muted'>未自动抽取；请查看原始 Skill 卡片。</p>"
+        return "<p class='muted'>本卡未登记论文来源。</p>"
+    titles = _paper_titles()
     rendered = []
     for item in items:
         safe_item = html.escape(item)
-        match = re.search(r"(?<!\d)(\d{4}\.\d{4,5}(?:v\d+)?)(?!\d)", item)
-        if match:
-            paper_id = match.group(1)
-            safe_id = html.escape(paper_id)
-            link = (
-                f"<a href='https://arxiv.org/abs/{safe_id}' "
-                f"target='_blank' rel='noopener noreferrer'>{safe_id}</a>"
+        if not is_arxiv_id(item):
+            rendered.append(f"<li>{safe_item}</li>")
+            continue
+        link = (
+            f"<a href='https://arxiv.org/abs/{safe_item}' "
+            f"target='_blank' rel='noopener noreferrer'>"
+        )
+        title = titles.get(item)
+        if title:
+            rendered.append(
+                f"<li>{link}{html.escape(title)}</a> "
+                f"<span class='muted'>{safe_item}</span></li>"
             )
-            safe_item = safe_item.replace(safe_id, link, 1)
-        rendered.append(f"<li>{_md_inline(safe_item)}</li>")
-    return "<ul>" + "".join(rendered) + "</ul>"
+        else:
+            rendered.append(f"<li>{link}{safe_item}</a></li>")
+    disclaimer = "<p class='muted'>论文链接用于核验方法来源，不自动证明本页商业结果。</p>"
+    return disclaimer + "<ul>" + "".join(rendered) + "</ul>"
 
 
 def _render_code_preview(code: str) -> str:

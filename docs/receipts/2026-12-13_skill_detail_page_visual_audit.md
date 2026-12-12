@@ -44,3 +44,55 @@
 - 不改任何可见面：D1–D10 与 O1–O3 全部只登记，未动 `css_builder` / 模板 / 数据。
 - 不发布：本审计不触发 `make deploy`。
 - 截图不入库：留在 gitignored 目录；若要把证据固化进仓库，需另裁（二进制入仓是内容决定）。
+
+---
+
+## 五、2026-12-13 复核与更正（D-1/D-6 修复批执行期追加，原文不改写）
+
+### 5.1 对本文三条原文的更正
+
+1. **D9「暗色可见」不成立。** 实算暗色 chip 描边对比 ≈**1.19:1**，与浅色 **1.11:1** 同级——两主题都几乎不可见。
+   且浅色下 `--panel-2 == --bg == #F1F4FD`，`.tag` 等组件在浅色下本就没有背景区分。
+   故 D9 应改述为**全站性 chip 可见性缺陷**，不是「同一组件两主题处理不一致」。修它等于动全站 chip/标签描边，范围远超单页。
+2. **D2 根因已定位到行。** `css_builder.py` 顶栏触发器写 `width: min(260px, 24vw)`；390 视口下 `24vw = 93.6px`，
+   与本文实测的 **94×34** 逐位吻合。17 字标签塞进 93.6px 才折成 3 行。不是「渲染异常」，是宽度公式 + 标签长度共同作用。
+3. **D6 重分类。** 本文写「零链接是结构性的」——**不准确**。arXiv 链接机器（`extract_papers` → `arxiv.org/abs/`）早已存在；
+   真实缺口是三条：① 个别**伪造号**（见 5.2）；② 本地已有权威标题（`artifacts/local-paper-titles.json`，arXiv API 来源）
+   却只显裸号；③ 空态文案指向未发布的 vault 路径「请查看原始 Skill 卡片」，是站内死胡同。
+
+### 5.2 新发现：frontmatter `arXiv` 单槽引用存在伪造号（内容完整性，另批处理）
+
+594 张卡在第 17 行带 `> **arXiv**：<id> | **桥梁**: … | **类型**: …` 单槽引用。抽样 4 张经 **arXiv 实时 API** 逐条核验：
+号真实存在、论文真实存在，但**与卡片主题无关**——
+
+| 卡 | 引用号 | arXiv 实际标题 |
+|---|---|---|
+| Skill-Thompson-Sampling-Traffic-Allocation | 2401.15892 | A generalization of the Romanoff theorem |
+| Skill-STL-Seasonal-Decomposition | 2406.09234 | Determination of the distance from a projection to nilpotents |
+| Skill-AB-Testing-Platform-Infrastructure | 2407.08452 | MITL Model Checking via Generalized Timed Automata… |
+| Skill-3D-Bin-Packing-Optimization | 2406.12089 | Many-Body Quantum Geometric Dipole |
+
+标题表本身**无误**（`local-paper-titles.json` 与 API 返回逐条一致），错在卡里的号。
+`skill_parser.is_arxiv_id()` 的形状门（含 `1969.0001` 那种不可能月份）**拦不住这一类**：形状合法、语义错。
+粗测「论文标题词与卡片标识+frontmatter+正文英文零交集」为 191/603 = 31.7%，但该尺过粗
+（卡片正文多为中文，英文标题词天然零交集），**不作为率引用**；定性结论以上表人工核验为准。
+含义：标题富化上线后，这类错引会在可见面上**暴露**（读者看到量子偶极子挂在装箱卡下）。
+这是特性不是回归——裸号会把缺陷完全藏起来——但错引本身须另批修正，本批只登记。
+
+### 5.3 D-7 性质判定（按用户「先判性质再谈改法」裁定：登记不改）
+
+**同源双投影，非缺陷。** 重复的 107 字论断出现两次，但两处各有契约：
+occurrence 1 是 `<article class="evidence-statement">` → `<p class="evidence-statement-text">`，
+受 `data-evidence-contract="paper2skills.statement.v1"` 管辖、由 `builders/evidence_audit.py:345` 渲染；
+occurrence 2 是 `skill.problem_solved` 在 `<h2 id="s-problem">1. 解决的问题</h2>` 下的正文投影。
+删任一处即破坏另一处投影契约。故 D7 从「缺陷」改判为「设计意图」，不动内容。
+
+### 5.4 可测性边界与两处附带登记
+
+- **D10 的运行时高度在桌面 headless 不可测**：44px 护栏挂在 `@media (pointer: coarse)`，无头桌面 Chromium 报 `false`。
+  本批把搜索触发器的高度护栏**另加一份视口口径**（`≤680px` 块内 `min-height: 44px`），使其在可测环境成立并实测 **44×44**；
+  其余选择器（面包屑、TOC、复制按钮）仍只有 coarse 口径，**未实测**，合同测试对此只断言样式表、不假绿。
+- **旧域名残留 48 处**：`grep -rl "skills.lute-tlz-dddd.top" playbook/skills` 实测 **48** 个文件命中，
+  全部是 `stub_prod_sync` 空壳卡 ③ 代码块里硬编码的同步打印地址。该域名已于 2026-12-08 退役。属内容层，本批不动。
+- **截图位置更正**：playwright MCP 的 workspace root 是 `/Users/pray/.qoder/` 而非仓库根；
+  本批改后截图落在仓库内 gitignored 的 `.preview/2026-12-13-after/`（`detail-390-light.png` / `detail-390-papersources.png`）。

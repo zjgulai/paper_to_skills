@@ -2004,6 +2004,13 @@ tr:hover td { background: var(--panel-2); }
 @media (max-width: 680px) {
   .content { padding: 20px 16px; }
   #global-search { display: none; }
+  /* 390px 下顶栏实测溢出 12px（hamburger 42 + brand 155 + topbar-right 206 = 403）。
+     触发器收成 44px 图标后实测 hamburger 42 + brand 155 + topbar-right 156 = 353，
+     页面级横溢归零；标签与 ⌘K 一并隐藏，可访问名仍由按钮的 aria-label 承载。
+     min-height 走视口而非 (pointer: coarse)：桌面 headless 不匹配 coarse，
+     只有视口口径才能让「≥44px」这条验收在可测环境里成立。 */
+  .search-trigger { width: 44px; min-height: 44px; padding: 0; background-position: center; }
+  .search-trigger span, .search-trigger .kbd { display: none; }
   .calc-panel.active { grid-template-columns: 1fr; }
   .bz-kv { grid-template-columns: 1fr; gap: 4px; }
   .cmdk { top: 6vh; width: calc(100vw - 16px); }
@@ -2028,10 +2035,15 @@ tr:hover td { background: var(--panel-2); }
 }
 @media (pointer: coarse) {
   .btn-primary, .btn-secondary, .theme-toggle, .search-trigger,
-  .sb-link, .cmdk-item, .tag, .copy-btn {
+  .sb-link, .cmdk-item, .tag, .copy-btn,
+  .breadcrumbs a, .skill-toc a {
     min-height: 44px; min-width: 44px;
   }
-  .tag, .copy-btn { min-height: 32px; }
+  /* min-height 对纯 inline 元素无效：面包屑链接得自己变成 flex 项才吃得到 44px。
+     .skill-toc a 已是 .skill-toc 的 flex 项，无需再加 display。 */
+  .breadcrumbs a { display: inline-flex; align-items: center; }
+  /* .tag 多为标签行里的 span 而非控件，32px 是有意例外；.copy-btn 是按钮，不再被压回 32px */
+  .tag { min-height: 32px; }
 }
 
 @media print {
