@@ -621,6 +621,31 @@ v6 的 `--r-md: 6px` / `--r-lg: 10px` 偏小，与 Stripe 的 12px 形体不符�
   漏掉这个类会让全部图标变豆腐块——本轮实测踩过一次。
 - 计数一律由构建参数注入，首页不写死数字，也不出现未经核验的效果指标。
 
+### 4.12 站点图标（favicon）
+
+品牌标在 32px 方形上的复刻，与 §4.5 的 `.brand-icon` 同一形状语言：圆角方块 + 居中 `P`。
+
+| 参数 | 取值 | 依据 |
+|---|---|---|
+| 画布 | `viewBox="0 0 32 32"` | 单一矢量源，倍率无关 |
+| 圆角 | `rx="7"` | `.brand-icon` 是 26px 方块 + `--r-sm: 6px`，等比放大到 32 即 7.4 → 取 7 |
+| 浅色 | 底 `#586B9F` / 字 `#FFFFFF` | `--accent` / `--panel`（§1.5） |
+| 深色 | 底 `#8A9FD3` / 字 `#242F4D` | 同组 token 的暗值，经 SVG 内 `@media (prefers-color-scheme: dark)` 生效 |
+
+三条实现约束：
+
+1. **色值必须写成字面量**。作为图标加载的 SVG 与文档隔离，`var(--accent)` 在它内部不解析——这不是风格选择，是渲染前提。
+2. **只有 SVG，没有 `.ico` / PNG**。声明 `<link rel="icon" type="image/svg+xml">` 后，Chrome 不再隐式探测 `/favicon.ico`（实测：页面资源计时里只有 `assets/favicon.svg`，访问日志中唯一的 `favicon.ico` 记录来自人为 `curl`）。代价是**不支持 SVG 图标的旧客户端直接访问 `/favicon.ico` 仍得 404**——这是已知且被接受的边界，没有为此新增栅格化资产。
+3. **两个 head 模板都要挂**。站点有 `page_shell.html_page` 与 `interactive_pages.render_graph_page` 两套 head；只改前者会漏掉图谱页。实测重建后 **1,932 / 1,932** 页均含且仅含一个 `rel="icon"`。
+
+### 4.13 静态引用门禁（图标为什么不会再悄悄丢掉）
+
+`check_internal_links.py` 原先只读 `a / form / link / script` 四类引用，并把**任何带 scheme 的 URL 一律记为 external 跳过**——所以社交卡图 `og:image`、`twitter:image` 指向 `{SITE_URL}/assets/og-cover.svg` 完全不在检查范围内。
+
+现在改为：**以页面自己声明的 `og:url` 主机名作为同源基准**，同源绝对 URL 与相对引用一样解析到构建根并验存在性；外域仍然跳过。这样不需要新增 CLI 参数、环境变量或 `build-report` 字段，判定也不依赖构建器之外的第二处配置。实测（本仓全量重建）：`same_origin_absolute_checked = 3,862`（≈1,931×2），`missing_count = 0`。
+
+反证也已固化为合同测试（`tests/test_static_reference_lint_contract.py`，9 例）：同源死链必报、外域同类 URL 仍不纳入、缺 `favicon.svg` 资产时该引用出现在 `missing` 里、补上即消失。
+
 ---
 
 ## 5. 交互与动效

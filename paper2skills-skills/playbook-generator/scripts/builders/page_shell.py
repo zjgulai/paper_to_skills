@@ -37,6 +37,25 @@ from builders.evidence_audit import _contains_commercial_metric, render_evidence
 from builders.skill_parser import display_title, slugify
 from builders.biz_axis_builder import render_skill_axis_strip
 
+# Mirrors .brand-icon in css_builder. Colors are literal because an SVG served as
+# an icon renders isolated from the document, so var(--accent) never resolves here.
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="paper2skills">
+  <style>
+    .bg { fill: #586B9F } .fg { fill: #FFFFFF }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #8A9FD3 } .fg { fill: #242F4D }
+    }
+  </style>
+  <rect width="32" height="32" rx="7" class="bg"/>
+  <text x="16" y="23.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" font-weight="800" class="fg">P</text>
+</svg>
+"""
+
+
+def favicon_tags(nav: str = "") -> str:
+    return f'<link rel="icon" type="image/svg+xml" href="{nav}assets/favicon.svg">'
+
+
 def render_auth_widget(suffix: str = "") -> str:
     """Render the static identity boundary; the site ships no login surface."""
     return (
@@ -227,6 +246,7 @@ def html_page(title: str, body: str, nav: str = "", active_nav: str = "") -> str
   <meta name="twitter:image" content="{SITE_URL}/assets/og-cover.svg">
   <title>{html.escape(title)} · paper2skills</title>
   {theme_head}
+  {favicon_tags(nav)}
   <link rel="stylesheet" href="{nav}assets/style.css">
   {chart_snippet}
 </head>

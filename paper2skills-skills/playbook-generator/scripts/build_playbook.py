@@ -207,6 +207,7 @@ def _generate_monthly_skill_digest(skills: list, out: "Path", build_ts: str) -> 
   <text x="84" y="523" font-family="system-ui,sans-serif" font-size="14" fill="#8A9FD3" font-weight="600">{SITE_DOMAIN}</text>
 </svg>'''
     write_file(out / "assets" / "og-cover.svg", og_svg)
+    write_file(out / "assets" / "favicon.svg", FAVICON_SVG)
     tmpl_dir = out / "assets" / "templates"
     import os as _os
     _os.makedirs(str(tmpl_dir), exist_ok=True)
