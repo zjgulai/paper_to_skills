@@ -36,7 +36,7 @@ T12–T23（已完成，见文末 R33 执行记录）按 spec R33 表逐卡：W1
 
 ## TK-R34 · 波1 补证批（11 卡，外部前置：Sage fixture）
 
-T24–T34：W1-01/02/03/04/05/06/07/08/09/12/33。
+T24–T34（已完成，见文末 R34 执行记录）：W1-01/02/03/04/05/06/07/08/09/12/33。
 - 每卡 frontmatter 加 `evidence_status: method_only_pending_fixture`；卡内"边界"段写明 D-60 §3 未解除。
 - 完成判定只到方法半件；治理闭环声明禁止。
 - 前置登记：等待 Sage 侧原始证据与 fixture 排期；到票即开跑，不阻塞 R35。
@@ -80,3 +80,10 @@ U-1…U-15（盘点报告 §6）。每项：原卡扩写章节 + fixture 样例 
 - 管线：冻结 12/12 → 写卡 12/12（三 seed 全过）→ 对抗核验 6 pass / 6 fix_needed → 修复批 6/6（S-20 GMR 公式先平方再求和、S-12 单班/日产能单位与点值阈值、S-11 SA 数字归属、S-13 BVS-09 非法枚举与 CON′ 折半、S-17 biz 派生、S-18 无锚护栏、全批 biz 派生字段统一）。
 - yaml：biz_map 1658→1670（+12），ps_override 1653→1665（+12）；build **1682 Skills / 12025 Edges**；validate PASS；lint Links OK；contract-tests 470+202 全过；doctor 零错；基线刷新（--force，冻结内容已漂移并登记）。
 - 遗留：R34 补证批 11 卡（外部前置：Sage fixture）；横切票 X1–X4 未动。
+
+## R34 执行记录（2026-12-18）
+
+- T24–T34 十一张 D-60 补证型卡落地（组合治理决策/战略停止证据门/关联方利益申报/约束注册表/能力供给登记审计/管理节拍台账/BVS-07 事件台账/异常队列台账/规则下沉门/分析独立性门/K0-K8 准入包），全部 `evidence_status: method_only_pending_fixture`，卡内明示只交付方法半件、治理闭环待 Sage fixture。
+- 管线：冻结 11/11 → 写卡 11/11（三 seed 全过）→ 核验 4 pass / 7 fix → 修复 7/7（代码语义漏洞 2、biz 白名单/派生、证据锚、占位符）。
+- yaml：biz_map 1670→1681、ps_override 1665→1676；build **1693 Skills / 12104 Edges**；validate PASS；lint OK；contract-tests 470+202 全过；doctor 零错；基线 taxonomy-baseline-2026-12-18.json。
+- **波1 33 张 P0 全部收口**（R32 10 + R33 12 + R34 11）。遗留：R35/R36（波2 21 卡）、R37（波3 10 卡）、R38（补强 15 项）、X1–X4。

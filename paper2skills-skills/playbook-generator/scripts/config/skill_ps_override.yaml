@@ -1666,3 +1666,15 @@ Skill-Dual-Track-Delegation-Boundary-Audit: Agent 与平台治理负责人面临
 Skill-Usage-Aware-Data-Sufficiency-Scoring: 增长数据岗面临「同一批 review 文本既要做周度舆情监控、又要撑停供应商的高风险决策，手上只有一句『这批数据质量还行』」——QuAD 把充分性拆成 GMR/DDR/DP/DC 四指标联读，用途即 lens、换用途就重算 profile（论文 §4.2 p.8 同一批 122 条回复换 lens 后 DDR 0.02→0.52、DP 0.43→0.75），再按监控/实验/高风险决策三档各设阈值分别给够用与不够用，读数落进重跑 SD=0.050 带内一律不结案
 Skill-RoleReleaseBundle-Seven-State-Gate: 客服/补货/选品 Agent 角色改版时面临「新版跑分更高却把原本答对的工单改坏、按平均分放行后投诉回升」——放行证据换成同一回归集上的例级翻转（P2F/F2P、ρ_P2F ≤ θ、修复须落在 change intent 声明的症状类），Accept=0 即丢弃 RC 且版本线不动，七态 Draft→Evaluated→Shadow→Limited→Production→Quarantined→Retired 逐跳留可审计门禁记录
 Skill-Agent-Takeover-Recovery-Workflow: Release 与运行保障岗面临「Agent 版本升级后聚合成功率没掉，却越权改价、延迟膨胀失控」——四维兼容 gate 分流处置、shadow 同输入零控制冻结边界、回退到 known-good 注册表条目、restore-and-verify 通过才算恢复完成
+
+Skill-Global-Portfolio-Governance-Decision-Framework: 首席执行官面临「跨域取舍、优先级排序和资源再分配只写在会议纪要里，谁被允许挪多少、哪条线锁死、上轮挪过没有全无版本」——五件套输入先过五道全有或全无硬门禁（质量守恒、再分配上限、单元上下限、锁定单元，任一越界即方案作废无部分分），再按 0.25 等权四维聚合排序并打非互斥失败标签，配额包版本与已发布包不一致一律 blocked_stale_quota_version 不给审批位
+Skill-Strategic-Stop-Evidence-Evaluation-Gate: 止损会议每次都被「模具已付、检测在途、目标已对外承诺」推着继续投，判不出何时该停——需要把「再买一期证据值不值」算成只读前瞻现金流的门（EVSI 严格大于成本加继续才发生的义务，EVSI=0 即硬停），再用 EVSI 非负、两路线差值恰等一次测试成本、已付额加倍判定不变三项外部检查与五元证据链缺一不签兜住静默规格错误。
+Skill-Related-Party-Interest-Declaration-Registry: MGT-001/MGT-003 面对「关联方台账建得全不等于能用——同名厂商错并会抹掉真实回避关系，同一厂商的法定名与缩写拆成多节点又造出不存在的独立第三方」——机制：作用域身份键 κ=⟨类型,作用域,规范名⟩＋precision-first 默认不并（错并不如漏并）＋冲突申报并存为可复核记录＋schema 与 provenance 双硬门禁一票否决
+Skill-Constraint-Registry-Boundary-Governance-Engine: 首席治理官面临「法规清单换版后仍复用旧版审批绿灯上架」——约束台账以 r.version=H(G) 版本绑定判定，head 一变旧收据与旧证据即作废、证据不齐即停
+Skill-Capability-Supply-Registration-Audit: 岗位面临「注册表写着只挂三条 skill，运行时却经两层复用挂上一个从未点名的 GitHub 类 MCP 服务」——依赖隐式散落在 metadata、指令、脚本三处，登记面与实装面天然不一致，只能从工件重建实装图与登记面取差值、把缺 repo/path 佐证的条目降级 annotation 且不进 finding 计数，才能把"没登记"变成可追溯的审计取证。
+Skill-Management-Cadence-Governance-Registry: 管理节拍席位面临「会开完不等于决定过——纪要里查不出谁在几时批准了什么，口径一换季两周读数被连成一条假趋势，超期只在日历标红没有升级去向」——用论文 §3 决策包成立门（≥1 议题跨度 + ≥1 决策动作跨度）、§4 的 exact/relaxed 双口径与 Cohen κ=0.91 权威锚、§5 留一单元漂移门（同一编码器 in-domain 90.4 掉到 M06 只剩 17.5，同格 LLM 45.4）与 §6/§8 虚假抽取（601 例中 243 例＝40%）、同段多票不逐票链接、角色指代不共解这三类不得自动清结，把节拍台账从逾期扫描改造成批准—责任人时限—升级—清结的可审计闭环。
+Skill-Quality-Account-Event-Governance-Ledger: 业务问题：店铺因平台判定「异常操作」被限流或封号、某批次奶粉触发质量信号需召回并向平台/保险索赔，而操作日志由被质疑的一方持有，商家与平台都不认 → 产出哈希链+epoch 锚台账、verified／tampered／incomplete 三态判决与可独立复核的 Merkle 证明
+Skill-Anomaly-Queue-Governance-Registry: 先将波动分派至断货/差评/素材疲劳队列，再在净毛利红线上优选促销与内容组合。
+Skill-Rule-Sinking-Governance-Decision-Gate: 首席增长官（MGT-002）面临「大促打法跑赢基线后被聚合 ROI 直接配成自动改价规则、悄悄抬权限且退不回去」——规则下沉前按 simulation/strict/human-shared 三档做四维兼容与签核门禁，同一规则三档三结论，激活后仍按档 ceiling 触发 restrict/escalate/rollback
+Skill-Assurance-Independence-Same-Source-Exposure-Gate: 治理/审计岗面临「多跑几个评委=独立、换个模型=外部」的错觉——用 I=(P,S,E) 三元组最弱链 g=min、同源 ρ→n_eff≤2 换算与血缘/scope 截断门，把"独立性"从二值判据改成可复算的同源敞口与残余敞口声明。
+Skill-K0-K8-Knowledge-Admission-Dual-Review-Pack: 知识供给岗面临「候选经验没门就进正式层」——把 K0–K8 准入按出处→哈希→边界→敏感→冲突→去重→双人包排序，取代判定必须排在去重合并之前，双人包要求两名不同来源审核人且禁作者自审，任一位不过即 reject/hold。

@@ -1,8 +1,8 @@
 schema_version: p2.skill_biz_map.v2
 taxonomy_version: v1-draft
-adjudicated_total: 1670
-lane_bvs: 1158
-lane_capability: 512
+adjudicated_total: 1681
+lane_bvs: 1167
+lane_capability: 514
 skills:
   Skill-3D-Bin-Packing-Optimization:
     method_domain: 18-物流履约
@@ -30833,4 +30833,185 @@ skills:
     - 只看聚合成功率不足以放行一个 Agent 版本——§8.2 Table 2 显示 Naïve 在 74.7% 的升级轮次激活了故障版，Blue-green 64.0%、Canary 61.3%，而治理管线平均不安全激活率只有 1.3%（75 轮里仅 1 个越界探针，无一个在类内故障）。
     - restore-and-verify（恢复旧版并在注入漂移下通过验证探针）只在 72.4%±5.4% 的 720 次尝试中成功（521 次恢复，Wilson 95% CI [69.0, 75.5]）
     adjudicated_by: 会话内裁决（Round 33 席位驱动·AGT-049/AGT-002 接管恢复组合席）
+    adjudicated_at: '2026-12-17'
+
+  Skill-Global-Portfolio-Governance-Decision-Framework:
+    method_domain: 06-增长模型
+    lane: bvs
+    biz_domain: SP
+    biz_primary: SP-04
+    biz_secondary:
+    - SP-05
+    - TP-06
+    role_node: C-036
+    role_basis: confirmed
+    chain_gate: J-13
+    deliverable: 带口径、依据和假设边界的成本、贡献与现金影响评估
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 五道硬门禁全有或全无：任一越界即 invalid_plan、validity 归零，无部分分。
+    - 只有 A/B 档、零失败标签且版本一致的方案进 `board_signoff` 审批位，其余一律回退修订。
+    adjudicated_by: 会话内裁决（Round 34 治理证据补证批）
+    adjudicated_at: '2026-12-17'
+  Skill-Strategic-Stop-Evidence-Evaluation-Gate:
+    method_domain: "21-合规决策"
+    lane: "bvs"
+    biz_domain: "SP"
+    biz_primary: "SP-05"
+    biz_secondary: ["IO-08", "SP-04"]
+    role_node: "C-036"
+    role_basis: "derived"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["本卡的收益不是省下一笔钱，而是让续投/停止在委员会上有一个不依赖提案方自述的复算件"]
+    adjudicated_by: "会话内裁决（Round 34 波1）"
+    adjudicated_at: "2026-12-18"
+  Skill-Related-Party-Interest-Declaration-Registry:
+    method_domain: 21-合规决策
+    lane: bvs
+    biz_domain: SA
+    biz_primary: SA-04
+    biz_secondary: ["SA-03", "TP-07"]
+    role_node: C-029
+    role_basis: derived
+    chain_gate: J-12
+    deliverable: 有条件的供给与交付方案及兑现依据
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs: ["亲属/代持候选只在强标识符一致时建边，其余只产候选不建边、进复核队列", "一次未识别的关联方采购（返佣受益人未被回避）按母婴单款 SKU 年度采购额与返佣率估算"]
+    adjudicated_by: 会话内裁决（Round 34 治理证据补证批）
+    adjudicated_at: '2026-12-17'
+  Skill-Constraint-Registry-Boundary-Governance-Engine:
+    method_domain: "21-合规决策"
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-08
+    biz_secondary: ["SP-03"]
+    role_node: C-028
+    role_basis: confirmed
+    chain_gate: J-12
+    deliverable: "有适用范围和依据的准入判断"
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.9
+    evidence_refs: ["新 head 使旧 test lock、审批与证据全部作废", "清单换版（head 漂移）使引用旧版本的收据与检测证据立即失效"]
+    adjudicated_by: "会话内裁决（Round 34 治理证据补证批）"
+    adjudicated_at: '2026-12-17'
+  Skill-Capability-Supply-Registration-Audit:
+    method_domain: 16-智能体工程
+    lane: cvs
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-047
+    value_stream:
+    - CVS-02
+    - CVS-03
+    deliverable: 该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 三通道差值表 + 每条 finding 的证据等级与证据位置 + 入口 skill 到簇闭包的展开清单
+    adjudicated_by: 会话内裁决（Round 34 治理证据补证批）
+    adjudicated_at: '2026-12-18'
+  Skill-Management-Cadence-Governance-Registry:
+    lane: "bvs"
+    biz_domain: "SP"
+    biz_primary: "SP-03"
+    biz_secondary: ["SP-05"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-001"
+    chain_gate: "J-02"
+    deliverable: "把目标、责任、资源承诺与复盘节奏关联到市场、商品和指标版本。"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.8
+    evidence_refs: ["把管理节拍从会议提醒做成可审计台账——批准过的节拍日历与议程版本 + 绑定权威口径版本的指标快照 + 满足成立门的决策包（论文四元 schema：Subject / Voter Roles / Voting Evidence / Counting Expressions，共 9,721 个标注实体）+ 具名责任人与时限 + 超期升级与清结记录。"]
+    adjudicated_by: "会话内裁决（Round 34 治理证据补证批）"
+    adjudicated_at: "2026-12-17"
+  Skill-Quality-Account-Event-Governance-Ledger:
+    method_domain: "10-MAS"
+    lane: "bvs"
+    biz_domain: "SA"
+    biz_primary: "SA-07"
+    biz_secondary: ["CO-07", "IO-08"]
+    role_node: "C-026"
+    role_basis: "confirmed"
+    chain_gate: "J-09"
+    deliverable: "带证据和适用范围的产品验证结论"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.8
+    evidence_refs: ["召回事件先锚定到公开链，索赔包只附披露事件 + Merkle proof，第三方持回执即可核验，不预约定信任某一方"]
+    adjudicated_by: "会话内裁决（Round 34 方法半件修复）"
+    adjudicated_at: "2026-12-18"
+  Skill-Anomaly-Queue-Governance-Registry:
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-07"
+    biz_secondary: ["OL-03", "IO-08"]
+    role_node: "C-030"
+    role_basis: "derived"
+    role_fallback_agt: "AGT-027"
+    chain_gate: "J-10"
+    deliverable: "带范围、版本和证据的发布结果与可售判断"
+    card_integrity: ok
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["自动关闭类回执必须带风险排除链"]
+    adjudicated_by: "会话内裁决（R34）"
+    adjudicated_at: "2026-12-18"
+  Skill-Rule-Sinking-Governance-Decision-Gate:
+    method_domain: "16-智能体工程"
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-05"
+    biz_secondary: ["CO-04", "OL-05"]
+    role_node: "C-035"
+    role_basis: "confirmed"
+    chain_gate: "J-03"
+    deliverable: "带适用范围、经济测算与执行条件的价格和促销方案"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.75
+    evidence_refs: ["同一条规则在 simulation 档 activate、strict 档因 θact=0.85 未达而 shadow、human-shared 档因 κP=0.92<0.95 先命中 rollback-review（保守聚合）"]
+    adjudicated_by: "会话内裁决（Round 34 席位驱动）"
+    adjudicated_at: "2026-12-18"
+  Skill-Assurance-Independence-Same-Source-Exposure-Gate:
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-07
+    biz_secondary:
+    - AD-09
+    - IO-08
+    role_node: C-038
+    role_basis: confirmed
+    role_fallback_agt: null
+    chain_gate: J-05
+    deliverable: 适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.75
+    evidence_refs: ["交付带证据和适用边界的效果判断"]
+    adjudicated_by: 会话内裁决（Round 34 治理证据补证批）
+    adjudicated_at: '2026-12-17'
+  Skill-K0-K8-Knowledge-Admission-Dual-Review-Pack:
+    method_domain: 08-知识图谱
+    lane: cvs
+    role_node: C-051
+    role_basis: declared
+    role_fallback_agt: AGT-048
+    value_stream: [CVS-02]
+    deliverable: 可定位、可追溯并标明专业归属、适用条件、版本和核验情况的知识条目及维护反馈
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.7
+    evidence_refs: [缺位一律 hold，不进 07-资源库 正式索引, 成本在候选件的 scope/trust 登记、reviewer 来源字段结构化与取代留痕落库]
+    adjudicated_by: 会话内裁决（Round 34 治理证据补证批）
     adjudicated_at: '2026-12-17'
