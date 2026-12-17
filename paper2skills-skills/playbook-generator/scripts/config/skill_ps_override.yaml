@@ -1641,3 +1641,15 @@ Skill-CRM-Stateful-Execution-Contract-Bench: 客服与CRM负责人面临「Agent
 Skill-Agent-Goal-Shift-Recovery-Bench: 客服负责人面临「用户中途改目标而Agent沿旧计划继续执行」——测量恢复时间与冗余工具率，达标前禁止自动动作
 Skill-Payment-Finality-Effect-Oracle-Gate: 支付运营负责人面临「四系统短时互相矛盾而Agent提前发货退款造成不可逆损失」——终局未定默认等待，按金钱效果评分
 Skill-Enterprise-Agent-Composite-EGI-Scorecard: 企业Agent治理负责人面临「供应商用总分掩盖关键维度短板」——复合计分卡加最低门槛，低维一票否决
+
+Skill-Falsification-Gate-Refutation-Ensemble: ② 母婴出海应用案例 ⧸ 场景1：促销/优惠券增量结论的放量门禁
+Skill-Return-Refund-Idempotent-Budget-Gate: 售后负责人面临「退款接口超时后分不清已退与未退，盲重试即重复扣款、不重试则客户问题挂着」——首次写即带业务键，未知态无记录无基线一律 ESCALATE 不按成功结案，补发过额度预占才放行
+Skill-Medical-Claim-Redline-Detector: 母婴健康品类合规审核员面临「同一句宣称不同审核员结论不同、越线要等平台下架或 FDA warning letter 才暴露」——从监管原文自动归纳两层宣称分级分类、用反转意图最小对生成判定样本，8B 级模型逐条输出 BLOCK/REWRITE/PASS（论文 F1 90.23 vs 通用 397B 78.68、专用护栏仅 52.46），把宣称违规拦在上架前，年避免下架整改与流量损失 ¥8~25 万
+Skill-Contribution-Profit-Dual-Verify-Gate: Q4 把广告加投、Coupon、清货揉成一个行动包按 GMV 序放行，最热的清仓包 GMV 12 万美元却净贡献 −1.6 万美元——GMV 序×贡献利润序双排序核验门定出利润可行域前缀 B*（30 组实验中 pointwise 仅 7/30 最优、listwise 20/30 胜过 pointwise，MSE 不预测决策质量），夹具实测拦下 1/6 越界包，预计年化挽回被冲淡毛利约 8 万–20 万美元（业务假设，非生产事实）
+Skill-New-Product-Experiment-Portfolio-Orchestration: 业务问题：母婴新品季当季 100 个实验点预算对 6 条候选线（奶瓶、学饮杯、吸奶器、辅食机、婴儿监视器、待产包），按单实验贪心先跑信息最大的贵实验，剩余预算被位移约束卡在邻近区域，两条线整季拿不到结论；新市场上架前认证送检、尺码实测、Listing 本地化三类实验成本差数倍且互相占用窗口。产出：一张带成本与剩余预算的有序实验队列，每步标继续/转向/停止。
+Skill-Bundle-Combo-Joint-Constraint-Validator: 大促叠券只逐个组合查折扣不查整张菜单——组合×库存×利润底线联合可行性校验一次性输出折后可行价带与触线告警，演示菜单6个组合中3个叠券后无可行价，规避1-2个百分点折让泄漏与倒挂退款年化约10-20万元
+Skill-Demand-Side-Incrementality-Portfolio: 投放负责人面临「各渠道 attributed ROAS 相加报总回报，种草渠道被系统性抽血」——改用各受众 channel-complete ITT×规模加权组合账，κ=1−τ(1−φ) 作显式折价项
+Skill-Contact-vs-Commitment-Authority-Split: 客服 Agent 把工单文本当承诺授权，同一越权退款在默认 dispatch 下即执行；ScopeGate 实测 48/48 静态绕过、10/10 越权出款被拦且标准回复 0 误拒，沟通权/承诺权分离后越权承诺零落地、授权补偿照常放行。
+
+Skill-Creator-Seeding-Sample-ROI-Gate: €8K/月寄样预算按粉丝量级拍脑袋撒给头部母婴达人，样品库存被高曝光低增量的 Macro 吃光、IG+TikTok 还同人重复计功；改用 Frank-Wolfe 在货币预算+样品库存双约束下排参与率并外挂因果增量门，同预算销量比经验法则多约 33%（论文真实 trace 口径），且寄样事务原子提交不再出现"扣库存货未发"。
+Skill-Parallel-Entry-Point-Detection: 母婴出海客服/补货 Agent 经连接器直调第一方接口，绕过网关的未声明写入口（退款/改地址）无人盘点，一次越权改单即资金合规双损——用被动路由图 ⊖ 网关声明清单差分出「已发现且已验证」的未受控写入口证据并封顶 L1，把「未发现≠不存在」显式化，避免把盲区当放行

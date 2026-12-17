@@ -1,8 +1,8 @@
 schema_version: p2.skill_biz_map.v2
 taxonomy_version: v1-draft
-adjudicated_total: 1648
-lane_bvs: 1140
-lane_capability: 508
+adjudicated_total: 1658
+lane_bvs: 1149
+lane_capability: 509
 skills:
   Skill-3D-Bin-Packing-Optimization:
     method_domain: 18-物流履约
@@ -30392,3 +30392,212 @@ skills:
     - 'EGI-BENCH: An Enterprise General Intelligence Benchmark Suite'
     adjudicated_by: 会话内裁决（Round 31 缺口席执行/治理簇）
     adjudicated_at: '2026-12-08'
+
+  Skill-Falsification-Gate-Refutation-Ensemble:
+    method_domain: 01-因果推断
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-07
+    biz_secondary:
+    - AD-05
+    - CO-04
+    role_node: C-038
+    role_basis: confirmed
+    role_fallback_agt: AGT-005
+    chain_gate: J-05
+    deliverable: 适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - MSPdir≥2 才放行预算放大
+    - 凡把因果结论直接接到预算、定价、放量等自动执行的 AGT 席位（005/007/029/030）优先，先过门禁再授权
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Return-Refund-Idempotent-Budget-Gate:
+    method_domain: 16-智能体工程
+    lane: bvs
+    biz_domain: OL
+    biz_primary: OL-05
+    biz_secondary:
+    - OL-06
+    - TP-06
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-037
+    chain_gate: J-06
+    deliverable: 核实权益与订单状态，生成补偿和争议前方案
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 同业务键二次调用直接返回首次回执（退款单号 + 状态快照 + 时间戳）而非重发；无记录命中且无事前基线时输出 ESCALATE 附证据，不允许 success 结案。
+    - 补发走 harness 生成键 + 额度预占（reserve→commit→release），预算不足即拒绝；两个 Agent 派生同一业务键而不是各造随机键，跨调用可去重。
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Medical-Claim-Redline-Detector:
+    method_domain: 21-合规决策
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-08
+    biz_secondary:
+    - AD-03
+    - CO-02
+    role_node: C-028
+    role_basis: confirmed
+    role_fallback_agt: AGT-044
+    chain_gate: J-12
+    deliverable: 有适用范围和依据的准入判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - "成本是 8B 级专用模型即可替代大模型逐条审核（90.23 vs 78.68 F1）；合规是判定可回溯到法规条目与命中子类"
+    - "每子类抽 30 对、越线:合规 = 2:1、3 名独立标注、原始一致率门槛、合议修订、无法裁决即弃"
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Contribution-Profit-Dual-Verify-Gate:
+    method_domain: 23-运营财务
+    lane: bvs
+    biz_domain: TP
+    biz_primary: TP-06
+    biz_secondary:
+    - AD-05
+    - CO-05
+    - TP-01
+    role_node: C-036
+    role_basis: confirmed
+    role_fallback_agt: AGT-040
+    value_stream:
+    - BVS-01
+    chain_gate: J-05
+    deliverable: 带口径、依据和假设边界的成本、贡献与现金影响评估
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 广告加投、Coupon、清货、退款补救揉成的联合行动包只按 GMV 序放行，就会把净贡献为负的高流量包夹带进预算
+    - Qini 累计增量非负的最大前缀 = 联合行动包的利润可行域；两条序前缀不一致即门报警
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-New-Product-Experiment-Portfolio-Orchestration:
+    method_domain: 02-A_B实验
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-07
+    biz_secondary:
+    - IO-03
+    - IO-08
+    role_node: C-038
+    role_basis: confirmed
+    role_fallback_agt: AGT-035
+    chain_gate: J-05
+    deliverable: 适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 一张带成本与剩余预算的有序实验队列，每步标 继续/转向/停止
+    - 新国家上线前认证送检、尺码实测、Listing 本地化三类实验成本差数倍且互相占用窗口
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Bundle-Combo-Joint-Constraint-Validator:
+    method_domain: 17-价格优化
+    lane: bvs
+    biz_domain: CO
+    biz_primary: CO-05
+    biz_secondary:
+    - CO-04
+    - SA-02
+    role_node: C-035
+    role_basis: confirmed
+    role_fallback_agt: AGT-026
+    chain_gate: J-04
+    deliverable: 带适用范围、经济测算与执行条件的价格和促销方案
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 运营只逐个看单组合折扣是否达标，看不见折后整张菜单一致性，上线后礼包比单品便宜引发比价投诉。
+    - 按演示菜单口径，6 个组合中 3 个叠券后无可行价、2 处拆买套利、1 处负毛利
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Demand-Side-Incrementality-Portfolio:
+    method_domain: 15-营销投放分析
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-07
+    biz_secondary:
+    - AD-05
+    - AD-04
+    - TP-08
+    role_node: C-038
+    role_basis: confirmed
+    role_fallback_agt: AGT-035
+    chain_gate: J-05
+    deliverable: 适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 把各渠道 attributed ROAS 直接相加做预算分配，会系统性把种草渠道的钱抽向收割渠道
+    - 每路渠道下的每个激活受众各自出一个 ITT 增量，按受众规模加权汇总成组合账
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Creator-Seeding-Sample-ROI-Gate:
+    method_domain: 15-营销投放分析
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-04
+    biz_secondary:
+    - AD-07
+    - SA-02
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-033
+    chain_gate: J-05
+    deliverable: 筛选、合作授权、交付验收、归因和结算输入
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 拍脑袋会把预算堆给头部 Macro
+    - 寄样扣库存、下单、发运任一步失败会造成预算已扣货未发的双记
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Contact-vs-Commitment-Authority-Split:
+    method_domain: 16-智能体工程
+    lane: bvs
+    biz_primary: OL-04
+    biz_secondary:
+    - OL-05
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-036
+    chain_gate: J-08
+    deliverable: 检索订单与政策，执行授权服务并跟踪解决
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - "客服 Agent 可以倾听、澄清、安抚（沟通权），但退款额度、可承诺品类、时限与收款对象属于承诺权；后者必须走确定性策略门，不能由模型读到的工单文本自行授权。"
+    - "工单文本永远不能成为授权证据"
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Parallel-Entry-Point-Detection:
+    method_domain: 16-智能体工程
+    lane: cvs
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-050
+    value_stream:
+    - CVS-03
+    deliverable: 该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 差分即证据：路由图已发现集合 ⊖ 官方声明清单（OpenAPI/网关路由表）= 未受控入口
+    - 因被动观测有覆盖偏差，差集是下界而非全集，整体封顶 L1
+    adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
