@@ -1,8 +1,8 @@
 schema_version: p2.skill_biz_map.v2
 taxonomy_version: v1-draft
-adjudicated_total: 1681
-lane_bvs: 1167
-lane_capability: 514
+adjudicated_total: 1692
+lane_bvs: 1177
+lane_capability: 515
 skills:
   Skill-3D-Bin-Packing-Optimization:
     method_domain: 18-物流履约
@@ -31015,3 +31015,181 @@ skills:
     evidence_refs: [缺位一律 hold，不进 07-资源库 正式索引, 成本在候选件的 scope/trust 登记、reviewer 来源字段结构化与取代留痕落库]
     adjudicated_by: 会话内裁决（Round 34 治理证据补证批）
     adjudicated_at: '2026-12-17'
+
+  Skill-Cross-Source-Market-Corroboration-Regime-Shift-Watch:
+    method_domain: "22-数据采集工程"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-01"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-007"
+    chain_gate: "J-01"
+    deliverable: "整理带来源、时效与置信度说明的机会／威胁信号，并标出需要人工复核的假设。"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.66
+    evidence_refs: ["单源多副本（echo_only）→ 标「未佐证·需找一手价盘」并弃权不报"]
+    adjudicated_by: "会话内裁决（Round 35 波2）"
+    adjudicated_at: "2026-12-18"
+  Skill-Staged-Tranche-Gate-Portfolio-Investment:
+    method_domain: 17-价格优化
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-03
+    biz_secondary: [SP-02, IO-06]
+    role_node: C-021
+    role_basis: confirmed
+    deliverable: 形成需求、单位经济性、替代方案与最小验证设计的可审查论证。
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - 输出每段执行年份概率分布与联立估值，拆开拍板的低估额单列，作为「必须先批哪一段」的取舍依据。
+    adjudicated_by: 会话内裁决（Round 35 波2）
+    adjudicated_at: '2026-12-18'
+  Skill-Supplier-Audit-Pack-Deliverable-Template:
+    method_domain: "04-供应链"
+    lane: "bvs"
+    biz_domain: "SA"
+    biz_primary: "SA-04"
+    biz_secondary: ["SA-07"]
+    role_node: "C-029"
+    role_basis: "derived"
+    chain_gate: "J-07"
+    deliverable: "有条件的供给与交付方案及兑现依据"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.8
+    evidence_refs: ["带证据指针、可被第二人复判的供给兑现依据"]
+    adjudicated_by: "会话内裁决（Round 35 波2）"
+    adjudicated_at: "2026-12-18"
+  Skill-Cross-Domain-Approval-Authority-Workflow:
+    id: Skill-Cross-Domain-Approval-Authority-Workflow
+    lane: bvs
+    biz_domain: SA
+    biz_primary: SA-04
+    biz_secondary: [SA-02]
+    role_node: C-029
+    role_basis: derived
+    deliverable: 有条件的供给与交付方案及兑现依据
+    value_stream: []
+    chain_gate: J-03
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs: ["高风险试单走 quorum 2 的限时单次 override，记录发约条款、签名者与证据链，AGT-014 处理复核队列"]
+    adjudicated_by: 会话内裁决（Round 35 波2）
+    adjudicated_at: '2026-12-18'
+    method_domain: 24-标签工程
+  Skill-Production-Defect-Rate-SPC-Alert:
+    method_domain: "04-供应链"
+    lane: "bvs"
+    biz_domain: "SA"
+    biz_primary: "SA-07"
+    biz_secondary: ["SA-06"]
+    role_node: "C-026"
+    role_basis: "confirmed"
+    deliverable: "带证据和适用范围的产品验证结论"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["每条产线输出一条带统计证据与适用批次范围的停线或放行判定"]
+    adjudicated_by: "会话内裁决（Round 35 波2）"
+    adjudicated_at: "2026-12-18"
+  Skill-Quality-Isolation-Decision-Engine:
+    method_domain: "19-风控反欺诈"
+    lane: "bvs"
+    biz_domain: "SA"
+    biz_primary: "SA-07"
+    biz_secondary: ["OL-05", "SA-06"]
+    role_node: "C-026"
+    role_basis: "confirmed"
+    deliverable: "带证据和适用范围的产品验证结论"
+    chain_gate: "J-09"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.8
+    evidence_refs: ["按 T=0 硬规则直接隔离并锁定 WMS 批次"]
+    adjudicated_by: "会话内裁决（Round 35 波2）"
+    adjudicated_at: "2026-12-18"
+  Skill-Unsellable-Loss-Writeback-Joint-Acceptance:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-06"
+    biz_secondary: ["SA-09", "TP-07"]
+    role_node: "C-036"
+    role_basis: "confirmed"
+    chain_gate: "J-21"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["回账台账交出的是带口径、依据和假设边界的成本与贡献影响，消除账面虚高造成的库存减值低估与利润失真"]
+    adjudicated_by: "会话内裁决（Round 35 波2）"
+    adjudicated_at: "2026-12-18"
+  Skill-Return-QC-Inspection-Record-Ticket:
+    method_domain: 04-供应链
+    lane: bvs
+    biz_domain: OL
+    biz_primary: OL-06
+    biz_secondary:
+    - SA-07
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-020
+    deliverable: RMA、逆向物流、收货质检、换货与退款联动
+    value_stream: []
+    chain_gate: J-08
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.9
+    evidence_refs:
+    - 每张质检工单必须包含：RMA、备注原文、φ/σ、检深、观测值、判定、处置、工时、成本、签核人。
+    adjudicated_by: 会话内裁决（Round 35 波2）
+    adjudicated_at: '2026-12-18'
+  Skill-Idempotent-Outbox-Connector-Receipt-Adapter:
+    method_domain: "16-智能体工程"
+    lane: "cvs"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-047"
+    value_stream: ["CVS-03"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.8
+    evidence_refs: ["不预防、不撤销、不补偿旁路效果；外部台账完整性由构造保证，未入账效果不可检出"]
+    adjudicated_by: "会话内裁决（Round 35 波2）"
+    adjudicated_at: "2026-12-18"
+  Skill-Appeal-Material-Auto-Generator:
+    method_domain: 09-DataAgent-LLM
+    lane: bvs
+    biz_domain: CO
+    biz_primary: CO-07
+    biz_secondary:
+    - OL-09
+    role_node: C-030
+    role_basis: derived
+    chain_gate: J-10
+    deliverable: 带范围、版本和证据的发布结果与可售判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.86
+    evidence_refs:
+    - '按平台义务图逐项挂带来源的证据片段；无据话术在写入阶段丢弃，终态若仍有缺口则输出缺哪几项授权/批次凭证的清单'
+    adjudicated_by: 会话内裁决（Round 35 波2）
+    adjudicated_at: '2026-12-18'
+  Skill-Retailer-Onboarding-Automation:
+    lane: bvs
+    biz_primary: CO-08
+    role_node: C-035
+    role_basis: derived
+    deliverable: 带适用范围、经济测算与执行条件的价格和促销方案
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs: ["按目的国/实体类型/经营品类查询准入清单，六段流水线输出文档类型、字段值、证据页码、政策条款引用与复核队列，AGT-025 只看置信不足或校验失败的例外项。"]
+    adjudicated_by: 会话内裁决（Round 35 波2）
+    adjudicated_at: '2026-12-18'

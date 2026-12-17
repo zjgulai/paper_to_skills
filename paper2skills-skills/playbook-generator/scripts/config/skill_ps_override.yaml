@@ -1678,3 +1678,15 @@ Skill-Anomaly-Queue-Governance-Registry: 先将波动分派至断货/差评/素�
 Skill-Rule-Sinking-Governance-Decision-Gate: 首席增长官（MGT-002）面临「大促打法跑赢基线后被聚合 ROI 直接配成自动改价规则、悄悄抬权限且退不回去」——规则下沉前按 simulation/strict/human-shared 三档做四维兼容与签核门禁，同一规则三档三结论，激活后仍按档 ceiling 触发 restrict/escalate/rollback
 Skill-Assurance-Independence-Same-Source-Exposure-Gate: 治理/审计岗面临「多跑几个评委=独立、换个模型=外部」的错觉——用 I=(P,S,E) 三元组最弱链 g=min、同源 ρ→n_eff≤2 换算与血缘/scope 截断门，把"独立性"从二值判据改成可复算的同源敞口与残余敞口声明。
 Skill-K0-K8-Knowledge-Admission-Dual-Review-Pack: 知识供给岗面临「候选经验没门就进正式层」——把 K0–K8 准入按出处→哈希→边界→敏感→冲突→去重→双人包排序，取代判定必须排在去重合并之前，双人包要求两名不同来源审核人且禁作者自审，任一位不过即 reject/hold。
+
+Skill-Cross-Source-Market-Corroboration-Regime-Shift-Watch: AGT-007 望野的反证包只有单源爬虫，把同源改写的多条结果当成独立佐证（8 条 echo 即可推翻 58–66% 已对答案）——需按 claim→source 消解做副本数/独立源集中度分层，用 λ/(1+λ) 定「不报」阈值，对 Rewrite/Delete 两世界做规则突变弃权。
+Skill-Staged-Tranche-Gate-Portfolio-Investment: 商品经营决策者面临「立项结论写得再好，落到追单、扩张时仍被拆成独立批款，组合取舍变不成可执行的投资节拍」——把每级 tranche 建成美式嵌套期权，逐年用回归出的延续价值 Φ 与 payoff 加后续期权价值联立比门，只放行过门的年份并输出执行概率分布，拆开拍板的价值低估单列，负 payoff 路径自动放弃，预算上限内按级联放行
+Skill-Supplier-Audit-Pack-Deliverable-Template: 采购岗对同一家 A/B 类供应商被新法规、客诉、变更反复要求复核、每次都重读上百份现场原始记录——审厂只跑一次把现场事实固化为与检查项无关的交付包（七段事实+动作证据承重段+主体标注+大块证据指针、判定语留到复核层另出），后续每条新规则只读包判定，复核成本随检查项摊薄（单次 34.0K 对 30.1K 建包更贵、k*≥2 才回本、八项省约 5×、C 类一次性核验不建包）
+Skill-Cross-Domain-Approval-Authority-Workflow: 供应链与履约审批岗面临「销毁和供应商准入由 Agent 自动下发，审批只看有没有签名、不核对发约层级，超时静默还被当放行」——L1–L4 多链合取门加风险配额会签把权限收紧做成即时生效、放松做成 k-of-n 限时单次硬门，无合取判定即拒绝且每次决策进哈希链，事后可重放追责
+Skill-Production-Defect-Rate-SPC-Alert: 并行产线不良率的小幅持续漂移靠 memoryless p-chart 要几十批才反应、误报预算还各线各设——CSB-EWMA 把各流按 in-control 中位数二值化后用统计量的精确时变方差推出首件起收窄的自适应控制限，让 δ≈0.2 的漂移 3–6 批就触发停线预警，把质量事故从客诉后追溯前移为上线数批内主动预警。
+Skill-Quality-Isolation-Decision-Engine: 质量放行岗位面临外部来源包装成良性报告即可蒙混过审的问题——用来源信任、语义风险、攻击半径与访问风险合成确定性三态判据，来源未验证不看内容直接隔离锁定，可信内部人强制人工复核。
+Skill-Unsellable-Loss-Writeback-Joint-Acceptance: 仓储、补货与财务清账席位面临「账面虚高的不可售损耗从未回账、库存减值少提且 SKU 贡献毛利失真」——按论文 IRI=counted−system 只回账账面虚高部分，仓储/补货/财务三方签认齐才过账，并按 Table 3 风险系数（STOCK 0.521>PER 0.064>REPLEN 0.056>PROMO −0.012）定向选盘点
+Skill-Return-QC-Inspection-Record-Ticket: 退货质检岗位面临「备注有信息但全检产能不够」的问题：把退货备注拆成成色因子与信号质量分，按分数 decides 免检/快检/全检，并在检后按边际/分钟给出唯一处置与可追溯工单；高分免检必须绑定抽检与人工签核兜底。
+Skill-Idempotent-Outbox-Connector-Receipt-Adapter: 连接器负责人面临「平台网关超时后 Agent 重发同一条改预算指令，授权账本只有一条 outbox 记录、外部却可能已落地两次，而账本自己看不出少了谁」——把 effect identity 预留与 outbox 命令写进同一原子事务、同键重试返回既有判定不再派发，再用独立外部台账做双向差集（journal−outbox 是旁路、outbox−journal 是未落地），未知态一律进对账清单而不按成功结案。
+Skill-Appeal-Material-Auto-Generator: 守店与律衡岗位面临账号停用或拒付申诉材料中无据断言混入、证据缺口不可见的问题——用政策义务图逐项锚定带来源证据、在写入路径上硬门拦截无引用断言、缺口清单交人审并绑定提交回执状态的机制收口。
+Skill-Retailer-Onboarding-Automation: 零售商入驻慢的根因是四方串行交接而非审核本身，把流程并为 Gathering/Approval 两方、政策写成可查询库、六段隔离流水线并按置信驱动例外人审，才能在保留审计链的同时压缩多周周期。
