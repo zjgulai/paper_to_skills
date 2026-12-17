@@ -1653,3 +1653,16 @@ Skill-Contact-vs-Commitment-Authority-Split: 客服 Agent 把工单文本当承�
 
 Skill-Creator-Seeding-Sample-ROI-Gate: €8K/月寄样预算按粉丝量级拍脑袋撒给头部母婴达人，样品库存被高曝光低增量的 Macro 吃光、IG+TikTok 还同人重复计功；改用 Frank-Wolfe 在货币预算+样品库存双约束下排参与率并外挂因果增量门，同预算销量比经验法则多约 33%（论文真实 trace 口径），且寄样事务原子提交不再出现"扣库存货未发"。
 Skill-Parallel-Entry-Point-Detection: 母婴出海客服/补货 Agent 经连接器直调第一方接口，绕过网关的未声明写入口（退款/改地址）无人盘点，一次越权改单即资金合规双损——用被动路由图 ⊖ 网关声明清单差分出「已发现且已验证」的未受控写入口证据并封顶 L1，把「未发现≠不存在」显式化，避免把盲区当放行
+
+Skill-External-Lab-Report-Physical-Receipt-Reconciliation: 合规复核岗面对第三方检测报告"能读出来≠能独立复核"，需以两段式必测项矩阵与 responder 验证门把没读到的必测项记为 WITHHELD 而非默认通过
+Skill-Supplier-Capacity-Onsite-Verification: 供应链负责人面临「供应商自报月产能和铭牌工时直接写进补货计划，旺季才发现产线跑不出那个数」——标准工时不接受铭牌值、改由最优工况录像实测，设备台账×排产记录×工时三路互证且任一路覆盖不足即判通道失效，自报与实测偏差套误差带给区间不给点值，等效 OEE 越界的窗口整段作废，旺季弹性只认实测值
+Skill-Brand-Ideal-Positioning-Asset-Versioning: 业务问题：品牌改名换标后只知声量上涨，涨的是定位词还是价格词没人答得上，人工周报基线一换分词或换语料就与历史值不可比 - 方法：词共现网（5 词窗口）上取品牌节点 Prevalence/Diversity/Connectivity 三维 z 标准化等权求和得 SBS，与共现情感分两列同报，语料+window+主张版本哈希成快照指纹，跨指纹一律 not_comparable - 预期产出：季度定位基线快照与四态标签 on_position/off_position/visible_negative/invisible，供定位基线与叙事、素材对齐消费 - 数据要求：评论/论坛语料快照、定位陈述必现词版本表、共现情感词典版本
+Skill-Brand-Equity-GMV-Dual-Layer-KPI-Reconciliation: DE 站周会上品牌侧拿 BSV 与自然流量、增长侧拿归因 GMV，两套数各自自洽却「谁都不知道该信哪一层」——用增量实验锚定渠道级蚕食率做双层对账，同 correlation_id 的重复记功先归并再按聚合一致/可行性/局部性三约束下发，反向渠道一律交实验锚裁决。
+Skill-Market-Entry-Five-Question-Closure-Validator: CEO/国际业务负责人凭市场规模加一条准入合规通过就想宣布进入某国母婴市场——七门合取缺任一（尤其首单对账T与接续I）即降级为 validate online 而非上线，只出未闭合门清单不出总分。
+Skill-Tax-Nexus-Filing-Authority-Gate: 税务岗面临「三国店铺注册号还没下发就用同一主体提交 VAT/sales tax 申报、外部代账拿上一版规则口径签字，事后靠滞纳金才发现」——资格台账+版本化规则表把主体、法域申报面与有权签署人做成合取硬门，缺资格记录的申报在动作端直接拒绝并返回可审计原因码
+Skill-IP-Enforcement-Claim-Basis-Pack: 品牌法务与知产岗面临「监控只答像不像、拿不到能不能索赔与下架的证据结构」——按论文四要件建包（成立案件 88.49% 靠服务类似、仅 10.07% 靠商品类似），逐渠道核对 DMCA/平台投诉/海关 recordation 成文要件缺项，机器召回命中与自生成轨迹（correctness 42.5%）一律过人核门禁，同一证据包在 CN 成文法与 US 判例法分别给主张强度
+Skill-Market-Certification-Dossier-Verifier: 厂商 zip 里的 CE 证书、EN 71 测试报告与 DoC 散落无归一库，平台后台"已上传证书"勾选不是证据——按条目→判据→字段做三态规则核验并只在定判时非破坏性接管，未抽到值一律回退 INSUFFICIENT_DATA 而非放行或判 FAIL。
+Skill-Dual-Track-Delegation-Boundary-Audit: Agent 与平台治理负责人面临「补货 Agent 把能力票据转手给广告 Agent，事后没人说得清谁被授权到哪、撤权有没有传到服务侧」——同一条 append-only HMAC caveat 链读两遍，permit 交集还原授权范围、query 与 agent_id 链还原声称意图，差集即越权证据，rid 失效即撤权。
+Skill-Usage-Aware-Data-Sufficiency-Scoring: 增长数据岗面临「同一批 review 文本既要做周度舆情监控、又要撑停供应商的高风险决策，手上只有一句『这批数据质量还行』」——QuAD 把充分性拆成 GMR/DDR/DP/DC 四指标联读，用途即 lens、换用途就重算 profile（论文 §4.2 p.8 同一批 122 条回复换 lens 后 DDR 0.02→0.52、DP 0.43→0.75），再按监控/实验/高风险决策三档各设阈值分别给够用与不够用，读数落进重跑 SD=0.050 带内一律不结案
+Skill-RoleReleaseBundle-Seven-State-Gate: 客服/补货/选品 Agent 角色改版时面临「新版跑分更高却把原本答对的工单改坏、按平均分放行后投诉回升」——放行证据换成同一回归集上的例级翻转（P2F/F2P、ρ_P2F ≤ θ、修复须落在 change intent 声明的症状类），Accept=0 即丢弃 RC 且版本线不动，七态 Draft→Evaluated→Shadow→Limited→Production→Quarantined→Retired 逐跳留可审计门禁记录
+Skill-Agent-Takeover-Recovery-Workflow: Release 与运行保障岗面临「Agent 版本升级后聚合成功率没掉，却越权改价、延迟膨胀失控」——四维兼容 gate 分流处置、shadow 同输入零控制冻结边界、回退到 known-good 注册表条目、restore-and-verify 通过才算恢复完成

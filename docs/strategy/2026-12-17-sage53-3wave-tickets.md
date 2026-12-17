@@ -32,7 +32,7 @@ source: ai
 
 ## TK-R33 · 波1 第二批（12 卡）
 
-T12–T23 按 spec R33 表逐卡：W1-14、15、19、20、23、24、25、26、29、30、31、32。收尾同 T11。
+T12–T23（已完成，见文末 R33 执行记录）按 spec R33 表逐卡：W1-14、15、19、20、23、24、25、26、29、30、31、32。收尾同 T11。
 
 ## TK-R34 · 波1 补证批（11 卡，外部前置：Sage fixture）
 
@@ -73,3 +73,10 @@ U-1…U-15（盘点报告 §6）。每项：原卡扩写章节 + fixture 样例 
 - 门禁：validate ✓ PASS（仅存量 WARN）；make build **1670 Skills / 25 Domains / 11942 Edges**；make lint Links OK；contract-tests 469+202 subtests 全绿（1 处 control-chars 已在 02/2605.26990/extract.md 清理 + manifest 重签）；doctor markdown/ast/domains 零错。
 - 基线：`artifacts/taxonomy-baseline-2026-12-17.json` 已生成（12-09 旧基线保留）。
 - 遗留（T12 起）：R33 十二卡；S-01 卡内 extract.md 残留「§7」标签 1 行待上层裁决；X1–X4 横切票未动。
+
+## R33 执行记录（2026-12-17）
+
+- T12–T23 十二卡全部落地（外部实验室报告核对／供应商产能实地核查／品牌资产版本化／品牌×GMV 双层 KPI／新市场五问闭合／税号申报主体门／IP 权利主张要件包／认证文书核验／双轨授权边界审计／用途感知数据充分性评分／RoleReleaseBundle 七态门／接管恢复工作流），证据包 12 套本地保留。
+- 管线：冻结 12/12 → 写卡 12/12（三 seed 全过）→ 对抗核验 6 pass / 6 fix_needed → 修复批 6/6（S-20 GMR 公式先平方再求和、S-12 单班/日产能单位与点值阈值、S-11 SA 数字归属、S-13 BVS-09 非法枚举与 CON′ 折半、S-17 biz 派生、S-18 无锚护栏、全批 biz 派生字段统一）。
+- yaml：biz_map 1658→1670（+12），ps_override 1653→1665（+12）；build **1682 Skills / 12025 Edges**；validate PASS；lint Links OK；contract-tests 470+202 全过；doctor 零错；基线刷新（--force，冻结内容已漂移并登记）。
+- 遗留：R34 补证批 11 卡（外部前置：Sage fixture）；横切票 X1–X4 未动。

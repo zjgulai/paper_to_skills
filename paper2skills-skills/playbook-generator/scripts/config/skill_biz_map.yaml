@@ -1,8 +1,8 @@
 schema_version: p2.skill_biz_map.v2
 taxonomy_version: v1-draft
-adjudicated_total: 1658
-lane_bvs: 1149
-lane_capability: 509
+adjudicated_total: 1670
+lane_bvs: 1158
+lane_capability: 512
 skills:
   Skill-3D-Bin-Packing-Optimization:
     method_domain: 18-物流履约
@@ -30600,4 +30600,237 @@ skills:
     - 差分即证据：路由图已发现集合 ⊖ 官方声明清单（OpenAPI/网关路由表）= 未受控入口
     - 因被动观测有覆盖偏差，差集是下界而非全集，整体封顶 L1
     adjudicated_by: 会话内裁决（Round 32 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+
+  Skill-External-Lab-Report-Physical-Receipt-Reconciliation:
+    method_domain: 21-合规决策
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-05
+    biz_secondary:
+    - IO-08
+    - SA-07
+    role_node: C-026
+    role_basis: confirmed
+    chain_gate: J-12
+    deliverable: 带证据和适用范围的产品验证结论
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 这是 BVS-02「受控外部回执」门禁的核真环节
+    - 把 lab↔report↔sample↔SKU 建成四元组链接图，任一链接缺失即记该 SKU 的合规回执为 WITHHELD，进入人工复核而非自动放行
+    adjudicated_by: R33 写卡（会话内裁决）
+    adjudicated_at: '2026-12-17'
+  Skill-Supplier-Capacity-Onsite-Verification:
+    method_domain: 04-供应链
+    lane: bvs
+    biz_domain: SA
+    biz_primary: SA-04
+    biz_secondary:
+    - SA-01
+    - SA-06
+    role_node: C-029
+    role_basis: derived
+    chain_gate: J-07
+    deliverable: 有条件的供给与交付方案及兑现依据
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - 补货计划只能用实测值与实测弹性，自报产能只在偏差落入 0.20 容差内时才升格为可用承诺。
+    - 输出实测单班产能、自报偏差区间、失效通道与实测季节弹性，AGT-016 的补货计划只读这一份输出
+    adjudicated_by: 会话内裁决（Round 33 席位驱动三波）
+    adjudicated_at: '2026-12-17'
+  Skill-Brand-Ideal-Positioning-Asset-Versioning:
+    method_domain: 08-知识图谱
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-01
+    biz_secondary:
+    - AD-03
+    role_node: C-034
+    role_basis: confirmed
+    role_fallback_agt: null
+    chain_gate: J-05
+    deliverable: 带依据、适用范围与版本的定位、核心主张和表达准则
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - "季度定位基线快照（语料指纹 + window + 三维 z 值 + 主张必现词命中表），只有同指纹序列才允许连成趋势，跨指纹一律输出 not_comparable"
+    - "四态标签与处置映射——`on_position` 继续投放、`off_position` 改叙事与素材、`visible_negative` 先公关再谈定位、`invisible` 先换语料重测再决定"
+    adjudicated_by: 会话内裁决（R33 修复轮）
+    adjudicated_at: '2026-12-17'
+  Skill-Brand-Equity-GMV-Dual-Layer-KPI-Reconciliation:
+    method_domain: 15-营销投放分析
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-07
+    biz_secondary:
+    - AD-09
+    - AD-01
+    role_node: C-038
+    role_basis: confirmed
+    role_fallback_agt: AGT-035
+    chain_gate: J-05
+    deliverable: 适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - 预算重分配方案报到 MGT-003 无人签字，因为谁都不知道该信哪一层
+    - 同 `correlation_id` 的动作先归并成唯一子节点，再把渠道级校准体积按分配先验下发
+    adjudicated_by: 会话内裁决（Round 33 席位驱动写卡）
+    adjudicated_at: '2026-12-17'
+  Skill-Market-Entry-Five-Question-Closure-Validator:
+    method_domain: 06-增长模型
+    lane: bvs
+    biz_domain: SP
+    biz_primary: SP-01
+    biz_secondary:
+    - IO-08
+    role_node: C-021
+    role_basis: derived
+    role_fallback_agt: AGT-024
+    chain_gate: J-02
+    value_stream:
+    - BVS-04
+    deliverable: 新市场五问闭合判定与未闭合门清单（缺证即 BLOCK）
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - 任一必需门为 0，乘积即 0，动作从 launch 退到 validate online
+    - 缺任一门即降级，不打分
+    adjudicated_by: R33 波1写卡（本卡）
+    adjudicated_at: '2026-12-17'
+  Skill-Tax-Nexus-Filing-Authority-Gate:
+    method_domain: 23-运营财务
+    lane: bvs
+    biz_domain: TP
+    biz_primary: TP-04
+    biz_secondary:
+    - IO-08
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-042
+    chain_gate: J-12
+    deliverable: 判定税务适用、计算与核对申报、法定财务合规
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - AGT-042/AGT-040 席位上代理提示词不构成安全边界，资格门必须落在动作端
+    - 规则表整版发布、整版回滚，台账记录绑定规则版本；版本不匹配即 STALE_RULES_VERSION 拒绝，申报记录带可追溯的规则版本号与签署人
+    adjudicated_by: 会话内裁决（Round 33 席位驱动）
+    adjudicated_at: '2026-12-17'
+  Skill-IP-Enforcement-Claim-Basis-Pack:
+    method_domain: 21-合规决策
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-08
+    biz_secondary:
+    - CO-07
+    - IO-08
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-043
+    chain_gate: J-17
+    deliverable: 固定证据、核验授权链、整理平台投诉/反通知材料并追踪处理结果
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - 所以立案判据是四要件合取与渠道留证清单，不是把相似度排名直接转成投诉工单。
+    - 股东字段覆盖不足时经营关系抗辩判 BAR_UNKNOWN，交人补证而不是默认无关联
+    adjudicated_by: 会话内裁决（Round 33 席位驱动写卡）
+    adjudicated_at: '2026-12-17'
+  Skill-Market-Certification-Dossier-Verifier:
+    method_domain: 21-合规决策
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-08
+    role_node: C-028
+    role_basis: confirmed
+    role_fallback_agt: null
+    chain_gate: J-12
+    deliverable: 有适用范围和依据的准入判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.9
+    evidence_refs:
+    - 规则执行置信度恒 γ_R = 1.0，风险全在取值层
+    - 永不把"没抽到"升级成 FAIL
+  Skill-Dual-Track-Delegation-Boundary-Audit:
+    method_domain: 16-智能体工程
+    lane: cvs
+    biz_primary: null
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-050
+    value_stream:
+    - CVS-03
+    deliverable: C-016 委托票据边界与撤权台账双轨审计证据门禁
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - 逐跳重放 caveat 链，输出授权范围与意图范围的差集名单（哪个 agent_id 在哪一跳拿到并使用了未声称的 scope），附带可版本化的委托台账。
+    - 凡 Agent 可递归委托且能触达资金、库存或平台账号的操作，先做票据轨再接台账轨。
+    adjudicated_by: 会话内裁决（Round 33 席位驱动波1）
+    adjudicated_at: '2026-12-17'
+  Skill-Usage-Aware-Data-Sufficiency-Scoring:
+    method_domain: 12-ML基础
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-09
+    biz_secondary:
+    - AD-07
+    role_node: C-040
+    role_basis: confirmed
+    chain_gate: J-20
+    deliverable: 带业务责任方、适用范围和版本的经营口径与对象关系约定
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 同一 profile 出两个读数：监控档 SUFFICIENT、高风险决策档 INSUFFICIENT 并点名缺口项
+    - 把"只够监控"的读数拿去做砍 SKU 或安全整改决策，一次误判的库存与合规损失以万元计（业务假设）
+    adjudicated_by: 会话内裁决（Round 33）
+    adjudicated_at: '2026-12-17'
+  Skill-RoleReleaseBundle-Seven-State-Gate:
+    method_domain: 10-MAS
+    lane: cvs
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-049
+    value_stream:
+    - CVS-04
+    deliverable: 该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 去掉 flip gate 的那版训练分最高（81.0 vs 全管线 78.5），P→F 率却从 3.1% 涨到 14.8%、bad release 从 0 涨到 4
+    - 角色是可发布工件，改进外化成单条版本线，每轮只合成唯一 RC
+    - 诊断脚本、RC diff、critic 输出、翻转清单全部落盘版本化
+    adjudicated_by: R33 波1第二批 席位裁决（AGT-049/MGT-003/AGT-050）
+    adjudicated_at: '2026-12-17'
+  Skill-Agent-Takeover-Recovery-Workflow:
+    method_domain: 10-MAS
+    lane: cvs
+    role_node: UNMAPPED
+    role_basis: none
+    role_fallback_agt: AGT-049
+    value_stream:
+    - CVS-04
+    deliverable: 该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.9
+    evidence_refs:
+    - 只看聚合成功率不足以放行一个 Agent 版本——§8.2 Table 2 显示 Naïve 在 74.7% 的升级轮次激活了故障版，Blue-green 64.0%、Canary 61.3%，而治理管线平均不安全激活率只有 1.3%（75 轮里仅 1 个越界探针，无一个在类内故障）。
+    - restore-and-verify（恢复旧版并在注入漂移下通过验证探针）只在 72.4%±5.4% 的 720 次尝试中成功（521 次恢复，Wilson 95% CI [69.0, 75.5]）
+    adjudicated_by: 会话内裁决（Round 33 席位驱动·AGT-049/AGT-002 接管恢复组合席）
     adjudicated_at: '2026-12-17'
