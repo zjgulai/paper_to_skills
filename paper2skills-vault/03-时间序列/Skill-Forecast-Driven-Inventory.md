@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 打通需求预测和库存决策——不是先预测再独立决策，而是将预测不确定性直接编码为库存策略参数。核心：服务水平优化——给定预测分布 $N(\hat{\mu}, \hat{\sigma})$，安全库存 $SS = z_\alpha \cdot \hat{\sigma} \cdot \sqrt{LT}$，其中
 problem_solved: 节省/提升 年化：**8-12 万元
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Forecast-Driven Inventory（预测驱动库存优化）

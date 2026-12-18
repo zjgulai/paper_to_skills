@@ -9,6 +9,9 @@ updated: 2026-07-06
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-020
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Smart Packaging Optimizer
@@ -212,9 +215,9 @@ if __name__ == '__main__':
 
 ## ④ 技能关联
 
-- **前置（prerequisite）**：[[Skill-3D-Bin-Packing-Optimization]] | [[Skill-Supply-Chain-Cost-Analysis]]
-- **延伸（extends）**：[[Skill-Green-Logistics-Carbon-Optimization]] | [[Skill-Reverse-Logistics-Damage-Prediction]]
-- **可组合（combinable）**：[[Skill-Demand-Forecasting-By-Destination]]（组合场景：根据目的地需求预测动态调整包装库存配置）| [[Skill-Supplier-Selection-Optimization]]（组合场景：包材供应商选择与包装方案联合优化）
+- **前置（prerequisite）**：[[Skill-3D-Bin-Packing-Optimization]] | [[Skill-Supply-Chain-Total-Cost-TCO-Model]]
+- **延伸（extends）**：[[Skill-Green-Logistics-Carbon-Optimization]] | [[Skill-Parcel-Damage-Prediction]]
+- **可组合（combinable）**：[[Skill-Demand-Forecasting-By-Destination]]（组合场景：根据目的地需求预测动态调整包装库存配置）| [[Skill-Supplier-Evaluation-Model]]（组合场景：包材供应商选择与包装方案联合优化）
 
 - 组合：与 [[Skill-Demand-Forecasting-Supply-Chain]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-Customer-Churn-Prediction]] 结合可增强跨域决策能力

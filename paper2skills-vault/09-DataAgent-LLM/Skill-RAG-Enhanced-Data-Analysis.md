@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 核心思想：通过检索增强生成（RAG）将历史分析知识库与实时业务数据融合，使 LLM Agent 在数据分析决策中避免幻觉、提升准确性和一致性。
 problem_solved: 节省/提升 年化节省分析人力成本 **38 万元
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: RAG-Enhanced Data Analysis（RAG 增强数据分析）
@@ -388,11 +391,11 @@ if __name__ == '__main__':
 ## ④ 技能关联
 
 **前置（Prerequisite）**：
-- [[Skill-Vector-Embedding-Text-Encoding]] — 文本转向量的基础能力
+- [[Skill-Embedding-Fundamentals]] — 文本转向量的基础能力
 - [[Skill-Dense-Retrieval-Ecommerce-Semantic-Search]] — 相似度计算与检索排序
 
 **延伸（Extends）**：
-- [[Skill-Causal-Inference-Root-Cause-Analysis]] — 从关联性推理到因果性推理
+- [[Skill-Root-Cause-Analysis-Agent]] — 从关联性推理到因果性推理
 - [[Skill-LLM-Agent-Autonomous-Decision-Making]] — 从被动分析到主动决策
 
 **可组合（Combinable）**：

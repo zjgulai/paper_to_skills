@@ -9,6 +9,9 @@ updated: 2026-07-06
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-020
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Bonded Warehouse Inventory Intelligence
@@ -288,8 +291,8 @@ print("=" * 70)
 ## ④ 技能关联
 
 - **前置（prerequisite）**：[[Skill-Customs-Clearance-Risk-Scoring]] | [[Skill-Demand-Forecasting-ARIMA-Prophet]]
-- **延伸（extends）**：[[Skill-Warehouse-Location-Optimization]] | [[Skill-Multi-Warehouse-Network-Design]]
-- **可组合（combinable）**：[[Skill-Dynamic-Pricing-Clearance-Strategy]]（组合场景：证书即将过期时，联动动态定价系统自动触发促销折扣，加速库存清仓）| [[Skill-Supply-Chain-Finance-Optimization]]（组合场景：保税库存优化与供应链金融结合，通过仓单质押融资降低资金成本）
+- **延伸（extends）**：[[Skill-Warehouse-Location-Optimization]] | [[Skill-Supply-Chain-Network-Design]]
+- **可组合（combinable）**：[[Skill-Dynamic-Pricing-Clearance-Strategy]]（组合场景：证书即将过期时，联动动态定价系统自动触发促销折扣，加速库存清仓）| [[Skill-Inventory-Financing-Optimization]]（组合场景：保税库存优化与供应链金融结合，通过仓单质押融资降低资金成本）
 
 - 组合：与 [[Skill-Demand-Forecasting-Supply-Chain]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-Customer-Churn-Prediction]] 结合可增强跨域决策能力

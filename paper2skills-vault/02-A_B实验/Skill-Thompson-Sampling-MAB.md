@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想
 problem_solved: 节省/提升 年化增收约 42 万元
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Thompson Sampling for Multi-Armed Bandit
@@ -473,7 +476,7 @@ print("\n[✓] Skill-Thompson-Sampling-MAB测试通过")
 ## ④ 技能关联
 
 - **前置（prerequisite）**：[[Skill-Multi-Armed-Bandit]]、[[Skill-AB-Experimental-Design]]
-- **延伸（extends）**：[[Skill-Bayesian-AB-Testing]]、[[Skill-Contextual-Bandit-Personalization]]
+- **延伸（extends）**：[[Skill-Bayesian-AB-Testing]]、[[Skill-Contextual-Bandits-Rec]]
 - **可组合（combinable）**：[[Skill-Ad-Creative-Personalization-Bandit]]（广告创意自动优化，结合 TS 实时分配流量）
 
 - 组合：与 [[Skill-GNN-Ecommerce-Recommendation]] 结合可增强跨域决策能力

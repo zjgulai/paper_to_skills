@@ -9,6 +9,9 @@ updated: 2026-07-06
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Difference-in-Differences (DiD)
@@ -406,7 +409,7 @@ if __name__ == '__main__':
 
 **前置技能**：
 - [[Skill-Causal-Decision-Graph-SC-Inference]] — 理解因果关系识别的基本概念，掌握混淆变量、反事实框架
-- [[Skill-A/B测试设计]] — 理解对照组的作用，为理解DiD中"对照组作为反事实"奠定基础
+- [[Skill-AB-Experimental-Design]] — 理解对照组的作用，为理解DiD中"对照组作为反事实"奠定基础
 
 **延伸技能**：
 - [[Skill-Staggered-DiD与异质性处理效应]] — 处理渐进式干预场景（如分阶段上线新功能），使用Callaway-Sant'Anna或Sun-Abraham方法
@@ -414,9 +417,9 @@ if __name__ == '__main__':
 - [[Skill-事件研究法（Event Study）]] — DiD的诊断工具，检验平行趋势假设
 
 **可组合技能**：
-- [[Skill-DiD]] + [[Skill-Causal-Forest-HTE-Experiments]] → **异质性处理效应分析**：不仅估计平均效应，还能识别哪类消费者/商品对干预最敏感（如：高价位婴儿车对关税更敏感，低价位产品不敏感）
-- [[Skill-DiD]] + [[Skill-Time-Series-Forecasting]] → **反事实预测**：用干预前的时间序列模型预测处理组的"如果没有干预"的销量路径，与实际值对比得到效应
-- [[Skill-DiD]] + [[Skill-贝叶斯统计]] → **贝叶斯DiD**：在先验信息有限时，用贝叶斯框架量化平行趋势假设的不确定性
+- [[Skill-DiD-Difference-in-Differences]] + [[Skill-Causal-Forest-HTE-Experiments]] → **异质性处理效应分析**：不仅估计平均效应，还能识别哪类消费者/商品对干预最敏感（如：高价位婴儿车对关税更敏感，低价位产品不敏感）
+- [[Skill-DiD-Difference-in-Differences]] + [[Skill-Time-Series-Forecasting]] → **反事实预测**：用干预前的时间序列模型预测处理组的"如果没有干预"的销量路径，与实际值对比得到效应
+- [[Skill-DiD-Difference-in-Differences]] + [[Skill-贝叶斯统计]] → **贝叶斯DiD**：在先验信息有限时，用贝叶斯框架量化平行趋势假设的不确定性
 
 ---
 

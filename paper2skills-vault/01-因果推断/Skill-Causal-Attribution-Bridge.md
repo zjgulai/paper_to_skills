@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 传统广告归因是相关性的（"点了广告→买了"），因果归因是反事实的（"如果没有这个广告→还会买吗"）。核心：用增量因果效应替代 naive 归因比例。
 problem_solved: 节省/提升 年化节省广告浪费：$120K（约 85 万元
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Causal Attribution Bridge（因果归因桥梁）

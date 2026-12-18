@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想
+expert_seats:
+  - AGT-032
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Multi-Armed Bandit Algorithm for Mother-Baby Cross-Border E-commerce
@@ -437,12 +440,12 @@ print("✓ 统计信息输出完整（转化率、置信区间、排名）")
 
 ### 前置（Prerequisite）
 - [[Skill-Bayesian-Statistics-for-E-commerce]]: MAB 的 Thompson Sampling 基于贝叶斯后验更新，需理解 Beta 分布、先验与后验概念
-- [[Skill-A-B-Testing-Fundamentals]]: 理解假设检验、显著性水平等基础概念，MAB 是 A/B 测试的进阶形式
+- [[Skill-AB-Experimental-Design]]: 理解假设检验、显著性水平等基础概念，MAB 是 A/B 测试的进阶形式
 
 ### 延伸（Extends）
-- [[Skill-Contextual-Bandit-for-Personalization]]: 当需要根据用户特征（地区、设备、年龄）个性化推荐时，升级到 Contextual Bandit
-- [[Skill-Reinforcement-Learning-for-Dynamic-Pricing]]: MAB 可扩展到动态定价场景，结合库存、需求预测实现实时价格优化
-- [[Skill-Real-time-Experimentation-Pipeline]]: 将 MAB 集成到数据管道中，实现自动化的在线实验框架
+- [[Skill-Contextual-Bandits-Rec]]: 当需要根据用户特征（地区、设备、年龄）个性化推荐时，升级到 Contextual Bandit
+- [[Skill-Dynamic-Pricing]]: MAB 可扩展到动态定价场景，结合库存、需求预测实现实时价格优化
+- [[Skill-AB-Testing-Platform-Infrastructure]]: 将 MAB 集成到数据管道中，实现自动化的在线实验框架
 
 ### 可组合（Combinable）
 - **组合场景 1**：[[Skill-Listing-Conversion-Rate-Optimizer]] + MAB
@@ -453,7 +456,7 @@ print("✓ 统计信息输出完整（转化率、置信区间、排名）")
   - 根据库存水位动态调整折扣力度：库存充足时用 MAB 测试最优折扣，库存紧张时自动提价
   - 示例：有机辅食库存 5000 件时用 7 折，库存降至 1000 件时自动切换到 8 折，避免积压
 
-- **组合场景 3**：[[Skill-Attribution-Modeling]] + MAB
+- **组合场景 3**：[[Skill-Ad-Attribution-Modeling]] + MAB
   - 在多渠道归因模型中，用 MAB 动态调整各渠道的权重分配，而非固定的 40-20-40 规则
   - 示例：亚马逊广告、Facebook 广告、Google 广告的预算分配，用 MAB 根据实时 ROAS 自动调整
 

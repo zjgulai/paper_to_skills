@@ -18,6 +18,9 @@ tags:
 priority: critical
 difficulty: intermediate
 estimated_time: 45min
+expert_seats:
+  - AGT-032
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Brand-Keyword-Hijack-Alert

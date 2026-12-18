@@ -10,6 +10,9 @@ owner: self
 source: void-framework
 roadmap_phase: phase2
 void_origin: "VOID Q2-2026 盲点B003 → 婴儿月龄时钟系列Skill-2"
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Infant Lifecycle Purchase Rhythm — 婴儿生命周期消费节律建模

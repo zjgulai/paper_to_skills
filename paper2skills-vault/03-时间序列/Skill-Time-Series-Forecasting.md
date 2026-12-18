@@ -8,6 +8,9 @@ roadmap_phase: phase1
 category: "AI决策"
 difficulty: "intermediate"
 updated: "2026-07-05"
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 时间序列预测 (Time Series Forecasting)
@@ -415,8 +418,8 @@ if __name__ == "__main__":
 - **[[Skill-定价策略优化]]**：结合销量预测的生命周期阶段，制定差异化定价（导入期高价、成熟期促销）
 
 ### 可组合技能
-- **[[Skill-时间序列预测]] + [[Skill-促销效果评估]]**：预测基础销量，叠加促销倍数，评估促销 ROI；场景：双11 前预测各品类销量，制定促销力度
-- **[[Skill-时间序列预测]] + [[Skill-供应链风险预警]]**：预测销量波动，识别缺货/滞销风险，触发预警；场景：新品上市 4 周内销量低于预测 30%，启动清货策略
+- **[[Skill-Time-Series-Forecasting]] + [[Skill-Promotion-Effectiveness]]**：预测基础销量，叠加促销倍数，评估促销 ROI；场景：双11 前预测各品类销量，制定促销力度
+- **[[Skill-Time-Series-Forecasting]] + [[Skill-供应链风险预警]]**：预测销量波动，识别缺货/滞销风险，触发预警；场景：新品上市 4 周内销量低于预测 30%，启动清货策略
 
 ---
 

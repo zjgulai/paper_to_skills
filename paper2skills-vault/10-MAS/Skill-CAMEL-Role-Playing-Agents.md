@@ -9,6 +9,9 @@ updated: 2026-05-10
 owner: self
 source: human+ai
 roadmap_phase: phase3
+expert_seats:
+  - AGT-006
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: CAMEL — 角色扮演式自主协作多 Agent 框架

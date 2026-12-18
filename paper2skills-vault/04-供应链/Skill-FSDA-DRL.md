@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想
 problem_solved: 节省/提升 年化节省45万元
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: FSDA-DRL 快慢双智能体动态定价与补货联合优化

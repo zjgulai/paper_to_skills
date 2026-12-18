@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2605.08881 (2025)
 roadmap_phase: phase1
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: ALM-MTA 前门因果多触点归因（虚假 ROI 水分剔除）

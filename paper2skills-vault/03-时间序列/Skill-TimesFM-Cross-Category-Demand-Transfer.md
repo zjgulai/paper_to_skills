@@ -9,6 +9,9 @@ updated: 2026-08-07
 owner: self
 source: human+ai
 roadmap_phase: phase2
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: TimesFM 跨品类需求迁移
@@ -109,7 +112,7 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- 前置技能：[[Skill-TimeCMA-LLM]]、[[Skill-Adaptive-Forecast-Accuracy-Optimization]]
+- 前置技能：[[Skill-TimeCMA-LLM-Forecasting]]、[[Skill-Adaptive-Forecast-Accuracy-Optimization]]
 - 延伸技能：[[Skill-Conformal-Time-Series-Forecasting]]、分层需求调和预测
 - 可组合：[[Skill-Adaptive-Reorder-Point-Kalman]]（预测→安全库存→补货链路）
 

@@ -9,6 +9,9 @@ updated: 2026-07-06
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Multi Armed Bandit AB Hybrid
@@ -190,7 +193,7 @@ if __name__ == '__main__':
 
 - **前置**：[[Skill-Multi-Armed-Bandit]] | [[Skill-AB-Experimental-Design]]
 - **延伸**：[[Skill-Bayesian-AB-Testing]] | [[Skill-Contextual-Bandits-Rec]]
-- **可组合**：[[Skill-Real-Time-Personalization]]（组合场景：基于MAB选出的最优变体进行用户分群个性化推荐）| [[Skill-Dynamic-Pricing]]（组合场景：MAB同时优化价格变体和页面变体）
+- **可组合**：[[Skill-Real-Time-Streaming-Recommendation]]（组合场景：基于MAB选出的最优变体进行用户分群个性化推荐）| [[Skill-Dynamic-Pricing]]（组合场景：MAB同时优化价格变体和页面变体）
 
 - 组合：与 [[Skill-GNN-Ecommerce-Recommendation]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-ROAS-Budget-Optimization]] 结合可增强跨域决策能力

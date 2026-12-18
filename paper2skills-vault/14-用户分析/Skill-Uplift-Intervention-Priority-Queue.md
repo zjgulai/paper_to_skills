@@ -9,6 +9,9 @@ updated: 2026-06-22
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-026
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Skill-Uplift-Intervention-Priority-Queue
@@ -237,7 +240,7 @@ print(f"  分层: TOP={tier_counts['TOP_20']}, MID={tier_counts['MID_60']}, BOTT
 
 ## ④ 技能关联
 - **前置（prerequisite）**：[[Skill-Uplift-Churn-Prediction]]（提供Uplift模型评分及置信区间，是本队列生成器的核心数据输入）
-- **延伸（extends）**：[[Skill-AB-Test-Sequential-Design]]（对TOP_20档用户做A/B实验验证Uplift预测效果，形成模型校准闭环）
+- **延伸（extends）**：[[Skill-Sequential-AB-Testing]]（对TOP_20档用户做A/B实验验证Uplift预测效果，形成模型校准闭环）
 - **可组合（combinable）**：[[Skill-RFM-Segment-Campaign-Dispatcher]]（Uplift队列与RFM分群联合使用，Uplift确定"谁最值得干预"，RFM确定"用什么方式干预"）
 
 ## ⑤ 商业价值评估

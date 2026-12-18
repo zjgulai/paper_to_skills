@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase3
 algorithm_summary: 核心思想
 problem_solved: 节省/提升 年化 ROI：**$9,600（拍摄节省）+ $129,600（年化 GMV 增量）= $139,200（约 100 万元
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 以下是改进后的完整 Skill 卡片：

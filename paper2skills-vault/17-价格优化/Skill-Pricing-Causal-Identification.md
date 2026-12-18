@@ -9,6 +9,9 @@ updated: 2026-10-04
 owner: self
 source: human+ai
 roadmap_phase: phase3
+expert_seats:
+  - AGT-026
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Pricing Causal Identification — 工具变量 IV 识别真实价格弹性

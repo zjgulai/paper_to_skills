@@ -8,6 +8,9 @@ description: 基于 Zhou et al. (2023) 的 A/B 实验设计基础工具包，覆
 paper: "Zhou et al. (2023). All about Sample-Size Calculations for A/B Testing. CIKM."
 area: 02-A_B实验
 roadmap_phase: phase1
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: A/B 实验设计基础

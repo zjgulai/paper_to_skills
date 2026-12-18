@@ -17,6 +17,9 @@ tags:
   - video-processing
 difficulty: intermediate
 time_to_master: 2-3 weeks
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Skill-Cross-Platform-Video-Repurposing

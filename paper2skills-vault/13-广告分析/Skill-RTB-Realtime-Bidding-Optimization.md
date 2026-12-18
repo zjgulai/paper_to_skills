@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: Decision Transformer 离线学习出价轨迹，MCTS Critics 投票机制搜索满足 CPA/预算约束的最优出价，多偏好适配无需重训，Kuaishou 生产部署 +3.62% ROI，NeurIPS 2024 竞赛方案
 problem_solved: 母婴品牌 Amazon DSP/TikTok 广告按固定 CPA 出价或人工调价，旺季预算提前耗尽或错过最优时段——生成式自动出价 RTB 在预算约束下动态优化每次出价，ROI 提升 3-5%，年化增量 GMV 30-100 万元
+expert_seats:
+  - AGT-032
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: RTB Realtime Bidding Optimization

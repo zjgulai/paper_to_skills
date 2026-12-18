@@ -9,6 +9,9 @@ updated: 2026-12-01
 owner: self
 source: arxiv:2601.09407
 roadmap_phase: phase4
+expert_seats:
+  - AGT-018
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Batch Lot Recall Traceability & Isolation — 批次质量追溯与召回隔离

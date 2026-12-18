@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2110.13179 (Olivares, Meetei, Ma et al., 2021)
 roadmap_phase: phase2
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Probabilistic Hierarchical New Product Forecast（概率层次新品销量预测）

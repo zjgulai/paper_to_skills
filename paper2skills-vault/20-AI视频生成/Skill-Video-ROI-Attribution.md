@@ -9,6 +9,9 @@ updated: 2026-06-11
 owner: self
 source: unverified-citation
 roadmap_phase: phase3
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Video ROI Attribution — 短视频内容 GMV 归因与财务量化

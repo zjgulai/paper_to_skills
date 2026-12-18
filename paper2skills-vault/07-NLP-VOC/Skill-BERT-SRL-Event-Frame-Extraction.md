@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想
+expert_seats:
+  - AGT-006
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 ```markdown
@@ -604,7 +607,7 @@ if __name__ == '__main__':
 ### 可组合技能
 - **[[Skill-User-Behavior-Prediction]]**：将事件链作为用户行为序列输入，预测复购/流失概率（场景二的核心）
 - **[[Skill-Knowledge-Graph-Embedding]]**：将事件框架中的实体和关系嵌入为向量，支持相似用户聚类和推荐
-- **[[Skill-Multi-Modal-Review-Analysis]]**：结合 SRL 文本结构与评论图片/视频，提升根因分析准确率
+- **[[Skill-ACER-Multimodal-ABSA-Evidence-Reasoning]]**：结合 SRL 文本结构与评论图片/视频，提升根因分析准确率
 - **[[Skill-AutoPKG-Multimodal-Product-Attribute-KG]]**：SRL 抽出的论元落到多模态商品属性图谱，形成可查询的商品事件结构
 - **[[Skill-Semantic-Blueprint-Compiler]]**：SRL 谓词-论元框架作为语义蓝图的 schema 来源，约束结构化输出
 

@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 不对称成本函数区分欠载惩罚 CPP_L 与超载惩罚 CPP_H，通过调整需求预测分布增大低成本履约方案概率，2024年亚马逊欧洲实际部署年省 5.1M
 problem_solved: FBA 补货预测对称误差导致频繁欠载（紧急头程）或超载（长库龄费），实际成本远超账单显示——不对称惩罚预测调整将欠载/超载成本比例优化至业务目标，年化节省 FBA 履约费用 10-30 万元
+expert_seats:
+  - AGT-003
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: FBA Cost Forecast Adjustment

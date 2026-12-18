@@ -9,6 +9,9 @@ updated: 2026-06-19
 owner: self
 source: human+ai+arxiv:1703.06547
 roadmap_phase: phase1
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Real-Time Inventory Event Stream

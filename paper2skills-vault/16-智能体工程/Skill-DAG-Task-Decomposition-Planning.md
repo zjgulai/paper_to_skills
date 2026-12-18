@@ -9,6 +9,9 @@ updated: 2026-06-01
 owner: self
 source: human+ai
 roadmap_phase: phase3
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # TDP — DAG 任务解耦规划：82% Token 节省 + 错误隔离

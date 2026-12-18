@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想：通过向量误差修正模型（VECM）识别多个关联商品销量间的长期均衡关系，在短期波动中捕捉动态调整路径，实现关联品类的精准补货预测。
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Multivariate Cointegration（多变量协整 VECM）
@@ -402,15 +405,15 @@ print("=" * 66)
 
 **前置技能**：
 - [[Skill-Stationarity-Testing]] — 单位根检验是协整分析的前提，需先判断序列平稳性
-- [[Skill-Time-Series-Decomposition]] — 季节性分解可辅助识别协整关系中的周期成分
+- [[Skill-STL-Seasonal-Decomposition]] — 季节性分解可辅助识别协整关系中的周期成分
 
 **延伸技能**：
 - [[Skill-Granger-Causality]] — 在确认协整关系后，进一步检验品类间的因果关系（如米粉销量是否 Granger 因果引起勺子销量）
-- [[Skill-Multivariate-GARCH]] — 当协整关系中存在波动率聚集时，升级为条件异方差模型
+- [[Skill-ARIMA-GARCH-Demand-Volatility]] — 当协整关系中存在波动率聚集时，升级为条件异方差模型
 
 **可组合技能**：
 - [[Skill-Multivariate-Cointegration]] + [[Skill-Anomaly-Detection]] = **协整关系破裂预警**：实时监测 Engle-Granger 残差单位根统计量，当协整关系在 3 个月内显著削弱时自动告警，触发人工审核（应用：产品停售、竞品上市、供应链中断）
-- [[Skill-Multivariate-Cointegration]] + [[Skill-Seasonal-Decomposition]] = **分季节 VECM**：按冬季/非冬季分别建立协整模型，捕捉季节性调整速度差异（应用：纸尿裤+湿巾场景，冬季调整速度 0.28 vs 非冬季 0.42）
+- [[Skill-Multivariate-Cointegration]] + [[Skill-STL-Seasonal-Decomposition]] = **分季节 VECM**：按冬季/非冬季分别建立协整模型，捕捉季节性调整速度差异（应用：纸尿裤+湿巾场景，冬季调整速度 0.28 vs 非冬季 0.42）
 
 ---
 

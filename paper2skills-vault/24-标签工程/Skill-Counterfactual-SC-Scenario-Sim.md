@@ -9,6 +9,9 @@ updated: 2026-06-17
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 供应链反事实情景仿真
@@ -310,7 +313,7 @@ if __name__ == "__main__":
 
 - **前置（prerequisite）**：[[Skill-Causal-Decision-Graph-SC-Inference]]（反事实推理依赖因果图结构）
 - **前置（prerequisite）**：[[Skill-Signal-Uncertainty-Quantification-SC]]（仿真输出的不确定性需要量化）
-- **延伸（extends）**：[[Skill-Multi-Objective-Constrained-Planning]]（仿真结果输入多目标规划）
+- **延伸（extends）**：[[Skill-Multi-Objective-Constrained-Action-Planning]]（仿真结果输入多目标规划）
 - **延伸（extends）**：[[Skill-Black-Swan-Scenario-Simulation-Tag]]（黑天鹅情景是反事实仿真的极端情况）
 - **可组合（combinable）**：[[Skill-Supply-Chain-Ontology-Action-Trigger]]（反事实验证后触发Action）
 - **可组合（combinable）**：[[Skill-Human-in-Loop-Approval-Gate-Tag]]（高风险决策需要反事实报告作为审批依据）

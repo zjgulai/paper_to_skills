@@ -9,6 +9,9 @@ updated: 2026-06-22
 owner: self
 source: arxiv:2305.18290
 roadmap_phase: phase1
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Skill-AI-Product-Video-Script-Generator

@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 论文：Inferring causal impact using Bayesian structural time-series models | arXiv：1906.00563
 problem_solved: 节省/提升 年化额外利润 = (78-50) 件/天 × ($49.99-$18.00) 单件利润 × 365 天 ≈ 45.2 万元
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Geo-Level Marketing Effectiveness（地理级营销效果）

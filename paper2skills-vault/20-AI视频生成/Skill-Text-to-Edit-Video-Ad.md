@@ -12,6 +12,9 @@ domain: "20-AI视频生成"
 scenario: "跨境电商品牌推广"
 roadmap_phase: "phase3"
 updated: "2026-07-05"
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Text-to-Edit — MLLM母婴视频广告智能剪辑

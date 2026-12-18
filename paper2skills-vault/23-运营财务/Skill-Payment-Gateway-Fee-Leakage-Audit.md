@@ -9,6 +9,9 @@ updated: 2026-12-01
 owner: self
 source: arxiv:1810.07585
 roadmap_phase: phase4
+expert_seats:
+  - AGT-040
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Payment Gateway Fee Leakage Audit — 支付通道手续费错扣审计

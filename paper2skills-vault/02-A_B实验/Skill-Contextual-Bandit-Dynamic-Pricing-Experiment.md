@@ -9,6 +9,9 @@ updated: 2026-08-07
 owner: self
 source: human+ai
 roadmap_phase: phase2
+expert_seats:
+  - AGT-026
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 多臂赌博机驱动的动态定价试验

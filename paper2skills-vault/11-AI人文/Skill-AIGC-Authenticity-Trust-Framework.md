@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 图像 Patch 不连续性统计 + 文本困惑度/多样性双轨检测 AIGC 内容，配合消费者信任影响度量输出绿/黄/红风险等级，指导母婴品牌"安全使用 AI 内容"的操作边界
 problem_solved: 母婴卖家大量使用 AI 生图/AI 文案后不知道消费者是否察觉，被平台检测或差评后品牌信任度骤降——双轨 AIGC 真实性框架预先评估内容可信度风险，避免信任危机导致的年化 50-200 万元 GMV 损失
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: AIGC Authenticity Trust Framework — 图文双轨 AIGC 真实性检测与消费者信任管理

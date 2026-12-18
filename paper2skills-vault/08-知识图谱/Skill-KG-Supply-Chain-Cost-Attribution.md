@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 时序生产图 TPG + 异构 GNN 从交易记录推断 BOM 成本结构，结合 PC 算法因果发现 + 线性 SCM 做成本驱动因素归因与反事实分析
 problem_solved: 跨境母婴品牌供应链成本季度性激增，不知道是头程涨价、原材料上涨还是仓储效率下降导致——图神经网络 BOM 成本建模 + 因果归因将问题定位准确率从 40%（拍脑袋）提升至 85%，年化节省错误决策成本 50-150 万元
+expert_seats:
+  - AGT-003
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: KG Supply Chain Cost Attribution

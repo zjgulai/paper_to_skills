@@ -9,6 +9,9 @@ updated: 2026-06-15
 owner: self
 source: human+ai
 roadmap_phase: phase2
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 多触点非线性归因建模
@@ -366,7 +369,7 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **前置（prerequisite）**：[[Skill-Funnel-Analysis]]（漏斗分析基础）、[[Skill-Cohort-Retention-Analysis]]（用户群体行为分析）
+- **前置（prerequisite）**：[[Skill-User-Funnel-Analysis]]（漏斗分析基础）、[[Skill-Cohort-Retention-Analysis]]（用户群体行为分析）
 - **延伸（extends）**：[[Skill-Autobidding-Budget-Allocation-Optimization]]（归因结果驱动广告预算自动分配）、[[Skill-Data-Collection-Causal-Debiasing]]（归因数据因果去偏）
 - **可组合（combinable）**：[[Skill-AIGC-Revenue-Attribution]]（AIGC内容的收入归因）、[[Skill-Causal-Decision-Graph-SC-Inference]]（因果图强化归因可信度）
 

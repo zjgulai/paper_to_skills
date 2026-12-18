@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2307.03595 (Amazon, 2023) + arXiv:2406.16221 (UIUC+Amazon, 2024)
 roadmap_phase: phase2
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: 新品冷启动需求预测 — Bass 扩散 + GEANN 相似品迁移

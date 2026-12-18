@@ -10,6 +10,9 @@ updated: 2026-05-17
 owner: self
 source: human+ai
 paper: arXiv:2604.03724
+expert_seats:
+  - AGT-006
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: StaR — 观点语句排序(排序而非生成,根本性消除幻觉)

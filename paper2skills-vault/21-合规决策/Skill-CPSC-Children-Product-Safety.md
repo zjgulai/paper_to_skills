@@ -7,6 +7,9 @@ roadmap_phase: phase1
 status: stable
 updated: 2025-01-15
 source: domain:regulatory-compliance | arxiv:2301.08547
+expert_seats:
+  - AGT-044
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: CPSC 儿童产品安全合规（美国强制认证）

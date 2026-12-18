@@ -9,6 +9,9 @@ updated: 2026-07-06
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: HS Code Auto Classification
@@ -268,7 +271,7 @@ print("[✓] Skill-HS-Code-Auto-Classification测试通过")
 
 - **前置（prerequisite）**：[[Skill-Customs-Clearance-Risk-Scoring]] — 需先评估清关风险等级，确定是否进入自动分类流程
 - **延伸（extends）**：[[Skill-Cross-Border-Last-Mile-Routing]] — HS编码确定后自动匹配物流路由（直邮/FBA/保税仓）
-- **可组合（combinable）**：[[Skill-Real-Time-Tariff-Calculator]]（组合场景：自动分类+实时税率计算+成本预测，支持报价自动化）、[[Skill-Customs-Document-OCR]]（组合场景：从发票/箱单自动提取商品信息+自动分类+生成申报单）
+- **可组合（combinable）**：[[Skill-Cost-Plus-Dynamic-Tariff-Pricing]]（组合场景：自动分类+实时税率计算+成本预测，支持报价自动化）、[[Skill-Document-Intelligence-Parsing]]（组合场景：从发票/箱单自动提取商品信息+自动分类+生成申报单）
 
 - 组合：与 [[Skill-Demand-Forecasting-Supply-Chain]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-Customer-Churn-Prediction]] 结合可增强跨域决策能力

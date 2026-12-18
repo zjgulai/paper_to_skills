@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想：TFT 是一种多源特征融合的深度学习架构，通过可解释的注意力机制，同时处理静态特征（产品属性）、已知时变特征（促销计划）和未知时变特征（历史销量），输出分位数预测和特征重要性排名，特别适合母婴产品的多SKU、多周期、多约束的库存决策。
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: Temporal Fusion Transformer (TFT) 多水平时序预测
@@ -488,16 +491,16 @@ if __name__ == '__main__':
 ## ④ 技能关联
 
 ### 前置技能（Prerequisite）
-- [[Skill-Time-Series-Basics]] — 理解时序数据的趋势、季节性、周期性概念，是学习 TFT 的基础
+- [[Skill-Time-Series-Forecasting]] — 理解时序数据的趋势、季节性、周期性概念，是学习 TFT 的基础
 - [[Skill-Feature-Engineering]] — TFT 需要构建静态、时变已知、时变未知三类特征，特征工程质量直接影响模型效果
 
 ### 延伸技能（Extends）
 - [[Skill-Attention-Mechanism-Interpretability]] — TFT 的多头注意力可视化可用于解释预测决策，进一步提升业务信任度
-- [[Skill-Quantile-Regression-for-Uncertainty]] — TFT 输出的分位数预测（P10/P50/P90）可用于库存安全系数设定
+- [[Skill-Quantile-Regression-Forecast-Interval]] — TFT 输出的分位数预测（P10/P50/P90）可用于库存安全系数设定
 
 ### 可组合技能（Combinable）
 - [[Skill-Demand-Forecasting-Supply-Chain]] — TFT 高精度预测 + 供应链规划系统 → 实现"预测驱动采购"，库存成本降低 15-20%
-- [[Skill-Dynamic-Pricing-Strategy]] — TFT 预测销量趋势 + 动态定价引擎 → 在需求高峰期提价，需求低谷期促销，提升 GMV 8-12%
+- [[Skill-Dynamic-Pricing]] — TFT 预测销量趋势 + 动态定价引擎 → 在需求高峰期提价，需求低谷期促销，提升 GMV 8-12%
 - [[Skill-Marketing-Campaign-Optimization]] — TFT 预测复购周期 + 营销自动化平台 → 精准触达，提升复购率 30-40%
 
 ---

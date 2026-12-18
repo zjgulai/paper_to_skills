@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 结构因果模型 SCM 对 ABSA 进行双路径去偏：Backdoor Adjustment 消除评论上下文混淆，Counterfactual Reasoning 消除方面直接偏见，三通道编码器 + TDE 分类器实现准确的因果情感归因
 problem_solved: 母婴产品评论中"虽然贵但很安全"被模型错误归因为价格正面情感（因为安全产品通常贵），导致改品方向错判——DINER 因果去偏准确区分价格负面/安全正面，差评分析方向准确率提升 30%，避免错误产品迭代决策
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: DINER — 因果去偏的方面级情感分析

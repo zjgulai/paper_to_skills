@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Uplift Modeling (元学习框架)
@@ -458,7 +461,7 @@ if __name__ == "__main__":
 - [[Skill-A/B测试设计与分析]] - 获取干预和对照组数据的前提条件
 
 **延伸技能**：
-- [[Skill-异质性处理效应估计]] - 进阶方法（Causal Forest、Bayesian Additive Regression Trees）
+- [[Skill-Heterogeneous-Treatment-Effect-XLearner]] - 进阶方法（Causal Forest、Bayesian Additive Regression Trees）
 - [[Skill-营销归因模型]] - 将 Uplift 应用于多渠道归因（广告、邮件、优惠券的联合效果）
 
 **可组合技能**：

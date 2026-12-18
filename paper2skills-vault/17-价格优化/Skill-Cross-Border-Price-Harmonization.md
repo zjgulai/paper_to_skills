@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想
 problem_solved: 节省/提升 年化收益**：减少跨市场投诉 70%（从 23 起/季降至 7 起/季），避免因汇率误判导致的利润损失 $5,000/月，合计年化节省 **$72,000（约 45 万元
+expert_seats:
+  - AGT-026
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Cross-Border Price Harmonization（跨境价格协调）

@@ -9,6 +9,9 @@ updated: 2026-06-21
 owner: self
 source: human+ai
 roadmap_phase: phase3
+expert_seats:
+  - AGT-044
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: MAS跨市场合规编排
@@ -303,7 +306,7 @@ test_mas_cross_market_compliance()
 - **欧盟GPSR 2024新规价值**：自2024年12月起强制执行，人工追踪困难，Agent自动更新规则库可规避系统性违规风险
 - **实施难度**：⭐⭐⭐☆☆（规则库维护是核心难点，但框架本身可快速复用）
 - **优先级**：⭐⭐⭐⭐⭐（跨境合规高频刚需，尤其EU合规风险高）
-- **延伸**：[[Skill-Compliance-Decision-Matrix]]（由 `MAS-Compliance-Multi-Market-Orchestrator` 合并转入）
+- **延伸**：[[Skill-Multi-Market-Compliance-Matrix-Ontology]]（由 `MAS-Compliance-Multi-Market-Orchestrator` 合并转入）
 - **延伸**：[[Skill-MAS-Dynamic-Pricing-Coalition]]（由 `MAS-Compliance-Multi-Market-Orchestrator` 合并转入）
 - **延伸**：[[Skill-MAS-Inventory-Consensus-Action]]（由 `MAS-Compliance-Multi-Market-Orchestrator` 合并转入）
 

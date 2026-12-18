@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase3
 algorithm_summary: 完整多语言短视频生成系统：角色图像 → 空间变形+特征解码器 → 对口型 talking avatar → 多语言 TTS（百余语言）→ 特效渲染。
 problem_solved: 节省/提升 年化 **35-60 万元
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Virbo — Multilingual Avatar UGC（多语言虚拟人UGC批量生产）
