@@ -1,5 +1,5 @@
 ---
-title: Skill: Skill-Hybrid-SQL-Vector-RAG | 母婴跨境电商知识图谱
+title: "Skill: Skill-Hybrid-SQL-Vector-RAG | 母婴跨境电商知识图谱"
 doc_type: knowledge
 module: 08-知识图谱
 topic: hybrid-sql-vector-rag

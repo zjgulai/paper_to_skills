@@ -1,5 +1,5 @@
 ---
-title: Skill: Skill-Semantic-Cache-RAG-RAG-Acceleration
+title: "Skill: Skill-Semantic-Cache-RAG-RAG-Acceleration"
 doc_type: knowledge
 module: 16-智能体工程
 topic: semantic-cache-rag-acceleration

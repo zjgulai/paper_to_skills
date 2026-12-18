@@ -1,5 +1,5 @@
 ---
-title: Skill: 知识库版本控制系统
+title: "Skill: 知识库版本控制系统"
 doc_type: knowledge
 module: 08-知识图谱
 topic: knowledge-base-version-control

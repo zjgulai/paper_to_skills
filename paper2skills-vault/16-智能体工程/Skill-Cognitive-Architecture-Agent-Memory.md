@@ -1,5 +1,5 @@
 ---
-title: Skill: 认知架构智能体记忆系统
+title: "Skill: 认知架构智能体记忆系统"
 doc_type: knowledge
 module: 16-智能体工程
 topic: cognitive-architecture-agent-memory

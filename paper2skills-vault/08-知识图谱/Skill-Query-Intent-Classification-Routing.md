@@ -1,5 +1,5 @@
 ---
-title: Skill: 查询意图分类与动态路由
+title: "Skill: 查询意图分类与动态路由"
 doc_type: knowledge
 module: 08-知识图谱
 topic: query-intent-classification-routing
