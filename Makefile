@@ -14,6 +14,7 @@ PYTHON  ?= python3
 BUILD   := paper2skills-skills/playbook-generator/scripts/build_playbook.py
 CHECK   := paper2skills-skills/playbook-generator/scripts/check_internal_links.py
 WIKIGATE:= paper2skills-skills/playbook-generator/scripts/check_wikilink_ratchet.py
+RELGATE:= paper2skills-skills/playbook-generator/scripts/check_relations_ratchet.py
 TOKENS  := paper2skills-skills/playbook-generator/scripts/lint_design_tokens.py
 CONTRACT_TESTS := mas/tests paper2skills-services/tests paper2skills-skills/playbook-generator/tests
 
@@ -37,7 +38,7 @@ GIT_DIRTY  := $(shell git status --porcelain 2>/dev/null | head -1)
 REL_TAG    ?= $(GIT_SHA)$(if $(GIT_DIRTY),-dirty)
 SSH         = ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new $(SSH_HOST)
 
-.PHONY: build lint lint-tokens lint-wikilinks contract-tests check live-gate deploy sync-main clean help
+.PHONY: build lint lint-tokens lint-wikilinks lint-relations contract-tests check live-gate deploy sync-main clean help
 
 help:
 	@echo "paper2skills 常用命令:"
@@ -60,13 +61,18 @@ build:
 	$(PYTHON) $(BUILD) --root $(ROOT) --vault $(VAULT) --out $(OUT)
 	@$(PYTHON) -c "import json;r=json.load(open('$(OUT)/build-report.json'));print('>>> Build complete: %s Skills / %s Domains / %s Edges' % (r['skill_pages'],r['domains'],r['edges']))"
 
-lint: build lint-tokens lint-wikilinks
+lint: build lint-tokens lint-wikilinks lint-relations
 	@echo ">>> Checking internal links..."
 	$(PYTHON) $(CHECK) $(OUT) 2>&1 | $(PYTHON) -c "import sys,json;d=json.load(sys.stdin);sys.exit(0 if d['missing_count']==0 else 1)" \
 		&& echo ">>> Links OK" || (echo ">>> BROKEN LINKS FOUND" && exit 1)
 
 # 悬空 [[Skill-*]] 棘轮：check_internal_links 只查已构建的 playbook 链接，
 # 抓不到 vault 里指向不存在卡片的 wikilink，故以基线冻结存量并只拦新增。
+lint-relations:
+	@echo ">>> Checking card skill relations..."
+	$(PYTHON) $(RELGATE) --ratchet \
+		&& echo ">>> Relations OK" || (echo ">>> NEW UNDERLINKED CARDS" && exit 1)
+
 lint-wikilinks:
 	@echo ">>> Checking vault wikilinks..."
 	$(PYTHON) $(WIKIGATE) --ratchet \
