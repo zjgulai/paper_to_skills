@@ -5,10 +5,11 @@ module: 16-智能体工程
 topic: agent-workforce-replacement-calculator
 status: stable
 created: 2026-06-19
-updated: 2026-06-19
+updated: 2026-12-18
 owner: self
 source: human+ai
 roadmap_phase: phase3
+evidence_status: method_only_pending_fixture
 ---
 
 # Skill Card: AI Agent 人力替代计算器
@@ -40,6 +41,15 @@ Agent ROI = (被替代人工成本 × 替代比例 - Agent 运行成本) / 部�
 
 **关键洞察**：不是「替代整个人」，而是「替代某个人 70% 的工作内容」——这比让人跳槽更容易接受，也更贴近实际。
 
+**组织能力供需矩阵 · 供给侧（R38 补强 · U-13 · 席位 `AGT-004`）**：本卡的替代比例不只算 ROI，还作为**供给侧输入**并入 [[Skill-Role-Competency-Agent-Qualification-Audit]] 的组织能力供需矩阵。行是 cell = `品牌 × 市场 × 渠道 × 期间`，每 cell 三列：需求侧 $R_c$（该单元跑起来所需的能力单元，由胜任审计卡给出）、供给侧 $C_c$ = 人工兜底能力 + Agent 折减供给（$R_c \times$ 团队替代覆盖率）、缺口 $\Delta_c = \max(0, R_c - C_c)$。三态 `CLOSED / GAP / PENDING_FIXTURE` 与那卡同一纪律：**供给侧 fixture 缺失即挂 `PENDING_FIXTURE`，不得记为闭合**。
+
+**假设清单（业务假设，非生产事实）**：
+- Agent 折减供给 = $R_c \times$ 团队整体替代覆盖率（沿用本卡 `replacement_ratio` 口径），未叠加 Agent 自身胜任率折扣（那层由胜任审计卡的资格审查扣）；
+- 人工兜底能力与需求能力单元同一量纲，具体折算由胜任审计卡的权重 $w_c$ 定；
+- cell 粒度 `品牌×市场×渠道×期间` 取自 Sage 岗位包排期维度，非论文 2404.02893 给定。
+
+**证据边界（D-60 · `method_only_pending_fixture`）**：本卡只交付供需矩阵**供给侧的方法半件**。$C_c/\Delta_c$ 与三态判定用卡内 `roles` 样例算出、可复算；真实的跨 cell 排期需求 $R_c$、Agent 上岗覆盖率台账在 Sage 侧，前置未解除。本卡不表示 `AGT-004` 席位已胜任或任一 cell 缺口已闭合。
+
 ## ② 母婴出海应用案例
 
 **场景A：运营团队 AI 化规划**
@@ -53,6 +63,12 @@ Agent ROI = (被替代人工成本 × 替代比例 - Agent 运行成本) / 部�
 - 数据要求：业务规模预测（SKU 数/日均订单/平台数量）
 - 分析结果：2 人 + 10 个 Agent = 等效传统 6 人团队，成本节省 60%
 - 预期产出：初期节省人力成本 $12,000/月，用于营销投入加速增长
+
+**场景C：组织能力供需矩阵供给侧体检（R38 补强 · U-13）**
+- 业务问题：老板问「下季度欧美 3 条线同时上，Agent 能不能兜住、兜不住的那部分要招多少人」——需要逐 `品牌×市场×渠道×期间` cell 给供给面与缺口，不是一句「能省 60%」。
+- 数据要求：各 cell 需求能力单元 $R_c$（来自 [[Skill-Role-Competency-Agent-Qualification-Audit]]）+ 本团队各岗位替代覆盖率。
+- 分析结果：Agent 折减供给 = $R_c \times$ 覆盖率，加人工兜底得 $C_c$；$\Delta_c>0$ 的 cell 显式列出 = 需补人/补 Agent 的缺口；数据没到的 cell 挂 `PENDING_FIXTURE` 不硬判。
+- 预期产出：per-cell 的 `C_c / Δ_c / status` 三列表，与胜任审计卡的 $R_c$ 表拼成完整组织能力供需矩阵。
 
 **三轨验证** | 成本轨：月均成本降低65%，从12000元（人工客服3人×4000元）降至4200元（AI Agent订阅费3000元+运维0.5人×2400元），年度节省93600元，ROI周期2.1个月，人工时间从240小时/月降至8小时/月（仅监控和异常处理） | 合规轨：符合《电商法》第十七条经营者义务要求，满足《跨境电商零售进口商品清单》信息披露规范，AI决策需保留审计日志90天以上，建议获得ISO27001认证确保数据安全合规 | 风险轨：①客户满意度下降风险（概率25%），因AI可能误判母婴产品敏感信息，需配置人工升级机制；②数据隐私泄露风险（概率8%），涉及儿童信息需符合GDPR/CCPA；③系统故障风险（概率12%），响应时间从4h降至15min后故障影响面扩大，需99.5%可用性SLA保障
 
@@ -233,6 +249,29 @@ class WorkforceReplacementCalculator:
                   f"{role_title[:14]:<14} | {task.name[:22]}")
 
 
+def agent_effective_coverage(roles: List[Role]) -> float:
+    """R38 补强：团队整体 Agent 有效供给覆盖率（0-1）= 可替代工时 / 总工时，沿用 replacement_ratio 口径。"""
+    total_hours = sum(r.total_weekly_hours for r in roles)
+    if total_hours <= 0:
+        return 0.0
+    return sum(r.replaceable_hours_per_week for r in roles) / total_hours
+
+
+def cell_supply_gap(cell_key, R_c, human_units, agent_coverage, supply_ready):
+    """R38 补强：组织能力供需矩阵供给侧。C_c = 人工兜底 + Agent 折减(R_c×覆盖率)，Δ_c = max(0, R_c - C_c)。
+
+    需求侧 R_c 与资格审查口径见 [[Skill-Role-Competency-Agent-Qualification-Audit]]。
+    供给侧 fixture 未到位(supply_ready=False) 或任一输入缺失 → PENDING_FIXTURE，fail-closed，禁止记为 CLOSED（D-60 纪律）。
+    """
+    if not supply_ready or R_c is None or human_units is None:
+        return {"cell": cell_key, "R_c": R_c, "C_c": None, "delta_c": None,
+                "status": "PENDING_FIXTURE", "assumption": "供给侧 Sage fixture 未到位，显式决策挂起待补"}
+    C_c = round(human_units + R_c * agent_coverage, 4)
+    delta_c = round(max(0.0, R_c - C_c), 4)
+    return {"cell": cell_key, "R_c": R_c, "C_c": C_c, "delta_c": delta_c,
+            "status": "CLOSED" if delta_c == 0.0 else "GAP", "agent_coverage": round(agent_coverage, 4)}
+
+
 # 运行验证：母婴跨境电商运营团队分析
 if __name__ == "__main__":
     roles = [
@@ -301,7 +340,31 @@ if __name__ == "__main__":
         assert roi["payback_months"] > 0
     
     print("\n[✓] AI Agent 人力替代计算器 测试通过")
+
+    # ── R38 补强：供需矩阵供给侧三例（CLOSED / GAP / PENDING_FIXTURE）+ 方向性，与胜任审计卡同 Δ_c 口径 ──
+    cov = agent_effective_coverage(roles)
+    assert 0.0 < cov < 1.0
+    assert agent_effective_coverage([]) == 0.0                     # 零工时防除零分支
+    a = cell_supply_gap(("GenieBrand", "US", "Amazon", "2026Q1"), 10.0, 10.0, cov, True)
+    assert a["status"] == "CLOSED" and a["delta_c"] == 0.0          # 人工兜底已够，Agent 折减只增供给
+    b = cell_supply_gap(("GenieBrand", "EU", "Shopify", "2026Q1"), 20.0, 0.0, cov, True)
+    assert b["status"] == "GAP" and b["C_c"] == round(20.0 * cov, 4) and b["delta_c"] > 0
+    c = cell_supply_gap(("NewBrand", "SEA", "TikTokShop", "2026Q2"), 15.0, None, cov, False)
+    assert c["status"] == "PENDING_FIXTURE" and c["delta_c"] is None  # 缺供给侧 fixture → 挂起不闭合
+    d1 = cell_supply_gap(("X", "Y", "Z", "P"), 20.0, 0.0, min(cov, 0.30), True)
+    d2 = cell_supply_gap(("X", "Y", "Z", "P"), 20.0, 0.0, max(cov, 0.95), True)
+    assert d1["delta_c"] >= d2["delta_c"]                           # 覆盖率↑ → Agent 供给↑ → 缺口↓
+    print(f"[✓] R38 补强：供需矩阵供给侧 覆盖率={cov:.3f} 三态 {a['status']}/{b['status']}/{c['status']}（method_only，缺口未声称闭合）")
 ```
+
+### R38 补强复跑记录（U-13 · 席位 `AGT-004` · 供给侧）
+
+- **抽取方式**：用站点自己的抽取器（`card_structure.code3_block`）取 ③ 的第一个围栏块，原样写入 `tmp/scratch/r38-u13/card-code-agent-workforce-replacement-u13.py`（tmp 产物不入库，③ 为唯一代码真值），三跑命令写作 `python3 -I -W error -X hashseed=<1|7|42>`，Python 3.12.13 —— 该写法钉不住哈希盐（见下条），这三跑的真实身份是随机盐复跑，不是定盐扫描。
+- **哈希口径如实写**：`-I` 已隐含 `-E`（屏蔽环境变量并把脚本目录从 `sys.path` 摘掉），而 `-X hashseed`（连同 `-X hash_seed`）都不是 CPython 3.12 认识的开关——未知 `-X` 键被静默接受、只落进 `sys._xoptions`，字符串 `hash()` 仍逐进程随机，故三跑本身跑在随机盐下，`PYTHONHASHSEED=n python3 -I …` 也被 `-E` 挡掉。定盐的正确写法是环境变量 + `-S`（跳 site、保留 env、不带 `-I`）：`PYTHONHASHSEED=1/7/42 python3 -S -W error`，本轮实测三档 stdout MD5 均为 `d138781230ef86f3f8b76711a8092655`，与早前不带 `-I` 的 `PYTHONHASHSEED=1/7/42 python3 -W error` 定盐扫描、再加 20 次随机盐运行逐字节一致（20/20），所以结论是**输出与哈希盐无关**，不是"三颗种子一致"。稳定性来源：③ AST 无 `hash()`，`agent_effective_coverage`/`cell_supply_gap` 只对固定 `roles` 列表按序求和、不做集合遍历、不进 `print` 的浮点先 `round(...,4)`。
+- **三 seed 结果**：退出码 `0 / 0 / 0`，stderr 三段均 0 字节，stdout MD5 均为 `d138781230ef86f3f8b76711a8092655`，末行 `[✓] R38 补强：供需矩阵供给侧 覆盖率=0.626 三态 CLOSED/GAP/PENDING_FIXTURE（…）`；原有团队 ROI 三枚断言（`fte>1 / net>50000 / roi>3`）与逐岗位 `replacement_ratio/payback` 断言、`print_report` 全部保留未改。
+- **分支咬住说明**：6 个变异体全部被断言打断——状态恒 `CLOSED`（M1）→ 例B `GAP` 失败；去掉 `total_hours<=0` 防除零短路（M2）→ `agent_effective_coverage([])` 触发 `ZeroDivisionError`；去掉 `supply_ready/human_units` 的 `None` 短路（M3）→ 例C `TypeError: unsupported operand type(s) for +`，证 fail-closed 分支为必需；$C_c$ 漏加 Agent 折减项（M4）→ 例B `C_c==round(20*cov,4)` 失败；Δ 方向取反（M5）→ 例B `delta_c>0` 失败；单调性断言取反（M6）→ `d1.delta >= d2.delta` 失败。三态 `CLOSED/GAP/PENDING_FIXTURE` 与覆盖率单调方向各有断言。
+- **与 U-13 另一卡的接口**：本卡供供给侧 $C_c$（人工兜底 + 按 `agent_effective_coverage` 折减的 Agent 份额），需求侧 $R_c$ 与资格审查口径来自 [[Skill-Role-Competency-Agent-Qualification-Audit]]；两卡共用 cell 键、同一 $\Delta_c=\max(0,R_c-C_c)$ 与同一 `PENDING_FIXTURE` fail-closed 纪律，字段名一致（`cell/R_c/C_c/delta_c/status`）。
+- **未覆盖（method_only 边界）**：真实跨 cell 排期需求 $R_c$、Agent 上岗覆盖率台账、经营单元时间序列未跑，本卡只有 `roles` 内存样例；覆盖率口径沿用 `replacement_ratio`，未叠加 Agent 胜任率折扣（那层在胜任审计卡）。本卡不声明 `AGT-004` 席位已胜任或任一 cell 缺口已闭合。
 
 ## ④ 技能关联
 
@@ -309,6 +372,7 @@ if __name__ == "__main__":
 - **前置（prerequisite）**：[[Skill-Agent-Cost-Optimization-Budget-Control]]（Agent 运行成本是替代 ROI 公式的关键变量）
 - **延伸（extends）**：[[Skill-Agent-SLO-Manager]]（SLO 定义了 Agent 替代的质量下限，是替代可行性的前提）
 - **可组合（combinable）**：[[Skill-MAS-Ecommerce-Ops-Automation]]（替代计算器 → 识别优先替代任务 → 运营自动化 MAS → 落地执行，形成完整的 AI 转型路线图）
+- **供需矩阵协同（R38 补强 · U-13）**：[[Skill-Role-Competency-Agent-Qualification-Audit]] —— 本卡出供给侧 $C_c$（人工兜底 + 按替代覆盖率折减的 Agent 份额），那张卡出需求侧 $R_c$ 与资格审查口径；两卡共用 cell 键（品牌×市场×渠道×期间）、同一 $\Delta_c=\max(0,R_c-C_c)$ 与同一 `PENDING_FIXTURE` fail-closed 纪律，字段名一致（`cell/R_c/C_c/delta_c/status`），拼起来才是完整的组织能力供需矩阵。
 
 ## ⑤ 商业价值评估
 
@@ -322,3 +386,5 @@ if __name__ == "__main__":
   1. 年度预算规划时，评估 AI 投入 ROI
   2. 新业务启动时，设计最优「Agent + 人」配置
   3. 向投资人/董事会展示 AI 化进展和价值主张
+  4. 组织能力供需矩阵逐 cell 体检（R38 补强）：把替代覆盖率转成供给侧 $C_c$，与胜任审计卡的 $R_c$ 拼成缺口 $\Delta_c$
+- **证据边界（同 ①）**：供需矩阵为方法半件，$C_c/\Delta_c$ 与覆盖率均为卡内 `roles` 样例上的业务假设；`AGT-004` 席位胜任与任一 cell 生产缺口闭合均未声明，需 Sage 侧排期需求台账到位后与 [[Skill-Role-Competency-Agent-Qualification-Audit]] 联跑校准。

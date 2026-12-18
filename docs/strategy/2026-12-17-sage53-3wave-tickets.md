@@ -5,7 +5,7 @@ module: orgmap
 topic: sage53-3wave-tickets
 status: stable
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-18
 owner: self
 source: ai
 ---
@@ -51,11 +51,11 @@ T46–T55（已完成，见文末 R36 执行记录）：W2-12～W2-21。
 
 ## TK-R37 · 波3 储备批（10 卡）
 
-T56–T65：W3-01～W3-10。允许合并进 R35/R36 尾部。收尾同 T11。
+T56–T65（已完成，见文末 R37 执行记录）：W3-01～W3-10。
 
 ## TK-R38 · 补强批（15 项，触旧卡文件）
 
-U-1…U-15（盘点报告 §6）。每项：原卡扩写章节 + fixture 样例 + 复跑记录 + biz/ps 投影核对。
+U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每项：原卡扩写章节 + fixture 样例 + 复跑记录 + biz/ps 投影核对。
 **提交纪律**：同一文件不并行改；本批内按 U 编号串行提交。
 
 ## 横切修复票（每轮收尾附带）
@@ -101,3 +101,21 @@ U-1…U-15（盘点报告 §6）。每项：原卡扩写章节 + fixture 样例 
 - 管线：冻结 10/10 → 写卡 10/10 → 核验 5 pass / 5 fix → 修复批先因上游 502 全中断（0/5），核验落盘状态后补跑剩余项 4/4；S-47 三项在中断轮已落盘（席位括注、噪声比、桥梁），S-46/S-50/S-52/S-53 由补跑完成（fail-open 门、变异存活断言、崩栈修复、弱断言）。
 - yaml：biz_map 1692→1702、ps_override 1687→1697；build **1714 Skills / 12241 Edges**；validate PASS；lint OK；contract-tests 470+202 全过；doctor 零错。
 - **波2 21 张 P1 全收口**（R35 11 + R36 10）。遗留：R37 波3 10 卡、R38 补强 15 项、X1–X4；根目录多出 0 字节未跟踪文件 e.txt（非本批产物，未动）。
+
+## R37 执行记录（2026-12-18）
+
+- T56–T65 十张波3卡落地：Quote-Grounded-Demand-Evidence-Pack（22）、Target-Cost-Teardown-Modeling（17）、ID-UX-Review-Acceptance-Pack-Formulation（04）、ECO-Verification-Closeout（04）、OTA-Canary-Device-KPI-Acceptance-Gate（16）、Delivery-Breach-Claim-Evidence-Pack（04）、Platform-Fee-Commission-Tier-Audit（23）、Tax-Three-Source-Variance-Attribution（23）、DSAR-Child-Data-Request-Workflow（21）、Multilingual-Product-Spec-KG-QA（08）。
+- 管线：冻结 10/10 → 写卡 10/10 → 核验 7 pass / 2 fix / 1 fail → 修复批 3/3。S-58 的 claim-ledger 初稿不合 `paper2skills.claim-ledger.v1`（缺 schema_version/candidate_id/claim_id 等，validate_evidence_ledger 直接 blocked），重写 20 条后 pass；同一轮修掉三处 fail-open 门（`all(空)=True` 让零 NCR 也能结案、缺 ORDER_OF 被静默跳过、空 `signed_by` 被算作具名签批），13 个变异体全杀。
+- 证据口径：S-57 的 ROI 下界曾被夸大 10×/5×（5.4万 vs 0.54万、60 vs 12 人日）、"95 engineers" 越界指认样本身份、evidence_ref 指向首屏桥梁句 — 三处均按正文口径改回；S-62 清掉 `rate_ver` 死字段与不可达分支，verification_report 里 8 条"卡内陈述"实为不在卡内，重建报告后 22/22 锚点。
+- yaml：S-58 的修复回包 biz_fragment 是竖线分隔串而非 YAML，重建后 evidence_ref 失配，改回冻结轮的原始锚句「一条变更影响查询给出受影响件号集 + 跨系统工单集 + 前后 NCR/退货率对照 + 放行状态」，10/10 锚点 grep -F 命中。biz_map 1702→1712、ps_override 1697→1707。
+- **波3 10 卡完成，三波 64 张新卡全部落地。**
+
+## R38 执行记录（2026-12-18）
+
+- U-1…U-15 十五项补强全部落地，触 21 个旧卡文件：U-1 EVT-DVT-PVT、U-2 Visual-Brief-Asset、U-3 MMM-Budget-Reallocation、U-4 Tiered-Member-Campaign、U-5 Decision-Audit-Trail-Ontology、U-6 Data-Quality-Monitor-Alert、U-7 Security-Incident-Containment + KB-RBAC、U-8 KOL-Video-ROI-Attribution、U-9 Portfolio-Channel-Resource-Allocation、U-10 Business-World-Model-Goal-Driven-Planning、U-11 Strategic-OKR-Causal-Decomposition + Sensitivity-Analysis-Rosenbaum、U-12 Cross-Currency-Liquidity-Sweep + Intercompany-Transfer-Pricing、U-13 Role-Competency-Agent-Qualification + Agent-Workforce-Replacement、U-14 Agent-Human-Handoff、U-15 Capital-Allocation-Payback-Stress + Least-Privilege-Action-Authorization。
+- 每项交付：原卡扩写章节 + 最小 fixture（输入→期望输出，断言兜底）+ 复跑记录 + biz/ps 只读投影核对；15/15 `code_rerun_pass=true`，未并发改同一文件。
+- 收口动作（协调者侧）：`card_integrity` 按 `card_integrity.classify` 重算，U-8 的 KOL 卡由 `stub_prod_sync` 转 `ok`（唯一真值变更，另 4 处仅引号归一）；KOL 的 `skill_ps_override` 一句原为 prod-sync 占位文案（"内容制作成本降低60%"），与补强后正文不符，按 AD-07/J-05 口径重写为 SCM 净增量口径；Rosenbaum 卡由存根转正式，补一对 biz_map + ps 条目（lane bvs / AD-07 / C-038 / J-05 / AGT-003），biz_map 1712→1713、ps_override 1707→1708。
+- **方法论更正（重要，影响本轮全部"三 seed 复现"表述）**：批次模板里的 `python3 -I -W error -X hashseed=N` 钉不住哈希盐——CPython 3.12.13 对未知 `-X` 键只静默写入 `sys._xoptions`；`-X hash_seed=N` 同样无效（实测 `hash("abc")` 每次不同）；且 `-I` 隐含 `-E`，`PYTHONHASHSEED` 根本不读。唯一有效定盐写法是 `PYTHONHASHSEED=n python3 -S -W error`（去 `-I`、用 `-S`）。因此原先所谓"三 seed 逐字节一致"的真实身份是**三个随机盐进程**——这是比定盐更强的结论（输出与哈希盐无关），但卡内口径写错了。已开修正批扫 27 张卡（含 2 张 -I+PYTHONHASHSEED 并用的老卡），逐张重抽 ③、随机盐 3 跑 + 定盐 1/7/42 各 1 跑实测，只改写含 hashseed/hash_seed 的那几行，锚句逐条 grep 复核。
+- 统一门禁（R37 合并 + R38 补强 + 口径修正后）：build **1724 Skills / 25 Domains / 12378 Edges**；baseline 重建 `artifacts/taxonomy-baseline-2026-12-18.json`；validate **PASS**（59 节点 / 59 词表 / 27 金标准，仅 HR7-REVIEW 与 CARD-* 既有 WARN）；lint Links OK；contract-tests 470 passed + 202 subtests；doctor 零错（markdown/ast/domains 全空，deps 仅两条既有豁免）；`git diff --check` 干净。
+- 权威复验：改用仓库自带的 `verify_reproducibility.py`（正是它的口径才叫定盐）对本轮 37 张改动卡复跑，**37/37 通过**（含 AST 层内建 `hash()` 零命中检查）。
+- 补强批登记的既有缺陷（本轮不修，转 X 票）：U-1 EVT 卡 ④ 的 `Skill-Hardware-Engineering-Requirement-Tolerance-Review` 相对链接指向 04-供应链/，本目录解析不到；U-14 同类链接问题；U-3 原卡 `max_total_change_ratio` 等比缩放后再归一化会把总变动推回 15% 之上；U-6 的 ② 场景A 与 ⑤ 场景1 触达频次口径互斥（48-72万 vs 8-12万），致 ps 句"年化避损$9.6万"与正文量级不符。

@@ -5,7 +5,7 @@ module: orgmap
 topic: sage53-3wave-plan
 status: stable
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-18
 owner: self
 source: ai
 ---
@@ -69,6 +69,7 @@ source: ai
   3. 覆盖/缺口判定必须引用卡片正文证据（`expert_seats` + 机制段），禁止按卡名判断。
   4. 无文献族的主题（五契约包等）不立论文选题，转模板/补强清单。
   5. 概念卡不占位：不得以卡片数量冒充 P0 缺口补证。
+  6. 复现口径以 `verify_reproducibility.py` 为准：定盐只能 `PYTHONHASHSEED=n python3 -S -W error`（`-X hashseed=N` 与 `-X hash_seed=N` 都不被 CPython 3.12 识别，`-I` 又隐含 `-E` 屏蔽该环境变量）；卡内"三跑逐字节一致"应表述为"输出与哈希盐无关"。
 
 ## 6. 节奏与依赖
 

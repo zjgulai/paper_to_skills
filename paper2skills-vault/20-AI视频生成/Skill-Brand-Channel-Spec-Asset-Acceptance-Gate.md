@@ -115,7 +115,7 @@ print(f"state={base['state']} brand_fails={base['brand_fails']} face_child={base
 print("[✓] 品牌×渠道规格素材验收门测试通过")
 ```
 
-运行：`python3 -I -W error -X hashseed=<1|7|42>` 三跑结论一致。`-I` 已含 `-E`（隔离用户环境与站点目录）；本模板只用标准库与字面数据，不依赖 `hash()`、不读环境变量，故哈希种子不影响判定。
+运行：`python3 -I -W error` 三跑与 `PYTHONHASHSEED=<1|7|42> python3 -S -W error` 定盐三跑，stdout MD5 均为 `a9a1e5f998ec1f8352b0ecc465954740`、退出码 0、stderr 0 字节，结论是**输出与哈希盐无关**（不是「三颗种子一致」）。原记的 `-X hashseed=<1|7|42>` 在本机 CPython 3.12.13 钉不住种子——`hashseed` 与 `hash_seed` 都不是被识别的 `-X` 键，未知键被静默收下只落进 `sys._xoptions`，字符串哈希仍每进程随机，所以那「三跑」实为三次随机盐跑。定盐只能走环境变量且必须去掉 `-I`（`-I` 隐含 `-E`，会屏蔽 `PYTHONHASHSEED`；跳过站点改用 `-S`）；`-I` 已含 `-E`（隔离用户环境与站点目录），本模板只用标准库与字面数据、不依赖 `hash()`、无 set 迭代参与输出序，故不受盐影响。
 
 ## ④ 技能关联
 

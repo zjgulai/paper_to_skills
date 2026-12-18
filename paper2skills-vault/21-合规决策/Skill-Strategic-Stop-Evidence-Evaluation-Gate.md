@@ -122,7 +122,7 @@ print(f"branch: {a[0]} | cost-1000→{stop_gate(FULL, LEDGER, test_cost=6_000)[0
 print("[✓] 战略停止证据评估门测试通过")
 ```
 
-复现记录：从卡内 ③ 代码块原文抽出 65 行存 `tmp/scratch/r34-from-card.py`，`python3 -I -W error` 下 `PYTHONHASHSEED=1/7/42` 三跑 stdout 逐字节一致（`-I` 含 `-E` 会忽略该环境变量，故另以 `-X hash_seed=1/7/42` 复验，结果相同）（md5 `973c4f073200605989fc981409b52fa9`），退出码 0、stderr 0 字节，仅标准库。EVSI $7,200 与未测试前瞻值 $55,000 由附录 B 参数整数重算命中原文，62,200 是这两者的和（本卡推导，论文未直接给出该数）；`continue / stop / hard_stop / hold` 四态与"成本降 $1,000 即翻正""已付额加倍判定不变"均为实测断言，不是文档性描述。
+复现记录：从卡内 ③ 代码块原文抽出 65 行存 `tmp/scratch/r34-from-card.py`，`python3 -I -W error` 三跑 stdout 逐字节一致（md5 `973c4f073200605989fc981409b52fa9`），退出码 0、stderr 0 字节，仅标准库。哈希口径更正：原记的 `PYTHONHASHSEED=1/7/42` 与复验用的 `-X hash_seed=1/7/42` 都钉不住盐——`-I` 隐含 `-E` 会屏蔽该环境变量，本机 CPython 3.12.13 也不识别 `-X hash_seed=`（`-X hashseed=` 同样不识别），未知 `-X` 键只静默落进 `sys._xoptions`，`hash("abc")` 仍逐进程变化，所以这三跑实际是随机盐下的独立进程。真定盐写法是去掉 `-I` 改用 `-S`（跳 site、保留环境变量）：`PYTHONHASHSEED=1/7/42 python3 -S -W error` 各跑一次，stdout 同为该 md5、与随机盐三跑逐字节一致，故结论是输出与哈希盐无关，不是三颗种子一致（③ 不调内建 `hash()`、不遍历 `set`，输出序来自字面量 dict 的插入序）。EVSI $7,200 与未测试前瞻值 $55,000 由附录 B 参数整数重算命中原文，62,200 是这两者的和（本卡推导，论文未直接给出该数）；`continue / stop / hard_stop / hold` 四态与"成本降 $1,000 即翻正""已付额加倍判定不变"均为实测断言，不是文档性描述。
 
 ## ④ 技能关联
 

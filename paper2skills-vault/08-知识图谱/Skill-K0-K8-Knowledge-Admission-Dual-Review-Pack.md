@@ -122,7 +122,7 @@ print(f"promotion: K2→{promote(2, CHAIN)} K4→{promote(4, CHAIN)} K6→{promo
 print("[✓] K0–K8 知识准入与双人审核包测试通过")
 ```
 
-复现记录：卡内 ③ 代码块原文抽出存 `tmp/scratch/r34-kadmission-code.py`，`python3 -I -W error` 下 `PYTHONHASHSEED=1/7/42` 三跑 stdout 逐字节一致（md5 `855dba81c6b6ca481a869d5f323238d9`），退出码 0、stderr 0 字节，仅标准库。门序方向（conflict-first 放行取代 / dedup-first 把矛盾写 409 掉）、异步取代（同步响应无 supersedes_id）、四步晋级（K2/K4/K6/链断）与七位 fail-closed 分支均为 assert 实测，不是文档性描述；K 级、双人包与四步命名为自建 fixture 口径，非论文测量值。
+复现记录：卡内 ③ 代码块原文抽出存 `tmp/scratch/r34-kadmission-code.py`，`python3 -I -W error` 随机盐三跑 stdout 逐字节一致（md5 `855dba81c6b6ca481a869d5f323238d9`），另用 `PYTHONHASHSEED=1/7/42 python3 -S -W error` 定盐复跑同为该值——原记「`-I` 下用 PYTHONHASHSEED 定盐」不成立：`-I` 隐含 `-E` 会屏蔽该环境变量，三跑实际跑在随机盐下，口径在此更正，结论（输出与哈希盐无关）不变，退出码 0、stderr 0 字节，仅标准库。门序方向（conflict-first 放行取代 / dedup-first 把矛盾写 409 掉）、异步取代（同步响应无 supersedes_id）、四步晋级（K2/K4/K6/链断）与七位 fail-closed 分支均为 assert 实测，不是文档性描述；K 级、双人包与四步命名为自建 fixture 口径，非论文测量值。
 
 ## ④ 技能关联
 

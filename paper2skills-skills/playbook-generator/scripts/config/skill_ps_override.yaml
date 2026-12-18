@@ -1271,7 +1271,7 @@ Skill-Parcel-Damage-Prediction: 物流运营面临「破损预警按默认阈值
 Skill-Warehouse-Slotting-AI-Optimization: 物流运营面临"跨境物流时效预测偏差导致客诉激增"——婴儿产品拣货效率最大化将时效预测准确率提升25%客诉率降低30%
 Skill-Warehouse-Slotting-Optimization: 物流运营面临"跨境物流时效预测偏差导致客诉激增"——仓库货位智能分配（拣货路径最短化）将时效预测准确率提升25%客诉率降低30%
 Skill-AI-Video-AB-Test-Creative: 内容运营面临「素材测一天就全量推，选错版本」——实测第 1 天冠军与跑满 60 天的最优不一致，小样本「90% 置信」被判 UNDERPOWERED，多版本比较不校正假阳率 8.0% 而 Bonferroni 后 2.5%；年化省约 12.48 万元（口径：每轮 6 条候选、每周一轮 × 3.0 人日 × 800 元）
-Skill-KOL-Video-ROI-Attribution: 内容运营面临"视频内容制作周期长成本高竞争力弱"——KOL视频ROI归因（网红营销效果因将内容制作成本降低60%发布频率提升3倍
+Skill-KOL-Video-ROI-Attribution: 达人合作运营面临「只看后台 GMV 与投放前后对比，把品类自然趋势算成网红带货」——SCM 合成控制用其他 SKU×站点日销拟合反事实基准拆净增量，供体不足/前拟合差/placebo 不显著一律只出拒判不出 ROAS；实测表观 148.1 件纠到净增 114.5 件（表观虚增 29%），年避免无效支出与谈价收益 $25,200、首年投入产出 6.0x（口径：避免支出非新增 GMV）
 Skill-Live-Stream-Conversion-Predictor: 内容运营面临"视频内容制作周期长成本高竞争力弱"——直播转化率实时预测（GMV预警+切品将内容制作成本降低60%发布频率提升3倍
 Skill-Product-Demo-Video-Auto-Edit: 内容运营面临「缺场景就用生成补，产出与实拍不一致」——按「可生成／必须实拍」分流，实测缺 3.0 秒产品细节判 MUST_SHOOT（居家氛围同缺口才可 GENERATIVE_FILL）；两平台安全区分别查出 TikTok 3 项与 Amazon A+ 1 项；需 18.0 秒细节而可用只 17.0 秒判 INSUFFICIENT_FOOTAGE 不硬剪；一次性投入约 0.5 万元
 Skill-Short-Video-Thumbnail-CTR-Predictor: 内容运营面临「同一张封面在不同类目排名不同，按预测CTR绝对值跨类目选封面会选错」——类目残差排序把真实提升从0.89pp纠到1.33pp（每10万次曝光少丢434次点击），且98.0%的候选对区间重叠、只给排序不给点值
@@ -1713,3 +1713,4 @@ Skill-Tax-Three-Source-Variance-Attribution: 申报—账载—结算三源门�
 Skill-DSAR-Child-Data-Request-Workflow: 合规与客服岗面临「DSAR 邮件一进收件箱就算办完、30 天法定窗口无人倒计时、儿童请求还走姓名弱认证」的问题——把取数流程拆成提交段 DRP 与取回段 DCP 两段状态机，用一份声明式规格显式声明每条通道的 available 与认证手段、提交即锁定 timeRange/dataFormat 并留档，回执只认 started execution / success / interaction required 三态且把被重定向到登录页判为未履行，儿童请求按主体年龄强制升到证件档，逾期按 Art.12(3) 的 30/60 天分段自动升级。
 Skill-Multilingual-Product-Spec-KG-QA: 售前服务与购买指导岗位面临「同一母婴 SKU 的容量、耐温、月龄与材质只在主语言主档齐全，低资源语问句经统一翻译后错落属性且无法判断何时拒答」——把归一后的每条规格图边做成独立候选，以 P(fully answering) 分语言标定 answer/handoff/refuse 门，检索段运行时翻译、生成段离线或多语，阈值未标定一律转人工并按主语言基线差安排兜底。
 
+Skill-Sensitivity-Analysis-Rosenbaum: 经营分析面临「因果复盘只写一句 p 值显著，未测量混淆被读成已验证」——Γ* 与 Γ_rev 读数必须连同业务可辩护上限、替代解释、填写席位写进同一张底稿，字段不齐一律落 `未知` 并由渲染层抛错拦截数值出口，「不显著」不再被当成「无效应」

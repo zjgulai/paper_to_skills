@@ -1,7 +1,7 @@
 schema_version: p2.skill_biz_map.v2
 taxonomy_version: v1-draft
-adjudicated_total: 1712
-lane_bvs: 1197
+adjudicated_total: 1713
+lane_bvs: 1198
 lane_capability: 515
 skills:
   Skill-3D-Bin-Packing-Optimization:
@@ -11533,7 +11533,7 @@ skills:
     role_fallback_agt: AGT-033
     chain_gate: J-05
     deliverable: 筛选、合作授权、交付验收、归因和结算输入
-    card_integrity: stub_prod_sync
+    card_integrity: ok
     label_source: llm
     confidence: 0.6
     evidence_refs:
@@ -31535,3 +31535,22 @@ skills:
     adjudicated_by: "会话内裁决（Round 37 波3）"
     adjudicated_at: "2026-12-18"
 
+  Skill-Sensitivity-Analysis-Rosenbaum:
+    method_domain: 01-因果推断
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-07
+    biz_secondary:
+    - SP-03
+    role_node: C-038
+    role_basis: confirmed
+    chain_gate: J-05
+    deliverable: 适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 该次放量决策的风险敞口从「p 值一句话」变成「一条可辩护上限 + 两条待排除替代解释」
+    - 底稿是把统计量转成可追问档案的那一步
+    adjudicated_by: 会话内裁决（Round 38 补强批）
+    adjudicated_at: '2026-12-18'

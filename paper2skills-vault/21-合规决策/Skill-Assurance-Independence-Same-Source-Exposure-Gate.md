@@ -123,7 +123,7 @@ print(f"grade(3,3,3)={grade(3,3,3)} vs 血缘未披露={grade(3,3,3,lineage_know
 print("[✓] 分析独立性与同源敞口门测试通过")
 ```
 
-复现记录：从卡内 ③ 代码原文抽出存 `tmp/scratch/r34-assurance-from-card.py`，`python3 -I -W error` 下 `-X hashseed=1/7/42` 三跑 stdout 逐字节一致（md5 `2ffa224d0a68ccccf8c1f177c0886ae0`）、退出码 0、stderr 0 字节，仅标准库。5.9% / 均值 3.0% / 最坏 0、77.3%→85.9%(+8.6)、n_eff=1.8、ρ=0.5 上限 2 票均为整数实测断言，与论文声明值逐项命中；`worst(1,1,1)=0 → worst(1,1,3)=17.4` 恰为 Result 5「仅 E 轴动最坏 17.4 点」，是方向自检非文档性描述。
+复现记录：从卡内 ③ 代码原文抽出存 `tmp/scratch/r34-assurance-from-card.py`，`python3 -I -W error` 三跑与 `PYTHONHASHSEED=1/7/42 python3 -S -W error` 定盐三跑 stdout 逐字节一致（md5 `2ffa224d0a68ccccf8c1f177c0886ae0`）、退出码 0、stderr 0 字节，仅标准库；原记的 `-X hashseed=1/7/42` 钉不住种子——CPython 3.12 既不识别 `hashseed` 也不识别 `hash_seed`，未知 `-X` 键被静默收下只落进 `sys._xoptions`，且 `-I` 隐含 `-E` 会屏蔽环境变量，定盐须去掉 `-I` 改用 `-S` 跑，所以原来那三跑实为三次随机盐跑。本卡结论是**输出与哈希盐无关**，不是「三颗种子一致」——③ 只用 list/dict（dict 插入序）与 range 迭代，无 `hash()`、无 set 参与输出序。5.9% / 均值 3.0% / 最坏 0、77.3%→85.9%(+8.6)、n_eff=1.8、ρ=0.5 上限 2 票均为整数实测断言，与论文声明值逐项命中；`worst(1,1,1)=0 → worst(1,1,3)=17.4` 恰为 Result 5「仅 E 轴动最坏 17.4 点」，是方向自检非文档性描述。
 
 ## ④ 技能关联
 

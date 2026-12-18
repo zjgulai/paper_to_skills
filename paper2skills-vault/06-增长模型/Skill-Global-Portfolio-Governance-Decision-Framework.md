@@ -120,7 +120,7 @@ print(f"branch: 21%越上限→{R['claude21']['labels']} | 6%→{R['nemotron06']
 print("[✓] 组合治理决策框架测试通过")
 ```
 
-复现记录：`python3 -I -W error`，`PYTHONHASHSEED=1/7/42` 三跑 stdout 逐字节一致（md5 `1efdfdf928f6cbaf2905ebb4be73ee7d`），退出码 0、stderr 0 字节，仅标准库。`board_signoff / revision / blocked_stale_quota_version` 三态出口、越界即 validity 归零的扣分幅度（恰 25.0）、Eq.(1) 非对称方向与 Table 4 复现缺口均为实测断言，不是文档性描述；`bold18` / `misalloc` 两条夹具为业务构造，用于跑通 `too_aggressive` 与 `misallocated` 分支。
+复现记录：`python3 -I -W error` 随机盐三跑 stdout 逐字节一致（md5 `1efdfdf928f6cbaf2905ebb4be73ee7d`），另用 `PYTHONHASHSEED=1/7/42 python3 -S -W error` 定盐复跑同为该值——原记「`-I` 下用 PYTHONHASHSEED 定盐」不成立：`-I` 隐含 `-E` 屏蔽该环境变量，三跑实际跑在随机盐下，口径在此更正，结论（输出与哈希盐无关）不变，退出码 0、stderr 0 字节，仅标准库。`board_signoff / revision / blocked_stale_quota_version` 三态出口、越界即 validity 归零的扣分幅度（恰 25.0）、Eq.(1) 非对称方向与 Table 4 复现缺口均为实测断言，不是文档性描述；`bold18` / `misalloc` 两条夹具为业务构造，用于跑通 `too_aggressive` 与 `misallocated` 分支。
 
 ## ④ 技能关联
 

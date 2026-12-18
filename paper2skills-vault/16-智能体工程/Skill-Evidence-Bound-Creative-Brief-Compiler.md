@@ -115,7 +115,7 @@ print("unanchored_line_leaked=0")
 print("[✓] 证据约束创意brief编译器测试通过")
 ```
 
-`python3 -I -W error -X hash_seed=1|7|42` 三跑输出逐字节一致：`lines=3 dropped=4 executable=False bound_evidence=4`。12 项单点变异（删任一闸、放宽 VOICE_MIN、testable 恒真、and→or、all→any、去 sorted、改标签串）全部被断言咬住，无存活。
+原记的 `python3 -I -W error -X hash_seed=1|7|42` 三跑**钉不住哈希盐**：`-X hash_seed=` 与 `-X hashseed=` 都不被 CPython 3.12 识别（未知 `-X` 项静默接受、只落进 `sys._xoptions`，字符串 `hash()` 仍逐进程随机），且 `-I` 隐含 `-E` 会挡掉 `PYTHONHASHSEED`，所以这三跑的真实身份是随机盐复跑。真定盐写法是环境变量配 `-S`（跳 site、保留 env、不带 `-I`）：`PYTHONHASHSEED=1/7/42 python3 -S -W error`，实测三档与随机盐三跑 stdout MD5 均为 `17b3f00625756e5915d70265b3eee292`、rc 全 0、stderr 0 字节、末行 `[✓]`，输出逐字节一致：`lines=3 dropped=4 executable=False bound_evidence=4`——结论是**输出与哈希盐无关**（③ AST 无 `hash()`、无 set 参与输出序，`evidence` 走 `sorted()`，行序走声明序），不是"三颗种子一致"。12 项单点变异（删任一闸、放宽 VOICE_MIN、testable 恒真、and→or、all→any、去 sorted、改标签串）全部被断言咬住，无存活。
 
 ## ④ 技能关联
 
