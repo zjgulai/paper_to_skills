@@ -298,7 +298,7 @@ python neural_ndcg.py
 
 ### 关联技能
 - [Skill-REVISION-无点击意图挖掘](paper2skills-vault/07-NLP-VOC/Skill-REVISION-无点击意图挖掘.md) — REVISION 识别搜索意图，NeuralNDCG 将意图转化为排序决策，两者结合形成"意图识别→排序优化"完整搜索链路
-- [Skill-Deep-Learning-Recommendation](paper2skills-vault/05-推荐系统/Skill-Deep-Learning-Recommendation.md) — DLR 提供召回/粗排能力，NeuralNDCG 提供精排优化，形成推荐系统两级架构
+- [Skill-Deep-Learning-Recommendation](Skill-Deep-Learning-Recommendation-HI.md) — DLR 提供召回/粗排能力，NeuralNDCG 提供精排优化，形成推荐系统两级架构
 - [Skill-Matrix-Factorization](Skill-Matrix-Factorization.md) — MF 提供基础打分，NeuralNDCG 在此基础上优化排序
 - [Skill-Argos-Agentic-Anomaly-Detection](../09-DataAgent-LLM/Skill-Argos-Agentic-Anomaly-Detection.md) — Argos 监控排序质量异常，触发模型重训练
 

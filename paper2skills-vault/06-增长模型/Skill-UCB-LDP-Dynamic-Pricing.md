@@ -459,7 +459,7 @@ print("[✓] UCB LDP Dynamic Pricing 测试通过")
 ## ④ 技能关联
 
 **前置技能**：
-- [Skill-MAB-Thompson-Sampling](../02-A_B实验/Skill-MAB-Thompson-Sampling.md)：理解 Explore-Exploit 权衡和 UCB 的作用
+- [Skill-MAB-Thompson-Sampling](../02-A_B实验/Skill-Thompson-Sampling-MAB.md)：理解 Explore-Exploit 权衡和 UCB 的作用
 - [Skill-Customer-Churn-Prediction](Skill-Customer-Churn-Prediction.md)：理解转化率预测模型（即本算法的"回归预言机"）
 
 **延伸技能**：

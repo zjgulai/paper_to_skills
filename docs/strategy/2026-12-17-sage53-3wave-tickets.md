@@ -142,8 +142,16 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - 门禁：build **1724 Skills / 25 Domains / 12524 Edges**；baseline 重建；validate **PASS**（仅既有 HR7-REVIEW / CARD-* WARN）；lint Links/Design-tokens/Wikilinks OK——棘轮 **160→160（new 0 / closed 0）**，X2 只动 `.md` 相对链接不触 `[[ ]]`，基线无需重冻；contract-tests 470 passed + 202 subtests；doctor markdown/ast/domains 零错、deps 两条既有豁免、relations_missing 31 与 R39 持平；`git diff --check` 干净。
 - 提交：R40-1 X3+X4 处置与裁定记录 → R40-2 X2 修链 154 卡 + 3 非卡顺手修 + taxonomy baseline 投影更新。
 
+## R41 执行记录（2026-12-18 · 关联真实性批：补尺 → 回填 → 清链）
+
+- **补尺纠口径**：`_relations_status` 旧实现只认正文「技能关联」四字，英文标题「⑥ Skill Relations」的 31 张卡全部被误判缺模块；实为节内容用 `### 前置技能` 子标题被同级截断逻辑切没。修正为双语标题识别、同级/更高级标题截断、**多个关联节取并集**（个别卡同时有 ④技能关系 + 文末 ④技能关联 两节，只数第一节会漏报）。修正后 relations_missing 31→**0**。
+- **新尺**：`check_relations_ratchet.py` 按 CLAUDE.md 基线「关联 ≥2 个既有技能」数关联节内可解析目标（wikilink 目标卡存在 / 相对 .md 可解析），存量 53 张（44 空节 prod-sync 占位 + 9 只有一条）冻结基线，挂 `make lint`（lint-relations）。回填完成后基线重冻 **0**——此后任何新欠关联卡直接 FAIL。
+- **回填（8 片并行）**：53 卡补关联，每条带一句理由、目标全库实测存在（wikilink 棘轮 160→160 零新增即为证）；新增可解析边使站点 edges 12524→**12687**。inventory 重建：wikilinked 1413→1463。
+- **清链**：R40-X2 残留 13 条中 6 条近名全库唯一命中直修（Thompson-Sampling-MAB 词序重排、Hierarchical-Search-Intent/PVM/Hierarchical-Product-KG/Deep-Learning-Recommendation 前缀补全、SR-GNN 改名卡），含跨域前缀重写；余 7 条目标卡不存在，连 ambiguous 20 目标、missing 72 一起出成一页人工裁决表 `drafts/analysis/r41-wikilink-human-queue-stable.md`。
+- 门禁：build 1724/25/**12687**；validate PASS；lint Links/tokens/Wikilinks/**Relations** 全 OK；contract-tests 470+202；doctor 零错（relations_missing 31→0）；`git diff --check` 干净。
+- 提交：R41-1 补尺+棘轮 → R41-2 关联回填 53 卡+口径并集修正 → R41-3 清链 6 条+人工裁决表。
+
 ## 待办（跨轮）
 
 - ~~X2/X3/X4~~ 已随 R40 收口（见 R40 执行记录）。
-- **R40-X2 残留 13 条近名/缺卡链**（6 卡，`tmp/scratch/r40-x2-left.json`）：改链需同时改链接文字，与 R39 ambiguous 同性质，人工裁定；其中 4 条近名卡实测存在，可径直改。
-- **ambiguous 88 条**人工裁定；**missing 72 目标**按优先级进选题（多数无文献族，按 ADR 红线 4 不立题）。
+- 人工裁决队列已并表：`drafts/analysis/r41-wikilink-human-queue-stable.md`（7 条缺卡 .md 链 / 20 个 ambiguous 目标含候选 / 72 missing 核对清单）。missing 目标按 ADR 红线 4 多数不立题。
