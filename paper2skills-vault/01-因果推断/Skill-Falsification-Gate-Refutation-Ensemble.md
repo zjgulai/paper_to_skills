@@ -33,6 +33,8 @@ MSP 固定数据，只在分析者预先声明的决策空间 S（estimator / co
 
 **红线（S-01）**：通过门禁 ≠ 决定正确。MSPdir≥2 只说明"声明空间内一步邻域没有失支持配置"，论文原话是 "a stringent robustness certificate, not a general classifier"（L2251）——它是稳健性证书，不是推断保证；τ=0.7 中等效应下该规则实测无功效。
 
+实测锚点：LaLonde 重分析里两个共享 baseline、E-value 同为 2.212／1.813 的声明景观，MSP pair 却是 (1,∞) 与 (∞,∞)——分散度和隐藏偏倚都看不出 MSP 这条正交脆弱轴。
+
 ## ② 母婴出海应用案例
 
 ### 场景1：促销/优惠券增量结论的放量门禁

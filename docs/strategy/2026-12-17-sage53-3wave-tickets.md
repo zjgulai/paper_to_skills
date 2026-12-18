@@ -151,6 +151,15 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - 门禁：build 1724/25/**12687**；validate PASS；lint Links/tokens/Wikilinks/**Relations** 全 OK；contract-tests 470+202；doctor 零错（relations_missing 31→0）；`git diff --check` 干净。
 - 提交：R41-1 补尺+棘轮 → R41-2 关联回填 53 卡+口径并集修正 → R41-3 清链 6 条+人工裁决表。
 
+## R42 执行记录（2026-12-19 · 存根卡真实性批）
+
+> 内容债收口：58 张 `card_integrity∈{stub_prod_sync, thin}` 卡的「见生产站点」占位是循环自指——站点正文就由本库投影，占位没有第二数据源可兑。
+
+- **去重裁决（机械）**：58 张对 1656 张 ok 卡做 ① 节实质比对——**15 张主题孪生**转 `status: deprecated` 并在卡内留指向声明（如 Bayesian-Hyperparameter→Hyperparameter-Optimization、SASRec→Sequential-Recommendation-Transformer 双胞胎）；43 张唯一主题进补实体队列。
+- **补实体（8+3 片并行 workflow）**：43 张 + 漏网 9 张（biz_map 登记为 stub 但 R41 关联批未覆盖）逐卡补 ②具体场景/③纯标准库可运行代码（双盐 PYTHONHASHSEED=0/7 逐字节复跑+assert 自检）/⑤正文实测口径，frontmatter `updated: 2026-12-19`。
+- **补尺（根因防线）**：`card_structure.py` 新增 `placeholder_refs` 检测 + `CARD-STUB-NEW` FAIL（存量 `stub_cards` 入基线棘轮、deprecated 留档豁免），validate 变异自测同批加入 CARD-STUB-NEW；`header_only_numbers` 排除 DOI/章节引用标识符（§4.3、10.1145 类不是测量值）。
+- **anchors 31 卡上屏**：不改 build（31 处逐卡搬家 vs 一处投影改动——实测定案为**数字下沉卡内 ① 节**：页面投影 ① 全文本就完整，只需把首屏独占数字搬进 ①，零构建改动；31 卡中 28 卡完成下沉，余 3 张为 DOI/口径行误判，随检测口径修正确认消解）。
+
 ## 待办（跨轮）
 
 - ~~X2/X3/X4~~ 已随 R40 收口（见 R40 执行记录）。

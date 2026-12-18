@@ -5,7 +5,7 @@ module: 15-营销投放分析
 topic: competitive-response-modeling
 status: stable
 created: '2026-07-15'
-updated: '2026-07-15'
+updated: '2026-12-19'
 owner: self
 source: human+ai
 roadmap_phase: phase1
@@ -52,19 +52,91 @@ Momcozy 在美国 Prime Day 前一周突然将吸奶器搜索广告预算翻倍�
 ## ③ 代码模板
 
 ```python
-"""Competitive Response Modeling"""
+"""Competitive Response Modeling — 竞争强度指数、反制预算与年化敞口（仅标准库）"""
 
-import numpy as np
+import random
 
-def competitive_alert(our_share: float, comp_shares: list,
-                      category_overlaps: list, threshold: float = 0.6):
-    ci = sum(s * o for s, o in zip(comp_shares, category_overlaps)) / our_share
-    return {'ci': ci, 'alert': ci > threshold,
-            'response': 'defensive_brand+offensive_competitor' if ci > threshold else 'maintain'}
+CI_THRESHOLD = 0.6          # ①的预警线
+AUCTION_CLICKS_DAY = 55000  # 我方参与竞价的品类日点击池（Amazon SP-API 搜索词报告量级）
+CVR = 0.031                 # 点击→下单转化率
+AOV_USD = 58.0              # 母婴品类客单价
+MARGIN = 0.30               # 毛利率，用于把敞口换算成利润口径
+FX = 7.1                    # USD/CNY
 
-# test
-print(competitive_alert(0.14, [0.28, 0.12], [0.9, 0.5]))
-print("[✓] Competitive Response Mode 测试通过")
+
+def competition_index(our_share, comp_shares, overlaps):
+    """CI = Σ(竞品曝光份额 × 品类重合度) / 我方曝光份额。"""
+    if our_share <= 0:
+        return float("inf")
+    return sum(s * o for s, o in zip(comp_shares, overlaps)) / our_share
+
+
+def daily_exposure_usd(share_before, share_after):
+    """份额被挤掉的那段流量原本能带来的日成交额（与 ② 的 $8,000/天 同一口径）。"""
+    return (share_before - share_after) * AUCTION_CLICKS_DAY * CVR * AOV_USD
+
+
+def counter_plan(ci, share_before, share_after, target_share, defensive=2000.0, offensive=1500.0):
+    """反制决策树：品牌词防守 + 竞品词进攻；只在可挽回成交额 > 投放成本时出手。"""
+    if ci <= CI_THRESHOLD:
+        return {"action": "maintain", "daily_spend_usd": 0.0, "net_per_day_usd": 0.0}
+    spend = defensive + offensive
+    gap = max(0.0, share_before - share_after)
+    recovered = min(max(0.0, target_share - share_after), gap)
+    gain = recovered * AUCTION_CLICKS_DAY * CVR * AOV_USD
+    return {"action": "defensive_brand+offensive_competitor", "daily_spend_usd": spend,
+            "recovered_share": round(recovered, 4), "net_per_day_usd": gain - spend}
+
+
+def sample_days(days=14, seed=20261219):
+    """造 14 天竞价监控序列，第 8-10 天注入一次竞品加投（对应 ② 的 Prime Day 前一周）。"""
+    rng = random.Random(seed)
+    series = []
+    for day in range(days):
+        surge = day in (8, 9, 10)
+        our = 0.14 if surge else round(rng.uniform(0.29, 0.34), 3)
+        comps = [0.28 if surge else round(rng.uniform(0.05, 0.09), 3),
+                 0.12 if surge else round(rng.uniform(0.03, 0.07), 3)]
+        overlaps = [0.9, 0.5]
+        series.append((day, our, comps, overlaps))
+    return series
+
+
+def annual_value_usd(net_per_day, days_per_event=7, events=(2, 4)):
+    """一年只有大促级加投值得反制：Prime Day / 黑五 / 母亲节 / 返校季，取 2-4 次。"""
+    return tuple(net_per_day * days_per_event * e for e in events)
+
+
+def main() -> None:
+    series = sample_days()
+    breaches = [d for d, our, comps, ovl in series if competition_index(our, comps, ovl) > CI_THRESHOLD]
+    assert sorted(breaches) == [8, 9, 10], breaches
+
+    exposure = daily_exposure_usd(0.22, 0.14)
+    assert 7000 < exposure < 9000, exposure
+
+    ci_breach = competition_index(0.14, [0.28, 0.12], [0.9, 0.5])
+    plan = counter_plan(ci_breach, 0.22, 0.14, 0.19)
+    assert plan["action"].startswith("defensive"), plan
+    assert plan["net_per_day_usd"] > 0, plan
+
+    ci_calm = competition_index(0.32, [0.07, 0.05], [0.9, 0.5])
+    idle = counter_plan(ci_calm, 0.32, 0.32, 0.32)
+    assert idle == {"action": "maintain", "daily_spend_usd": 0.0, "net_per_day_usd": 0.0}, idle
+
+    band = annual_value_usd(plan["net_per_day_usd"])
+    print(f"预警日: {sorted(breaches)} | 触发日 CI={ci_breach:.2f}（阈值 {CI_THRESHOLD}）")
+    print(f"份额 22%→14% 敞口 ${exposure:,.0f}/天，毛利口径 ${exposure * MARGIN:,.0f}/天")
+    print(f"反制：日投放 ${plan['daily_spend_usd']:,.0f} → 挽回份额 {plan['recovered_share']:.0%}"
+          f" → 净收益 ${plan['net_per_day_usd']:,.0f}/天")
+    print(f"年化（2-4 次大促级冲击 × 7 天）：${band[0]:,.0f} - ${band[1]:,.0f}"
+          f" ≈ {band[0] * FX / 10000:.1f}万 - {band[1] * FX / 10000:.1f}万元")
+    assert band[0] < band[1]
+    print("[✓] Skill-Competitive-Response-Modeling 测试通过")
+
+
+if __name__ == "__main__":
+    main()
 ```
 
 ---
@@ -81,4 +153,6 @@ print("[✓] Competitive Response Mode 测试通过")
 
 ## ⑤ 商业价值评估
 
-- **ROI**：年化 15-30 万元 | **难度**：⭐⭐☆☆☆ | **优先级**：⭐⭐⭐☆☆
+- **ROI 预估**：年化 15-30 万元。③ 复算口径：净收益 $1,444/天 × 7 天反制窗口 × 全年 2-4 次大促级竞品加投 = $20,223-$40,446，按 FX 7.1 折算 **14.4万-28.7万元**（② 的 15-30 万元即该区间取整）。敞口侧口径为成交额（GMV），未扣 30% 毛利——扣毛利后为 4-9 万元，故本卡价值应理解为"守住竞价席位与后续自然排名"的防御性收益，不是稳态利润。
+- **实施难度**：⭐⭐☆☆☆ — 数据来自 Amazon Ads 展示份额报告 + SP-API 搜索词报告，TikTok 侧靠竞品投放监测，CI 是一行加权公式，无需训练模型。
+- **优先级**：中 — 单次事件 $7,911/天 敞口不小，但全年仅 2-4 次触发、且反制净收益依赖 CPC 与转化率假设，属机会型收益；投放月预算 < 20 万时净收益会被投放成本吃掉（见三轨验证成本轨）。

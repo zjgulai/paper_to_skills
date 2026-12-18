@@ -39,6 +39,8 @@ expert_seats:
 
 分工可测量（§8.6 Table 3）：去掉 sandbox，类内检出从 100% 跌到 78.5%、故障激活份额从 0 升到 30.3%；去掉 shadow，越界探针泄漏从 1.5% 放大到 9.9%。治理代价 SR 73.3→68.7（−4.6 点，Holm 校正 p ≤ 0.024）。**边界**：论文状态机是 design specification、无 integrated orchestrator，re-entry 未演练；仅覆盖良性算子的回滚，不含对抗性回滚；κR 的准入增量在本 harness 是 null result，本卡引用回滚数字只引 E4 不引 κR。
 
+实测锚点：§8.2 Table 2 里激活过故障版的升级轮次占比——Naïve 74.7%、Blue-green 64.0%、Canary 61.3%，治理管线平均不安全激活率仅 1.3%。
+
 ## ② 母婴出海应用案例
 
 ### 场景1：Listing 改写 Agent 越权改价后的接管回退

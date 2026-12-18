@@ -3,7 +3,7 @@ title: Skill-Debiased-Recommendation-IPS — IPS 去偏推荐
 doc_type: knowledge
 module: 05-推荐系统
 topic: debiased-recommendation-ips
-status: stable
+status: deprecated
 created: 2026-08-09
 updated: 2026-08-09
 owner: self
@@ -16,6 +16,7 @@ roadmap_phase: phase2
 > **论文**：Unbiased Learning-to-Rank with Biased Feedback | **年份**：2018
 > **领域**：05-推荐系统 | **类型**: 去偏推荐
 
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Position-Bias-Debiasing-Rec]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 ## ① 算法原理
 IPS 的核心是把“被看到的概率”反向加权，校正曝光偏差。若样本 $i$ 被点击，则无偏损失近似为 $\hat{L}=\frac{y_i\ell_i}{p_i}$，其中 $p_i$ 是该样本被曝光的 propensity。它来自因果推断和广告评估，迁移到母婴推荐后很关键，因为首页头部位置天然更容易被点击，模型若直接学习日志，会误把“排前面”学成“用户真喜欢”。关键假设是：propensity 能被合理估计，且极端小概率样本会做截断稳定训练。
 

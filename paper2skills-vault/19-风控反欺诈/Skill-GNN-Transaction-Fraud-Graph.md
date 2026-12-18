@@ -5,7 +5,7 @@ module: 19-风控反欺诈
 topic: gnn-transaction-fraud-graph
 status: stable
 created: 2026-08-09
-updated: 2026-08-09
+updated: 2026-12-19
 owner: self
 source: Graph Neural Networks for Fraud Detection in E-Commerce
 roadmap_phase: phase2
@@ -52,7 +52,7 @@ def propagate_risk(graph, seed_scores, steps=3, damping=0.65):
         for node, neighbors in graph.items():
             if not neighbors:
                 continue
-            neighbor_avg = sum(scores.get(n, 0.0) for n in neighbors) / len(neighbors)
+            neighbor_avg = sum(scores.get(n, 0.0) for n in sorted(neighbors)) / len(neighbors)
             new_scores[node] = damping * scores.get(node, 0.0) + (1 - damping) * neighbor_avg
         scores = new_scores
     return scores

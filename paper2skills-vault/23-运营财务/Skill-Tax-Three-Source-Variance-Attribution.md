@@ -35,6 +35,8 @@ expert_seats:
 
 分解树节点＝（报表节, submitted, replayed, delta, code）。父节点是逐节 delta，叶节点是分录级 doc 引用。三数一致需三个源全部可独立重放且版本对齐，否则 status 强制 NEED_EVIDENCE——这是 STG-08 不可证三数一致的机制依据。检出（矛盾码）与调平互斥：论文里同一轮 ledger-feedback 修报表 −13～−52 pp 掉检出，故本卡禁止让模型看到 delta 后自行收敛申报数。
 
+**实测锚点**（FinBalance 六个 LLM）：四个有 26–41 pp「聚合缺口」，如 DeepSeek Chat 重放 0.473、自报 0.067（差 40.6 pp）；GPT-5 则自洽（46.5% vs 46.3%）。
+
 ## ② 母婴出海应用案例
 
 ### 场景1：韩国站 VAT 申报数 vs ERP 账载数差额归因

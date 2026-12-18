@@ -42,6 +42,8 @@ expert_seats:
 - 运营 owner ≠ 法律所有权是系统性错配（`this differs from legal ownership`），常设机构灰区转人工签署。
 - 服务类 B2B 供应地=被供应方法域并要求反向征税标识、货物类=到货法域，均为自建业务假设。
 
+实测锚点：任一侧法域不可归属的依赖占 48.97%（8,097/16,533），税务审计师据此说 "50% not assignable implies that 50% of all transfer prices are not properly assigned"。
+
 ## ② 母婴出海应用案例
 
 ### 场景1：欧洲新市场首单开票主体门控

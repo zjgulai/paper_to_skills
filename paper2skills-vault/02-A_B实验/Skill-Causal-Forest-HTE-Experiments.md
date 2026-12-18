@@ -46,6 +46,8 @@ expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=c
 
 **关键假设**：(1) SUTVA——社交裂变券、拼团会破坏；(2) 随机化或可忽略性——实验内自动成立，观察性数据必须先用倾向/结果模型做 Robinson 残差化，否则混杂直接污染切分准则；(3) 重叠性——每个叶子都要同时有促销组与对照组；(4) 本卡 ③ 是简化实现：1:1 随机下跳过 local centering，用 Athey-Imbens 准则而非 GRF 梯度准则，区间用邻域 Hájek 方差而非 infinitesimal jackknife，实测覆盖率 80.0%（标称 95%）。
 
+**实测锚点**：③ 实测测试集真实 ATE +6.03pp、原始两组差 +8.98pp、森林估计 +7.38pp，95% 邻域区间平均宽度 10.89pp。
+
 ## ② 母婴出海应用案例
 
 **场景 A：吸奶器 9 折券——券发给谁，比发不发更重要**

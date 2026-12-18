@@ -38,6 +38,8 @@ expert_seats:
 - 通道规格会静默失效：§7 记服务商 `immensely obfuscate their page sources, perform random changes to the document object model`，故每条通道必须配周期探针，探针未过禁对外声称可一键履行。
 - 本卡只保证"请求已履行、副本已取回归档"，不保证副本内容完整：§7 明确 provider-side 与 DCP/enactment 未覆盖，完整性核验与 controller 侧 SLA 是另外的卡。儿童分支（13 岁分龄、监护人代提认证档、监护关系验证回边）与回执签名链论文均未建模，属自建，须在交付物上标注口径来源。
 
+**实测锚点**（论文 14 人前测）：手工 DRP 平均耗时 4.3 分钟、29% 的用户完全发不出请求、仅约一半愿再次行使 RtA；用原型后全部 <2 分钟（均值 1 分钟）、86% 愿定期复用。
+
 ## ② 母婴出海应用案例
 
 ### 场景1：家长代提平台儿童数据请求（我方为请求方）

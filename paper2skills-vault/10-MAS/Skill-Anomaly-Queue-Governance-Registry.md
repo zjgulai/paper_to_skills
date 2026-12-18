@@ -40,6 +40,8 @@ evidence_status: method_only_pending_fixture
 
 证据边界：本卡只交付方法半件——队列/类型/SLA 规则版本化、分派与改派日志、超时双触发、结果回执与复盘、跨席仲裁包字段的机制层。D-60 §3 原始证据与 Sage fixture 前置未解除；论文部署范围明写「同一告警类型一次部署」（Threat Model p.10），跨队列合并台账属本项目外推；recall=1.0 不跨时成立（Host-Process 测试窗掉到 0.807，自演进基线仅 0.49–0.58）。本卡不表示 MGT-002／AGT-002 席位已胜任，也不表示 SKILL-MGT-002-04 的 P0 缺口已闭合，不得以卡片数量占位。
 
+实测锚点：Table 4 消融档 accuracy 最高 0.807 反而高于 Full 档 0.763，代价是 recall 全部掉到 1.0 以下；去掉全部机制时迭代成功率从 1.000 塌到 0.377、feasibility 归零，只去掉多轮反思＋recall 门那一档 feasibility 也只剩 0.333；把 REFINE 的门事后套到 ACE 候选池，Phishing 直接无可行候选（feasibility 0.000）。
+
 ## ② 母婴出海应用案例
 
 ### 场景1：账户健康与 Listing 违规队列的版本化分派

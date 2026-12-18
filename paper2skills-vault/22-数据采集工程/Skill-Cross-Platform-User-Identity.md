@@ -3,7 +3,7 @@ title: 跨平台用户 ID 统一 — Amazon/TikTok/独立站身份解析
 doc_type: knowledge
 module: 22-数据采集工程
 topic: cross-platform-user-identity
-status: stable
+status: deprecated
 created: 2026-07-17
 updated: 2026-07-17
 owner: self
@@ -14,6 +14,8 @@ expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=c
 ---
 
 # Skill-Cross-Platform-User-Identity
+
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Cross-Platform-User-Identity-Resolution]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 
 ## ① 算法原理
 

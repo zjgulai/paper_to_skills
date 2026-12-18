@@ -37,6 +37,8 @@ expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=c
     → 标记 RESERVE_RELEASE_OVERDUE，进入通道对账追讨清单
 ```
 
+实测锚点：Stripe / Adyen / 独立站收单行扣留的滚动保证金比例为 5%–15%，通常锁定 90–180 天。
+
 ---
 
 ## ② 母婴出海应用场景
