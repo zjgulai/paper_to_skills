@@ -11,6 +11,7 @@ source: prod-sync
 expert_seats:
   - AGT-035
 expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
+roadmap_phase: phase4
 ---
 
 # Skill-Network-Interference-Causal

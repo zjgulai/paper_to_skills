@@ -9,6 +9,7 @@ updated: 2026-08-15
 owner: self
 source: arxiv:2608.02163
 candidate_id: p2s-2608.02163-verifiable-diagnosis-dag-v1
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill-Verifiable-Diagnosis-DAG

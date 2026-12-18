@@ -8,6 +8,7 @@ created: 2026-07-17
 updated: 2026-07-17
 owner: self
 source: prod-sync
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill-NOTEARS-Causal-Discovery

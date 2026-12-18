@@ -160,6 +160,14 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - **补尺（根因防线）**：`card_structure.py` 新增 `placeholder_refs` 检测 + `CARD-STUB-NEW` FAIL（存量 `stub_cards` 入基线棘轮、deprecated 留档豁免），validate 变异自测同批加入 CARD-STUB-NEW；`header_only_numbers` 排除 DOI/章节引用标识符（§4.3、10.1145 类不是测量值）。
 - **anchors 31 卡上屏**：不改 build（31 处逐卡搬家 vs 一处投影改动——实测定案为**数字下沉卡内 ① 节**：页面投影 ① 全文本就完整，只需把首屏独占数字搬进 ①，零构建改动；31 卡中 28 卡完成下沉，余 3 张为 DOI/口径行误判，随检测口径修正确认消解）。
 
+
+## R43 执行记录（2026-12-19 · 发布收口批：最后一块缺口清零 + 全棘轮归零）
+
+- **CARD-GAP 清零**：`Skill-Navier-Stokes-Warehouse`（全库唯一缺模块卡）补 ⑤ 商业价值节，缺模块 1→**0**，基线重冻。
+- **roadmap 64 张补字段归零**：46 张原存根卡 + 18 张老卡——带 `expert_seats` 的 19 张按同族先例补 `phase4`（expert_seats+created 2026-12 口径 344/344 零方差的延伸），其余 45 张按最保守 `phase1` 登记并注明 R43。缺字段 64→**0**，站点雷达 D2 不再降档。
+- **全棘轮归零**：card_structure（缺模块 0 / roadmap 0 / stub 0 / hash 0）、relations（0）、wikilink（160→仍 160，X3 口径：missing 72/ambiguous 20 留人工，不重冻）、card_integrity 刷新后一致。validate 只剩 MAP-EVID-PS-ONLY 与 MAP-PROGRESS 两条既有登记类 WARN。
+- 门禁：build 1724/25/12687；validate PASS；lint 四项 OK；contract-tests 470+202；doctor 零错；`git diff --check` 干净。
+- 部署：`make deploy`（live-gate 先行）收口 R40-R43 本地修复上线。
 ## 待办（跨轮）
 
 - ~~X2/X3/X4~~ 已随 R40 收口（见 R40 执行记录）。

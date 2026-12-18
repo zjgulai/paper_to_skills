@@ -8,6 +8,7 @@ created: 2026-07-17
 updated: 2026-10-04
 owner: self
 source: human+ai
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill Card: 工具调用链式推理 — "会调工具"不等于"能安全地调工具"
