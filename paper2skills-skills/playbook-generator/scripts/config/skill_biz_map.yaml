@@ -1,7 +1,7 @@
 schema_version: p2.skill_biz_map.v2
 taxonomy_version: v1-draft
-adjudicated_total: 1702
-lane_bvs: 1187
+adjudicated_total: 1712
+lane_bvs: 1197
 lane_capability: 515
 skills:
   Skill-3D-Bin-Packing-Optimization:
@@ -31363,3 +31363,175 @@ skills:
     evidence_refs: ["汇成可追溯、带版本的商品资料差异与待处理项清单"]
     adjudicated_by: "会话内裁决（Round 36 波2）"
     adjudicated_at: "2026-12-18"
+
+  Skill-Quote-Grounded-Demand-Evidence-Pack:
+    method_domain: "22-数据采集工程"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-02"
+    biz_secondary: ["IO-03", "IO-08"]
+    role_node: "C-018"
+    role_basis: "confirmed"
+    chain_gate: "J-09"
+    deliverable: "需求证据与问题地图"
+    card_integrity: ok
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["只有 G1 与 G2 双过者进立项证据包，其余判 unlocated 转人审并保留模型原句"]
+    adjudicated_by: "会话内裁决（R37 波3 储备批）"
+    adjudicated_at: "2026-12-18"
+  Skill-Target-Cost-Teardown-Modeling:
+    method_domain: "17-价格优化"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-04"
+    biz_secondary: ["IO-03", "SA-03"]
+    role_node: "C-023"
+    role_basis: "confirmed"
+    deliverable: "当前阶段可验证的产品要求与约束"
+    card_integrity: ok
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["公开规格（车架材质、自重、安全配置、轮组）→ 档位内售价回归 → 逐部件份额表，份额和等于目标价才算过效率验收；超档位价格界或品类残差超容差的档位直接判「无锚」，不许进立项包。"]
+    adjudicated_by: "会话内裁决（Round 37 席位驱动）"
+    adjudicated_at: "2026-12-18"
+  Skill-ID-UX-Review-Acceptance-Pack-Formulation:
+    method_domain: 04-供应链
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-04
+    biz_secondary: ["IO-05", "CO-06"]
+    role_node: C-023
+    role_basis: confirmed
+    chain_gate: J-01
+    deliverable: 当前阶段可验证的产品要求与约束
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs: ["把交付物按条款 schema（控件锚点 + 正常/异常双路径 + 阈值）逐条判定，缺锚点或缺异常路径录屏的一律退回补件，形成可复核验收清单。"]
+    adjudicated_by: 会话内裁决（Round 37 波3·W3-03）
+    adjudicated_at: '2026-12-18'
+  Skill-ECO-Verification-Closeout:
+    method_domain: 04-供应链
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-05
+    biz_secondary:
+    - IO-08
+    - SA-07
+    role_node: C-026
+    role_basis: confirmed
+    chain_gate: J-09
+    deliverable: 带证据和适用范围的产品验证结论
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 一条变更影响查询给出受影响件号集 + 跨系统工单集 + 前后 NCR/退货率对照 + 放行状态
+    adjudicated_by: 会话内裁决（Round 37 修复批）
+    adjudicated_at: '2026-12-18'
+  Skill-OTA-Canary-Device-KPI-Acceptance-Gate:
+    method_domain: 16-智能体工程
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-04
+    biz_secondary: ["IO-05", "SA-07"]
+    role_node: C-023
+    role_basis: confirmed
+    deliverable: 形成供研发、采购与供应商复核的规格、BOM、Tech Pack 与验收条件；不替代工程或合规签署。
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs: ["可交研发、采购与供应商复核的验收条件：四参数升级单"]
+    adjudicated_by: 会话内裁决（Round 37 席位驱动三波）
+    adjudicated_at: "2026-12-18"
+  Skill-Delivery-Breach-Claim-Evidence-Pack:
+    method_domain: 04-供应链
+    lane: bvs
+    biz_domain: SA
+    biz_primary: SA-04
+    biz_secondary:
+    - OL-03
+    - SA-05
+    role_node: C-029
+    role_basis: derived
+    chain_gate: J-07
+    deliverable: 有条件的供给与交付方案及兑现依据
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.9
+    evidence_refs:
+    - 把合同条款与到货事实组装成一份可核查的取证包
+    adjudicated_by: 会话内裁决（Round 37）
+    adjudicated_at: '2026-12-18'
+  Skill-Platform-Fee-Commission-Tier-Audit:
+    method_domain: 23-运营财务
+    lane: bvs
+    biz_domain: TP
+    biz_primary: TP-01
+    biz_secondary:
+    - TP-06
+    - TP-07
+    role_node: C-036
+    role_basis: derived
+    chain_gate: J-21
+    deliverable: 带口径、依据和假设边界的成本、贡献与现金影响评估
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - 未计量 388 元按费用类型点名进索赔清单
+    adjudicated_by: 会话内裁决（R37 平台费率与佣金档位审计）
+    adjudicated_at: '2026-12-18'
+  Skill-Tax-Three-Source-Variance-Attribution:
+    method_domain: "23-运营财务"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-01"
+    biz_secondary: ["TP-03", "TP-04"]
+    role_node: "C-036"
+    role_basis: "derived"
+    chain_gate: "J-21"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: ok
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["申报—账载—结算三源门控，结算源缺明细或版本不对齐时整树判 NEED_EVIDENCE，只放行可重放的两源差异分解。"]
+    adjudicated_by: "会话内裁决（Round 37 波3）"
+    adjudicated_at: "2026-12-18"
+  Skill-DSAR-Child-Data-Request-Workflow:
+    method_domain: 21-合规决策
+    lane: bvs
+    biz_domain: IO
+    biz_primary: IO-08
+    biz_secondary:
+    - AD-09
+    - OL-04
+    role_node: C-028
+    role_basis: confirmed
+    chain_gate: J-12
+    deliverable: 有适用范围和依据的准入判断
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.85
+    evidence_refs:
+    - 每个数据源一份 DARPAL 台账（三通道 `available` + 各自认证手段），提交时锁定 timeRange/dataFormat 并留档
+    adjudicated_by: 会话内裁决（R37 DSAR 儿童数据请求履行闭环）
+    adjudicated_at: '2026-12-18'
+  Skill-Multilingual-Product-Spec-KG-QA:
+    method_domain: "08-知识图谱"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-07"
+    biz_secondary: ["CO-02", "CO-06"]
+    role_node: "C-031"
+    role_basis: "confirmed"
+    chain_gate: "J-04"
+    deliverable: "可追溯、带版本的商品资料包"
+    card_integrity: ok
+    label_source: "llm"
+    confidence: 0.8
+    evidence_refs: ["可追溯、带版本的商品规格资料包"]
+    adjudicated_by: "会话内裁决（Round 37 波3）"
+    adjudicated_at: "2026-12-18"
+
