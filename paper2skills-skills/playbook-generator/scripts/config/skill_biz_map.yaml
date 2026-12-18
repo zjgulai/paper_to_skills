@@ -1,7 +1,7 @@
 schema_version: p2.skill_biz_map.v2
 taxonomy_version: v1-draft
-adjudicated_total: 1692
-lane_bvs: 1177
+adjudicated_total: 1702
+lane_bvs: 1187
 lane_capability: 515
 skills:
   Skill-3D-Bin-Packing-Optimization:
@@ -31193,3 +31193,173 @@ skills:
     evidence_refs: ["按目的国/实体类型/经营品类查询准入清单，六段流水线输出文档类型、字段值、证据页码、政策条款引用与复核队列，AGT-025 只看置信不足或校验失败的例外项。"]
     adjudicated_by: 会话内裁决（Round 35 波2）
     adjudicated_at: '2026-12-18'
+
+  Skill-B2B-Fulfillment-Settlement-Reconciliation:
+    method_domain: 23-运营财务
+    lane: bvs
+    biz_domain: TP
+    biz_primary: TP-02
+    biz_secondary:
+    - CO-08
+    - TP-03
+    role_node: C-036
+    role_basis: derived
+    chain_gate: J-11
+    deliverable: 带口径、依据和假设边界的成本、贡献与现金影响评估
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.86
+    evidence_refs:
+    - 催收与坏账只针对未核销差异，B2B 应收不再按开票全额虚高入账
+    adjudicated_by: 会话内裁决（Round 36 波1）
+    adjudicated_at: '2026-12-18'
+  Skill-Entity-Invoicing-Place-of-Supply-Check:
+    method_domain: "21-合规决策"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-04"
+    biz_secondary: ["TP-02", "TP-03"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-042"
+    chain_gate: "J-12"
+    deliverable: "判定税务适用、计算与核对申报、法定财务合规"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["首单开票前输出四元判定结果与失败原因码（开票主体≠拥有法人 / 供应地与到货法域不符 / 转让定价收款方不一致）"]
+    adjudicated_by: "会话内裁决（Round 36）"
+    adjudicated_at: "2026-12-18"
+  Skill-Contract-Obligation-Conflict-Signing-Authority:
+    method_domain: 21-合规决策
+    lane: bvs
+    biz_domain: SA
+    biz_primary: SA-04
+    biz_secondary:
+    - CO-08
+    - IO-08
+    role_node: C-029
+    role_basis: derived
+    chain_gate: J-07
+    deliverable: 有条件的供给与交付方案及兑现依据
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.8
+    evidence_refs:
+    - 把采购、代工、仓储三份合同抽取的义务-主体-时限三元组做跨合同对齐，产出带冲突标记的供应商交付前提清单，作为能否准入与签约的依据
+    adjudicated_by: 会话内裁决（R36 合同义务冲突与签署权）
+    adjudicated_at: '2026-12-18'
+  Skill-Brand-Enforcement-Takedown-Closed-Loop:
+    method_domain: "19-风控反欺诈"
+    lane: "bvs"
+    biz_domain: "AD"
+    biz_primary: "AD-08"
+    biz_secondary: ["CO-02", "CO-07", "SA-10"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-043"
+    chain_gate: "J-17"
+    deliverable: "固定证据、核验授权链、整理平台投诉/反通知材料并追踪处理结果"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.8
+    evidence_refs: ["按告警直接投诉会把 37 条假阳一并写进投诉材料"]
+    adjudicated_by: "会话内裁决（Round 36）"
+    adjudicated_at: "2026-12-18"
+  Skill-Evidence-Bound-Creative-Brief-Compiler:
+    method_domain: 16-智能体工程
+    lane: bvs
+    biz_domain: AD
+    biz_primary: AD-03
+    biz_secondary:
+    - AD-02
+    - AD-05
+    role_node: C-033
+    role_basis: confirmed
+    chain_gate: J-05
+    deliverable: 带依据、版本、适用范围与验证意图的内容方案及素材
+    card_integrity: ok
+    label_source: llm
+    confidence: 0.86
+    evidence_refs:
+    - 每条入编叙事行都带 evidence 指针与 KPI 锚（如 E-CTR-58），三闸后仍无锚的槽位标 slot_unsupported 丢弃——交付物是带依据、版本、适用范围与验证意图的内容方案，不是字数。
+    adjudicated_by: 会话内裁决（Round 36 波1）
+    adjudicated_at: '2026-12-18'
+  Skill-Insight-to-Testable-Creative-Hypothesis-Compiler:
+    method_domain: "15-营销投放分析"
+    lane: "bvs"
+    biz_domain: "AD"
+    biz_primary: "AD-07"
+    biz_secondary: ["AD-03", "AD-05"]
+    role_node: "C-038"
+    role_basis: "confirmed"
+    deliverable: "适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["输出实验编译单（检验、样本量、MDE、所需周期）加功效判定：供给不足的并入跨 ASIN 流量池或改测更大 MDE，通过才预注册上线；有混淆嫌疑的项（如品牌溢价）先控制变量复算再判。"]
+    adjudicated_by: "会话内裁决（R36 波1·补修）"
+    adjudicated_at: "2026-12-18"
+  Skill-Brand-Channel-Spec-Asset-Acceptance-Gate:
+    method_domain: "20-AI视频生成"
+    lane: "bvs"
+    biz_domain: "AD"
+    biz_primary: "AD-03"
+    biz_secondary: ["AD-05"]
+    role_node: "C-033"
+    role_basis: "confirmed"
+    chain_gate: "J-05"
+    deliverable: "带依据、版本、适用范围与验证意图的内容方案及素材"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["输出逐属性逐尺寸的机读验收单，记录每项属性实际调用的 child 模型、扰动集最差分和越界元素数，未打标的必填属性记为 uncovered 而不是通过"]
+    adjudicated_by: "会话内裁决（R36 席位驱动·波2）"
+    adjudicated_at: "2026-12-18"
+  Skill-Metric-Definition-Freeze-Workflow:
+    method_domain: "09-DataAgent-LLM"
+    lane: "bvs"
+    biz_domain: "TP"
+    biz_primary: "TP-06"
+    biz_secondary: ["AD-09", "TP-07", "SP-05"]
+    role_node: "C-036"
+    role_basis: "confirmed"
+    chain_gate: "J-13"
+    deliverable: "带口径、依据和假设边界的成本、贡献与现金影响评估"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["提案按 9 维绑定（表列 schema、表达式签名、join 边、粒度、必选过滤、RLS、成本、责任方、版本），现存看板与 Agent 查询逐条复现签名；任一条不可复现即拒绝换版并保留旧快照、点名阻塞查询 ID"]
+    adjudicated_by: "会话内裁决（Round 36 席位驱动波 2 · W2-19）"
+    adjudicated_at: "2026-12-18"
+  Skill-Skill-Blind-Test-Oracle:
+    method_domain: "10-MAS"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-05"
+    biz_secondary: ["IO-08", "SA-07"]
+    role_node: "C-026"
+    role_basis: "confirmed"
+    deliverable: "带证据和适用范围的产品验证结论"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["缺陷关闭必须同时给出「候选被拒、参考解仍通过」的反向证据"]
+    adjudicated_by: "会话内裁决（Round 36 席位驱动三波）"
+    adjudicated_at: "2026-12-18"
+  Skill-Industry-Version-Adoption-Assessment:
+    method_domain: "08-知识图谱"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-07"
+    biz_secondary: ["AD-09", "CO-02"]
+    role_node: "C-031"
+    role_basis: "confirmed"
+    chain_gate: "J-04"
+    deliverable: "可追溯、带版本的商品资料包"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.86
+    evidence_refs: ["汇成可追溯、带版本的商品资料差异与待处理项清单"]
+    adjudicated_by: "会话内裁决（Round 36 波2）"
+    adjudicated_at: "2026-12-18"
