@@ -241,7 +241,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **事前最小权限**：[Skill-Least-Privilege-Action-Authorization-Gate](Skill-Least-Privilege-Action-Authorization-Gate.md)
-- **编排层检查点冻结**：[Skill-Dynamic-Workflow-Triage-Freeze-Recovery](Skill-Dynamic-Workflow-Triage-Freeze-Recovery.md)
+- **编排层检查点冻结**：[Skill-Dynamic-Workflow-Triage-Freeze-Recovery](../10-MAS/Skill-Dynamic-Workflow-Triage-Freeze-Recovery.md)
 - **撤权残留核验协同（R38 补强 · U-7）**：[[Skill-KB-RBAC-Access-Control]] —— 那张卡判"该不该看见"（权限判定、检索前过滤、缓存 key 绑 ACL 版本），本卡判"撤销之后是不是真的没有了"。两卡共用一套残留词表（`residue` / `containment_status` / `closure_allowed`）与同一条 fail-closed 口径：**令牌快照与副本来源未登记时按最坏情况计入残留**，KB 侧的三类残留（旧角色快照令牌、旧 ACL 版本缓存条目、已导出答案副本）在对方 ③ 里逐条实测。
 
 ## ⑤ 商业价值评估

@@ -80,7 +80,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **端侧固件基准**：[Skill-Embedded-Firmware-Algorithm-Benchmarking](Skill-Embedded-Firmware-Algorithm-Benchmarking.md)
-- **安全凭证隔离**：[Skill-Security-Incident-Containment-Credential-Revoke](Skill-Security-Incident-Containment-Credential-Revoke.md)
+- **安全凭证隔离**：[Skill-Security-Incident-Containment-Credential-Revoke](../19-风控反欺诈/Skill-Security-Incident-Containment-Credential-Revoke.md)
 
 ## ⑤ 商业价值评估
 

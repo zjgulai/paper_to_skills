@@ -91,9 +91,9 @@ print("[✓] 机器可证 Agent 记忆完整性门测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：控制敏感工具调用前的权限升级。
-- **前置/可组合**：[Skill-Agent-Runtime-Guardrail-Least-Privilege](Skill-Agent-Runtime-Guardrail-Least-Privilege.md)：提供运行期最小权限护栏。
-- **前置/可组合**：[Skill-KB-RBAC-Access-Control](Skill-KB-RBAC-Access-Control.md)：提供知识库访问控制边界。
+- **前置/可组合**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](../16-智能体工程/Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：控制敏感工具调用前的权限升级。
+- **前置/可组合**：[Skill-Agent-Runtime-Guardrail-Least-Privilege](../16-智能体工程/Skill-Agent-Runtime-Guardrail-Least-Privilege.md)：提供运行期最小权限护栏。
+- **前置/可组合**：[Skill-KB-RBAC-Access-Control](../16-智能体工程/Skill-KB-RBAC-Access-Control.md)：提供知识库访问控制边界。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 
 ## ⑤ 商业价值评估

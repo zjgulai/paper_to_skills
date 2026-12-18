@@ -96,8 +96,8 @@ print("[✓] 干预价值导向的人机监督路由测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Agent-Human-Handoff-Competency-Eligibility-Gate](Skill-Agent-Human-Handoff-Competency-Eligibility-Gate.md)：承接路由后的人工接管资格。
-- **前置/可组合**：[Skill-Human-in-Loop-Approval-Gate-Tag](Skill-Human-in-Loop-Approval-Gate-Tag.md)：提供现有人在环审批门。
-- **前置/可组合**：[Skill-Context-Aware-Capability-Drift-Detection](Skill-Context-Aware-Capability-Drift-Detection.md)：承接路由策略的漂移监测。
+- **前置/可组合**：[Skill-Human-in-Loop-Approval-Gate-Tag](../24-标签工程/Skill-Human-in-Loop-Approval-Gate-Tag.md)：提供现有人在环审批门。
+- **前置/可组合**：[Skill-Context-Aware-Capability-Drift-Detection](../12-ML基础/Skill-Context-Aware-Capability-Drift-Detection.md)：承接路由策略的漂移监测。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

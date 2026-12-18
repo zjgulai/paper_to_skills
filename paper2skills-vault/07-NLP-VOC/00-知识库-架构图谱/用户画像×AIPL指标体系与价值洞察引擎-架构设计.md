@@ -493,7 +493,7 @@ comparison = matrix.compare_dimensions("WHO", "WHAT")
 
 ## 8. 相关文档
 
-- [Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎](Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎.md)
+- [Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎](../Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎.md)
 - [Skill-AIPL-VOC-Lifecycle-Tags](Skill-AIPL-VOC-Lifecycle-Tags.md)
 - [Skill-PERSONABOT-RAG用户画像生成](Skill-PERSONABOT-RAG用户画像生成.md)
 - [Skill-SoMeR-多视角用户表示](Skill-SoMeR-多视角用户表示.md)

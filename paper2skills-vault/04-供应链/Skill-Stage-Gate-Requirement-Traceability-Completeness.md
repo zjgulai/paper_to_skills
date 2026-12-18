@@ -94,8 +94,8 @@ print("[✓] 阶段门需求追踪完整性评分测试通过")
 
 ## ④ 技能关联
 
-- **前置技能**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)：提供阶段门框架，本卡补齐证据链完整性度量。
-- **可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](Skill-Hash-Chained-Source-Document-Audit-Trail.md)：把报告 PDF 与原始文件哈希链对齐。
+- **前置技能**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](../16-智能体工程/Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)：提供阶段门框架，本卡补齐证据链完整性度量。
+- **可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](../22-数据采集工程/Skill-Hash-Chained-Source-Document-Audit-Trail.md)：把报告 PDF 与原始文件哈希链对齐。
 - **延伸技能**：可接 PLM/项目管理系统，把 `HOLD` 状态写回阶段门 workflow。
 
 ## ⑤ 商业价值评估

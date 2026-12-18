@@ -265,13 +265,13 @@ print("[✓] Ad Attribution Modeling 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Intelligent-Attribution-Causal-Forest](../01-因果推断/[[Skill-Intelligent-Attribution-Causal-Forest]].md) — 因果森林为归因提供反事实基础
+- [Skill-Intelligent-Attribution-Causal-Forest](../01-因果推断/Skill-Intelligent-Attribution-Causal-Forest.md) — 因果森林为归因提供反事实基础
 
 ### 延伸技能
-- [Skill-ROAS-Budget-Optimization](../13-广告分析/[[Skill-ROAS-Budget-Optimization]].md) — 归因结果驱动预算分配优化
+- [Skill-ROAS-Budget-Optimization](../13-广告分析/Skill-ROAS-Budget-Optimization.md) — 归因结果驱动预算分配优化
 
 ### 可组合
-- [Skill-Marketing-Mix-Modeling](../15-营销投放分析/[[Skill-Marketing-Mix-Modeling]].md) — 渠道归因 + MMM 形成短长期视角统一
+- [Skill-Marketing-Mix-Modeling](../15-营销投放分析/Skill-Marketing-Mix-Modeling.md) — 渠道归因 + MMM 形成短长期视角统一
 
 
 - **可组合（延伸）**：[[Skill-PVM-Attribution-Window-Harmonization]] / [[Skill-Negative-Keyword-Safe-Guard]] / [[Skill-Negative-Keyword-Safe-Guard]] / [[Skill-FrontDoor-Causal-MTA]]

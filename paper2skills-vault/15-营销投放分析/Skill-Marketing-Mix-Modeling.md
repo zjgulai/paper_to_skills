@@ -540,10 +540,10 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Feature-Engineering](../12-ML基础/[[Skill-Feature-Engineering]].md) — MMM 输入需要 adstock/saturation 特征转换
+- [Skill-Feature-Engineering](../12-ML基础/Skill-Feature-Engineering.md) — MMM 输入需要 adstock/saturation 特征转换
 
 ### 延伸技能
-- [Skill-Promotion-Effectiveness](../15-营销投放分析/[[Skill-Promotion-Effectiveness]].md) — MMM 渠道层结果驱动促销因果验证
+- [Skill-Promotion-Effectiveness](../15-营销投放分析/Skill-Promotion-Effectiveness.md) — MMM 渠道层结果驱动促销因果验证
 - [Skill-ROAS-Budget-Optimization](../13
 - **延伸（extends）**：[[Skill-Marketing-Data-Pipeline]]
 

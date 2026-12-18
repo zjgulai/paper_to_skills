@@ -101,8 +101,8 @@ print("[✓] 本体引导企业经营分析反馈闭环测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Growth-DataAgent-Analytics](Skill-Growth-DataAgent-Analytics.md)：提供增长分析 Agent 的业务上下文。
-- **前置/可组合**：[Skill-Experiment-Data-Quality-Guard](Skill-Experiment-Data-Quality-Guard.md)：提供分析前置数据质量门禁。
+- **前置/可组合**：[Skill-Growth-DataAgent-Analytics](../06-增长模型/Skill-Growth-DataAgent-Analytics.md)：提供增长分析 Agent 的业务上下文。
+- **前置/可组合**：[Skill-Experiment-Data-Quality-Guard](../02-A_B实验/Skill-Experiment-Data-Quality-Guard.md)：提供分析前置数据质量门禁。
 - **前置/可组合**：[Skill-Model-Evaluation-Metrics](Skill-Model-Evaluation-Metrics.md)：提供指标评估与误差口径参考。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 

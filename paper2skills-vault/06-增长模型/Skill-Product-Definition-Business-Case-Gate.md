@@ -96,7 +96,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **上游组合排序**：产品组合与阶段投资建议（`MGT-001` / `AGT-008`）
-- **下游工程承接**：[Skill-Industrial-Design-Ergonomic-Usability-Validation](Skill-Industrial-Design-Ergonomic-Usability-Validation.md)、[Skill-DFM-BOM-Material-Reliability-Analysis](Skill-DFM-BOM-Material-Reliability-Analysis.md)
+- **下游工程承接**：[Skill-Industrial-Design-Ergonomic-Usability-Validation](../07-NLP-VOC/Skill-Industrial-Design-Ergonomic-Usability-Validation.md)、[Skill-DFM-BOM-Material-Reliability-Analysis](../04-供应链/Skill-DFM-BOM-Material-Reliability-Analysis.md)
 
 ## ⑤ 商业价值评估
 

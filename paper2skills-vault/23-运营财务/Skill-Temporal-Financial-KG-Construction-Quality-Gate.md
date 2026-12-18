@@ -99,8 +99,8 @@ print("[✓] 时序财务知识图谱构建质量门测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Financial-Evidence-Graph-Reconciliation-Trace](Skill-Financial-Evidence-Graph-Reconciliation-Trace.md)：承接结算差异追溯与证据图核对。
-- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](Skill-Hash-Chained-Source-Document-Audit-Trail.md)：提供原始文档哈希链完整性。
-- **前置/可组合**：[Skill-SKU-Master-Data-Golden-Record](Skill-SKU-Master-Data-Golden-Record.md)：提供主体/商品主数据 golden record 思路。
+- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](../22-数据采集工程/Skill-Hash-Chained-Source-Document-Audit-Trail.md)：提供原始文档哈希链完整性。
+- **前置/可组合**：[Skill-SKU-Master-Data-Golden-Record](../24-标签工程/Skill-SKU-Master-Data-Golden-Record.md)：提供主体/商品主数据 golden record 思路。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 
 ## ⑤ 商业价值评估

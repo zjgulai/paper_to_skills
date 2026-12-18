@@ -84,8 +84,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **使用旅程输入**：[Skill-User-Journey-Friction-Industrial-Design-Brief](Skill-User-Journey-Friction-Industrial-Design-Brief.md)
-- **经验候选沉淀**：[Skill-Experience-Candidate-Evidence-Promotion](Skill-Experience-Candidate-Evidence-Promotion.md)
+- **使用旅程输入**：[Skill-User-Journey-Friction-Industrial-Design-Brief](../07-NLP-VOC/Skill-User-Journey-Friction-Industrial-Design-Brief.md)
+- **经验候选沉淀**：[Skill-Experience-Candidate-Evidence-Promotion](../08-知识图谱/Skill-Experience-Candidate-Evidence-Promotion.md)
 
 ## ⑤ 商业价值评估
 

@@ -98,7 +98,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **内控抽样审计**：[Skill-Conflict-Of-Interest-Sampling-Audit](Skill-Conflict-Of-Interest-Sampling-Audit.md)
-- **战略止损联动**：[Skill-Strategic-Stop-Kill-Decision-Criteria](Skill-Strategic-Stop-Kill-Decision-Criteria.md)
+- **战略止损联动**：[Skill-Strategic-Stop-Kill-Decision-Criteria](../06-增长模型/Skill-Strategic-Stop-Kill-Decision-Criteria.md)
 
 ## ⑤ 商业价值评估
 

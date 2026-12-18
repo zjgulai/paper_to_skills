@@ -4,7 +4,7 @@
 >
 > 此为 Master Prompt 的 v1 设计稿。当前生效版本以以下路径为唯一信息源：
 >
-> **[`paper2skills-vault/07-资源库/MasterPrompt.md`](../paper2skills-vault/07-资源库/MasterPrompt.md)**
+> **[`paper2skills-vault/07-资源库/MasterPrompt.md`](MasterPrompt.md)**
 >
 > 任何 prompt 修改请在生效版本上进行，本文件仅作历史追溯。
 

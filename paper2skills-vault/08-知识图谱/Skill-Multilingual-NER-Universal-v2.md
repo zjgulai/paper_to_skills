@@ -242,14 +242,14 @@ print("[✓] Multilingual NER Universal 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Feature-Engineering](../12-ML基础/[[Skill-Feature-Engineering]].md) — 多语言NER训练前需要语料预处理
+- [Skill-Feature-Engineering](../12-ML基础/Skill-Feature-Engineering.md) — 多语言NER训练前需要语料预处理
 
 ### 延伸技能
-- [Skill-KG-Auto-Construction-Agent-Driven](../08-知识图谱/[[Skill-KG-Auto-Construction-Agent-Driven]].md) — NER是KG自动构建的实体抽取入口
-- [Skill-KG-Relation-Completion-CBLiP](../08-知识图谱/[[Skill-KG-Relation-Completion-CBLiP]].md) — NER抽实体后做关系补全
+- [Skill-KG-Auto-Construction-Agent-Driven](../08-知识图谱/Skill-KG-Auto-Construction-Agent-Driven.md) — NER是KG自动构建的实体抽取入口
+- [Skill-KG-Relation-Completion-CBLiP](../08-知识图谱/Skill-KG-Relation-Completion-CBLiP.md) — NER抽实体后做关系补全
 
 ### 可组合
-- [Skill-GraphRAG-Knowledge-Enhanced-Retrieval](../08-知识图谱/[[Skill-GraphRAG-Knowledge-Enhanced-Retrieval]].md) — NER实体作为GraphRAG检索锚点
+- [Skill-GraphRAG-Knowledge-Enhanced-Retrieval](../08-知识图谱/Skill-GraphRAG-Knowledge-Enhanced-Retrieval.md) — NER实体作为GraphRAG检索锚点
 
 ## ⑤ 商业价值评估
 

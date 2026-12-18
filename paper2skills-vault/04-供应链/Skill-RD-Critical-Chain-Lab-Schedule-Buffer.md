@@ -85,7 +85,7 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **阶段准出门禁**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)
+- **阶段准出门禁**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](../16-智能体工程/Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)
 - **DFM 前置减负**：[Skill-DFM-BOM-Material-Reliability-Analysis](Skill-DFM-BOM-Material-Reliability-Analysis.md)
 
 ## ⑤ 商业价值评估

@@ -92,7 +92,7 @@ print("[✓] 开放权限暴露审计测试通过")
 
 ## ④ 技能关联
 
-- **前置技能**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：决策门负责事前阻断，本卡负责事后量化暴露面。
+- **前置技能**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](../16-智能体工程/Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：决策门负责事前阻断，本卡负责事后量化暴露面。
 - **可组合**：[Skill-Least-Privilege-Action-Authorization-Gate](Skill-Least-Privilege-Action-Authorization-Gate.md)：把暴露审计结果转成权限收缩工单。
 - **延伸技能**：可接入 AgentDojo 类 benchmark 或内部红队脚本，形成持续回归。
 

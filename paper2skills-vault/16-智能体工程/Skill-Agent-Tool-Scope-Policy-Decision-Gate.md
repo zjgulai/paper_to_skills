@@ -115,7 +115,7 @@ print("[✓] 工具权限范围策略决策门测试通过")
 ## ④ 技能关联
 
 - **前置技能**：[Skill-Agent-Runtime-Guardrail-Least-Privilege](Skill-Agent-Runtime-Guardrail-Least-Privilege.md)：提供运行期权限清单与熔断语义。
-- **可组合**：[Skill-Role-Competency-Agent-Qualification-Audit](Skill-Role-Competency-Agent-Qualification-Audit.md)：把“工具是否够用”与“席位是否有权审批升级”联动。
+- **可组合**：[Skill-Role-Competency-Agent-Qualification-Audit](../11-AI人文/Skill-Role-Competency-Agent-Qualification-Audit.md)：把“工具是否够用”与“席位是否有权审批升级”联动。
 - **延伸技能**：可进一步接 MCP 网关，把决策门落到真实 tool schema 与审计日志。
 
 ## ⑤ 商业价值评估

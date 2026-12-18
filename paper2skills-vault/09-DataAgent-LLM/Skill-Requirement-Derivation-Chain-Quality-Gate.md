@@ -74,8 +74,8 @@ print("[✓] 需求派生链质量门测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Stage-Gate-Requirement-Traceability-Completeness](Skill-Stage-Gate-Requirement-Traceability-Completeness.md)：阶段门追溯完备性的上游卡。
-- **前置/可组合**：[Skill-Requirement-Change-Impact-Propagation-Review](Skill-Requirement-Change-Impact-Propagation-Review.md)：变更影响传播的既有评审卡。
+- **前置/可组合**：[Skill-Stage-Gate-Requirement-Traceability-Completeness](../04-供应链/Skill-Stage-Gate-Requirement-Traceability-Completeness.md)：阶段门追溯完备性的上游卡。
+- **前置/可组合**：[Skill-Requirement-Change-Impact-Propagation-Review](../08-知识图谱/Skill-Requirement-Change-Impact-Propagation-Review.md)：变更影响传播的既有评审卡。
 - **延伸技能**：产品定义席纵深，补齐新品链立项环节。
 
 ## ⑤ 商业价值评估

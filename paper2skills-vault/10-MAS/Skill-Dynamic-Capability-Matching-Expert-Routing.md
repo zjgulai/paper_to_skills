@@ -79,7 +79,7 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **承接胜任力审查**：[Skill-Role-Competency-Agent-Qualification-Audit](Skill-Role-Competency-Agent-Qualification-Audit.md)
+- **承接胜任力审查**：[Skill-Role-Competency-Agent-Qualification-Audit](../11-AI人文/Skill-Role-Competency-Agent-Qualification-Audit.md)
 - **异常冻结恢复**：[Skill-Dynamic-Workflow-Triage-Freeze-Recovery](Skill-Dynamic-Workflow-Triage-Freeze-Recovery.md)
 
 ## ⑤ 商业价值评估

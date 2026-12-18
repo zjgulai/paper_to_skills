@@ -214,8 +214,8 @@ print('[✓] TimeCMA LLM Forecasting 测试通过')
 ## ④ 技能关联
 
 **前置技能**：
-- [Skill-Temporal-Fusion-Transformer]([[Skill-Temporal-Fusion-Transformer]].md)：理解时序 Transformer 基础；TimeCMA 的数值分支是其轻量变种。
-- [Skill-Time-Series-Forecasting]([[Skill-Time-Series-Forecasting]].md)：掌握时序预测的基础评估指标（MAPE、RMSE、sMAPE）和数据预处理。
+- [Skill-Temporal-Fusion-Transformer](Skill-Temporal-Fusion-Transformer.md)：理解时序 Transformer 基础；TimeCMA 的数值分支是其轻量变种。
+- [Skill-Time-Series-Forecasting](Skill-Time-Series-Forecasting.md)：掌握时序预测的基础评估指标（MAPE、RMSE、sMAPE）和数据预处理。
 
 **延伸技能**：
 - Skill-Dial-In-LLM（`09-DataAgent-LLM/`）：TimeCMA 掌握后，可深入研究如何用 LLM 做时序根因分析（RCA）。

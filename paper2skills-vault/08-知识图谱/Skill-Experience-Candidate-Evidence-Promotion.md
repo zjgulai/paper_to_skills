@@ -98,7 +98,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **规则下沉与增长组合**：全局增长组合与规则下沉（`MGT-002`）
-- **独立复核与反证**：[Skill-Conflict-Of-Interest-Sampling-Audit](Skill-Conflict-Of-Interest-Sampling-Audit.md)
+- **独立复核与反证**：[Skill-Conflict-Of-Interest-Sampling-Audit](../21-合规决策/Skill-Conflict-Of-Interest-Sampling-Audit.md)
 
 ## ⑤ 商业价值评估
 

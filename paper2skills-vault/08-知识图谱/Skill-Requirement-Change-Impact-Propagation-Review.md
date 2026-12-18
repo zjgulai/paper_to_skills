@@ -100,8 +100,8 @@ print("[✓] 知识变更影响传播评审测试通过")
 
 ## ④ 技能关联
 
-- **前置技能**：[Skill-Regulatory-Change-Impact-Propagation](Skill-Regulatory-Change-Impact-Propagation.md)：覆盖法规变化；本卡扩展到知识与 Skill 资产变更。
-- **可组合**：[Skill-Capability-Lifecycle-Drift-Audit-State-Machine](Skill-Capability-Lifecycle-Drift-Audit-State-Machine.md)：把传播评审结果写回生命周期状态。
+- **前置技能**：[Skill-Regulatory-Change-Impact-Propagation](../24-标签工程/Skill-Regulatory-Change-Impact-Propagation.md)：覆盖法规变化；本卡扩展到知识与 Skill 资产变更。
+- **可组合**：[Skill-Capability-Lifecycle-Drift-Audit-State-Machine](../21-合规决策/Skill-Capability-Lifecycle-Drift-Audit-State-Machine.md)：把传播评审结果写回生命周期状态。
 - **延伸技能**：可接知识图谱构建脚本，用真实引用边替代人工登记。
 
 ## ⑤ 商业价值评估

@@ -95,7 +95,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **渠道行动组合**：[Skill-Amazon-Channel-Action-Portfolio-Review](Skill-Amazon-Channel-Action-Portfolio-Review.md)
-- **结算差异核对**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)
+- **结算差异核对**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](../23-运营财务/Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)
 
 ## ⑤ 商业价值评估
 

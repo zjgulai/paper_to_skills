@@ -317,7 +317,7 @@ print(f"[✓] R38 补强：交接契约 {len(made)} 份合格（"
 
 ## ④ 技能关联
 
-- **前置技能**：[Skill-Role-Competency-Agent-Qualification-Audit](Skill-Role-Competency-Agent-Qualification-Audit.md)：提供席位资格证据，本卡把资格落到任务类别。
+- **前置技能**：[Skill-Role-Competency-Agent-Qualification-Audit](../11-AI人文/Skill-Role-Competency-Agent-Qualification-Audit.md)：提供席位资格证据，本卡把资格落到任务类别。
 - **可组合**：[Skill-Dynamic-Capability-Matching-Expert-Routing](Skill-Dynamic-Capability-Matching-Expert-Routing.md)：承接资格判定后再做动态路由。
 - **延伸技能**：可接入工作流引擎，在 ticket 创建时自动写入 `AUTO/HUMAN_REVIEW` 状态。
 - **交接件下游（R38 补强 · U-14）**：[[Skill-Agent-Takeover-Recovery-Workflow]] — 本卡契约里的 `rollback.{target_state, owner, max_age_h}` 是接管恢复工作流的输入：交接件只声明“退回哪个状态、谁负责退、多久内必须能退”，实际退到已知良好版本的编排在那张卡。**没有可回退目标的工单不该进 `AUTO`**，这正是 ③ 例 6 的拒判理由。

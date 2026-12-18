@@ -95,8 +95,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **术语与字幕规范**：[Skill-Cross-Market-Terminology-Localization-Governance](Skill-Cross-Market-Terminology-Localization-Governance.md)
-- **投放预算协同**：[Skill-Amazon-Channel-Action-Portfolio-Review](Skill-Amazon-Channel-Action-Portfolio-Review.md)
+- **术语与字幕规范**：[Skill-Cross-Market-Terminology-Localization-Governance](../11-AI人文/Skill-Cross-Market-Terminology-Localization-Governance.md)
+- **投放预算协同**：[Skill-Amazon-Channel-Action-Portfolio-Review](../25-搜索流量工程/Skill-Amazon-Channel-Action-Portfolio-Review.md)
 
 ## ⑤ 商业价值评估
 

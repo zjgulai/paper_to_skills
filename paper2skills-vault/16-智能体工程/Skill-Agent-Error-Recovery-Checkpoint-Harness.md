@@ -98,9 +98,9 @@ print("[✓] Agent 错误恢复检查点评估线束测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Post-Fix-Experience-Retest-Verifier](Skill-Post-Fix-Experience-Retest-Verifier.md)：提供修复后复测的既有验证器。
+- **前置/可组合**：[Skill-Post-Fix-Experience-Retest-Verifier](../02-A_B实验/Skill-Post-Fix-Experience-Retest-Verifier.md)：提供修复后复测的既有验证器。
 - **前置/可组合**：[Skill-Agent-Stage-Evaluation](Skill-Agent-Stage-Evaluation.md)：提供 Agent 阶段评估基线。
-- **前置/可组合**：[Skill-Context-Aware-Capability-Drift-Detection](Skill-Context-Aware-Capability-Drift-Detection.md)：承接恢复能力随上下文的漂移监测。
+- **前置/可组合**：[Skill-Context-Aware-Capability-Drift-Detection](../12-ML基础/Skill-Context-Aware-Capability-Drift-Detection.md)：承接恢复能力随上下文的漂移监测。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

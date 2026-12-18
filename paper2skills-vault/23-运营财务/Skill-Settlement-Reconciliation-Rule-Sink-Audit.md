@@ -89,8 +89,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **经验候选前置池**：[Skill-Experience-Candidate-Evidence-Promotion](Skill-Experience-Candidate-Evidence-Promotion.md)
-- **单位经济统一口径**：[Skill-Amazon-Channel-Unit-Economics-Diagnostic](Skill-Amazon-Channel-Unit-Economics-Diagnostic.md)
+- **经验候选前置池**：[Skill-Experience-Candidate-Evidence-Promotion](../08-知识图谱/Skill-Experience-Candidate-Evidence-Promotion.md)
+- **单位经济统一口径**：[Skill-Amazon-Channel-Unit-Economics-Diagnostic](../25-搜索流量工程/Skill-Amazon-Channel-Unit-Economics-Diagnostic.md)
 
 ## ⑤ 商业价值评估
 

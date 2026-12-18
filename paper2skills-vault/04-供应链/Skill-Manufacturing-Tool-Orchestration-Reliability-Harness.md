@@ -80,7 +80,7 @@ print("[✓] 制造工具编排可靠性线束测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-ATAT-Trace-Driven-Toolset-Optimization](Skill-ATAT-Trace-Driven-Toolset-Optimization.md)：trace驱动工具集优化可复用本卡失败目录。
+- **前置/可组合**：[Skill-ATAT-Trace-Driven-Toolset-Optimization](../16-智能体工程/Skill-ATAT-Trace-Driven-Toolset-Optimization.md)：trace驱动工具集优化可复用本卡失败目录。
 - **前置/可组合**：[Skill-MODERN-QualityMonitoring-SmartManufacturing](Skill-MODERN-QualityMonitoring-SmartManufacturing.md)：质量监测业务语义的上游卡片。
 - **延伸技能**：可作为 Round 31 缺口席承接资格、执行门禁与效果审计组合的一部分，与同批库存、制造、CRM、财务终局卡联动。
 

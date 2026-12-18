@@ -223,8 +223,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **共创反馈回流**：[Skill-Member-Community-Feedback-CoCreation-Loop](Skill-Member-Community-Feedback-CoCreation-Loop.md)
-- **反事实增量校准**：[Skill-Counterfactual-Incrementality-Holdout-Builder](Skill-Counterfactual-Incrementality-Holdout-Builder.md)
+- **共创反馈回流**：[Skill-Member-Community-Feedback-CoCreation-Loop](../11-AI人文/Skill-Member-Community-Feedback-CoCreation-Loop.md)
+- **反事实增量校准**：[Skill-Counterfactual-Incrementality-Holdout-Builder](../01-因果推断/Skill-Counterfactual-Incrementality-Holdout-Builder.md)
 - **规则来源（R38 补强）**：[[Skill-Privacy-COPPA-Compliance]] 给出受众判定口径（`mixed` / 缺声明一律按儿童定向）与"缺证据即拒判、过期降级为未同意"的同意时效规则，是本卡门 1–6 的输入；本卡只做**触达侧**消费台账，不做同意采集与 VPC 判定。
 - **执行侧对齐（R38 补强）**：[[Skill-CTrace-Runtime-GDPR-Conformance]] 把同类谓词做成运行时拦截而非事后审计；本卡的同意门若只落在选名单脚本里，客服手动群发即绕过。
 - **序列侧衔接（R38 补强）**：[[Skill-Member-Lifecycle-Intervention-Sequencing]] 按 RL 序贯决定各阶段干预时机，$N_{\max}$ 预算应由它跨波统一分配——本卡只在单波内自计数，跨波累计仍需上游序列账。

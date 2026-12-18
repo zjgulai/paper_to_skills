@@ -362,7 +362,7 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **工程边界**：[Skill-Hardware-Engineering-Requirement-Tolerance-Review](Skill-Hardware-Engineering-Requirement-Tolerance-Review.md)
+- **工程边界**：[Skill-Hardware-Engineering-Requirement-Tolerance-Review](../04-供应链/Skill-Hardware-Engineering-Requirement-Tolerance-Review.md)
 - **端侧算法**：[Skill-Embedded-Firmware-Algorithm-Benchmarking](Skill-Embedded-Firmware-Algorithm-Benchmarking.md)
 - **证据同族**：[[Skill-External-Lab-Report-Physical-Receipt-Reconciliation]] — 外部测试报告与实物回执按同一实体对齐，六字段与 sha256 指纹口径同源。
 - **上游门槛**：[[Skill-Stage-Gate-Requirement-Traceability-Completeness]] — 先查需求↔测试项覆盖，回执只证明"做了"，覆盖表才证明"该做的都做了"。

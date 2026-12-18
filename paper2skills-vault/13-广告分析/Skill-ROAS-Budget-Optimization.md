@@ -242,13 +242,13 @@ print("[✓] ROAS Budget Optimization 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Ad-Attribution-Modeling](../13-广告分析/[[Skill-Ad-Attribution-Modeling]].md) — 归因结果是预算优化的输入
+- [Skill-Ad-Attribution-Modeling](../13-广告分析/Skill-Ad-Attribution-Modeling.md) — 归因结果是预算优化的输入
 
 ### 延伸技能
-- [Skill-Promotion-Effectiveness](../15-营销投放分析/[[Skill-Promotion-Effectiveness]].md) — 预算优化后看促销因果增量
+- [Skill-Promotion-Effectiveness](../15-营销投放分析/Skill-Promotion-Effectiveness.md) — 预算优化后看促销因果增量
 
 ### 可组合
-- [Skill-Marketing-Mix-Modeling](../15-营销投放分析/[[Skill-Marketing-Mix-Modeling]].md) — MMM 弹性曲线为优化提供约束
+- [Skill-Marketing-Mix-Modeling](../15-营销投放分析/Skill-Marketing-Mix-Modeling.md) — MMM 弹性曲线为优化提供约束
 
 - **可组合（延伸）**：[[Skill-Audience-Knowledge-Graph]] / [[Skill-PVM-Attribution-Window-Harmonization]] / [[Skill-Negative-Keyword-Safe-Guard]] / [[Skill-Negative-Keyword-Safe-Guard]]
 

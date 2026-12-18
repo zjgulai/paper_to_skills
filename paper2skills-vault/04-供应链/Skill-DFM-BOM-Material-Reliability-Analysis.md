@@ -96,7 +96,7 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **上游设计输入**：[Skill-Industrial-Design-Ergonomic-Usability-Validation](Skill-Industrial-Design-Ergonomic-Usability-Validation.md)
+- **上游设计输入**：[Skill-Industrial-Design-Ergonomic-Usability-Validation](../07-NLP-VOC/Skill-Industrial-Design-Ergonomic-Usability-Validation.md)
 - **下游验证与量产**：产品验证与研发阶段门禁（`16-智能体工程`）、OEM 供应商协同与质量控制（`04-供应链`）
 
 ## ⑤ 商业价值评估

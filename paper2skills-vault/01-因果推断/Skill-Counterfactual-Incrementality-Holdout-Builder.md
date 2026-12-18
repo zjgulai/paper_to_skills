@@ -89,8 +89,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **异常分派与促销组合**：[Skill-Anomaly-Queue-Dispatch-Promo-Content-Mix](Skill-Anomaly-Queue-Dispatch-Promo-Content-Mix.md)
-- **规则下沉与结算校准**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)
+- **异常分派与促销组合**：[Skill-Anomaly-Queue-Dispatch-Promo-Content-Mix](../15-营销投放分析/Skill-Anomaly-Queue-Dispatch-Promo-Content-Mix.md)
+- **规则下沉与结算校准**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](../23-运营财务/Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)
 
 ## ⑤ 商业价值评估
 

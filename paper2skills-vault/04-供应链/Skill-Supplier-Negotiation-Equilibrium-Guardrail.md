@@ -93,7 +93,7 @@ print("[✓] 供应商谈判均衡基准与理性护栏测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Negotiation-Diagnosis-Beyond-Deal-Rate](Skill-Negotiation-Diagnosis-Beyond-Deal-Rate.md)：提供成交率之外的谈判诊断 taxonomy。
-- **前置/可组合**：[Skill-Risk-Aware-Abstention-Evidence-Freshness-Gate](Skill-Risk-Aware-Abstention-Evidence-Freshness-Gate.md)：签约前的弃权与证据新鲜度门。
+- **前置/可组合**：[Skill-Risk-Aware-Abstention-Evidence-Freshness-Gate](../19-风控反欺诈/Skill-Risk-Aware-Abstention-Evidence-Freshness-Gate.md)：签约前的弃权与证据新鲜度门。
 - **延伸技能**：与本轮合同履约评估、双边交易策略卡组成采购席谈判-签约-履约纵深链。
 
 ## ⑤ 商业价值评估

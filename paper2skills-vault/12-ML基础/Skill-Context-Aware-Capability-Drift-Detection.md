@@ -108,8 +108,8 @@ print("[✓] 上下文感知能力漂移检测测试通过")
 
 ## ④ 技能关联
 
-- **前置技能**：[Skill-Capability-Lifecycle-Drift-Audit-State-Machine](Skill-Capability-Lifecycle-Drift-Audit-State-Machine.md)：提供生命周期状态，本卡补足上下文感知检测方法。
-- **可组合**：[Skill-Requirement-Change-Impact-Propagation-Review](Skill-Requirement-Change-Impact-Propagation-Review.md)：漂移确认后进入变更影响评审。
+- **前置技能**：[Skill-Capability-Lifecycle-Drift-Audit-State-Machine](../21-合规决策/Skill-Capability-Lifecycle-Drift-Audit-State-Machine.md)：提供生命周期状态，本卡补足上下文感知检测方法。
+- **可组合**：[Skill-Requirement-Change-Impact-Propagation-Review](../08-知识图谱/Skill-Requirement-Change-Impact-Propagation-Review.md)：漂移确认后进入变更影响评审。
 - **延伸技能**：可接入 Skill 调用遥测，形成每日 `C-055` 监控报告。
 
 ## ⑤ 商业价值评估

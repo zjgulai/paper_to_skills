@@ -77,7 +77,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **可用性验证**：[Skill-Industrial-Design-Ergonomic-Usability-Validation](Skill-Industrial-Design-Ergonomic-Usability-Validation.md)
-- **工程承接**：[Skill-Hardware-Engineering-Requirement-Tolerance-Review](Skill-Hardware-Engineering-Requirement-Tolerance-Review.md)
+- **工程承接**：[Skill-Hardware-Engineering-Requirement-Tolerance-Review](../04-供应链/Skill-Hardware-Engineering-Requirement-Tolerance-Review.md)
 
 ## ⑤ 商业价值评估
 

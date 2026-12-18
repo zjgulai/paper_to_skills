@@ -83,7 +83,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **术语一致性治理**：[Skill-Cross-Market-Terminology-Localization-Governance](Skill-Cross-Market-Terminology-Localization-Governance.md)
-- **视觉简报输入**：[Skill-Visual-Creative-Brief-Scene-Specification](Skill-Visual-Creative-Brief-Scene-Specification.md)
+- **视觉简报输入**：[Skill-Visual-Creative-Brief-Scene-Specification](../20-AI视频生成/Skill-Visual-Creative-Brief-Scene-Specification.md)
 
 ## ⑤ 商业价值评估
 

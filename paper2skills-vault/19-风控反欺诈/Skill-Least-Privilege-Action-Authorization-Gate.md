@@ -385,8 +385,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **承接资格**：[Skill-Role-Competency-Agent-Qualification-Audit](Skill-Role-Competency-Agent-Qualification-Audit.md)
-- **编排冻结**：[Skill-Dynamic-Workflow-Triage-Freeze-Recovery](Skill-Dynamic-Workflow-Triage-Freeze-Recovery.md)
+- **承接资格**：[Skill-Role-Competency-Agent-Qualification-Audit](../11-AI人文/Skill-Role-Competency-Agent-Qualification-Audit.md)
+- **编排冻结**：[Skill-Dynamic-Workflow-Triage-Freeze-Recovery](../10-MAS/Skill-Dynamic-Workflow-Triage-Freeze-Recovery.md)
 - **上游建议包（R38 / U-15）**：[[Skill-Capital-Allocation-Payback-Stress-Test]] — 本卡 `authorize_allocation_pack()` 消费该卡 `build_allocation_pack()` 的产物。**两卡共用同一 `effect_id` 实现**：`pack_id="AP-EU-WARMER-T1"` + `tranche_action="release_tranche_1"` 的期望值 `E-b2424e949a9c` 在本卡 G1 与上游卡 F3 各断言一次，任一侧改键算法都会两侧同时爆红。划包方向单向——上游不理解审批席位与幂等台账，本卡不重算回本与回撤。
 - **回执协议来源（R38 / U-15，W2-09）**：[[Skill-Idempotent-Outbox-Connector-Receipt-Adapter]] — `effect_id` / `ledger_sequence` / 同键重发返回首次判定这套幂等口径与「检出≠撤销」的隔离语义出自该卡；本卡把它从连接器层搬到**授权层**，因为放款的关键重复执行发生在授权而不是在 API 投递。
 - **放行留痕（R38 / U-15）**：[[Skill-Decision-Audit-Trail-Ontology]] — `pack_state_hash` + `condition_set_version` + `ledger_sequence` 三元组就是审计本体该记的事件对象；只记「已批准」而不记批准时绑的包指纹，事后无法区分「批错了」与「批后被改」。

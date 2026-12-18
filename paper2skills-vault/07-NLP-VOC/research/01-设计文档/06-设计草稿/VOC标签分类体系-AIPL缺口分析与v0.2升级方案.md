@@ -4,8 +4,8 @@
 > - [VOC标签分类体系-v0.1](VOC标签分类体系-v0.1.md)
 > - [VOC用户画像萃取体系-完整图谱](../VOC用户画像萃取体系-完整图谱.md)
 > - [VOC决策智能桥接算法-完整图谱](../VOC决策智能桥接算法-完整图谱.md)
-> - [Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎](../Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎.md)
-> - [Skill关联图谱](../../00-项目管理/Skill关联图谱.md)
+> - [Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎](../../../Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎.md)
+> - [Skill关联图谱](../../../../00-项目管理/Skill关联图谱.md)
 
 ---
 

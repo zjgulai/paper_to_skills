@@ -176,8 +176,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **权限隔离**：[Skill-Least-Privilege-Action-Authorization-Gate](Skill-Least-Privilege-Action-Authorization-Gate.md)
-- **独立复核**：[Skill-Conflict-Of-Interest-Sampling-Audit](Skill-Conflict-Of-Interest-Sampling-Audit.md)
+- **权限隔离**：[Skill-Least-Privilege-Action-Authorization-Gate](../19-风控反欺诈/Skill-Least-Privilege-Action-Authorization-Gate.md)
+- **独立复核**：[Skill-Conflict-Of-Interest-Sampling-Audit](../21-合规决策/Skill-Conflict-Of-Interest-Sampling-Audit.md)
 - **供给面协同（R38 补强 · U-13）**：[[Skill-Agent-Workforce-Replacement-Calculator]] —— 本卡出需求侧 $R_c$ 与资格审查口径，那张卡按替代覆盖率折减出供给侧 $C_c$ 的 Agent 份额；两卡共用同一 cell 键（品牌×市场×渠道×期间）、同一 $\Delta_c=\max(0,R_c-C_c)$ 与同一 `PENDING_FIXTURE` fail-closed 纪律，拼起来才是完整的组织能力供需矩阵。
 - **供给登记（R38 补强）**：[[Skill-Capability-Supply-Registration-Audit]] —— 该卡审「能力被登记 / 实装没有」，本卡审「承接者是否胜任与 cell 是否有缺口」，同为 `AGT-004` 组织能力供需证据链的一环。
 

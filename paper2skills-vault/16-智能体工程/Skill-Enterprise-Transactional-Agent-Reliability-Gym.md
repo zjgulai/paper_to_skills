@@ -105,7 +105,7 @@ print("[✓] 企业事务完整性 Agent 可靠性测试场测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：提供工具调用权限边界的前置门控。
-- **前置/可组合**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)：承接结算差异的落账审计。
+- **前置/可组合**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](../23-运营财务/Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)：承接结算差异的落账审计。
 - **前置/可组合**：[Skill-Agent-Stage-Evaluation](Skill-Agent-Stage-Evaluation.md)：提供 Agent 阶段化评估基线。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 

@@ -99,8 +99,8 @@ print("[✓] 语义边界 Agent 记忆演化测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-MemoryOS-Agent-Memory-Management](Skill-MemoryOS-Agent-Memory-Management.md)：提供 Agent memory 生命周期管理基线。
-- **前置/可组合**：[Skill-Experience-Memory-Reuse-Transfer-Risk-Calibration](Skill-Experience-Memory-Reuse-Transfer-Risk-Calibration.md)：评估跨域复用记忆的负迁移风险。
-- **前置/可组合**：[Skill-Experience-Candidate-Isolation-Quarantine-Workflow](Skill-Experience-Candidate-Isolation-Quarantine-Workflow.md)：对记忆沉淀的经验候选先隔离。
+- **前置/可组合**：[Skill-Experience-Memory-Reuse-Transfer-Risk-Calibration](../08-知识图谱/Skill-Experience-Memory-Reuse-Transfer-Risk-Calibration.md)：评估跨域复用记忆的负迁移风险。
+- **前置/可组合**：[Skill-Experience-Candidate-Isolation-Quarantine-Workflow](../08-知识图谱/Skill-Experience-Candidate-Isolation-Quarantine-Workflow.md)：对记忆沉淀的经验候选先隔离。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 
 ## ⑤ 商业价值评估

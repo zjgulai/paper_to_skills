@@ -81,8 +81,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **需求引导选购**：[Skill-PreSales-Need-Discovery-Guided-Selection](Skill-PreSales-Need-Discovery-Guided-Selection.md)
-- **多语种术语一致**：[Skill-Cross-Market-Terminology-Localization-Governance](Skill-Cross-Market-Terminology-Localization-Governance.md)
+- **需求引导选购**：[Skill-PreSales-Need-Discovery-Guided-Selection](../05-推荐系统/Skill-PreSales-Need-Discovery-Guided-Selection.md)
+- **多语种术语一致**：[Skill-Cross-Market-Terminology-Localization-Governance](../11-AI人文/Skill-Cross-Market-Terminology-Localization-Governance.md)
 
 ## ⑤ 商业价值评估
 

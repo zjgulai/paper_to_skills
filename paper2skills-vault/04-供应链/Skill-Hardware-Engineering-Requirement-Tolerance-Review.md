@@ -82,9 +82,9 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **设计输入**：[Skill-User-Journey-Friction-Industrial-Design-Brief](Skill-User-Journey-Friction-Industrial-Design-Brief.md)
+- **设计输入**：[Skill-User-Journey-Friction-Industrial-Design-Brief](../07-NLP-VOC/Skill-User-Journey-Friction-Industrial-Design-Brief.md)
 - **DFM 与 BOM**：[Skill-DFM-BOM-Material-Reliability-Analysis](Skill-DFM-BOM-Material-Reliability-Analysis.md)
-- **阶段验证**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)
+- **阶段验证**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](../16-智能体工程/Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)
 
 ## ⑤ 商业价值评估
 

@@ -93,8 +93,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **硬件协同**：[Skill-DFM-BOM-Material-Reliability-Analysis](Skill-DFM-BOM-Material-Reliability-Analysis.md)
-- **安全与权限**：[Skill-Least-Privilege-Action-Authorization-Gate](Skill-Least-Privilege-Action-Authorization-Gate.md)
+- **硬件协同**：[Skill-DFM-BOM-Material-Reliability-Analysis](../04-供应链/Skill-DFM-BOM-Material-Reliability-Analysis.md)
+- **安全与权限**：[Skill-Least-Privilege-Action-Authorization-Gate](../19-风控反欺诈/Skill-Least-Privilege-Action-Authorization-Gate.md)
 
 ## ⑤ 商业价值评估
 

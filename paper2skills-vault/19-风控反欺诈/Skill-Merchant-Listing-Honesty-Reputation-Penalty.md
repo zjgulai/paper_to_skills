@@ -81,7 +81,7 @@ print("[✓] 商家 listing 诚实声誉惩罚机制测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-C2C-Marketplace-Delegation-Safety-Eval](Skill-C2C-Marketplace-Delegation-Safety-Eval.md)：卖家侧失败 taxonomy 的平台侧对照。
-- **前置/可组合**：[Skill-Intervention-Value-Oversight-Routing](Skill-Intervention-Value-Oversight-Routing.md)：人审资源按干预价值路由的机制参照。
+- **前置/可组合**：[Skill-Intervention-Value-Oversight-Routing](../10-MAS/Skill-Intervention-Value-Oversight-Routing.md)：人审资源按干预价值路由的机制参照。
 - **延伸技能**：店铺健康席平台治理层，与市场安全卡组成双侧治理。
 
 ## ⑤ 商业价值评估

@@ -88,8 +88,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **结构整改承接**：[Skill-Hardware-Engineering-Requirement-Tolerance-Review](Skill-Hardware-Engineering-Requirement-Tolerance-Review.md)
-- **经验沉淀闭环**：[Skill-Experience-Candidate-Evidence-Promotion](Skill-Experience-Candidate-Evidence-Promotion.md)
+- **结构整改承接**：[Skill-Hardware-Engineering-Requirement-Tolerance-Review](../04-供应链/Skill-Hardware-Engineering-Requirement-Tolerance-Review.md)
+- **经验沉淀闭环**：[Skill-Experience-Candidate-Evidence-Promotion](../08-知识图谱/Skill-Experience-Candidate-Evidence-Promotion.md)
 
 ## ⑤ 商业价值评估
 

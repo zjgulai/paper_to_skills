@@ -80,7 +80,7 @@ print("[✓] CRM有状态执行合同基准测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-CRMAgent-MultiAgent-Message-Template](Skill-CRMAgent-MultiAgent-Message-Template.md)：CRM话术生成必须接受执行合同审计。
+- **前置/可组合**：[Skill-CRMAgent-MultiAgent-Message-Template](../06-增长模型/Skill-CRMAgent-MultiAgent-Message-Template.md)：CRM话术生成必须接受执行合同审计。
 - **前置/可组合**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：工具权限与政策门禁的上游。
 - **延伸技能**：可作为 Round 31 缺口席承接资格、执行门禁与效果审计组合的一部分，与同批库存、制造、CRM、财务终局卡联动。
 
