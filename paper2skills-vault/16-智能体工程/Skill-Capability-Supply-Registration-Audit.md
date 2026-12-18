@@ -33,7 +33,7 @@ evidence_status: method_only_pending_fixture
 3. 四列差值：声明 / 实测 / 继承 / 放大，阈值取分位数——放大 p50 0.5、p99 130.5×、包最大 1,754×（`windows-95-web-designer` 零包声明导入 1,754 包，645×）；hidden inventory 22.42%，npm 71.87% / PyPI 73.33% 靠继承 `[Table V/§V.C]`。
 4. 审计单元是簇：30.41% root 含环 `[§V.C]`、visited 集合截断 `[§III.D]`、service 不传递展开 `[§III.D]`；深度上限（基准 5 层）与 MCP 配额单列是业务假设。
 
-**七维登记事实一致性（本卡口径）**：name / repository / path / version / license / 依赖声明 / content-hash 逐维比对两面；席位册"七维"与 DUTY-AGT-047-01 五项明细尚未对齐（待办 4），以论文字段为准。
+**七维登记事实一致性（本卡口径）**：name / repository / path / version / license / 依赖声明 / content-hash 逐维比对两面。口径对齐（X4 已收口）：本卡"七维"是**论文侧登记事实字段**；DUTY-AGT-047-01 五项（连接器能力清单、字段/动作 Schema、读写风险分级、凭据类型、测试 fixture）是**席位侧交付件**，两层口径不互斥——七维比对结果映射进 DUTY-AGT-047-01 时，字段类（name/repository/path/version/依赖声明/content-hash）归"字段/动作 Schema + 能力清单"，license 与凭据类型归"凭据类型"，无需逐维对齐。
 
 **证据边界**：本卡只交付方法半件。D-60 §3 原始证据与 Sage fixture 前置未解除——配额运行日志、RoleReleaseBundle / Quarantined 授权记录论文一概没有，接口留给 [[Skill-RoleReleaseBundle-Seven-State-Gate]]（W1-31）；SDA 无复现包 URL，代码按机制自写。本卡不表示席位已胜任或 P0 缺口已闭合，不得以卡片数量占位。
 

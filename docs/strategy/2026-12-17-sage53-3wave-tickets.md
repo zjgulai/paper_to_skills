@@ -132,9 +132,18 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - 门禁：build **1724 Skills / 12522 Edges**；validate **PASS**；lint Links/Design-tokens/Wikilinks OK；doctor 零错；`git diff --check` 干净；contract-tests 待收。
 - 提交：R39-1 补尺与元数据合规 → R39-2 X1 回填（681 卡，其中 24 张双料含改链行已注明）→ R39-3 纯改链 38 卡 + 棘轮基线重冻 160。
 
+## R40 执行记录（2026-12-18 · 席位复测 + X2–X4 收口批）
+
+- **53 席覆盖复测（以卡 frontmatter 实测为准）**：带 `expert_seats` 的卡 **1007** 张 = 显式 **325** + X1 派生 **682**（R39-2 提交信息写 681，实测 682，差 1 为当时计数行误）；席位-卡绑定 1031 处，其中派生 682 / 显式 349。**53/53 全覆盖**。最薄 AGT-027=3、AGT-007/011/012=4；最厚 AGT-035=101、AGT-017=80、AGT-016=77。厚度长尾是派生回填的自然结果（fallback 汇聚），席位再平衡属站点编排问题，不再改卡。
+- **X1 遗留 14 张冲突裁定**：用 flow-form 正则复核后 **3 张为假冲突**（卡内显式列表本就含该 fallback 席），**11 张真分歧**。裁定口径：**卡内显式 `expert_seats` 优先**，`role_fallback_agt` 只在无显式席位时生效——本就不应双写，11 张零改动。此口径与 R39 回填规则自洽（回填不覆盖显式）。
+- **X3**：`22/Skill-Privacy-GDPR-CCPA-Collection` `status: stable→deprecated`，④ 覆盖判定改引 `21/Skill-CTrace-Runtime-GDPR-Conformance`（integrity ok、显式席 AGT-044）。核对过 `build_playbook.py` 不按 status 过滤——deprecated 卡仍投影到站点，语义由卡内注记承担。
+- **X4**：`16/Skill-Capability-Supply-Registration-Audit` 「七维」段与 DUTY-AGT-047-01 五项明细对齐：论文侧 7 字段映射到岗位侧 5 交付项（字段族→Schema/能力清单；license+凭据类型→凭据类型），两套口径不再互相打脸。
+- **X2 余量核销（8 片并行修 `.md` 相对链接）**：修复前坏链 **639 处/168 卡**；修后残留 **13 处/6 卡**，全部是目标卡不存在（13 个 stem，留档 `tmp/scratch/r40-x2-left.json`），"目标卡存在但路径错"残留 **0**。13 条里至少 4 条是卡名截断的近名链（如 `Skill-PVM-Attribution-Window` → 实卡 `-Harmonization`），补全需同时改链接文字，按规则原样留人工。实测改动 **154 张 Skill 卡**（workflow 自报 169 卡含与在飞编辑重叠的计数差）+ 3 处 agent 顺手修正的非 Skill 文件（`07-NLP-VOC/research/…/VOC标签分类体系-AIPL…v0.2升级方案.md` 2 行、`07-NLP-VOC/00-知识库-架构图谱/…架构设计.md` 1 行、`07-资源库/master_prompt_v1.md` 1 行，目标文件存在性已逐条实测，判定保留）；全部落在 vault 内，库内其余文件零触碰。
+- 门禁：build **1724 Skills / 25 Domains / 12524 Edges**；baseline 重建；validate **PASS**（仅既有 HR7-REVIEW / CARD-* WARN）；lint Links/Design-tokens/Wikilinks OK——棘轮 **160→160（new 0 / closed 0）**，X2 只动 `.md` 相对链接不触 `[[ ]]`，基线无需重冻；contract-tests 470 passed + 202 subtests；doctor markdown/ast/domains 零错、deps 两条既有豁免、relations_missing 31 与 R39 持平；`git diff --check` 干净。
+- 提交：R40-1 X3+X4 处置与裁定记录 → R40-2 X2 修链 154 卡 + 3 非卡顺手修 + taxonomy baseline 投影更新。
+
 ## 待办（跨轮）
 
-- **X2**：15+ 处错误路径/卡名（两轮审查登记）——部分已随 R39 改链消解，余量待核。
-- **X3**：`22/Skill-Privacy-GDPR-CCPA-Collection` stub 处置（覆盖判定改引 21/CTrace，stub 标 deprecated 或补全）。
-- **X4**：「七维」口径与 DUTY-AGT-047-01 五项明细对齐。
+- ~~X2/X3/X4~~ 已随 R40 收口（见 R40 执行记录）。
+- **R40-X2 残留 13 条近名/缺卡链**（6 卡，`tmp/scratch/r40-x2-left.json`）：改链需同时改链接文字，与 R39 ambiguous 同性质，人工裁定；其中 4 条近名卡实测存在，可径直改。
 - **ambiguous 88 条**人工裁定；**missing 72 目标**按优先级进选题（多数无文献族，按 ADR 红线 4 不立题）。

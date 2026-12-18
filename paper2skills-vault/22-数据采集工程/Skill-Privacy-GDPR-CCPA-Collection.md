@@ -3,7 +3,7 @@ title: 隐私合规数据采集架构 — GDPR/CCPA 合规设计
 doc_type: knowledge
 module: 22-数据采集工程
 topic: privacy-gdpr-ccpa-collection
-status: stable
+status: deprecated
 created: 2026-07-17
 updated: 2026-07-17
 owner: self
@@ -29,6 +29,8 @@ print("[✓] Skill-Privacy-GDPR-CCPA-Collection 已从生产站点同步")
 ```
 
 ## ④ 技能关联
+
+本卡为 prod-sync 存根（card_integrity=stub_prod_sync），**覆盖判定改引 21-合规决策 的 [[Skill-CTrace-Runtime-GDPR-Conformance]]**（运行时 GDPR 合规执法，实测 ok）；本卡不单独计入 22 域隐私合规覆盖（X3 处置，2026-12-18）。
 
 
 ## ⑤ 商业价值评估
