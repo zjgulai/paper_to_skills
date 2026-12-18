@@ -912,6 +912,7 @@ def main():
                 "CARD-HASH-NEW": (lambda d: d[sid].__setitem__("hash_call_lines", [777])),
                 "CARD-CODE3-UNMAPPED": (lambda d: d[sid].__setitem__("code3_unmapped", True)),
                 "CARD-ROADMAP-NEW": (lambda d: d[sid].__setitem__("roadmap_absent", True)),
+                "CARD-STUB-NEW": (lambda d: d[sid].update({"placeholder_refs": 2, "deprecated": False})),
             }
             hit = []
             for tag, fn in inj.items():

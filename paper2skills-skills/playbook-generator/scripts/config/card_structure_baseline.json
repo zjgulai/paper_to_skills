@@ -71,6 +71,8 @@
  "roadmap_rule": "frontmatter 缺 roadmap_phase 的存量登记（值为成因）。补进去的值不是自定义标签：同一批卡（带 expert_seats、created 2026-12）带该字段的 210/210 全是 phase4，零方差，所以补字段只是补齐族内既有约定。不补的两类：stub_prod_sync＝空壳卡没有内容可承接生命周期声明；no_family_precedent＝2026-07/08/11 的老卡，无 expert_seats 同族可比。缺该字段会让站点雷达 D2 从 5 降到 3（page_shell._compute_skill_radar），新卡继续漏则直接 FAIL",
  "gap_slots": 1,
  "hash_cards": {},
+ "stub_cards": {},
+ "stub_rule": "正文含「见生产站点 / 已从生产站点同步」的 stable 卡（deprecated 留档豁免）。站点正文就是由本库投影的，这类语句没有第二数据源可兑，是空壳标记。存量登记，新增直接 FAIL；补完实体后 --write-baseline 收紧",
  "missing_cards": {
   "Skill-Navier-Stokes-Warehouse": [
    "⑤"

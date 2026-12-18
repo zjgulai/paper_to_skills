@@ -4,7 +4,7 @@ module: 06-增长模型
 topic: competitor-product-intelligence
 doc_type: knowledge
 roadmap_phase: phase2
-status: stable
+status: deprecated
 updated: 2024-01-15
 source: arxiv:1802.03426
 ---
@@ -13,6 +13,7 @@ source: arxiv:1802.03426
 
 > **领域**: WF-D 选品扫描 | **归属**: 06-增长模型 | **类型**: 综合萃取
 
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Competitor-New-Product-Detection]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 ## ① 算法原理
 
 > **论文**：Outlier Detection for Temporal Data with Applications to E-commerce Product Monitoring | **arXiv**：1802.03426

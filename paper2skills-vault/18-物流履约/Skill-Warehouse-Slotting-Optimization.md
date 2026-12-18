@@ -3,7 +3,7 @@ title: Warehouse Slotting Optimization — 仓库货位智能分配（拣货路�
 doc_type: knowledge
 module: 18-物流履约
 topic: warehouse-slotting-optimization
-status: stable
+status: deprecated
 created: 2026-07-17
 updated: 2026-07-17
 owner: self
@@ -14,6 +14,8 @@ expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=c
 ---
 
 # Skill-Warehouse-Slotting-Optimization
+
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Warehouse-Slotting-Optimization-Tag]] 实测覆盖（→24-标签工程，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 
 ## ① 算法原理
 

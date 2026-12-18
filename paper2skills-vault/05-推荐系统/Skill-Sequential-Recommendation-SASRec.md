@@ -3,7 +3,7 @@ title: Skill-Sequential-Recommendation-SASRec — SASRec 序列推荐
 doc_type: knowledge
 module: 05-推荐系统
 topic: sequential-recommendation-sasrec
-status: stable
+status: deprecated
 created: 2026-08-09
 updated: 2026-08-09
 owner: self
@@ -16,6 +16,7 @@ roadmap_phase: phase2
 > **论文**：Self-Attentive Sequential Recommendation | **年份**：2018
 > **领域**：05-推荐系统 | **类型**: 序列推荐
 
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Sequential-Recommendation-Transformer]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 ## ① 算法原理
 SASRec 用单向自注意力建模“最近买了什么，下一步最可能买什么”。其核心为 $Attention(Q,K,V)=softmax(QK^T/\sqrt{d})V$，并对未来位置做 mask，保证预测下一个商品时只看历史。它源于 NLP 的 Transformer，但迁移到母婴零售特别有效，因为宝宝月龄变化会让需求快速演进，近期购买序列比长期画像更有信息量。关键假设是：用户有足够长度的交互序列，且最近行为确实反映下一步需求。
 

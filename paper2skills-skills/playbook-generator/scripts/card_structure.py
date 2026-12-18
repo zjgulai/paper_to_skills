@@ -59,6 +59,13 @@ def _fm_keys(text):
 
 
 NUM = re.compile(r"\d+(?:[.,]\d+)?%?")
+# prod-sync 占位语句：站点正文就是从这些卡投影的，占位即空壳，不构成第二数据源。
+PLACEHOLDER = re.compile(r"见生产站点|已从生产站点同步")
+
+
+def placeholder_refs(text):
+    """正文里「见生产站点 / 已从生产站点同步」占位语句的处数（③ 里假 print 也算）。"""
+    return len(PLACEHOLDER.findall(text))
 
 
 def code3_block(text):
@@ -111,7 +118,10 @@ def header_only_numbers(text):
     i4 = re.search(r"(?m)^## [④⑤]", rest)
     visible = rest[:(i4.start() if i4 else len(rest))]
     out = []
-    for tok in sorted(set(NUM.findall(head))):
+    # 文献标识符不是测量值，先抹掉再取 token：DOI 全形（10.1016/j.xxx、10.1145/3797121）
+    # 与章节引用（§4.3）
+    head_no_ref = re.sub(r"\d{1,2}\.\d{4,5}/\S*|§\s*\d+\.\d+", " ", head)
+    for tok in sorted(set(NUM.findall(head_no_ref))):
         # 只认"像测量值"的记号（带小数点或百分号），日期/年份/页码这类不进这条账
         if not re.search(r"[.,]\d|%", tok) or re.fullmatch(r"\d{4}\.\d{4,5}", tok):
             continue   # 排除 arXiv 号，它不是测量值
@@ -172,7 +182,9 @@ def scan_card(text):
             "hash_call_lines": hash_lines,
             "hash_undetermined": hash_unknown,
             "code3_unmapped": unmapped,
-            "header_only_numbers": header_only_numbers(text)}
+            "header_only_numbers": header_only_numbers(text),
+            "placeholder_refs": placeholder_refs(text),
+            "deprecated": bool(re.search(r"(?m)^status\s*:\s*deprecated", _fm_text(text) or ""))}
 
 
 def scan(vault_dir=VAULT):
@@ -209,6 +221,12 @@ def summarize(scn, baseline=None):
     fm_new = {s: v for s, v in fm_bad.items() if s not in fm_declared}
     hash_declared = set((baseline or {}).get("hash_cards", {}))
     hash_new = {s: v for s, v in hashed.items() if s not in hash_declared}
+    # prod-sync 占位语句（「见生产站点」「已从生产站点同步」）：deprecated 卡留档豁免，
+    # 其余按棘轮管——存量登记，新增直接 FAIL（站点即本库投影，占位没有第二数据源可兑）。
+    stub = {sid: r.get("placeholder_refs", 0) for sid, r in scn.items()
+            if r.get("placeholder_refs", 0) and not r.get("deprecated")}
+    stub_declared = set((baseline or {}).get("stub_cards", {}))
+    stub_new = sorted(set(stub) - stub_declared)
     rp_declared = set((baseline or {}).get("roadmap_cards", {}))
     rp_new = sorted(set(roadmap) - rp_declared)
     stats = {
@@ -225,6 +243,8 @@ def summarize(scn, baseline=None):
         "code3_unmapped_cards": len(unmapped),
         "roadmap_absent_cards": len(roadmap),
         "roadmap_new": len(rp_new),
+        "stub_cards": len(stub),
+        "stub_new": len(stub_new),
     }
     errs = []
     # 层级错误容忍度恒为 0：它等于"内容在页面上整块消失"，不是可以登记的缺口
@@ -250,6 +270,11 @@ def summarize(scn, baseline=None):
     for sid in rp_new:
         errs.append(f"[CARD-ROADMAP-NEW] {sid} 的 frontmatter 缺 `{ROADMAP_KEY}`"
                     f"——未登记进基线，新增直接 FAIL（该字段影响站点雷达 D2：5 → 3）")
+    # prod-sync 占位语句（「见生产站点」「已从生产站点同步」）：deprecated 卡留档豁免，
+    # 其余按棘轮管——存量登记，新增直接 FAIL（站点即本库投影，占位没有第二数据源可兑）。
+    for sid in stub_new:
+        errs.append(f"[CARD-STUB-NEW] {sid} 正文仍有「见生产站点 / 已从生产站点同步」占位 {stub[sid]} 处"
+                    f"——站点即本库投影，占位没有第二数据源可兑；未登记进基线，新增直接 FAIL")
     hidden = {sid: r["header_only_numbers"] for sid, r in scn.items() if len(r["header_only_numbers"]) >= 2}
     warns = [f"[CARD-ANCHORS] {len(hidden)} 张卡的实测数字只写在首屏 blockquote（页面不投影该段），"
              f"线上看不到该卡最关键的那句话；例：" + "、".join(sorted(hidden)[:3]) +
@@ -287,6 +312,14 @@ def summarize(scn, baseline=None):
         if fixed_rp:
             warns.append(f"[CARD-ROADMAP-CLOSED] 基线里 {len(fixed_rp)} 张已补上 `{ROADMAP_KEY}`，建议 "
                          f"`card_structure.py --write-baseline` 收紧棘轮")
+        still_stub = sorted(stub_declared & set(stub))
+        if still_stub:
+            warns.append(f"[CARD-STUB-DECLARED] 已登记 prod-sync 占位卡 {len(still_stub)} 张"
+                         f"（棘轮：只降不升；新增计入 FAIL；例：{'、'.join(still_stub[:3])}）")
+        fixed_stub = sorted(stub_declared - set(stub))
+        if fixed_stub:
+            warns.append(f"[CARD-STUB-CLOSED] 基线里 {len(fixed_stub)} 张已补实体，建议 "
+                         f"`card_structure.py --write-baseline` 收紧棘轮")
     else:
         warns.append("[CARD-GAP] 无棘轮基线：跑 `card_structure.py --write-baseline` 固化当前缺口")
     return errs, warns, stats
@@ -298,6 +331,8 @@ def write_baseline(vault_dir=VAULT, path=BASELINE_F):
     fmb = {sid: r["frontmatter_missing"] for sid, r in scn.items() if r["frontmatter_missing"]}
     hashed = {sid: r["hash_call_lines"] for sid, r in scn.items() if r.get("hash_call_lines")}
     roadmap = {sid: r["roadmap_reason"] for sid, r in scn.items() if r.get("roadmap_absent")}
+    stub = {sid: r.get("placeholder_refs", 0) for sid, r in scn.items()
+            if r.get("placeholder_refs", 0) and not r.get("deprecated")}
     doc = {"generated_from": "card_structure.py",
            "frontmatter_cards": {k: fmb[k] for k in sorted(fmb)},
            "rule": "缺模块是内容缺口，按棘轮管：登记过的出 WARN，新增的直接 FAIL；"
@@ -314,6 +349,10 @@ def write_baseline(vault_dir=VAULT, path=BASELINE_F):
                            "新卡继续漏则直接 FAIL",
            "gap_slots": sum(len(v) for v in gap.values()),
            "hash_cards": {k: hashed[k] for k in sorted(hashed)},
+           "stub_cards": {k: stub[k] for k in sorted(stub)},
+           "stub_rule": "正文含「见生产站点 / 已从生产站点同步」的 stable 卡（deprecated 留档豁免）。"
+                        "站点正文就是由本库投影的，这类语句没有第二数据源可兑，是空壳标记。"
+                        "存量登记，新增直接 FAIL；补完实体后 --write-baseline 收紧",
            "missing_cards": {k: gap[k] for k in sorted(gap)}}
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:

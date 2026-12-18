@@ -6,7 +6,7 @@ doc_type: knowledge
 domain: 19-风控反欺诈
 skill_type: 综合萃取
 roadmap_phase: phase1
-status: stable
+status: deprecated
 updated: 2024-01-15
 source: arxiv:1712.02763
 ---
@@ -18,6 +18,7 @@ source: arxiv:1712.02763
 roadmap_phase: phase1
 ---
 
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Anomaly-Detection-Foundation-Model]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 ## ① 算法原理
 
 > **论文**：Isolation Forest: Isolation-Based Anomaly Detection | **arXiv**：1712.02763
