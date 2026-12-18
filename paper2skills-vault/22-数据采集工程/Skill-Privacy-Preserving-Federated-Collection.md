@@ -749,7 +749,7 @@ if __name__ == "__main__":
 
 ### 前置技能（Prerequisite）
 - [[Skill-Differential-Privacy-Fundamentals]] — 差分隐私基础理论与Laplace机制
-- [[Skill-Federated-Learning-Architecture]] — 联邦学习系统架构与梯度聚合
+- [[Skill-Federated-Learning-Privacy]] — 联邦学习系统架构与梯度聚合
 
 ### 延伸技能（Extends）
 - [[Skill-Homomorphic-Encryption-For-

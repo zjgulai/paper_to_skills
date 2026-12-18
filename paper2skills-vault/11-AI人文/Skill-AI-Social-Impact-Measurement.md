@@ -257,7 +257,7 @@ print(f"\n[✓] Skill-AI-Social-Impact-Measurement测试通过")
 ## ④ 技能关联
 - **前置**：[[Skill-AI-Ethics-Fairness-Audit]]、[[Skill-Data-Privacy-Compliance]]
 - **延伸**：[[Skill-XAI-Regulatory-Compliance]]、[[Skill-Responsible-AI-Governance]]
-- **可组合**：[[Skill-AI-Bias-Detection]] + [[Skill-AI-Social-Impact-Measurement]] = 完整AI伦理评估体系(适用于跨境电商全链路AI系统审查)
+- **可组合**：[[Skill-AI-Algorithmic-Bias-Audit]] + [[Skill-AI-Social-Impact-Measurement]] = 完整AI伦理评估体系(适用于跨境电商全链路AI系统审查)
 
 - 组合：与 [[Skill-VOC-Aspect-Sentiment-Extraction]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-Feature-Engineering]] 结合可增强跨域决策能力

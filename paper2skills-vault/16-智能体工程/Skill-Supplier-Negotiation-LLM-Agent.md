@@ -411,7 +411,7 @@ if __name__ == "__main__":
 
 - **前置（prerequisite）**：[[Skill-Agent-Safety-Guardrails]]（LLM智能体安全护栏）、[[Skill-Supply-Chain-Due-Diligence]]（供应商尽调基础）
 - **延伸（extends）**：[[Skill-Agent-Observability-Tracing]]（谈判过程可观测性追踪）、[[Skill-Supplier-Lead-Time-Buffer]]（谈判结果与交期缓冲联动）
-- **可组合（combinable）**：[[Skill-Tariff-FX-FBA-Cost-Dynamics]]（谈判目标价格由成本动态测算模型提供）、[[Skill-Competitive-Price-Intelligence]]（竞品价格情报支撑BATNA分析）
+- **可组合（combinable）**：[[Skill-Tariff-FX-FBA-Cost-Dynamics]]（谈判目标价格由成本动态测算模型提供）、[[Skill-Competitor-Price-Intelligence]]（竞品价格情报支撑BATNA分析）
 
 ## ⑤ 商业价值评估
 

@@ -614,9 +614,9 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **前置（prerequisite）**：[[Skill-Aspect-Sentiment-Analysis]]、[[Skill-Customer-Churn-Prediction]]
-- **延伸（extends）**：[[Skill-Emotion-Aware-LTV-Prediction]]、[[Skill-NPS-Prediction-Sentiment]]
-- **可组合（combinable）**：[[Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎]]（用户情绪→VOC标签全链路）、[[Skill-Personalized-Push-Notification]]（焦虑触发点+个性化内容推送）
+- **前置（prerequisite）**：[[Skill-VOC-Aspect-Sentiment-Extraction]]、[[Skill-Customer-Churn-Prediction]]
+- **延伸（extends）**：[[Skill-Emotion-Aware-LTV-Prediction]]、[[Skill-VOC-NPS-Retention-Predictor]]
+- **可组合（combinable）**：[[Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎]]（用户情绪→VOC标签全链路）、[[Skill-Push-Notification-Decision-Transformer]]（焦虑触发点+个性化内容推送）
 
 ## ⑤ 商业价值评估
 

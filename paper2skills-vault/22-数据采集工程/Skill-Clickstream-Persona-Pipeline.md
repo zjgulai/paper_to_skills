@@ -506,7 +506,7 @@ if __name__ == "__main__":
 
 ### 前置技能（Prerequisite）
 - [[Skill-Ecommerce-Data-Quality-Assessment]]：确保原始点击流数据质量 >99%，是 VQ-VAE 训练的基础
-- [[Skill-Feature-Engineering-For-Clickstream]]：点击事件特征提取（类目、价格、评分、行为等 8 维特征）
+- [[Skill-Feature-Engineering]]：点击事件特征提取（类目、价格、评分、行为等 8 维特征）
 
 ### 延伸技能（Extends）
 - [[Skill-TRACE-Clickstream-Embedding]]：从离散 Persona Token 进一步学习连续 Embedding，用于相似用户发现

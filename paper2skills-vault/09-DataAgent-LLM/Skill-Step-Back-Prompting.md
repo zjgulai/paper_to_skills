@@ -265,7 +265,7 @@ print("\n[✓] Skill-Step-Back-Prompting测试通过")
 
 - **前置（prerequisite）**：[[Skill-Multi-Step-Reasoning-BI]]、[[Skill-Tree-of-Thoughts-Planning]]
 - **延伸（extends）**：[[Skill-Query2Doc-Query-Expansion]]、[[Skill-Adaptive-RAG-Query-Routing]]
-- **可组合（combinable）**：[[Skill-RAG-Enhanced-Data-Analysis]]（抽象推理+RAG检索，复杂决策双保障）、[[Skill-Few-Shot-In-Context-Learning]]（原则提炼+少样本学习，加速新场景适配）
+- **可组合（combinable）**：[[Skill-RAG-Enhanced-Data-Analysis]]（抽象推理+RAG检索，复杂决策双保障）、[[Skill-In-Context-Learning-Tabular]]（原则提炼+少样本学习，加速新场景适配）
 
 ## ⑤ 商业价值评估
 

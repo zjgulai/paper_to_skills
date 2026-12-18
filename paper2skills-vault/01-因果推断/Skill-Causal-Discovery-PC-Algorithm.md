@@ -358,7 +358,7 @@ print("\n[✓] Skill-Causal-Discovery-PC-Algorithm测试通过")
 - **前置（prerequisite）**：[[Skill-AB-Experimental-Design]]（理解实验设计与观测数据的区别，为因果发现提供对比背景）
 - **前置（prerequisite）**：[[Skill-Correlation-Causation-Distinction]]（理解相关性与因果性的根本差异，PC算法的理论基础）
 - **延伸（extends）**：[[Skill-Causal-Forest-Effect-Estimation]]（PC算法发现因果结构后，用Causal Forest估计具体的因果效应大小）
-- **延伸（extends）**：[[Skill-Doubly-Robust-Estimation]]（PC算法确定变量关系后，用Doubly Robust做稳健的因果效应估计）
+- **延伸（extends）**：[[Skill-Doubly-Robust-Cross-Fitting]]（PC算法确定变量关系后，用Doubly Robust做稳健的因果效应估计）
 - **可组合（combinable）**：[[Skill-Marketing-Mix-Modeling]] + PC算法：PC算法识别营销渠道间的因果结构（如广告→销量→退货率），MMM在此结构基础上估计各渠道的贡献度，形成"因果发现→结构优化→效应量化"的完整闭环
 
 ---

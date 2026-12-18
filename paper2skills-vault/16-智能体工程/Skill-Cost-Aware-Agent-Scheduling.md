@@ -471,14 +471,14 @@ if __name__ == '__main__':
 - [[Skill-LLM-Token-Optimization]]：理解 token 消耗与成本的关系
 
 **延伸技能（Extends）**：
-- [[Skill-Multi-Model-Orchestration]]：在单个 Agent 中协调多个模型的调用
-- [[Skill-Agent-Performance-Monitoring]]：监控路由决策的准确率与成本效益
+- [[Skill-CASTER-Context-Aware-Model-Routing]]：在单个 Agent 中协调多个模型的调用
+- [[Skill-Agent-Observability-Tracing]]：监控路由决策的准确率与成本效益
 
 **可组合技能（Combinable）**：
 - [[Skill-Context-Compression]]：两个成本优化维度的组合
   - 场景：先用 Context-Compression 减少输入 token（20% 节省），再用 Cost-Aware-Routing 选择最优模型（70% 节省），叠加效果可达 **80% 成本节省**
 - [[Skill-Agent-Fault-Tolerance]]：当 SLM 分类错误时，自动升级至 Medium/LLM，确保服务质量
-- [[Skill-DAG-Task-Decomposition]]：将复杂查询分解为多个子任务，各自独立路由
+- [[Skill-DAG-Task-Decomposition-Planning]]：将复杂查询分解为多个子任务，各自独立路由
 
 ---
 

@@ -490,7 +490,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 **前置技能**：
-- [[Skill-Competitor-ASIN-Reverse-Analysis]] — 提供竞品关键词库，是 SEO 植入的数据源
+- [[Skill-Competitor-Keyword-Gap-Analysis]] — 提供竞品关键词库，是 SEO 植入的数据源
 - [[Skill-Review-Pain-Point-Mining]] — 挖掘差评高频词，驱动 Bullet 动态优化
 
 **延伸技能**：
@@ -498,7 +498,7 @@ if __name__ == "__main__":
 - [[Skill-AB-Experimental-Design]] — 对生成的新版 Bullet 进行 A/B 测试验证 CVR 提升
 
 **可组合场景**：
-- **组合 1**：[[Skill-Competitor-ASIN-Reverse-Analysis]] + 本 Skill + [[Skill-AB-Experimental-Design]]
+- **组合 1**：[[Skill-Competitor-Keyword-Gap-Analysis]] + 本 Skill + [[Skill-AB-Experimental-Design]]
   - 场景：竞品关键词提取 → AI 生成新 Listing → A/B 测试验证 → 迭代优化
   - 周期：7 天完成一轮优化，月均 4 轮，年化 ROI 400%+
 

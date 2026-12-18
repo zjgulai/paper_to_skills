@@ -425,17 +425,17 @@ if __name__ == '__main__':
 ## ④ 技能关联
 
 **前置技能**（Prerequisite）：
-- [[Skill-Feature-Engineering-For-Ecommerce]]：需要提取用户年龄、账户属性、时间戳等基础特征
+- [[Skill-Feature-Engineering]]：需要提取用户年龄、账户属性、时间戳等基础特征
 - [[Skill-Imbalanced-Data-Handling]]：虚假评论通常占比 <5%，需要处理类不平衡问题
 
 **延伸技能**（Extends）：
-- [[Skill-Graph-Neural-Network-Fundamentals]]：本 Skill 是 GNN 在电商风控的具体应用，可进一步学习更复杂的图卷积架构
+- [[Skill-GNN-Foundations]]：本 Skill 是 GNN 在电商风控的具体应用，可进一步学习更复杂的图卷积架构
 - [[Skill-Anomaly-Detection-Ensemble]]：可将 GNN 异常分数与 Isolation Forest、Local Outlier Factor 等集成，提升检测稳健性
 
 **可组合技能**（Combinable）：
 - [[Skill-AGRS-Aspect-Guided-Review-Summarization]]：先用本 Skill 过滤虚假评论，再对真实评论进行方面级摘要，提升摘要质量
 - [[Skill-LLM-Review-Sentiment-Classification]]：将虚假评论检测结果作为置信度权重，输入到 LLM 情感分类，降低虚假评论对情感分析的污染
-- [[Skill-Seller-Credit-Score-Prediction]]：将虚假评论检测结果作为特征，预测卖家信用评分变化趋势
+- [[Skill-Supply-Chain-Finance-Risk-Modeling]]：将虚假评论检测结果作为特征，预测卖家信用评分变化趋势
 
 ---
 

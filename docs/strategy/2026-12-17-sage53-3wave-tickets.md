@@ -119,3 +119,22 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - 统一门禁（R37 合并 + R38 补强 + 口径修正后）：build **1724 Skills / 25 Domains / 12378 Edges**；baseline 重建 `artifacts/taxonomy-baseline-2026-12-18.json`；validate **PASS**（59 节点 / 59 词表 / 27 金标准，仅 HR7-REVIEW 与 CARD-* 既有 WARN）；lint Links OK；contract-tests 470 passed + 202 subtests；doctor 零错（markdown/ast/domains 全空，deps 仅两条既有豁免）；`git diff --check` 干净。
 - 权威复验：改用仓库自带的 `verify_reproducibility.py`（正是它的口径才叫定盐）对本轮 37 张改动卡复跑，**37/37 通过**（含 AST 层内建 `hash()` 零命中检查）。
 - 补强批登记的既有缺陷（本轮不修，转 X 票）：U-1 EVT 卡 ④ 的 `Skill-Hardware-Engineering-Requirement-Tolerance-Review` 相对链接指向 04-供应链/，本目录解析不到；U-14 同类链接问题；U-3 原卡 `max_total_change_ratio` 等比缩放后再归一化会把总变动推回 15% 之上；U-6 的 ② 场景A 与 ⑤ 场景1 触达频次口径互斥（48-72万 vs 8-12万），致 ps 句"年化避损$9.6万"与正文量级不符。
+
+## R39 执行记录（2026-12-18 · 连通债 + X1 回填批）
+
+> 非新立卡批：53 席 P0/P1/P2 共 64 卡已随 R32–R38 全部落地，本批清库内存量债并回填 X1。
+
+- **补尺**：新增 `check_wikilink_ratchet.py`（存量冻结进 `artifacts/wikilink-ratchet-2026-12-18.json`，`--ratchet` 只拦新增、只降不升），挂进 `make lint`（`lint-wikilinks`）。`check_internal_links.py` 只查已构建的 playbook，vault 里 263 条悬空 `[[Skill-*]]` 此前无人看守，是每轮被重新制造的根因。
+- **6 张坏 frontmatter 修复**：`title:` 值里的裸冒号/竖线不是合法 YAML，strict 解析器读不到它们的键。给 4 张的 title 与 N-BEATS 的 source 补引号，6/6 恢复可解析。
+- **1 张「ok 但未入 biz_map」入账**：`Skill-Query-Intent-Classification-Routing` 补 `bvs/CO-03/AGT-022` 条目；`Skill-Live-Stream-Conversion-Predictor` 的 prod-sync 占位 ps 一句（"内容制作成本降低60%"与正文直播转化率预测机制无关）按卡内实测口径重写。biz_map 1713→1714、ps_override 1708→1709。
+- **X1 expert_seats 回填（你批准的折中口径）**：只回填 `role_basis=confirmed 且 role_node≠UNMAPPED` 的 biz_map 条目，UNMAPPED（530 条）与 `role_basis=none` 一律不碰。681 张卡 frontmatter 新增 `expert_seats` + `expert_seats_source`（来源写死为派生口径，站点生成器可区分派生与显式绑定，不把 fallback 冒充已确认席位）。已有显式 seat 且含该席位的 12 张、卡内 seat 与 fallback 冲突的 14 张均未覆盖。
+- **连通债三分诊**：101 卡 / 263 悬空目标，9 片并行改链——**retarget 104 / missing 72 / ambiguous 88**，改后实测 160 条悬空，棘轮基线重冻 160。`missing` 72 个目标进后续选题清单（`tmp/scratch/r39-missing-candidates.json`）；`ambiguous` 88 个保留原链接、逐条列候选与卡点，留待人工裁定。
+- 门禁：build **1724 Skills / 12522 Edges**；validate **PASS**；lint Links/Design-tokens/Wikilinks OK；doctor 零错；`git diff --check` 干净；contract-tests 待收。
+- 提交：R39-1 补尺与元数据合规 → R39-2 X1 回填（681 卡，其中 24 张双料含改链行已注明）→ R39-3 纯改链 38 卡 + 棘轮基线重冻 160。
+
+## 待办（跨轮）
+
+- **X2**：15+ 处错误路径/卡名（两轮审查登记）——部分已随 R39 改链消解，余量待核。
+- **X3**：`22/Skill-Privacy-GDPR-CCPA-Collection` stub 处置（覆盖判定改引 21/CTrace，stub 标 deprecated 或补全）。
+- **X4**：「七维」口径与 DUTY-AGT-047-01 五项明细对齐。
+- **ambiguous 88 条**人工裁定；**missing 72 目标**按优先级进选题（多数无文献族，按 ADR 红线 4 不立题）。

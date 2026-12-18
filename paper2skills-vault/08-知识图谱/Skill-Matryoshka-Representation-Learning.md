@@ -336,7 +336,7 @@ if __name__ == "__main__":
 
 - **前置（prerequisite）**：[[Skill-Embedding-Fundamentals]]（嵌入向量基础）、[[Skill-Dense-Passage-Retrieval]]（密集检索基础）、[[Skill-Contrastive-Learning-Ecommerce]]（对比学习框架）
 - **延伸（extends）**：[[Skill-BGE-M3-Multilingual-Embedding]]（多语言嵌入压缩）、[[Skill-HNSW-ANN-Vector-Index-Engineering]]（近似最近邻索引优化）、[[Skill-Product-Quantization-Vector-Compression]]（乘积量化压缩）
-- **可组合（combinable）**：[[Skill-LLMLingua-Context-Compression]]（嵌入压缩+上下文压缩双重降本）、[[Skill-Mobile-Edge-Inference-Optimization]]（移动端边缘推理优化）
+- **可组合（combinable）**：[[Skill-LLMLingua-Context-Compression]]（嵌入压缩+上下文压缩双重降本）、[[Skill-Model-Compression-Edge-Deployment]]（移动端边缘推理优化）
 
 ## ⑤ 商业价值评估
 

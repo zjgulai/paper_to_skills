@@ -300,7 +300,7 @@ print("[✓] Shopify Landing Page CRO 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [[Skill-AB-Testing-Statistical-Power]]：A/B测试基础，理解统计显著性
+- [[Skill-Power-Analysis-Sample-Size]]：A/B测试基础，理解统计显著性
 - [[Skill-User-Funnel-Analysis]]：漏斗分析，识别落地页的流失节点
 
 ### 延伸技能

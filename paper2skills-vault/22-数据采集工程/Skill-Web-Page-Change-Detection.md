@@ -530,7 +530,7 @@ if __name__ == "__main__":
   - 组合场景：变化检测识别出的商品卡片变化（图片、描述、属性），输入到质量评分模型，自动判定是否为低质变化（如错误的图片替换），触发人工审核
   - 产出：质量异常预警，准确率 97.3%
 
-- **[[Skill-Inventory-Prediction]] + [[Skill-Web-Page-Change-Detection]]**
+- **[[Skill-JointSalesInventory-Forecasting-MultiTask]] + [[Skill-Web-Page-Change-Detection]]**
   - 组合场景：库存变化检测提供真实库存变化时间序列，作为库存预测模型的输入特征，提升预测精度
   - 产出：库存预测 MAPE 从 18% 降至 8.2%
 

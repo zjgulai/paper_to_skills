@@ -368,7 +368,7 @@ print("=" * 60)
 ## ④ 技能关联
 
 - **前置（prerequisite）**：[[Skill-AI-Ethics-Fairness-Audit]] | [[Skill-GDPR-Data-Protection-Framework]]
-- **延伸（extends）**：[[Skill-XAI-Regulatory-Compliance]] | [[Skill-Algorithm-Bias-Detection]]
+- **延伸（extends）**：[[Skill-XAI-Regulatory-Compliance]] | [[Skill-AI-Algorithmic-Bias-Audit]]
 - **可组合（combinable）**：[[Skill-Amazon-A9-Algorithm-Optimization]]（组合场景：在确保合规的前提下优化推荐算法性能）| [[Skill-Cross-Border-Risk-Management]]（组合场景：将AI合规风险纳入跨境电商整体风险框架）
 
 - 组合：与 [[Skill-VOC-Aspect-Sentiment-Extraction]] 结合可增强跨域决策能力

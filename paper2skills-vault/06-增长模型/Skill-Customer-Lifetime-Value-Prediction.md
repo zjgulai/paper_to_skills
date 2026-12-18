@@ -239,7 +239,7 @@ if __name__ == "__main__":
 - **前置**：[[Skill-Customer-Churn-Prediction]]（"存活到第 k 期"是订阅场景的分段依据）
 - **可组合**：[[Skill-Bayesian-MMM-Action-Plan-Generator]]（CLV 分段结果作为预算上限输入）
 - **可组合**：[[Skill-User-LTV-Financial-Bridge]]（同一篇 OptDist 论文的财务侧承接：分段 P50/P90 进季度营收预测桥）
-- **延伸**：[[Skill-Subscription-Lifecycle-Rhythm]]（婴儿月龄时钟可作分段变量，替代纯行为分位）
+- **延伸**：[[Skill-Infant-Lifecycle-Purchase-Rhythm]]（婴儿月龄时钟可作分段变量，替代纯行为分位）
 
 ---
 
