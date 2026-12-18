@@ -30,6 +30,8 @@ print("[✓] Skill-Counterfeit-Detection-Supply-Chain 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-IP-Infringement-Risk-Scan]] — 同问题族：假货与侵权共用权利人证据链与扫描入口
+- [[Skill-Hash-Chained-Source-Document-Audit-Trail]] — 可组合：哈希链审计即本卡区块链溯源层的落地件
 
 ## ⑤ 商业价值评估
 

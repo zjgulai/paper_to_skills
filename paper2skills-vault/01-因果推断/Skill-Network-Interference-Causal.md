@@ -33,6 +33,8 @@ print("[✓] Skill-Network-Interference-Causal 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **延伸（extends）**：[[Skill-Interference-Spillover-Correction]] — 聚类随机与溢出校正是落地纠偏手段
+- **可组合（combinable）**：[[Skill-KOL-ROI-Causal-Attribution]] — KOL 带货需先扣 peer effect 再估增量 ROI
 
 ## ⑤ 商业价值评估
 

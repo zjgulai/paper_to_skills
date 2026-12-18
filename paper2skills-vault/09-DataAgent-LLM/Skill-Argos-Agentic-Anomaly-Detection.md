@@ -632,6 +632,7 @@ python anomaly_detector.py
 - [Skill-AdaNEN-Streaming-Classifier](paper2skills-vault/07-NLP-VOC/Skill-AdaNEN-Streaming-Classifier.md) — 流式分类与实时异常检测结合
 - [Skill-ALCHEmist-Weak-Supervision](paper2skills-vault/07-NLP-VOC/Skill-ALCHEmist-Weak-Supervision.md) — 弱监督标签生成可作为Argos的ground-truth来源
 - [Skill-DeepAnalyze-Autonomous-Data-Science-Agent](Skill-DeepAnalyze-Autonomous-Data-Science-Agent.md) — 异常检测触发后自动生成深度分析报告
+- [[Skill-LLM-KPI-Anomaly-Explanation]] — 检出异常后接 LLM 生成业务解释与动作
 
 ### 扩展方向
 - **+ 根因分析Agent** → 检测到异常后自动归因（如"退货率异常升高 -> 某SKU质量问题"）

@@ -30,6 +30,9 @@ print("[✓] Skill-MemGPT-Virtual-Context-Management 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-MemoryOS-Agent-Memory-Management]] — 同为分层内存调度，分页思想的操作系统级延伸
+- [[Skill-A-MEM-Agentic-Memory-System]] — 智能体记忆组织方案，可替换分页层组合使用
+
 
 ## ⑤ 商业价值评估
 

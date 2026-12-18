@@ -386,6 +386,7 @@ if __name__ == "__main__":
 
 **前置技能**：
 - [[Skill-Streaming-VOC-Mining]] — 社交媒体流式数据采集与消费者心声提取，为语义漂移监测提供数据基础
+- [[Skill-Data-Drift-Detection]] — 前置：概念漂移检测的双轨监控是本卡语义漂移评分的通用底座
 
 **延伸技能**：
 - [[Skill-Zero-Bid-Traffic-Hijacking]] — 将新兴关键词的自然流量红利最大化，结合竞价策略实现流量垄断

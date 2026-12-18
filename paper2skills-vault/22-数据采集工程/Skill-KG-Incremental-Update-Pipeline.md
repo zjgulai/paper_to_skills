@@ -30,6 +30,8 @@ print("[✓] Skill-KG-Incremental-Update-Pipeline 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Knowledge-Graph-Auto-Update]] — 同问题族：图谱自动更新的构建侧，本卡是其流水线化
+- [[Skill-Web-Page-Change-Detection]] — 前置：页面变更检测是实体变更事件的触发源
 
 ## ⑤ 商业价值评估
 

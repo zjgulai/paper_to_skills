@@ -30,6 +30,8 @@ print("[✓] Skill-Review-QA-Extraction 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-LLM-Review-Structured-Extraction]] — 前置：同走评论结构化拆解，复用其 JSON 抽取管线
+- [[Skill-InstructUIE-Unified-Information-Extraction]] — 可组合：统一指令抽取框架直接承载 Q/A 槽位抽取
 
 ## ⑤ 商业价值评估
 

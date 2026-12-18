@@ -33,6 +33,8 @@ print("[✓] Skill-Cross-Platform-User-Identity-Resolution 已从生产站点同
 
 ## ④ 技能关联
 
+- [[Skill-Privacy-Safe-Identity-Resolution]] — 前置：MPC+差分隐私给出合规的跨平台 ID 对齐法
+- [[Skill-Cleanroom-Audience-Collaboration]] — 可组合：统一 ID 后进洁净室做品牌×平台人群匹配
 
 ## ⑤ 商业价值评估
 

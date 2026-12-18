@@ -33,6 +33,9 @@ print("[✓] Skill-Warehouse-Slotting-Optimization 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Warehouse-Location-Optimization]] — 同为 P-median 选址建模，求解器可直接复用
+- [[Skill-JointPicking-OrderBatching-Picking-Heuristics]] — 下游拣货批次，货位收益靠拣货距离验证
+
 
 ## ⑤ 商业价值评估
 

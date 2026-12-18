@@ -33,6 +33,8 @@ print("[✓] Skill-LLM-Experiment-Hypothesis 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-AB-Experimental-Design]] — 假设须落成可执行实验设计才能排期
+- **可组合（combinable）**：[[Skill-LLM-Assisted-CUPED-Covariate-Selection]] — 同属 LLM 辅助实验链路，假设生成后接协变量选择
 
 ## ⑤ 商业价值评估
 

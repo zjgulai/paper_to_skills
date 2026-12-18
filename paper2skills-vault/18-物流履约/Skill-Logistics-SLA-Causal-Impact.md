@@ -33,6 +33,9 @@ print("[✓] Skill-Logistics-SLA-Causal-Impact 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-DiD-Difference-in-Differences]] — 前置方法：本卡所用 DiD 估计技术本体
+- [[Skill-Delivery-Promise-Optimization]] — 同一时效承诺主题，其输出即本卡的干预变量
+
 
 ## ⑤ 商业价值评估
 

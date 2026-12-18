@@ -720,3 +720,5 @@ print("[✓] Cold Start Product Recomm 测试通过")
 
 ### 可组合
 - [Skill-Matrix-Factorization](../05-推荐系统/Skill-Matrix-Factorization.md) — 热启动 SKU 用 MF，冷启动 SKU 用元学习，二者互补
+- [[Skill-CSDM-Diffusion-ColdStart]] — 扩散模型造伪交互，与 LLM 模拟互补
+- [[Skill-Cross-Border-Cold-Start-Forecast]] — 冷启动需求预测为推荐提供先验热度

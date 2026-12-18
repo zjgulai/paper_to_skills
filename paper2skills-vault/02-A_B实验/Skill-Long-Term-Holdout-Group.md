@@ -30,6 +30,8 @@ print("[✓] Skill-Long-Term-Holdout-Group 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-Long-Horizon-Experiment-Effect]] — 新奇/学习效应即遗留效应，先量化才设保留组
+- **可组合（combinable）**：[[Skill-Interference-Spillover-Correction]] — 长期共存组放大组间外溢，需干扰校正
 
 ## ⑤ 商业价值评估
 

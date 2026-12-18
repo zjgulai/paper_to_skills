@@ -30,6 +30,8 @@ print("[✓] Skill-Multi-KB-Federated-Reasoning 已从生产站点同步")
 
 ## ④ 技能关联
 
+- 前置技能：[[Skill-Entity-Resolution-KG-Dedup]] — 跨库联邦前必须先做实体对齐与去重
+- 可组合：[[Skill-Knowledge-Conflict-Detection-LLM]] — 多库结论冲突需先检测再裁决
 
 ## ⑤ 商业价值评估
 

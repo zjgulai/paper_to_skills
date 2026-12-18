@@ -32,6 +32,8 @@ print("[✓] Skill-Privacy-GDPR-CCPA-Collection 已从生产站点同步")
 
 本卡为 prod-sync 存根（card_integrity=stub_prod_sync），**覆盖判定改引 21-合规决策 的 [[Skill-CTrace-Runtime-GDPR-Conformance]]**（运行时 GDPR 合规执法，实测 ok）；本卡不单独计入 22 域隐私合规覆盖（X3 处置，2026-12-18）。
 
+- [[Skill-Privacy-Compliant-Data-Collection-GDPR-CCPA]] — 同主题正式卡，本卡内容已由它承接
+
 
 ## ⑤ 商业价值评估
 

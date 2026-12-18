@@ -30,6 +30,9 @@ print("[✓] Skill-ML-Pipeline-Observability 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Data-Drift-Detection]] — 漂移检测提供判据，本卡负责接入管道实时告警
+- [[Skill-Schema-Evolution-Data-Contract]] — 上游 schema 变更是漂移主因，契约校验在前、监控兜底
+
 
 ## ⑤ 商业价值评估
 

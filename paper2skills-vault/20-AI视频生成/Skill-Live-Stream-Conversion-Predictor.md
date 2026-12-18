@@ -30,6 +30,8 @@ print("[✓] Skill-Live-Stream-Conversion-Predictor 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Live-Commerce-Stream-Algorithm]] — 前置：平台实时排名决定在线人数走势，是本卡预测输入
+- [[Skill-Video-Sentiment-Analysis-VOC]] — 前置：弹幕/评论情感分是本卡情绪特征的来源
 
 ## ⑤ 商业价值评估
 

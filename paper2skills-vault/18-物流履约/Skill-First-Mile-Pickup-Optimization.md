@@ -33,6 +33,9 @@ print("[✓] Skill-First-Mile-Pickup-Optimization 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-First-Mile-Pickup-Route-Optimization]] — 同为首公里取货路径问题，侧重路线求解可互为对照
+- [[Skill-Real-Time-Fleet-Dynamic-Routing]] — 动态车队调度，把静态 VRPTW 扩展到实时派单
+
 
 ## ⑤ 商业价值评估
 

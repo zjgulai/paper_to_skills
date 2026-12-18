@@ -30,6 +30,8 @@ print("[✓] Skill-Ranking-Interleaving-AB 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-Power-Analysis-Sample-Size]] — 混排的灵敏度优势要用样本量对比说明
+- **可组合（combinable）**：[[Skill-Position-Bias-Debiasing-Rec]] — 靠点击判优必须先消除位次偏差
 
 ## ⑤ 商业价值评估
 

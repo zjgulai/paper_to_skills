@@ -33,6 +33,11 @@ print("[✓] Skill-Time-Series-Pretraining-Foundation 已从生产站点同步")
 
 ## ④ 技能关联
 
+### 前置技能
+- [[Skill-Time-Series-Forecasting]] — 先懂传统预测的数据饥渴才理解预训练价值
+
+### 延伸技能
+- [[Skill-TimesFM-Cross-Category-Demand-Transfer]] — 预训练权重跨品类迁移到新 SKU 需求
 
 ## ⑤ 商业价值评估
 

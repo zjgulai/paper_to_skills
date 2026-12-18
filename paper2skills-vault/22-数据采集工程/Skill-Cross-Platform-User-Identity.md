@@ -33,6 +33,8 @@ print("[✓] Skill-Cross-Platform-User-Identity 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-HGNN-Cross-Device-Matching]] — 同问题族：跨设备同人识别的异构图匹配方法
+- [[Skill-Clickstream-Persona-Pipeline]] — 延伸：统一身份后点击流才可按人聚合为 Persona
 
 ## ⑤ 商业价值评估
 

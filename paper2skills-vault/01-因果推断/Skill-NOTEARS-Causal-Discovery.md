@@ -30,6 +30,8 @@ print("[✓] Skill-NOTEARS-Causal-Discovery 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-Causal-Discovery-PC-Algorithm]] — PC 的离散搜索是被连续化替代的基线
+- **延伸（extends）**：[[Skill-LLM-Causal-Graph-Prior]] — LLM 先验可作 NOTEARS 的边约束与初始化
 
 ## ⑤ 商业价值评估
 

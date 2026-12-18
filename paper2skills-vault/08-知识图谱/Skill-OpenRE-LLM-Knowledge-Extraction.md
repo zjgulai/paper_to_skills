@@ -30,6 +30,8 @@ print("[✓] Skill-OpenRE-LLM-Knowledge-Extraction 已从生产站点同步")
 
 ## ④ 技能关联
 
+- 对照技能：[[Skill-DocRE-Document-Level-Relation-Extraction]] — 同抽关系，DocRE 限预定义类型
+- 延伸技能：[[Skill-iText2KG-Schema-Free-KG-Induction]] — 抽取出的三元组直接进 schema-free 构图
 
 ## ⑤ 商业价值评估
 

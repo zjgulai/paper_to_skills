@@ -33,6 +33,8 @@ print("[✓] Skill-Doubly-Robust-Cross-Fitting 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-Propensity-Score-Matching-QuasiExp]] — 倾向得分 e(x) 是 DR 估计的半个模型
+- **可组合（combinable）**：[[Skill-DML-Cohort-Causal-Effect]] — 共用交叉拟合与正交化，DR 再加结果模型保险
 
 ## ⑤ 商业价值评估
 

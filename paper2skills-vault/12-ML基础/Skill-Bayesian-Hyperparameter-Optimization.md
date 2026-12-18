@@ -30,6 +30,11 @@ print("[✓] Skill-Bayesian-Hyperparameter-Optimization 已从生产站点同步
 
 ## ④ 技能关联
 
+### 前置技能
+- [[Skill-Hyperparameter-Optimization]] — 网格/随机搜索是贝叶斯法的成本对照基线
+
+### 可组合
+- [[Skill-AutoML-Pipeline-Design]] — 贝叶斯调参是 AutoML 流水线的核心组件
 
 ## ⑤ 商业价值评估
 

@@ -30,6 +30,8 @@ print("[✓] Skill-RAG-CoT-Interleaved-Reasoning 已从生产站点同步")
 
 ## ④ 技能关联
 
+- 前置技能：[[Skill-DeepRAG-Step-by-Step-Retrieval]] — 逐步检索是交错推理的检索侧基础
+- 可组合：[[Skill-HippoRAG-Multi-Hop-Reasoning-Retrieval]] — 多跳图检索为每一步补上下文
 
 ## ⑤ 商业价值评估
 

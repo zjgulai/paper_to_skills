@@ -30,6 +30,11 @@ print("[✓] Skill-TableRAG-Structured-Data-Retrieval 已从生产站点同步")
 
 ## ④ 技能关联
 
+### 前置技能
+- [[Skill-Multimodal-Table-Understanding]] — 跨单元格推理是表格检索要解决的下游难题
+
+### 可组合
+- [[Skill-Hybrid-SQL-Vector-RAG]] — 精确过滤走 SQL、语义匹配走向量，同问题族
 
 ## ⑤ 商业价值评估
 

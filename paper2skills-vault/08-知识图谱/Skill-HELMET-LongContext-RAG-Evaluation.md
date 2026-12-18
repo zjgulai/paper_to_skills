@@ -30,6 +30,8 @@ print("[✓] Skill-HELMET-LongContext-RAG-Evaluation 已从生产站点同步")
 
 ## ④ 技能关联
 
+- 对照技能：[[Skill-RAGAS-RAG-Evaluation-Framework]] — 同为 RAG 评测，RAGAS 偏检索质量指标
+- 可组合：[[Skill-LongRAG-Long-Context-Hybrid]] — 长上下文混合策略正是 HELMET 的被测对象
 
 ## ⑤ 商业价值评估
 

@@ -33,6 +33,8 @@ print("[✓] Skill-Causal-Forest-HTE-Experiment 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-AB-Experimental-Design]] — 随机化与样本量达标是挖 HTE 的前提
+- **可组合（combinable）**：[[Skill-Heterogeneous-Treatment-Effect-XLearner]] — 与 X-Learner 交叉校验 CATE 排序一致性
 
 ## ⑤ 商业价值评估
 

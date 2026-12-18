@@ -30,6 +30,9 @@ print("[✓] Skill-Budget-Reforecast-Rolling 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Forecast-to-PL-Bridge]] — 再预测要经 P&L 桥才能转成预算差异与归因
+- [[Skill-Operating-Cash-Flow-Forecast]] — 共用滚动预测链路，输出喂给现金缺口测算
+
 
 ## ⑤ 商业价值评估
 

@@ -101,6 +101,7 @@ if __name__ == "__main__":
 - **前置输入**：消费者需求与 VOC 聚类（`07-NLP-VOC`）
 - **下游协同**：[Skill-DFM-BOM-Material-Reliability-Analysis](../04-供应链/Skill-DFM-BOM-Material-Reliability-Analysis.md)（人机定型后转入结构与 BOM 可制造性分析）
 - **合规联动**：产品准入与隐私合规审查（`21-合规决策`）
+- **上游同族**：[[Skill-User-Journey-Friction-Industrial-Design-Brief]] — 其 ID Brief 的摩擦矩阵即本卡待验证指标
 
 ## ⑤ 商业价值评估
 

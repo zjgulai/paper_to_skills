@@ -30,6 +30,8 @@ print("[✓] Skill-Interleaving-Ranking-AB-Test 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-AB-Experimental-Design]] — 懂分组 AB 才知混排为何省流量
+- **延伸（extends）**：[[Skill-NeuralNDCG-Learning-to-Rank]] — 混排比较的正是 LTR 产出的排序
 
 ## ⑤ 商业价值评估
 

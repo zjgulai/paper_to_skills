@@ -87,19 +87,22 @@ _RELATIONS_HEADING = re.compile(
 
 
 def _relations_section(content: str) -> str | None:
-    """Body of the Skill Relations section, or None when the section is absent.
+    """Union of all Skill Relations section bodies, or None when none exists.
 
     Old English-headed cards ("## ⑥ Skill Relations") were misclassified as
     missing because the check only matched the literal 技能关联 anywhere in the file.
+    Some cards carry two relation sections (技能关系 at ④ + a 技能关联 block appended
+    after 参考论文); counting only the first under-reported their links.
     """
-    m = _RELATIONS_HEADING.search(content)
-    if not m:
-        return None
-    # 节内容常用 ### 子标题（前置技能/延伸技能/可组合），只在同级或更高
-    # 级标题处截断，否则第一节子标题就把内容切没了。
-    level = len(m.group(0)) - len(m.group(0).lstrip("#"))
-    nxt = re.search(rf"^#{{1,{level}}}\s", content[m.end():], re.M)
-    return content[m.end(): m.end() + nxt.start()] if nxt else content[m.end():]
+    bodies: list[str] = []
+    pos = 0
+    while (m := _RELATIONS_HEADING.search(content, pos)):
+        level = len(m.group(0)) - len(m.group(0).lstrip("#"))
+        nxt = re.search(rf"^#{{1,{level}}}\s", content[m.end():], re.M)
+        end = m.end() + (nxt.start() if nxt else len(content[m.end():]))
+        bodies.append(content[m.end():end])
+        pos = end
+    return "\n".join(bodies) if bodies else None
 
 
 def _relations_status(skill_file: Path) -> str:

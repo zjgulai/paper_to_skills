@@ -30,6 +30,8 @@ print("[✓] Skill-Synthetic-Control-ML-Enhanced 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-DiD-Difference-in-Differences]] — SCM 是 DiD 的多供体加权推广
+- **可组合（combinable）**：[[Skill-Causal-Time-Series-CausalImpact]] — 单市场时序用 CausalImpact，多市场对照用 SCM
 
 ## ⑤ 商业价值评估
 

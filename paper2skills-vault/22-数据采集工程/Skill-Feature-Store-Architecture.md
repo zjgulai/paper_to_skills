@@ -30,6 +30,8 @@ print("[✓] Skill-Feature-Store-Architecture 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Realtime-Feature-Collection]] — 前置：在线特征采集是特征库的写侧来源与时效保障
+- [[Skill-Schema-Evolution-Data-Contract]] — 可组合：特征契约版本化，防下游训练/推理静默错列
 
 ## ⑤ 商业价值评估
 

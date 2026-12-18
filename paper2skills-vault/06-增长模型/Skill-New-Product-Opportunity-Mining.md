@@ -674,6 +674,7 @@ print("[✓] New Product Opportunity M 测试通过")
 ---
 
 - **可组合（combinable）**：[[Skill-BERT-SRL-Event-Frame-Extraction]]（VOC事件框架可直接喂给新品机会挖掘）
+- [[Skill-Product-Opportunity-Scoring]] — 同为新品机会多维打分，成功概率可作其输入维度
 ## ⑤ 业务价值评估
 
 | 维度 | 评估 |

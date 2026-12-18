@@ -30,6 +30,11 @@ print("[✓] Skill-RAG-vs-Finetuning-Decision-Framework 已从生产站点同步
 
 ## ④ 技能关联
 
+### 前置技能
+- [[Skill-Modular-RAG-Architecture]] — 决策前提是先看清检索侧可改造的模块空间
+
+### 可组合
+- [[Skill-RAGAS-RAG-Evaluation-Framework]] — 用四维质量指标量化两条路线的实际差距
 
 ## ⑤ 商业价值评估
 

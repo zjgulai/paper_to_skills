@@ -33,6 +33,9 @@ print("[✓] Skill-Privacy-Compliant-Data-Collection-GDPR-CCPA 已从生产站�
 
 ## ④ 技能关联
 
+- [[Skill-CTrace-Runtime-GDPR-Conformance]] — 本卡管设计层合规，该卡管运行时执法与取证
+- [[Skill-Privacy-Preserving-Federated-Collection]] — 联邦采集是数据最小化原则的具体落地手段
+
 
 ## ⑤ 商业价值评估
 

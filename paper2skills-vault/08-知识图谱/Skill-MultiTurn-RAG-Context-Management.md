@@ -30,6 +30,8 @@ print("[✓] Skill-MultiTurn-RAG-Context-Management 已从生产站点同步")
 
 ## ④ 技能关联
 
+- 前置技能：[[Skill-Context-Compression]] — 历史轮次压缩是上下文预算的前置手段
+- 可组合：[[Skill-Adaptive-RAG-Query-Routing]] — 多轮中按当前意图动态路由检索强度
 
 ## ⑤ 商业价值评估
 

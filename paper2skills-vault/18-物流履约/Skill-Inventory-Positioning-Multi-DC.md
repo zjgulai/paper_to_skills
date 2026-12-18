@@ -33,6 +33,9 @@ print("[✓] Skill-Inventory-Positioning-Multi-DC 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Warehouse-Location-Optimization]] — 前置：仓网选址决定库存可定位的节点集合
+- [[Skill-Inventory-Demand-Sensing]] — 提供各仓需求分布，是定位模型的输入
+
 
 ## ⑤ 商业价值评估
 

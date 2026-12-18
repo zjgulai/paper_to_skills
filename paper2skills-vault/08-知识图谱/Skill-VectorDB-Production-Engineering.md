@@ -30,6 +30,11 @@ print("[✓] Skill-VectorDB-Production-Engineering 已从生产站点同步")
 
 ## ④ 技能关联
 
+### 前置技能
+- [[Skill-MTEB-Embedding-Benchmark-Selection]] — 嵌入模型决定入库向量的质量与维度
+
+### 延伸技能
+- [[Skill-HNSW-ANN-Vector-Index-Engineering]] — 选型落到具体 ANN 索引的参数工程
 
 ## ⑤ 商业价值评估
 

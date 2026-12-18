@@ -30,6 +30,8 @@ print("[✓] Skill-Agentic-RAG-2025-Framework 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Adaptive-RAG-Query-Routing]] — 前置：按查询复杂度路由检索，是 agentic 决策的一环
+- [[Skill-Self-RAG-Reflective-Retrieval]] — 可组合：自反思 token 提供何时检索的判定信号
 
 ## ⑤ 商业价值评估
 

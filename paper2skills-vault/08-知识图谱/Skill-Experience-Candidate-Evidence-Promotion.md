@@ -99,6 +99,7 @@ if __name__ == "__main__":
 
 - **规则下沉与增长组合**：全局增长组合与规则下沉（`MGT-002`）
 - **独立复核与反证**：[Skill-Conflict-Of-Interest-Sampling-Audit](../21-合规决策/Skill-Conflict-Of-Interest-Sampling-Audit.md)
+- **候选隔离前置**：[[Skill-Experience-Candidate-Isolation-Quarantine-Workflow]] — 晋升门禁前先隔离审查，同属 C-050 链路
 
 ## ⑤ 商业价值评估
 

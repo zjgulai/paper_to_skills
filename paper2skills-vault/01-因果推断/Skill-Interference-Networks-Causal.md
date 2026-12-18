@@ -30,6 +30,8 @@ print("[✓] Skill-Interference-Networks-Causal 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-Social-Network-Viral-Growth-Simulation]] — 邻居处理状态 T_N(i) 需先从社交图还原
+- **可组合（combinable）**：[[Skill-Network-Effect-Experiments]] — 网络随机化设计给出干扰可识别的实验数据
 
 ## ⑤ 商业价值评估
 

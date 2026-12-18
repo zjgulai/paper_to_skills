@@ -30,6 +30,8 @@ print("[✓] Skill-CodeXEmbed-Code-Semantic-Embedding 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-CodeRAG-Repository-Level-Retrieval]] — 可组合：代码语义嵌入正是仓库级检索的召回底座
+- [[Skill-MTEB-Embedding-Benchmark-Selection]] — 前置：按任务维度选型嵌入模型，别只看总分
 
 ## ⑤ 商业价值评估
 

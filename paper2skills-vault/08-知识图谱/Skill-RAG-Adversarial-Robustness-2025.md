@@ -30,6 +30,8 @@ print("[✓] Skill-RAG-Adversarial-Robustness-2025 已从生产站点同步")
 
 ## ④ 技能关联
 
+- 可组合：[[Skill-PoisonedRAG-Knowledge-Poisoning-Defense]] — 同为检索投毒攻击面的攻防配套
+- 延伸技能：[[Skill-Corrective-RAG-CRAG]] — 对抗扰动命中检索后的纠错处置
 
 ## ⑤ 商业价值评估
 

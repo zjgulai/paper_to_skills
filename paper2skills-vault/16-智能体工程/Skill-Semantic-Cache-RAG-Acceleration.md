@@ -30,6 +30,9 @@ print("[✓] Skill-Semantic-Cache-RAG-Acceleration 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-KV-Cache-Optimization-Agent]] — 同为推理缓存降本降延，与语义缓存分层组合
+- [[Skill-RAG-Production-Observability]] — 需线上观测命中率，验证缓存是否误答
+
 
 ## ⑤ 商业价值评估
 

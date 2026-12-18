@@ -33,6 +33,9 @@ print("[✓] Skill-Warehouse-Slotting-AI-Optimization 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-Warehouse-Slotting-Optimization]] — 同题启发式版本，可作 QAP 精确解的基线对照
+- [[Skill-RMFS-OrderRack-Joint-Optimization]] — 货架与订单联合优化，可与货位模型串联
+
 
 ## ⑤ 商业价值评估
 

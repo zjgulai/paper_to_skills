@@ -30,6 +30,8 @@ print("[✓] Skill-FRAMES-RAG-Factuality-Multihop 已从生产站点同步")
 
 ## ④ 技能关联
 
+- [[Skill-ARES-RAG-Evaluation]] — 同族：LLM-as-judge 自动评测，可与事实性多跳指标对照
+- [[Skill-HippoRAG-Multi-Hop-Reasoning-Retrieval]] — 可组合：多跳检索系统即本框架的被评测对象
 
 ## ⑤ 商业价值评估
 

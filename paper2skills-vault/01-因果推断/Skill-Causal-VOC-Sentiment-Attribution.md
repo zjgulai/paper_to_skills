@@ -33,6 +33,8 @@ print("[✓] Skill-Causal-VOC-Sentiment-Attribution 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-DiD-Difference-in-Differences]] — DiD 是本卡差分内核，需先满足平行趋势假设
+- **可组合（combinable）**：[[Skill-VOC-Aspect-Sentiment-Extraction]] — ABSA 输出的方面级情绪正是本卡的结果变量
 
 ## ⑤ 商业价值评估
 

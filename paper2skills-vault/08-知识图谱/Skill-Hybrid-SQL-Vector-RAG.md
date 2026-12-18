@@ -31,6 +31,7 @@ print("[✓] Skill-Hybrid-SQL-Vector-RAG 已从生产站点同步")
 ## ④ 技能关联
 
 - 可组合：[[Skill-SQL-Agent-Text-to-SQL]]
+- 可组合：[[Skill-TableRAG-Structured-Data-Retrieval]] — 同走结构化数据召回，可互为入口
 
 ## ⑤ 商业价值评估
 
