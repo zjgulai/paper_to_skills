@@ -34,7 +34,9 @@ NOW        := $(shell date +%Y%m%d-%H%M%S)
 # 原先缺 HEAD 时退化成 NOW：标签与代码来源毫无关系；工作树脏时更是拿 commit 短哈希
 # 冒充未提交的改动。现在脏改动写进标签（-dirty），并在 live-gate 里挡下来。
 GIT_SHA    := $(shell git rev-parse --short=12 HEAD 2>/dev/null)
-GIT_DIRTY  := $(shell git status --porcelain 2>/dev/null | head -1)
+# 只把已跟踪文件的改动计入脏标记；未跟踪的临时文件（tmp/scratch、e.txt、.impeccable/）
+# 不进发布包，不应让镜像标签带 -dirty 或挡住部署
+GIT_DIRTY  := $(shell git status --porcelain --untracked-files=no 2>/dev/null | head -1)
 REL_TAG    ?= $(GIT_SHA)$(if $(GIT_DIRTY),-dirty)
 SSH         = ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new $(SSH_HOST)
 
