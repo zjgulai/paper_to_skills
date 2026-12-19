@@ -15,6 +15,7 @@ BUILD   := paper2skills-skills/playbook-generator/scripts/build_playbook.py
 CHECK   := paper2skills-skills/playbook-generator/scripts/check_internal_links.py
 WIKIGATE:= paper2skills-skills/playbook-generator/scripts/check_wikilink_ratchet.py
 RELGATE:= paper2skills-skills/playbook-generator/scripts/check_relations_ratchet.py
+TESTGATE:= paper2skills-skills/playbook-generator/scripts/check_tests_ratchet.py
 TOKENS  := paper2skills-skills/playbook-generator/scripts/lint_design_tokens.py
 CONTRACT_TESTS := mas/tests paper2skills-services/tests paper2skills-skills/playbook-generator/tests
 
@@ -40,7 +41,7 @@ GIT_DIRTY  := $(shell git status --porcelain --untracked-files=no 2>/dev/null | 
 REL_TAG    ?= $(GIT_SHA)$(if $(GIT_DIRTY),-dirty)
 SSH         = ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new $(SSH_HOST)
 
-.PHONY: build lint lint-tokens lint-wikilinks lint-relations contract-tests check live-gate deploy sync-main clean help
+.PHONY: build lint lint-tokens lint-wikilinks lint-relations lint-tests contract-tests check live-gate deploy sync-main clean help
 
 help:
 	@echo "paper2skills 常用命令:"
@@ -63,7 +64,7 @@ build:
 	$(PYTHON) $(BUILD) --root $(ROOT) --vault $(VAULT) --out $(OUT)
 	@$(PYTHON) -c "import json;r=json.load(open('$(OUT)/build-report.json'));print('>>> Build complete: %s Skills / %s Domains / %s Edges' % (r['skill_pages'],r['domains'],r['edges']))"
 
-lint: build lint-tokens lint-wikilinks lint-relations
+lint: build lint-tokens lint-wikilinks lint-relations lint-tests
 	@echo ">>> Checking internal links..."
 	$(PYTHON) $(CHECK) $(OUT) 2>&1 | $(PYTHON) -c "import sys,json;d=json.load(sys.stdin);sys.exit(0 if d['missing_count']==0 else 1)" \
 		&& echo ">>> Links OK" || (echo ">>> BROKEN LINKS FOUND" && exit 1)
@@ -79,6 +80,12 @@ lint-wikilinks:
 	@echo ">>> Checking vault wikilinks..."
 	$(PYTHON) $(WIKIGATE) --ratchet \
 		&& echo ">>> Wikilinks OK" || (echo ">>> NEW DANGLING WIKILINKS" && exit 1)
+
+# 代码模板测试棘轮：新增 model.py 必须同目录带 test_*.py（存量冻结在基线里）。
+lint-tests:
+	@echo ">>> Checking code-template test coverage..."
+	$(PYTHON) $(TESTGATE) --ratchet \
+		&& echo ">>> Code tests OK" || (echo ">>> NEW UNTESTED CODE MODULES" && exit 1)
 
 # 设计 token 一致性：只拦 chrome 里的未登记裸色。卡片正文的色值是被讲述的知识
 # （对比度夹具、绘图调色板、品牌色引用），不是样式，所以不参与判定。

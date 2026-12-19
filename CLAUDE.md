@@ -65,16 +65,15 @@ The workflow transforms academic research (primarily from ArXiv) into practical 
     ├── risk_fraud/
     ├── ai_humanities/
     ├── data_collection/      # 22-数据采集工程
-    ├── operations_finance/   # 23-运营财务 注册名(近空壳);实际子模块在 finance_ops/
-    ├── finance_ops/          # accounts_receivable_intelligence / sku_level_pl_dashboard
+    ├── operations_finance/   # 23-运营财务 (R46 起统一收口于此: 应收账款 / SKU级损益 / 退货退款)
     ├── services/             # 跨域共享服务: forecast_service / mab_service
     └── compliance/           # 合规决策: category_compliance_prescan (Sprint 4 新建)
 
-  已落地 code 子模块 (2026-12-19 实测): causal_inference / ab_testing / time_series /
+  已落地 code 子模块 (2026-12-19 R46 实测): causal_inference / ab_testing / time_series /
     supply_chain / recommendation / growth_model / knowledge_graph / data_agent_llm /
     mas / llm_agent_engineering / ml_fundamentals / advertising / user_analytics /
     marketing / pricing / logistics / risk_fraud / ai_humanities / compliance /
-    data_collection / operations_finance(实体在 finance_ops)
+    data_collection / operations_finance
   仅 vault Skill 卡片 (按需建立 code 子模块): visual_content / tag_engineering / search_traffic
 ```
 
@@ -276,7 +275,7 @@ Skill 数列为 2026-12-19 实测（`paper2skills-vault/<域目录>/Skill-*.md` 
 | `tag_engineering` | `24-标签工程` | **新领域 (2026-06-16)**: Tag schema, ontology-driven actions, Palantir-style Object-Action-Writeback, supply chain tag propagation | 68 | ⬜ |
 | `search_traffic` | `25-搜索流量工程` | **新领域 (2026-06-18)**: Amazon A9/A10 search ranking, keyword demand-gap analysis, listing semantic relevance, organic-paid synergy | 53 | ⬜ |
 
-**说明（2026-12-19 R45 实测纠偏）**：无 code 子目录的域为 `visual_content`、`tag_engineering`、`search_traffic`——旧版把 `visual_content` 标为 ✅ 是虚记（`paper2skills-code/visual_content` 不存在）。`23-运营财务` 的实际子模块落在 `finance_ops/`（accounts_receivable_intelligence / sku_level_pl_dashboard），注册名目录 `operations_finance/` 近乎空壳，两目录并存待人工裁决合并方向；`services/`（forecast_service / mab_service）为跨域共享服务，不挂单域。
+**说明（2026-12-19 R45 实测纠偏 / R46 目录合并）**：无 code 子目录的域为 `visual_content`、`tag_engineering`、`search_traffic`——旧版把 `visual_content` 标为 ✅ 是虚记（`paper2skills-code/visual_content` 不存在）。23-运营财务 的实体子模块原在 `finance_ops/`（与注册名空壳目录并存），R46 已并入注册名目录 `operations_finance/`（accounts_receivable_intelligence / sku_level_pl_dashboard / returnless_partial_refund_policy）。`services/`（forecast_service / mab_service）为跨域共享服务，不挂单域。
 
 ## Quality Standards
 

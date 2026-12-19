@@ -5,7 +5,7 @@ module: orgmap
 topic: sage53-3wave-tickets
 status: stable
 created: 2026-12-17
-updated: 2026-12-18
+updated: 2026-12-19
 owner: self
 source: ai
 ---
@@ -184,7 +184,19 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - **注册表纠偏（CLAUDE.md）**：域表 25 行按实测重写（合计 1726，旧表多数行滞后一个数量级）；纠出**虚记**——旧表称 `visual_content` code 目录已落地 ✅，实测目录不存在，连同 `tag_engineering`/`search_traffic` 一并标 ⬜；`07-NLP-VOC` 57 张档案卡补入计数（📦 状态不变）；「302 Skill」快照行换实测并注明历史脱节；新增两处登记：`finance_ops/` 是 23 域实体子模块所在（`operations_finance/` 近空壳，两目录并存留人工裁决）、`services/` 为跨域共享服务。
 - 附带发现（workflow 报告，未处理）：`Skill-AIGC-Copyright-Revenue-Sharing` 尚有 3 条、`Skill-BGE-M3` 尚有 4 条 Skill 死链（`Skill-Copyright-Infringement-Detection`、`Skill-E5-通用嵌入` 等）——均在 72 missing 清单内，按 ADR 红线 4 冻结，不属本批。
 - 门禁：build 1726/25/**12718**（+2 卡 +26 边，自 R44 的 12692）；validate PASS；lint 四项 OK；contract-tests 全绿；doctor rc=0；`git diff --check` 干净。
-- 提交：R45-1 缺口清偿 12 卡+棘轮重冻 → R45-2 CLAUDE.md 注册表实测重写 → 部署收口（make deploy + sync-main 首次自然满足 HEAD=发布前提）。
+- 提交：R45-1 缺口清偿 12 卡+棘轮重冻 → R45-2 CLAUDE.md 注册表实测重写 → R45-3 修 R45-2 笔误 → 部署收口。
+- **部署收口**：`make deploy` 发布标签 `27d521b879a7`（parity live==local 1726/25/12718，四路径首跳 200+反向 404），第 8 步 sync-main 首次自然满足「HEAD=刚发布」前提，origin/main `6bb956b→d454c60`。线上抽验：新卡 Transformer-Encoder 页面 ③ 自检标记在屏；VOC-Proxy 死 stem 残留 0、redirect 落地 `Skill-Multimodal-UGC-Cross-Platform-Fusion`（agent 按 ① 内容推翻了我预置的 SP-API hint，理由成立）。
+- **R45 教训（已入 R45-3 提交信息）**：`domains.py:107` 以 CLAUDE.md 域映射表反引号内容为唯一注册真源——**改这张表等于改代码**，R45-2 在 07 行反引号内加「（档案）」后缀导致整域 57 卡被图谱跳过、首次 deploy 在 build 契约失败（线上当时未动）。今后改表后必须跑 `make build` 核发现数再提交。另：`make deploy | tail` 会把失败掩成 exit 0，本批已改 `set -o pipefail`。
+
+## R46 执行记录（2026-12-19 · 代码层治理批：biz_map 补登 + 目录收口 + 测试棘轮）
+
+- **biz_map 补登 12→1726/1726**（workflow wf_c7de0eee-3b7，12 agent）：预筛只当弱召回,逐卡读 ①② 节按业务落点裁决（两处按内容推翻预筛词面命中：Multi-KB→IO-07 非 TP-07、Review-QA→CO-06 非 OL-04）；4 条能力道按同族先例补 fallback（CVS-02→AGT-048 / CVS-03→AGT-047）后逐字 evidence 校验通过。`apply_adjudication.py` 写入 1726 条,make build 重建站点投影消除 9 项 MAP-PROJECT FAIL。MAP-PROGRESS 归零。
+- **目录收口**：`paper2skills-code/finance_ops/` 两个实体子模块 git mv 进注册名 `operations_finance/`（与 R45 留待裁决项对齐），47 项 sync-gate 测试全绿；`services/` 跨域服务不动。
+- **补测 62 模块**（workflow wf_c5e62b5e-b47，8 片）：`with_tests` 17→**79**（79 个 model.py 模块全有 test_model.py）。纯 stdlib 模块写真断言(正常+边界)，重依赖模块顶部 `pytest.importorskip`（本机 .venv 无 numpy/scipy/sklearn/torch，测试体在装依赖环境即可执行）；切片自检中 4 个显式路径 pytest 的 collection ERROR 根因是父级 `__init__.py` 早于 importorskip 加载 numpy——全树收集与 contract-tests 绿,不越界改 __init__。
+- **新棘轮**：`check_tests_ratchet.py`（模块含 model.py 但无 test_*.py 即欠测，基线 20→**0** 重冻）挂 `make lint`（lint-tests）。**新增 code 模块必须同目录带测试**,防资产层再退化。
+- 门禁：build 1726/25/12718；validate PASS；lint 五项 OK；pytest 全树绿；contract-tests 470+202；doctor AST 零错 / alignment with_tests=79；`git diff --check` 干净。
+- **提交**：`2afd333` R46-1 biz_map → `9fb78e3` R46-2 收口+棘轮 → `6cfb947` R46-3 62 测试文件（已推 origin）。
+- **未入批**：MAP-EVID-PS-ONLY 38（证据锚短路，按存量基线冻结）、P2 悬空 30（ADR 红线 4）、test 插件层（让显式路径 pytest 也跳过重依赖缺包的 __init__ 预加载）留 R47。
 
 ## 待办（跨轮）
 
