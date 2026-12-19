@@ -1,5 +1,8 @@
 # R41 人工裁定队列（wikilink/坏链余量）
 
+> R44 状态更新（2026-12-19）：A 组已修 2 条（UCB-LDP、DeepAnalyze/OpenWorld），余 5 条全部指向已迁出的 `07-NLP-VOC`，维持人工队列；
+> B 组已裁决 9 条（3 条改写 + 6 条旧拼写在库中已零残留、视为已消解），余 11 条按 ADR 红线 4 维持冻结在棘轮基线内。
+
 ## A. 坏 .md 相对链接 7 条（R40-X2 后全库实扫，2026-12-18）
 目标卡全库不存在，改链需同时改链接文字，按 R40 规则留人工。
 
@@ -14,6 +17,9 @@
 | 05-推荐系统/Skill-NeuralNDCG-Learning-to-Rank.md | `](paper2skills-vault/07-NLP-VOC/Skill-REVISION-无点击意图挖掘.md)` | （无强候选，见 missing 72 清单） |
 
 ## B. R39 ambiguous 20 个悬空目标（候选已列，选一并改链 / 判不立）
+
+R44 改写 3 条：Skill-知识蒸馏→Skill-Graph-Knowledge-Distillation-Recommendation、Skill-Marketing-Attribution→Skill-DataAgent-Marketing-Attribution、Skill-Sparse-Matrix-Optimization→Skill-Sparse-Matrix-Completion。
+R44 实扫零残留（前轮已消解）6 条：Skill-Churn-Prediction、Skill-Competitive-Price-Intelligence、Skill-Time-Series-Decomposition、Skill-时间序列预测、Skill-Data-Collection-Pipeline、Skill-Real-Time-Inventory-Sync。
 
 | 悬空目标 | 候选 |
 |---|---|

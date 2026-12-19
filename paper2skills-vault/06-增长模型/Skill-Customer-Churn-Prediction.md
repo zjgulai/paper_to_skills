@@ -381,7 +381,7 @@ if __name__ == '__main__':
 - [[Skill-Customer-Lifetime-Value-Prediction]] — 结合 LTV 预测优化触达优先级
 
 ### 可组合技能（Combinable）
-- **组合场景**：[[Skill-Customer-Churn-Prediction]] + [[Skill-Propensity-Score-Matching-QuasiExp]] + [[Skill-Marketing-Attribution]]
+- **组合场景**：[[Skill-Customer-Churn-Prediction]] + [[Skill-Propensity-Score-Matching-QuasiExp]] + [[Skill-DataAgent-Marketing-Attribution]]
   - 先预测流失用户，再评估其对营销活动的响应倾向，最后分配营销预算
   - 应用：某品牌将流失预测与优惠券响应倾向结合，精准投放 8 折券给"高流失风险 + 高优惠敏感"用户，激活率从 15% 提升至 42%
 

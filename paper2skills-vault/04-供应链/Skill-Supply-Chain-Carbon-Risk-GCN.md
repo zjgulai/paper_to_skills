@@ -5,7 +5,7 @@ module: 04-供应链
 topic: supply-chain-carbon-risk-meta-learning
 status: stable
 created: 2026-07-02
-updated: 2026-07-02
+updated: 2026-12-19
 owner: self
 source: arxiv:2103.03247
 roadmap_phase: phase2
@@ -279,7 +279,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 **前置技能**:
-- [[Skill-Supply-Chain-Risk-Disruption]] — 供应链中断风险基础建模（节点/边特征设计参考）
+- [[Skill-GNN-Supplier-Risk-Scoring]] — 供应链中断风险基础建模（节点/边特征设计参考）
 - [[Skill-GNN-Foundations]] — GCN图卷积原理与消息传播机制
 
 **延伸技能**:

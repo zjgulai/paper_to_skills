@@ -40,6 +40,8 @@ The workflow transforms academic research (primarily from ArXiv) into practical 
 │   ├── 21-合规决策/            # Category compliance prescan, regulatory risk, compliance-as-moat
 │   ├── 22-数据采集工程/         # Document intelligence, web crawling, identity resolution, federated collection
 │   ├── 23-运营财务/             # FBA fee intelligence, P&L attribution, cash flow forecasting
+│   ├── 24-标签工程/             # Tag schema, Object-Action-Writeback, tag propagation
+│   ├── 25-搜索流量工程/          # Amazon A9/A10 ranking, demand-gap, listing relevance
 │   ├── 07-资源库/            # Master Prompt, keywords, sync status
 │   └── papers/               # Downloaded papers by domain
 └── paper2skills-code/       # Python code templates
@@ -61,14 +63,19 @@ The workflow transforms academic research (primarily from ArXiv) into practical 
     ├── pricing/
     ├── logistics/
     ├── risk_fraud/
-    ├── visual_content/       # AI视频生成: anchor_demo / product_showcase / brand_video / ugc_talking_head
+    ├── ai_humanities/
+    ├── data_collection/      # 22-数据采集工程
+    ├── operations_finance/   # 23-运营财务 注册名(近空壳);实际子模块在 finance_ops/
+    ├── finance_ops/          # accounts_receivable_intelligence / sku_level_pl_dashboard
+    ├── services/             # 跨域共享服务: forecast_service / mab_service
     └── compliance/           # 合规决策: category_compliance_prescan (Sprint 4 新建)
 
-  已落地 code 子模块: causal_inference / ab_testing / time_series / supply_chain /
-    recommendation / growth_model / knowledge_graph / data_agent_llm / mas /
-    llm_agent_engineering / ml_fundamentals / advertising / compliance (Sprint 4-5 补全)
-  仅 vault Skill 卡片 (按需建立 code 子模块): ai_humanities / user_analytics /
-    marketing / pricing / logistics / risk_fraud / visual_content
+  已落地 code 子模块 (2026-12-19 实测): causal_inference / ab_testing / time_series /
+    supply_chain / recommendation / growth_model / knowledge_graph / data_agent_llm /
+    mas / llm_agent_engineering / ml_fundamentals / advertising / user_analytics /
+    marketing / pricing / logistics / risk_fraud / ai_humanities / compliance /
+    data_collection / operations_finance(实体在 finance_ops)
+  仅 vault Skill 卡片 (按需建立 code 子模块): visual_content / tag_engineering / search_traffic
 ```
 
 ## NLP-VOC 子项目迁出说明
@@ -239,33 +246,37 @@ python -m pytest model.py -v
 
 | English Directory | Chinese Directory | Domain | Skill 数 | Code Dir Status |
 |-------------------|-------------------|--------|---------|-----------------|
-| `causal_inference` | `01-因果推断` | Causal inference, uplift modeling, DiD, IV | 15 | ✅ |
-| `ab_testing` | `02-A_B实验` | A/B testing, multi-armed bandits, sequential testing | 13 | ✅ |
-| `time_series` | `03-时间序列` | Demand forecasting, conformal prediction, LLM forecasting | 15 | ✅ |
-| `supply_chain` | `04-供应链` | 供应计划全链路（需求预测→促销拆解→预算分配→MOQ批量→产能排产→新品冷启动→健康诊断）+ 库存优化 + 设施选址 | 19 | ✅ |
-| `recommendation` | `05-推荐系统` | Recommendation systems, cold start, diversity reranking | 16 | ✅ |
-| `growth_model` | `06-增长模型` | Churn, LTV, RFM, market size estimation, PLC stage | 22 | ✅ |
-| `nlp_voc` | ~~07-NLP-VOC~~ | 已迁至 `../ai_nlp_voc/`,本仓库保留代码模板 | — | 📦 |
-| `knowledge_graph` | `08-知识图谱` | Heterogeneous graphs, GNN, KG construction, KGQA | 28 | ✅ |
-| `data_agent_llm` | `09-DataAgent-LLM` | DataAgent, LLM-powered data analysis, NL2Dashboard | 12 | ✅ |
-| `mas` | `10-MAS` | Multi-agent systems, planning, orchestration | 35 | ✅ |
-| `ai_humanities` | `11-AI人文` | AI × Humanities: cross-modal transfer, LoRA | 7 | ✅ |
-| `ml_fundamentals` | `12-ML基础` | Feature engineering, model evaluation, drift detection, performance monitor | 11 | ✅ |
-| `advertising` | `13-广告分析` | Ad attribution, ROAS, Listing quality, cross-device, delayed CVR | 19 | ✅ |
-| `user_analytics` | `14-用户分析` | Funnel, cohort, clickstream, trajectory, traffic source | 18 | ✅ |
-| `marketing` | `15-营销投放分析` | MMM, promotion effectiveness, causal ML, channel saturation | 9 | ✅ |
-| `llm_agent_engineering` | `16-智能体工程` | Agent Skills/Tools, Context, MCP/A2A, Safety/Fault/Cost | 19 | ✅ |
-| `pricing` | `17-价格优化` | Dynamic pricing, competitive monitoring, markdown, bundle | 5 | ✅ |
-| `logistics` | `18-物流履约` | Cross-border routing, last-mile prediction, returns/reverse logistics | 3 | ✅ |
-| `risk_fraud` | `19-风控反欺诈` | Fake review detection, transaction anomaly, click fraud | 3 | ✅ |
-| `visual_content` | `20-AI视频生成` | Virtual anchor demo, product showcase I2V, brand video, talking-head UGC | 8 | ✅ |
-| `compliance` | `21-合规决策` | **新领域 (2026-05-25)**: Category compliance prescan, regulatory risk, compliance-as-moat | 1 | ✅ |
-| `data_collection` | `22-数据采集工程` | **新领域 (2026-06-05)**: Document intelligence, identity resolution, fake review detection, federated collection, web crawling | 13 | ✅ |
-| `operations_finance` | `23-运营财务` | **新领域 (2026-06-09)**: FBA fee intelligence, P&L attribution, cash flow forecasting | 3 | ✅ |
-| `tag_engineering` | `24-标签工程` | **新领域 (2026-06-16)**: Tag schema, ontology-driven actions, Palantir-style Object-Action-Writeback, supply chain tag propagation | 8 | ⬜ |
-| `search_traffic` | `25-搜索流量工程` | **新领域 (2026-06-18)**: Amazon A9/A10 search ranking, keyword demand-gap analysis, listing semantic relevance, organic-paid synergy | 0 | ⬜ |
+Skill 数列为 2026-12-19 实测（`paper2skills-vault/<域目录>/Skill-*.md` 计数，合计 **1726**，与 `make build` 的 Skills 数一致）；此数以 `doctor` / `build_asset_inventory.py` 重建为准，不再手维护。
 
-**说明**：仅 `tag_engineering`、`search_traffic` 当前无 code 子目录。其余域（含 `ai_humanities`、`user_analytics`、`marketing`、`pricing`、`logistics`、`risk_fraud`、`visual_content`、`data_collection`）code 目录均已落地，此前的 ⬜ 标记是文档未同步。
+| English Directory | Chinese Directory | Domain | Skill 数 | Code Dir Status |
+|-------------------|-------------------|--------|---------|-----------------|
+| `causal_inference` | `01-因果推断` | Causal inference, uplift modeling, DiD, IV | 49 | ✅ |
+| `ab_testing` | `02-A_B实验` | A/B testing, multi-armed bandits, sequential testing | 50 | ✅ |
+| `time_series` | `03-时间序列` | Demand forecasting, conformal prediction, LLM forecasting | 47 | ✅ |
+| `supply_chain` | `04-供应链` | 供应计划全链路（需求预测→促销拆解→预算分配→MOQ批量→产能排产→新品冷启动→健康诊断）+ 库存优化 + 设施选址 | 176 | ✅ |
+| `recommendation` | `05-推荐系统` | Recommendation systems, cold start, diversity reranking | 49 | ✅ |
+| `growth_model` | `06-增长模型` | Churn, LTV, RFM, market size estimation, PLC stage | 88 | ✅ |
+| `nlp_voc` | `07-NLP-VOC` | 已迁至 `../ai_nlp_voc/`,本仓库保留代码模板+论文档案，不再产新卡 | 57 | 📦 |
+| `knowledge_graph` | `08-知识图谱` | Heterogeneous graphs, GNN, KG construction, KGQA | 127 | ✅ |
+| `data_agent_llm` | `09-DataAgent-LLM` | DataAgent, LLM-powered data analysis, NL2Dashboard | 53 | ✅ |
+| `mas` | `10-MAS` | Multi-agent systems, planning, orchestration | 83 | ✅ |
+| `ai_humanities` | `11-AI人文` | AI × Humanities: cross-modal transfer, LoRA | 51 | ✅ |
+| `ml_fundamentals` | `12-ML基础` | Feature engineering, model evaluation, drift detection, performance monitor | 46 | ✅ |
+| `advertising` | `13-广告分析` | Ad attribution, ROAS, Listing quality, cross-device, delayed CVR | 68 | ✅ |
+| `user_analytics` | `14-用户分析` | Funnel, cohort, clickstream, trajectory, traffic source | 64 | ✅ |
+| `marketing` | `15-营销投放分析` | MMM, promotion effectiveness, causal ML, channel saturation | 56 | ✅ |
+| `llm_agent_engineering` | `16-智能体工程` | Agent Skills/Tools, Context, MCP/A2A, Safety/Fault/Cost | 125 | ✅ |
+| `pricing` | `17-价格优化` | Dynamic pricing, competitive monitoring, markdown, bundle | 56 | ✅ |
+| `logistics` | `18-物流履约` | Cross-border routing, last-mile prediction, returns/reverse logistics | 59 | ✅ |
+| `risk_fraud` | `19-风控反欺诈` | Fake review detection, transaction anomaly, click fraud | 62 | ✅ |
+| `visual_content` | `20-AI视频生成` | Virtual anchor demo, product showcase I2V, brand video, talking-head UGC | 45 | ⬜ |
+| `compliance` | `21-合规决策` | **新领域 (2026-05-25)**: Category compliance prescan, regulatory risk, compliance-as-moat | 78 | ✅ |
+| `data_collection` | `22-数据采集工程` | **新领域 (2026-06-05)**: Document intelligence, identity resolution, fake review detection, federated collection, web crawling | 50 | ✅ |
+| `operations_finance` | `23-运营财务` | **新领域 (2026-06-09)**: FBA fee intelligence, P&L attribution, cash flow forecasting | 66 | ✅ |
+| `tag_engineering` | `24-标签工程` | **新领域 (2026-06-16)**: Tag schema, ontology-driven actions, Palantir-style Object-Action-Writeback, supply chain tag propagation | 68 | ⬜ |
+| `search_traffic` | `25-搜索流量工程` | **新领域 (2026-06-18)**: Amazon A9/A10 search ranking, keyword demand-gap analysis, listing semantic relevance, organic-paid synergy | 53 | ⬜ |
+
+**说明（2026-12-19 R45 实测纠偏）**：无 code 子目录的域为 `visual_content`、`tag_engineering`、`search_traffic`——旧版把 `visual_content` 标为 ✅ 是虚记（`paper2skills-code/visual_content` 不存在）。`23-运营财务` 的实际子模块落在 `finance_ops/`（accounts_receivable_intelligence / sku_level_pl_dashboard），注册名目录 `operations_finance/` 近乎空壳，两目录并存待人工裁决合并方向；`services/`（forecast_service / mab_service）为跨域共享服务，不挂单域。
 
 ## Quality Standards
 
@@ -346,7 +357,7 @@ Search priority: Papers with code implementations > experimental validation > th
 
 ## Recent Skills Added
 
-> 当前文件系统可见 **302 个 Skill** 跨注册领域. 最新图谱 dry-run: 302 节点 / 5390 边 / P0=0 / P1=0 / P2=9. 这些数字应通过 `doctor`、`build_asset_inventory.py`、`skills_graph_analyzer.py` 重建,不再手动维护为权威来源。
+> 当前文件系统可见 **1726 个 Skill** 跨注册领域（2026-12-19 实测，`make build` = 1726 Skills / 25 Domains / 12718 Edges）. 这些数字应通过 `doctor`、`build_asset_inventory.py`、`skills_graph_analyzer.py` 重建,不再手动维护为权威来源。历史上此句长期停留在 302 与 5390 边的 dry-run 快照，与实盘严重脱节，已于 R45 按实测重写。
 
 ### Sprint 5 (2026-05-25) — 供应链供应计划侧 6 个 Skill
 

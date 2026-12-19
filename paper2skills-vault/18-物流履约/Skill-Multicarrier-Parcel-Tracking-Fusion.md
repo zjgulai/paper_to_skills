@@ -316,7 +316,7 @@ if __name__ == '__main__':
 
 ## ④ 技能关联
 
-- **前置（prerequisite）**：[[Skill-Cross-Border-Logistics-Data-Integration]]（多源物流数据接入与清洗）
+- **前置（prerequisite）**：多源物流数据接入与清洗（承运商异构 API 的字段映射、状态文本归一与时间戳对齐；属工程前置——其算法融合部分即本卡 ①，通用多源数据集成范式见 22-数据采集工程，无独立物流卡）
 - **延伸（extends）**：[[Skill-Delivery-Promise-Optimization]]（基于追踪融合结果优化发货承诺时间）
 - **可组合（combinable）**：[[Skill-Customer-Complaint-Prediction]]（组合场景：异常包裹预警+售后投诉预测，实现主动客服干预）；[[Skill-Inventory-Allocation-Across-Warehouses]]（组合场景：根据各地派送时间预测，优化海外仓库存分配）
 

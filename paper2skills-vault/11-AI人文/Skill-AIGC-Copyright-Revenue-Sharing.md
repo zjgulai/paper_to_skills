@@ -342,7 +342,7 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **前置（prerequisite）**：[[Skill-AIGC-Authenticity-Trust-Framework]] | [[Skill-Feature-Extraction-For-Content]]
+- **前置（prerequisite）**：[[Skill-AIGC-Authenticity-Trust-Framework]] | [[Skill-Embedding-Fundamentals]]（内容特征提取基础：文本语义嵌入 + CLIP 图文对齐，产出本卡相似度与指纹所用的特征向量）
 - **延伸（extends）**：[[Skill-AI-Generated-Content-Watermarking]] | [[Skill-Copyright-Infringement-Detection]]
 - **可组合（combinable）**：[[Skill-Dynamic-Pricing-For-UGC-Content]]（组合场景：根据版权贡献度动态调整KOL合作费用）| [[Skill-Multi-Platform-Content-Sync]]（组合场景：跨平台追踪同一内容的多渠道收益）
 

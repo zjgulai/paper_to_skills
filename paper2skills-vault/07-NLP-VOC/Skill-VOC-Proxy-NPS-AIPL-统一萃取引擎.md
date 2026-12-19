@@ -598,7 +598,7 @@ if __name__ == "__main__":
 
 ### 前置技能
 - [[Skill-消费者评论NLP预处理与分词]] - 为VOC文本提供清洗和分词基础
-- [[Skill-跨境电商平台数据接口集成]] - 提供多平台评论数据的统一接入
+- [[Skill-Multimodal-UGC-Cross-Platform-Fusion]] - 提供多平台评论数据的统一接入
 
 ### 延伸技能
 - [[Skill-动态库存预测与补货决策]] - 基于Proxy NPS的问题标签指导库存调整

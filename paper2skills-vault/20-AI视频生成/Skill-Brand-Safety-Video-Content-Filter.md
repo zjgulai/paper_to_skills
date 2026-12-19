@@ -203,7 +203,7 @@ print("\n[✓] Brand-Safety-Video-Content-Filter 测试通过")
 
 ## ④ 技能关联
 
-- **前置**：[[Skill-Video-Sentiment-Analysis-VOC]]（评论监控）、[[Skill-品牌合规卫士]]（合规框架）
+- **前置**：[[Skill-Video-Sentiment-Analysis-VOC]]（评论监控）、[[Skill-Compliance-Scored-Guardrail-Orchestration]]（合规框架）
 - **延伸**：[[Skill-Cross-Platform-Video-Repurposing]]（跨平台内容审核）、[[Skill-Live-Stream-Highlight-Extraction]]（直播内容审查）
 - **可组合**：[[Skill-AI-Product-Video-Script-Generator]]（脚本合规预审）+ [[Skill-TikTok-Algorithm-Content-Boost]]（合规内容加速推广）
 

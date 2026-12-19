@@ -461,7 +461,7 @@ if __name__ == "__main__":
 
 ### 前置技能（Prerequisite）
 - **[[Skill-Collaborative-Filtering-Basics]]**：矩阵分解是协同过滤的高级形式，需先理解用户-商品相似度概念
-- **[[Skill-Sparse-Matrix-Optimization]]**：矩阵分解处理极度稀疏数据，需掌握稀疏矩阵存储与优化
+- **[[Skill-Sparse-Matrix-Completion]]**：矩阵分解处理极度稀疏数据，需掌握稀疏矩阵存储与优化
 
 ### 延伸技能（Extends）
 - **[[Skill-Deep-Learning-Recommendation-HI]]**：神经网络协同过滤（NCF）是矩阵分解的深度学习扩展，支持非线性交互
