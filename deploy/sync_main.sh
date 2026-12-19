@@ -31,7 +31,9 @@ if [ "$BRANCH" = "$MAIN_REF" ]; then
   echo "✓ 当前就在 $MAIN_REF 上（线上标签即 ${SHORT}），无需同步"
   exit 0
 fi
-[ -z "$(git status --porcelain)" ] || die "工作树有未提交改动：同步 main 要求 HEAD 就等于刚发布的内容"
+# 只看已跟踪改动：untracked 文件（.impeccable/、e.txt 等临时物）不进任何 commit，
+# 与「main 对齐到已发布 commit」这个操作无关，不应卡住补账。
+[ -z "$(git status --porcelain --untracked-files=no)" ] || die "工作树有未提交改动：同步 main 要求 HEAD 就等于刚发布的内容"
 
 git fetch -q "$REMOTE" "$BRANCH" "$MAIN_REF" 2>/dev/null \
   || die "从 $REMOTE 取 $BRANCH / $MAIN_REF 失败（本步骤需要网络）"
