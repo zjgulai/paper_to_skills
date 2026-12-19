@@ -5,7 +5,7 @@ module: orgmap
 topic: sage53-3wave-tickets
 status: stable
 created: 2026-12-17
-updated: 2026-12-18
+updated: 2026-12-19
 owner: self
 source: ai
 ---
@@ -184,7 +184,9 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - **注册表纠偏（CLAUDE.md）**：域表 25 行按实测重写（合计 1726，旧表多数行滞后一个数量级）；纠出**虚记**——旧表称 `visual_content` code 目录已落地 ✅，实测目录不存在，连同 `tag_engineering`/`search_traffic` 一并标 ⬜；`07-NLP-VOC` 57 张档案卡补入计数（📦 状态不变）；「302 Skill」快照行换实测并注明历史脱节；新增两处登记：`finance_ops/` 是 23 域实体子模块所在（`operations_finance/` 近空壳，两目录并存留人工裁决）、`services/` 为跨域共享服务。
 - 附带发现（workflow 报告，未处理）：`Skill-AIGC-Copyright-Revenue-Sharing` 尚有 3 条、`Skill-BGE-M3` 尚有 4 条 Skill 死链（`Skill-Copyright-Infringement-Detection`、`Skill-E5-通用嵌入` 等）——均在 72 missing 清单内，按 ADR 红线 4 冻结，不属本批。
 - 门禁：build 1726/25/**12718**（+2 卡 +26 边，自 R44 的 12692）；validate PASS；lint 四项 OK；contract-tests 全绿；doctor rc=0；`git diff --check` 干净。
-- 提交：R45-1 缺口清偿 12 卡+棘轮重冻 → R45-2 CLAUDE.md 注册表实测重写 → 部署收口（make deploy + sync-main 首次自然满足 HEAD=发布前提）。
+- 提交：R45-1 缺口清偿 12 卡+棘轮重冻 → R45-2 CLAUDE.md 注册表实测重写 → R45-3 修 R45-2 笔误 → 部署收口。
+- **部署收口**：`make deploy` 发布标签 `27d521b879a7`（parity live==local 1726/25/12718，四路径首跳 200+反向 404），第 8 步 sync-main 首次自然满足「HEAD=刚发布」前提，origin/main `6bb956b→d454c60`。线上抽验：新卡 Transformer-Encoder 页面 ③ 自检标记在屏；VOC-Proxy 死 stem 残留 0、redirect 落地 `Skill-Multimodal-UGC-Cross-Platform-Fusion`（agent 按 ① 内容推翻了我预置的 SP-API hint，理由成立）。
+- **R45 教训（已入 R45-3 提交信息）**：`domains.py:107` 以 CLAUDE.md 域映射表反引号内容为唯一注册真源——**改这张表等于改代码**，R45-2 在 07 行反引号内加「（档案）」后缀导致整域 57 卡被图谱跳过、首次 deploy 在 build 契约失败（线上当时未动）。今后改表后必须跑 `make build` 核发现数再提交。另：`make deploy | tail` 会把失败掩成 exit 0，本批已改 `set -o pipefail`。
 
 ## 待办（跨轮）
 
