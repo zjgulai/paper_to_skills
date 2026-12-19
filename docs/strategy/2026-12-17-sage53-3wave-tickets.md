@@ -176,6 +176,16 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - 门禁：build 1724/25/**12692**（+5 可解析边）；validate PASS；lint 四项 OK；contract-tests 470+202；doctor 零错；`git diff --check` 干净。
 - **R44-1 push + main 补账**：`fix/merge-readiness` 已推 origin（tip `f5c493d`）。origin/main 未跑 `make sync-main`——该脚本按「HEAD=刚发布」前提对齐 HEAD，而 HEAD 现含未发布的 R44-2 内容改动，直接跑会把未发布内容先带上 main。改为按脚本同型五道守卫（远端祖先/幂等/零内容合并/非 force 推送/回读验证）对**线上标签 `deb0c2535c8e`** 补账：origin/main `4069ec6→6bb956b`，合并树与 deb0c25 逐位相同，本地 main 同步。瑕疵：补账合并信息里标签写作 `deb0c250`（笔误，实为 `deb0c2535c8e`），零内容合并、不回改已推提交，留此记录即可。R44-2 的卡内容改动（edges 12687→12692）待下次发布上线。
 
+## R45 执行记录（2026-12-19 · 价值生产重启批：P0 前置缺口清偿 + 注册表纠偏）
+
+- **裁决口径（用户批准）**：候选队列 10 个 `missing_prerequisite` P0 是**结构化依赖**，区别于正文引用的 72 missing——按「前置必须有真实目标」处置，等价卡 redirect 优先、无等价且有文献族才立卡、纯工程胶水 remove。
+- **workflow 清偿（10 agent，run wf_611cbf6c-216）**：**2 create**（`12-ML基础/Skill-Transformer-Encoder`、`14-用户分析/Skill-User-Engagement-Prediction`，均 5 模块齐全、③ 纯标准库双盐复跑逐字节一致、④ 目标 ls 全命中）/ **7 redirect**（含 2 处推翻 orchestrator hint：品牌合规卫士→`Skill-Compliance-Scored-Guardrail-Orchestration`（非 Category-Compliance-Prescan，按 ① 内容判定）；Feature-Extraction→`Skill-Embedding-Fundamentals`）/ **1 remove**（Multicarrier 的多源物流数据集成属 ETL 胶水，删死链保句义）。
+- **收口实扫**：10 个缺口 stem 的死链形态全库 0 残留；wikilink 棘轮 157→**147**（closed 10 / new 0）已重冻；relations 棘轮保持 0；队列复跑 **P0=10→0**。8 张请求卡各 1 行改动（`git diff` 逐行核）。
+- **注册表纠偏（CLAUDE.md）**：域表 25 行按实测重写（合计 1726，旧表多数行滞后一个数量级）；纠出**虚记**——旧表称 `visual_content` code 目录已落地 ✅，实测目录不存在，连同 `tag_engineering`/`search_traffic` 一并标 ⬜；`07-NLP-VOC` 57 张档案卡补入计数（📦 状态不变）；「302 Skill」快照行换实测并注明历史脱节；新增两处登记：`finance_ops/` 是 23 域实体子模块所在（`operations_finance/` 近空壳，两目录并存留人工裁决）、`services/` 为跨域共享服务。
+- 附带发现（workflow 报告，未处理）：`Skill-AIGC-Copyright-Revenue-Sharing` 尚有 3 条、`Skill-BGE-M3` 尚有 4 条 Skill 死链（`Skill-Copyright-Infringement-Detection`、`Skill-E5-通用嵌入` 等）——均在 72 missing 清单内，按 ADR 红线 4 冻结，不属本批。
+- 门禁：build 1726/25/**12718**（+2 卡 +26 边，自 R44 的 12692）；validate PASS；lint 四项 OK；contract-tests 全绿；doctor rc=0；`git diff --check` 干净。
+- 提交：R45-1 缺口清偿 12 卡+棘轮重冻 → R45-2 CLAUDE.md 注册表实测重写 → 部署收口（make deploy + sync-main 首次自然满足 HEAD=发布前提）。
+
 ## 待办（跨轮）
 
 - ~~X2/X3/X4~~ 已随 R40 收口（见 R40 执行记录）。
