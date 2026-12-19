@@ -8,6 +8,9 @@ description: 基于 Walmart 提出的 Monodense 深度神经网络，无需对�
 paper: arXiv:2603.29261
 area: 04-供应链
 roadmap_phase: phase1
+expert_seats:
+  - AGT-026
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: Monodense 单品价格弹性估计
@@ -302,14 +305,14 @@ print("[✓] Skill-Monodense-单品价格弹性估计测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Feature-Engineering](../12-ML基础/[[Skill-Feature-Engineering]].md) — 弹性估计需要价格、销量、促销等特征工程
+- [Skill-Feature-Engineering](../12-ML基础/Skill-Feature-Engineering.md) — 弹性估计需要价格、销量、促销等特征工程
 
 ### 延伸技能
-- [Skill-ROAS-Budget-Optimization](../13-广告分析/[[Skill-ROAS-Budget-Optimization]].md) — 弹性 + 广告 ROI 形成定价-投放联合优化
-- [Skill-Promotion-Effectiveness](../15-营销投放分析/[[Skill-Promotion-Effectiveness]].md) — 弹性是促销效果分析的微观基础
+- [Skill-ROAS-Budget-Optimization](../13-广告分析/Skill-ROAS-Budget-Optimization.md) — 弹性 + 广告 ROI 形成定价-投放联合优化
+- [Skill-Promotion-Effectiveness](../15-营销投放分析/Skill-Promotion-Effectiveness.md) — 弹性是促销效果分析的微观基础
 
 ### 可组合
-- [Skill-Marketing-Mix-Modeling](../15-营销投放分析/[[Skill-Marketing-Mix-Modeling]].md) — 弹性是 MMM 的关键输入参数
+- [Skill-Marketing-Mix-Modeling](../15-营销投放分析/Skill-Marketing-Mix-Modeling.md) — 弹性是 MMM 的关键输入参数
 
 ## ⑤ 商业价值评估
 

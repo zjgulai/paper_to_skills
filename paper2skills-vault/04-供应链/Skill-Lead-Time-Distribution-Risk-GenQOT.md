@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2310.17168 (Amazon, 2024)
 roadmap_phase: phase1
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: Gen-QOT — 随机提前期分布建模与动态安全库存
@@ -238,16 +241,16 @@ print("[✓] Lead Time Distribution Ri 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Demand-Forecasting-Supply-Chain](./[[Skill-Demand-Forecasting-Supply-Chain]].md) — demand_mean / demand_std 输入依赖
-- [Skill-Safety-Stock-Replenishment](./[[Skill-Safety-Stock-Replenishment]].md) — 安全库存计算的传统基础
+- [Skill-Demand-Forecasting-Supply-Chain](Skill-Demand-Forecasting-Supply-Chain.md) — demand_mean / demand_std 输入依赖
+- [Skill-Safety-Stock-Replenishment](Skill-Safety-Stock-Replenishment.md) — 安全库存计算的传统基础
 
 ### 延伸技能
-- [Skill-Two-Echelon-Inventory-DRL](./[[Skill-Two-Echelon-Inventory-DRL]].md) — Gen-QOT 输出的 ROP 驱动多级库存 DRL 决策
-- [Skill-Multi-Echelon-Inventory](./[[Skill-Multi-Echelon-Inventory]].md) — 多仓 LT 风险联合建模
+- [Skill-Two-Echelon-Inventory-DRL](Skill-Two-Echelon-Inventory-DRL.md) — Gen-QOT 输出的 ROP 驱动多级库存 DRL 决策
+- [Skill-Multi-Echelon-Inventory](Skill-Multi-Echelon-Inventory.md) — 多仓 LT 风险联合建模
 
 ### 可组合
-- [Skill-Time-Series-Anomaly-Detection](../03-时间序列/[[Skill-Time-Series-Anomaly-Detection]].md) — LT 异常检测 + Gen-QOT 拥堵预警联动
-- [Skill-Hierarchical-Demand-Forecasting-Reconciliation](../03-时间序列/[[Skill-Hierarchical-Demand-Forecasting-Reconciliation]].md) — 调和后的多层预测 + Gen-QOT 形成完整补货闭环
+- [Skill-Time-Series-Anomaly-Detection](../03-时间序列/Skill-Time-Series-Anomaly-Detection.md) — LT 异常检测 + Gen-QOT 拥堵预警联动
+- [Skill-Hierarchical-Demand-Forecasting-Reconciliation](../03-时间序列/Skill-Hierarchical-Demand-Forecasting-Reconciliation.md) — 调和后的多层预测 + Gen-QOT 形成完整补货闭环
 
 ---
 

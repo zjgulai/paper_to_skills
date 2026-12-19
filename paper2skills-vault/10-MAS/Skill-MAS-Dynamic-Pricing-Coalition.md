@@ -9,6 +9,9 @@ updated: 2026-06-21
 owner: self
 source: human+ai
 roadmap_phase: phase3
+expert_seats:
+  - AGT-026
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: MAS多SKU定价联盟博弈
@@ -248,7 +251,7 @@ test_mas_dynamic_pricing_coalition()
 - **优先级**：⭐⭐⭐⭐☆（中高优先，品牌SKU数≥3时效果显著）
 - **延伸**：[[Skill-MAS-Ecommerce-Ops-Automation]]（由 `MAS-Pricing-Coalition-Stability` 合并转入）
 - **延伸**：[[Skill-MAS-Ecommerce-Ops-Automation]]（由 `MAS-Pricing-Coalition-Stability` 合并转入）
-- **延伸**：[[Skill-Dynamic-Pricing-RL-Controller]]（由 `MAS-Pricing-Coalition-Stability` 合并转入）
+- **延伸**：[[Skill-Dynamic-Pricing]]（由 `MAS-Pricing-Coalition-Stability` 合并转入）
 - **延伸**：[[Skill-MAS-Inventory-Consensus-Action]]（由 `MAS-Pricing-Coalition-Stability` 合并转入）
 - **延伸**：[[Skill-MAS-Cross-Market-Compliance-Orchestrator]]（由 `MAS-Pricing-Coalition-Stability` 合并转入）
 - **延伸**：[[Skill-MCP-A2A-Protocol-Stack]]（由 `MAS-Pricing-Coalition-Stability` 合并转入）

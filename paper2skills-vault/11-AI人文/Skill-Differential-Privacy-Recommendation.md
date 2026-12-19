@@ -251,8 +251,8 @@ print("=" * 60)
 ## ④ 技能关联
 
 - **前置（prerequisite）**：[[Skill-Privacy-Preserving-Personalization]]、[[Skill-GDPR-Compliance-Architecture]]
-- **延伸（extends）**：[[Skill-Responsible-AI-Red-Teaming]]、[[Skill-Federated-Learning-Cross-Border]]
-- **可组合（combinable）**：[[Skill-Homomorphic-Encryption-Recommendation]](组合场景：LDP处理用户端编码+同态加密处理云端计算，实现端到端隐私推荐)、[[Skill-Multi-Armed-Bandit-Privacy]](组合场景：在隐私预算约束下的动态推荐优化)
+- **延伸（extends）**：[[Skill-Responsible-AI-Red-Teaming]]、[[Skill-Federated-Learning-Privacy]]
+- **可组合（combinable）**：[[Skill-Homomorphic-Encryption-Recommendation]](组合场景：LDP处理用户端编码+同态加密处理云端计算，实现端到端隐私推荐)、[[Skill-Multi-Armed-Bandit]](组合场景：在隐私预算约束下的动态推荐优化)
 
 - 组合：与 [[Skill-VOC-Aspect-Sentiment-Extraction]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-Feature-Engineering]] 结合可增强跨域决策能力

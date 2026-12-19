@@ -7,6 +7,9 @@ status: stable
 created: 2026-05-15
 updated: 2026-05-15
 roadmap_phase: phase1
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Safety Stock & Replenishment
@@ -251,10 +254,10 @@ print("[✓] Safety Stock Replenishmen 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/[[Skill-Demand-Forecasting-Supply-Chain]].md) — 安全库存计算依赖需求预测分布
+- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/Skill-Demand-Forecasting-Supply-Chain.md) — 安全库存计算依赖需求预测分布
 
 ### 延伸技能
-- [Skill-Two-Echelon-Inventory-DRL](../04-供应链/[[Skill-Two-Echelon-Inventory-DRL]].md) — 单层安全库存升级为多层 DRL 决策
+- [Skill-Two-Echelon-Inventory-DRL](../04-供应链/Skill-Two-Echelon-Inventory-DRL.md) — 单层安全库存升级为多层 DRL 决策
 
 ### 可组合
 - [Skill-Monodense-单品价格弹性估计](../04-供应链/Skill-Monodense-单品价格弹性估计.md) — 弹性影响最优库存水位

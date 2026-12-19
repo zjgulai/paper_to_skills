@@ -88,8 +88,8 @@ print("[✓] 电商全年经营仿真正线束测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Agent-Autonomy-Completion-Eligibility-Bench](Skill-Agent-Autonomy-Completion-Eligibility-Bench.md)：项目级自治资格判定的上游方法。
-- **前置/可组合**：[Skill-Supplier-Negotiation-Equilibrium-Guardrail](Skill-Supplier-Negotiation-Equilibrium-Guardrail.md)：谈判维度的深入验收工具。
+- **前置/可组合**：[Skill-Agent-Autonomy-Completion-Eligibility-Bench](../10-MAS/Skill-Agent-Autonomy-Completion-Eligibility-Bench.md)：项目级自治资格判定的上游方法。
+- **前置/可组合**：[Skill-Supplier-Negotiation-Equilibrium-Guardrail](../04-供应链/Skill-Supplier-Negotiation-Equilibrium-Guardrail.md)：谈判维度的深入验收工具。
 - **延伸技能**：持续经营链 dogfood 旗舰，与本轮采购谈判、导购、市场治理卡组成席位纵深组。
 
 ## ⑤ 商业价值评估

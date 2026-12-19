@@ -443,7 +443,7 @@ if __name__ == "__main__":
 
 ### 延伸技能
 - [[Skill-Uplift-Modeling]]: 评估反事实干预的真实因果效应（验证推荐的优惠券/推送是否真实提升转化）
-- [[Skill-Recommendation-System-Collaborative-Filtering]]: 将反事实建议转化为个性化推荐策略
+- [[Skill-Matrix-Factorization]]: 将反事实建议转化为个性化推荐策略
 
 ### 可组合技能
 | 组合技能 | 组合效果 | 应用场景 | 预期收益 |

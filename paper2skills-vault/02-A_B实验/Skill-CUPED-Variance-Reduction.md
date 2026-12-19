@@ -10,6 +10,9 @@ updated: "2026-07-05"
 difficulty: "⭐⭐⭐☆☆"
 priority: "⭐⭐⭐⭐☆"
 business_value: "50-120万元/年"
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 ## ① 算法原理
@@ -398,13 +401,13 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 ### 前置技能
-- [[Skill-A/B实验基础设计]] — 理解实验分组、样本量计算、统计显著性
+- [[Skill-AB-Experimental-Design]] — 理解实验分组、样本量计算、统计显著性
 - [[Skill-用户行为数据建模]] — 掌握历史数据特征工程、相关性分析
 
 ### 延伸技能
-- [[Skill-多臂老虎机算法]] — 在线学习框架，动态分配流量优化
-- [[Skill-贝叶斯 A/B 实验]] — 序列检验方法，进一步加速实验收敛
-- [[Skill-因果推断与倾向得分]] — 处理混淆变量，提升实验因果性
+- [[Skill-Multi-Armed-Bandit]] — 在线学习框架，动态分配流量优化
+- [[Skill-Bayesian-AB-Testing]] — 序列检验方法，进一步加速实验收敛
+- [[Skill-Propensity-Score-Matching-QuasiExp]] — 处理混淆变量，提升实验因果性
 
 ### 可组合场景
 - **CUPED + 分层实验**：按用户历史购买金额分层，在各层内独立应用 CUPED，提升异质性处理效应检测能力

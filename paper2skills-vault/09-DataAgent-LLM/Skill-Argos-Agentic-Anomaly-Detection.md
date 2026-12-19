@@ -631,7 +631,8 @@ python anomaly_detector.py
 ### 关联技能
 - [Skill-AdaNEN-Streaming-Classifier](paper2skills-vault/07-NLP-VOC/Skill-AdaNEN-Streaming-Classifier.md) — 流式分类与实时异常检测结合
 - [Skill-ALCHEmist-Weak-Supervision](paper2skills-vault/07-NLP-VOC/Skill-ALCHEmist-Weak-Supervision.md) — 弱监督标签生成可作为Argos的ground-truth来源
-- [Skill-DeepAnalyze-Autonomous-Data-Science-Agent](paper2skills-vault/09-DataAgent-LLM/Skill-DeepAnalyze-Autonomous-Data-Science-Agent.md) — 异常检测触发后自动生成深度分析报告
+- [Skill-DeepAnalyze-Autonomous-Data-Science-Agent](Skill-DeepAnalyze-Autonomous-Data-Science-Agent.md) — 异常检测触发后自动生成深度分析报告
+- [[Skill-LLM-KPI-Anomaly-Explanation]] — 检出异常后接 LLM 生成业务解释与动作
 
 ### 扩展方向
 - **+ 根因分析Agent** → 检测到异常后自动归因（如"退货率异常升高 -> 某SKU质量问题"）
@@ -642,13 +643,13 @@ python anomaly_detector.py
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Time-Series-Anomaly-Detection](../03-时间序列/[[Skill-Time-Series-Anomaly-Detection]].md) — 传统异常检测算法是 Agent 推理的方法基础
+- [Skill-Time-Series-Anomaly-Detection](../03-时间序列/Skill-Time-Series-Anomaly-Detection.md) — 传统异常检测算法是 Agent 推理的方法基础
 
 ### 延伸技能
-- [Skill-Root-Cause-Analysis-Agent](../09-DataAgent-LLM/[[Skill-Root-Cause-Analysis-Agent]].md) — 异常检测后接根因分析
+- [Skill-Root-Cause-Analysis-Agent](../09-DataAgent-LLM/Skill-Root-Cause-Analysis-Agent.md) — 异常检测后接根因分析
 
 ### 可组合
-- [Skill-DeepAnalyze-Autonomous-Data-Science-Agent](../09-DataAgent-LLM/[[Skill-DeepAnalyze-Autonomous-Data-Science-Agent]].md) — 异常检测嵌入数据科学 Agent 工作流
+- [Skill-DeepAnalyze-Autonomous-Data-Science-Agent](../09-DataAgent-LLM/Skill-DeepAnalyze-Autonomous-Data-Science-Agent.md) — 异常检测嵌入数据科学 Agent 工作流
 
 ## ⑤ 商业价值评估价值评估
 

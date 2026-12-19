@@ -8,6 +8,10 @@ created: 2026-07-17
 updated: 2026-10-28
 owner: self
 source: human+ai
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
+roadmap_phase: phase4
 ---
 
 # Skill-Causal-Forest-HTE-Experiments
@@ -42,6 +46,8 @@ source: human+ai
 方差用 Hájek 加权方差（两组分别算再加总）。关键点：权重只依赖 structure 半边，与 i 的结局无关；给定 X、T 后 estimation 半边的结局仍可视为独立抽样，区间才合法。切分若偷看结局，权重本身带结局信息，区间会失真。
 
 **关键假设**：(1) SUTVA——社交裂变券、拼团会破坏；(2) 随机化或可忽略性——实验内自动成立，观察性数据必须先用倾向/结果模型做 Robinson 残差化，否则混杂直接污染切分准则；(3) 重叠性——每个叶子都要同时有促销组与对照组；(4) 本卡 ③ 是简化实现：1:1 随机下跳过 local centering，用 Athey-Imbens 准则而非 GRF 梯度准则，区间用邻域 Hájek 方差而非 infinitesimal jackknife，实测覆盖率 80.0%（标称 95%）。
+
+**实测锚点**：③ 实测测试集真实 ATE +6.03pp、原始两组差 +8.98pp、森林估计 +7.38pp，95% 邻域区间平均宽度 10.89pp。
 
 ## ② 母婴出海应用案例
 

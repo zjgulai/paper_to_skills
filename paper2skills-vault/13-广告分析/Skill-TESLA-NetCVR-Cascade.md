@@ -954,11 +954,11 @@ flowchart LR
 
 | 关系 | 技能 | 说明 |
 |------|------|------|
-| **前置** | [Skill-TRACE-Delayed-CVR](./[[Skill-TRACE-Delayed-CVR]].md) | 理解延迟反馈基础方法再看 TESLA |
-| **前置** | [Skill-Ad-Attribution-Modeling](./[[Skill-Ad-Attribution-Modeling]].md) | 多触点归因基础 |
-| **延伸** | [Skill-ROAS-Budget-Optimization](./[[Skill-ROAS-Budget-Optimization]].md) | NetCVR 作为排序信号驱动预算分配 |
-| **组合** | [Skill-PVM-Attribution-Window-Harmonization](./[[Skill-PVM-Attribution-Window-Harmonization]].md) | 统一 CVR 和 RFR 的归因时间窗口 |
-| **组合** | [Skill-CDA-Cookieless-Attribution](./[[Skill-CDA-Cookieless-Attribution]].md) | 无 Cookie 场景下的净转化归因 |
+| **前置** | [Skill-TRACE-Delayed-CVR](./Skill-TRACE-Delayed-CVR.md) | 理解延迟反馈基础方法再看 TESLA |
+| **前置** | [Skill-Ad-Attribution-Modeling](./Skill-Ad-Attribution-Modeling.md) | 多触点归因基础 |
+| **延伸** | [Skill-ROAS-Budget-Optimization](./Skill-ROAS-Budget-Optimization.md) | NetCVR 作为排序信号驱动预算分配 |
+| **组合** | [Skill-PVM-Attribution-Window-Harmonization](./Skill-PVM-Attribution-Window-Harmonization.md) | 统一 CVR 和 RFR 的归因时间窗口 |
+| **组合** | [Skill-CDA-Cookieless-Attribution](./Skill-CDA-Cookieless-Attribution.md) | 无 Cookie 场景下的净转化归因 |
 
 ---
 

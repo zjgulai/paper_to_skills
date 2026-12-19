@@ -3,7 +3,7 @@ title: Click Fraud Detection（广告刷量检测）
 doc_type: knowledge
 module: 19-风控反欺诈
 topic: click-fraud-detection
-status: stable
+status: deprecated
 created: '2026-07-15'
 updated: '2026-07-15'
 owner: self
@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 检测广告点击中的无效流量（IVT）——Bot 点击、竞品恶意点击、重复点击。用时间序列异常 + 行为模式识别。
 problem_solved: 节省/提升 年化：**6-15 万元
+expert_seats:
+  - AGT-032
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Click Fraud Detection（广告刷量检测）
@@ -20,6 +23,7 @@ problem_solved: 节省/提升 年化：**6-15 万元
 roadmap_phase: phase1
 ---
 
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Ad-Fraud-IVT-Detection]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 ## ① 算法原理
 
 检测广告点击中的无效流量（IVT）——Bot 点击、竞品恶意点击、重复点击。用时间序列异常 + 行为模式识别。

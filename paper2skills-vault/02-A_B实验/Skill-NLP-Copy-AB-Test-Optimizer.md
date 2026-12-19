@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: RAG 检索优秀文案示例 + CoT 推理生成多样候选，CTR 收益加权 DPO 偏好优化迭代精化，Thompson Sampling MAB 动态分配流量，Alibaba 生产验证 CTR +4.11%，遗传算法 +30-50%
 problem_solved: 母婴 Listing 主标题靠运营拍脑袋写，每次手动 A/B 测试周期 2 周且覆盖文案变体有限——NLP 文案 A/B 闭环系统自动生成 10+ 高质量变体并用 MAB 快速收敛最优文案，CTR 提升 4-15%，年化增量 GMV 20-80 万元
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: NLP Copy AB Test Optimizer

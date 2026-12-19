@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2406.06768
 roadmap_phase: phase1
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: Switchback Experiment Design — 数据驱动的双边市场实验
@@ -202,16 +205,16 @@ print("[✓] Switchback Experiment Des 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-AB-Experimental-Design](./[[Skill-AB-Experimental-Design]].md) — Switchback 是 A/B 实验在双边市场场景下的拓展
-- [Skill-Power-Analysis-Sample-Size](./[[Skill-Power-Analysis-Sample-Size]].md) — 区间长度选择需要功效分析支撑
+- [Skill-AB-Experimental-Design](./Skill-AB-Experimental-Design.md) — Switchback 是 A/B 实验在双边市场场景下的拓展
+- [Skill-Power-Analysis-Sample-Size](./Skill-Power-Analysis-Sample-Size.md) — 区间长度选择需要功效分析支撑
 
 ### 延伸技能
-- [Skill-AB-Test-Result-Interpretation](./[[Skill-AB-Test-Result-Interpretation]].md) — HT 估计量结果需要严谨解读
-- [Skill-Intelligent-Attribution-Causal-Forest](../01-因果推断/[[Skill-Intelligent-Attribution-Causal-Forest]].md) — Switchback 估计的 GATE 可进一步分群
+- [Skill-AB-Test-Result-Interpretation](./Skill-AB-Test-Result-Interpretation.md) — HT 估计量结果需要严谨解读
+- [Skill-Intelligent-Attribution-Causal-Forest](../01-因果推断/Skill-Intelligent-Attribution-Causal-Forest.md) — Switchback 估计的 GATE 可进一步分群
 
 ### 可组合
-- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/[[Skill-Demand-Forecasting-Supply-Chain]].md) — Switchback 用于物流仓配实验时,需求预测提供基线
-- [Skill-Promotion-Effectiveness](../15-营销投放分析/[[Skill-Promotion-Effectiveness]].md) — Switchback + DR 估计提升促销效果估计精度
+- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/Skill-Demand-Forecasting-Supply-Chain.md) — Switchback 用于物流仓配实验时,需求预测提供基线
+- [Skill-Promotion-Effectiveness](../15-营销投放分析/Skill-Promotion-Effectiveness.md) — Switchback + DR 估计提升促销效果估计精度
 
 ---
 

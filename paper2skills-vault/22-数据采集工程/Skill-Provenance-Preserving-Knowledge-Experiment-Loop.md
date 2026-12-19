@@ -94,8 +94,8 @@ print("[✓] 溯源保持知识实验闭环测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Experiment-Logging-Observability](Skill-Experiment-Logging-Observability.md)：提供实验记录与观测基础。
-- **前置/可组合**：[Skill-Experiment-Data-Quality-Guard](Skill-Experiment-Data-Quality-Guard.md)：提供实验数据质量前置门禁。
+- **前置/可组合**：[Skill-Experiment-Logging-Observability](../02-A_B实验/Skill-Experiment-Logging-Observability.md)：提供实验记录与观测基础。
+- **前置/可组合**：[Skill-Experiment-Data-Quality-Guard](../02-A_B实验/Skill-Experiment-Data-Quality-Guard.md)：提供实验数据质量前置门禁。
 - **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](Skill-Hash-Chained-Source-Document-Audit-Trail.md)：补充原始证据不可篡改链条。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 

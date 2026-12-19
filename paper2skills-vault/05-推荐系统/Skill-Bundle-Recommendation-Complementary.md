@@ -8,6 +8,7 @@ created: 2026-07-17
 updated: 2026-10-28
 owner: self
 source: human+ai
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill-Bundle-Recommendation-Complementary
@@ -70,6 +71,8 @@ $$\text{score}(a,b)=\ln\big(\text{lift}(a,b)\big)\cdot\frac{n_{ab}}{n_{ab}+K},\q
 - **共现不是因果增量**。lift 高只说明一起买，不说明是捆绑让它一起买。真实增量要靠 A/B 或 MNL 估计，本卡不含。
 - **促销会污染 lift**。大促期间的满减、凑单会把不相关商品塞进同一篮。生产上应对促销期订单降权或单独建模。
 - **冷启动 SKU 无解**。新品没有共现，只能退回内容/类目相似度。
+
+**实测锚点**（③ 的 4,000 笔合成订单篮）：婴儿车锚点候选对 lift 3.20 但组捆综合毛利率 34.2% < 35% 门槛 → 不出捆；对照吸奶器锚点出捆 3 件、合计 ¥1,057、综合毛利率 42.6%。
 
 ## ② 母婴出海应用案例
 

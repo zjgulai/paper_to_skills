@@ -244,7 +244,7 @@ print("\n[✓] Skill-Cognitive-Load-UX-Optimizer测试通过")
 
 - **前置（prerequisite）**：[[Skill-AI-Explainability-Consumer-Trust]]、[[Skill-User-Behavior-Analytics]]
 - **延伸（extends）**：[[Skill-AIGC-Content-Detection]]、[[Skill-Personalization-Engine-Maternity]]
-- **可组合（combinable）**：[[Skill-AB-Experimental-Design]]（组合场景：认知负荷优化后进行A/B测试验证效果）、[[Skill-Emotion-Recognition-AI]]（组合场景：融合面部情感识别动态调整界面复杂度）
+- **可组合（combinable）**：[[Skill-AB-Experimental-Design]]（组合场景：认知负荷优化后进行A/B测试验证效果）、[[Skill-Affective-Computing-Maternal-Anxiety]]（组合场景：融合面部情感识别动态调整界面复杂度）
 
 - 组合：与 [[Skill-VOC-Aspect-Sentiment-Extraction]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-Feature-Engineering]] 结合可增强跨域决策能力

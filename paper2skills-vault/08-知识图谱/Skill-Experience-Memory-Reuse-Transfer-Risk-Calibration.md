@@ -97,7 +97,7 @@ print("[✓] 经验记忆复用迁移风险校准测试通过")
 ## ④ 技能关联
 
 - **前置技能**：[Skill-Experience-Candidate-Isolation-Quarantine-Workflow](Skill-Experience-Candidate-Isolation-Quarantine-Workflow.md)：只有通过隔离的经验才进入复用校准。
-- **可组合**：[Skill-Decision-Confidence-Calibration-SC](Skill-Decision-Confidence-Calibration-SC.md)：本卡校准的是经验迁移风险，不是通用决策置信度。
+- **可组合**：[Skill-Decision-Confidence-Calibration-SC](../24-标签工程/Skill-Decision-Confidence-Calibration-SC.md)：本卡校准的是经验迁移风险，不是通用决策置信度。
 - **延伸技能**：可接记忆检索层，在召回排序中直接减去迁移风险。
 
 ## ⑤ 商业价值评估

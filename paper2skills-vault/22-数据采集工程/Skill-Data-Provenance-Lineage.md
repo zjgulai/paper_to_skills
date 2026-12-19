@@ -517,11 +517,11 @@ Skill-Data-Provenance-Lineage 测试：Amazon 母婴推荐系统
 
 ### 前置技能（Prerequisite）
 - [[Skill-Ecommerce-Data-Quality-Assessment]]：数据血缘追踪依赖对各阶段数据质量的准确评估
-- [[Skill-Data-Collection-Pipeline]]：需要理解数据采集流程才能构建完整的血缘图
+- [[Skill-Data-Collection-Agent-Pipeline]]：需要理解数据采集流程才能构建完整的血缘图
 
 ### 延伸技能（Extends）
 - [[Skill-Data-Drift-Detection]]：通过血缘图追踪特征漂移的根源（哪个数据源或转换操作导致）
-- [[Skill-Model-Explainability-LIME-SHAP]]：将血缘信息与模型解释结合，解释单条决策的完整链路
+- [[Skill-AI-Transparency-Explanation]]：将血缘信息与模型解释结合，解释单条决策的完整链路
 - [[Skill-Compliance-Audit-Framework]]：将血缘追踪集成到合规审计流程中
 
 ### 可组合技能（Combinable）
@@ -531,7 +531,7 @@ Skill-Data-Provenance-Lineage 测试：Amazon 母婴推荐系统
 - [[Skill-MAS-Testing-Verification]] + 数据血缘追踪 = **端到端数据验证**：在数据流的每个节点设置质量检查点
   - 场景：eBay 风控模型每日 450 万决策，血缘系统自动验证每个决策的输入数据是否来自合规源
 
-- [[Skill-Feature-Store-Management]] + 数据血缘追踪 = **特征血缘管理**：追踪每个特征的计算来源和依赖关系
+- [[Skill-Feature-Store-Architecture]] + 数据血缘追踪 = **特征血缘管理**：追踪每个特征的计算来源和依赖关系
   - 场景：母婴商品推荐中，"用户购买力评分"特征来自 3 个原始数据源和 5 个转换操作，血缘系统记录完整链路
 
 ---

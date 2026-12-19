@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 网站遍历图建模用户会话行为序列，DGCNN 提取图级特征识别 Bot/人类，GCD-GNN 全局信心度机制捕捉伪装欺诈，纯行为特征 AUC 98%，无需依赖 IP/UA 等可伪造信号
 problem_solved: 母婴品牌 TikTok/Google 广告月均 30 万投放中约 15-25% 为无效点击（Bot/竞品刷量），实际 ROAS 被高估 30%——行为图 IVT 检测将无效流量识别率提升至 95%+，年化节省无效广告支出 5-15 万元
+expert_seats:
+  - AGT-032
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Ad Fraud IVT Detection

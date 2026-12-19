@@ -91,7 +91,7 @@ print("[✓] 监督时机-权限-注意力对齐设计测试通过")
 
 - **前置/可组合**：[Skill-Human-AI-Calibrated-Trust](Skill-Human-AI-Calibrated-Trust.md)：提供人机信任校准基线。
 - **前置/可组合**：[Skill-Human-AI-Trust-Calibration-Maternal](Skill-Human-AI-Trust-Calibration-Maternal.md)：提供母婴场景的信任校准先例。
-- **前置/可组合**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：提供前置权限约束的工程实现。
+- **前置/可组合**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](../16-智能体工程/Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：提供前置权限约束的工程实现。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

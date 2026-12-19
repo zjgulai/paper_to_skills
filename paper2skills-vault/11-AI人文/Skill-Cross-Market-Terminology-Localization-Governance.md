@@ -88,8 +88,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **售前问答一致性**：[Skill-PreSales-Need-Discovery-Guided-Selection](Skill-PreSales-Need-Discovery-Guided-Selection.md)
-- **视频字幕联动**：[Skill-Video-Production-Collaboration-Shot-Compliance](Skill-Video-Production-Collaboration-Shot-Compliance.md)
+- **售前问答一致性**：[Skill-PreSales-Need-Discovery-Guided-Selection](../05-推荐系统/Skill-PreSales-Need-Discovery-Guided-Selection.md)
+- **视频字幕联动**：[Skill-Video-Production-Collaboration-Shot-Compliance](../20-AI视频生成/Skill-Video-Production-Collaboration-Shot-Compliance.md)
 
 ## ⑤ 商业价值评估
 

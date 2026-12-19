@@ -602,6 +602,8 @@ python agent.py
 - [Skill-AutoTag-SelfEvolving-Label-System](paper2skills-vault/07-NLP-VOC/Skill-AutoTag-SelfEvolving-Label-System.md) — Agent分析后可自动生成标签
 - [Skill-Aspect-Based-Sentiment-Analysis](paper2skills-vault/07-NLP-VOC/Skill-Aspect-Based-Sentiment-Analysis.md) — 为Agent提供结构化情感分析数据源
 - [Skill-OpenWorld-Class-Incremental-Learning](paper2skills-vault/07-NLP-VOC/Skill-OpenWorld-Class-Incremental-Learning.md) — 支持Agent处理新出现的业务类别
+- [[Skill-ReAct-Agent-Data-Analysis]] — 同为数据分析 Agent，ReAct 是固定流程版对照
+- [[Skill-Data-Agent-Error-Recovery]] — Execute 报错的分类重试支撑自主闭环
 
 ### 扩展方向
 - **+ Argos** → 异常检测触发 + 自动深度分析报告
@@ -612,14 +614,14 @@ python agent.py
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-SQL-Agent-Text-to-SQL](../09-DataAgent-LLM/[[Skill-SQL-Agent-Text-to-SQL]].md) — SQL Agent 是数据查询底层工具
-- [Skill-ReAct-Reasoning-Acting](../10-MAS/[[Skill-ReAct-Reasoning-Acting]].md) — Agent 推理范式基础
+- [Skill-SQL-Agent-Text-to-SQL](../09-DataAgent-LLM/Skill-SQL-Agent-Text-to-SQL.md) — SQL Agent 是数据查询底层工具
+- [Skill-ReAct-Reasoning-Acting](../10-MAS/Skill-ReAct-Reasoning-Acting.md) — Agent 推理范式基础
 
 ### 延伸技能
-- [Skill-Root-Cause-Analysis-Agent](../09-DataAgent-LLM/[[Skill-Root-Cause-Analysis-Agent]].md) — 数据科学 Agent 升级为 RCA Agent
+- [Skill-Root-Cause-Analysis-Agent](../09-DataAgent-LLM/Skill-Root-Cause-Analysis-Agent.md) — 数据科学 Agent 升级为 RCA Agent
 
 ### 可组合
-- [Skill-Data-to-Dashboard-Multi-Agent-Visualization](../09-DataAgent-LLM/[[Skill-Data-to-Dashboard-Multi-Agent-Visualization]].md) — 分析结果交由可视化 Agent 呈现
+- [Skill-Data-to-Dashboard-Multi-Agent-Visualization](../09-DataAgent-LLM/Skill-Data-to-Dashboard-Multi-Agent-Visualization.md) — 分析结果交由可视化 Agent 呈现
 
 ## ⑤ 商业价值评估价值评估
 

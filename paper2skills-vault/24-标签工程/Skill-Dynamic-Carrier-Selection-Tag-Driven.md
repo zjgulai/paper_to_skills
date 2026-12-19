@@ -9,6 +9,9 @@ updated: 2026-06-17
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Tag驱动动态承运商选择引擎
@@ -241,7 +244,7 @@ if __name__ == "__main__":
 - **前置（prerequisite）**：[[Skill-Order-Routing-Intelligence-Engine]]（路由引擎确定仓库后，承运商引擎确定配送方式）
 - **前置（prerequisite）**：[[Skill-Tag-Schema-Engineering-Lifecycle]]（承运商实时Tag需标准化Schema）
 - **延伸（extends）**：[[Skill-B2C-Delivery-Timeliness-Experience-KPI]]（承运商选择直接影响配送时效KPI）
-- **延伸（extends）**：[[Skill-Proactive-Delivery-Exception-Handling]]（承运商切换后需主动通知客户）
+- **延伸（extends）**：[[Skill-Proactive-Customer-Alert-Supply-Chain]]（承运商切换后需主动通知客户）
 - **可组合（combinable）**：[[Skill-First-Last-Mile-Cost-KPI-CrossBorder]]（承运商成本是末程成本KPI的核心）
 - **可组合（combinable）**：[[Skill-Cross-Domain-Supply-Chain-Signal-Fusion]]（承运商延误信号输入跨域融合引擎）
 - 可组合：[[Skill-Time-Series-Forecasting]]

@@ -9,6 +9,9 @@ updated: 2026-12-01
 owner: self
 source: arxiv:2603.18114
 roadmap_phase: phase4
+expert_seats:
+  - AGT-024
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Cross-Channel Assortment Localization — 新渠道冷启动选品与本地化定价

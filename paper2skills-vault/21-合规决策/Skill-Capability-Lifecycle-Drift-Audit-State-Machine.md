@@ -78,8 +78,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **前端候选晋升**：[Skill-Experience-Candidate-Evidence-Promotion](Skill-Experience-Candidate-Evidence-Promotion.md)
-- **阶段验证门禁**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)
+- **前端候选晋升**：[Skill-Experience-Candidate-Evidence-Promotion](../08-知识图谱/Skill-Experience-Candidate-Evidence-Promotion.md)
+- **阶段验证门禁**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](../16-智能体工程/Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)
 - **治理节拍联动**：[Skill-Governance-Cadence-Constraint-Boundary-Engine](Skill-Governance-Cadence-Constraint-Boundary-Engine.md)
 
 ## ⑤ 商业价值评估

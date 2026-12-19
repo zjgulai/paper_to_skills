@@ -502,7 +502,7 @@ if __name__ == '__main__':
 
 ### 前置技能（Prerequisite）
 - **[[Skill-Data-Preprocessing-and-Cleaning]]**：不平衡处理前需要完整的数据清洗和特征工程
-- **[[Skill-Classification-Model-Evaluation]]**：需要理解 Precision、Recall、F1 等评估指标的含义
+- **[[Skill-Model-Evaluation-Metrics]]**：需要理解 Precision、Recall、F1 等评估指标的含义
 
 ### 延伸技能（Extends）
 - **[[Skill-Cost-Sensitive-Learning]]**：类别权重是成本敏感学习的特例，可进一步扩展到非对称成本矩阵
@@ -511,7 +511,7 @@ if __name__ == '__main__':
 ### 可组合技能（Combinable）
 - **[[Skill-Hyperparameter-Optimization]]** + **本技能**：在不平衡数据上进行超参数网格搜索，需同时优化模型参数和类别权重
   - 组合场景：母婴产品销量预测中，同时调优 XGBoost 的 `max_depth`、`learning_rate` 和 `scale_pos_weight`，找到最优组合
-- **[[Skill-Cross-Validation-Strategy]]** + **本技能**：必须使用分层交叉验证确保每折都包含正负样本，防止数据泄露
+- **[[Skill-Cross-Validation-Strategies]]** + **本技能**：必须使用分层交叉验证确保每折都包含正负样本，防止数据泄露
 
 ---
 

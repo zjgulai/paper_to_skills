@@ -18,6 +18,9 @@ tags:
   - content-localization
 difficulty: intermediate
 time_to_master: 4-6h
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Cultural Adaptation Agent — 跨文化适应 Agent

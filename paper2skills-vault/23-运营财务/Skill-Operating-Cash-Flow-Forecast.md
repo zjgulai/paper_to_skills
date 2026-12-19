@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: LSTM 预测需求→XGBoost 评估库存融资风险→RL 优化库存-采购决策，Cash Conversion Cycle 建模将库存周转天数压缩至目标区间，生产验证30%库存周转提升，SME融资成本降低18-22%
 problem_solved: 母婴跨境卖家账上毛利 22% 但现金流持续紧张，不知道多少库存占用了多少现金、什么时候需要融资——现金流预测模型将库存占用现金可视化，提前 6 周预警资金缺口，年化减少紧急融资成本 15-40 万元
+expert_seats:
+  - AGT-041
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Operating Cash Flow Forecast

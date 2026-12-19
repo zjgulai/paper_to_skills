@@ -7,6 +7,9 @@ name: counterfactual-price-elasticity
 description: 财务与运营陷入黑五价格战绞杀——引入反事实推演(Do-Calculus)，反直觉切断广告维持高价，利用竞品断货真空期攫取超额溢价。当面临旺季大促、竞品大幅降价、毛利被严重压缩时使用。
 roadmap_phase: phase1
 source: arxiv:1608.00060
+expert_seats:
+  - AGT-026
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 反事实动态价格弹性测算 (Counterfactual Price Elasticity via DML)

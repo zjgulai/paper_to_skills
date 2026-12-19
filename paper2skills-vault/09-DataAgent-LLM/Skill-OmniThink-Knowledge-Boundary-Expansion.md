@@ -8,6 +8,7 @@ created: 2026-07-17
 updated: 2026-10-04
 owner: self
 source: human+ai
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill Card: 知识边界扩张 — 边界不是"知道多少"，是"有没有说清还不知道什么"

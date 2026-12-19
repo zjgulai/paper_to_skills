@@ -3,14 +3,17 @@ title: 长期保留组设计 — 防止新奇效应污染实验结论
 doc_type: knowledge
 module: 02-A_B实验
 topic: long-term-holdout-group
-status: stable
+status: deprecated
 created: 2026-07-17
 updated: 2026-07-17
 owner: self
 source: prod-sync
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill-Long-Term-Holdout-Group
+
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Long-Term-Holdout-Group-Design]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 
 ## ① 算法原理
 
@@ -30,6 +33,8 @@ print("[✓] Skill-Long-Term-Holdout-Group 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-Long-Horizon-Experiment-Effect]] — 新奇/学习效应即遗留效应，先量化才设保留组
+- **可组合（combinable）**：[[Skill-Interference-Spillover-Correction]] — 长期共存组放大组间外溢，需干扰校正
 
 ## ⑤ 商业价值评估
 

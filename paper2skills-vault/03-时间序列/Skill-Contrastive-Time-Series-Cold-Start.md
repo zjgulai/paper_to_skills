@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: NNCL-TLLM 最近邻对比学习在 LLM 嵌入空间找相似历史 SKU 迁移需求模式，AimTS 图像+时序双模态对比对齐跨品类知识，few-shot 场景优于所有 SOTA，解决新品零历史销量预测问题
 problem_solved: 母婴新品（如新款吸奶器）上市前无历史销售数据，传统时序预测失效，备货完全靠经验——对比学习冷启动预测通过找 5 个最相似历史 SKU 的需求模式迁移，新品首月备货误差从 ±65% 降至 ±28%，避免缺货/压库损失 30-80 万元
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Contrastive Time Series Cold Start

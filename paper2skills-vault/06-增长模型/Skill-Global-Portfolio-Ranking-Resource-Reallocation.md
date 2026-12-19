@@ -83,7 +83,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **战略停止互补**：[Skill-Strategic-Stop-Kill-Decision-Criteria](Skill-Strategic-Stop-Kill-Decision-Criteria.md)
-- **治理边界约束**：[Skill-Governance-Cadence-Constraint-Boundary-Engine](Skill-Governance-Cadence-Constraint-Boundary-Engine.md)
+- **治理边界约束**：[Skill-Governance-Cadence-Constraint-Boundary-Engine](../21-合规决策/Skill-Governance-Cadence-Constraint-Boundary-Engine.md)
 
 ## ⑤ 商业价值评估
 

@@ -8,6 +8,9 @@ created: 2026-06-05
 updated: 2026-07-05
 owner: self
 source: human+ai
+expert_seats:
+  - AGT-046
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Privacy-Safe Identity Resolution — 隐私合规跨平台 ID 解析：多方对齐与差分隐私
@@ -382,7 +385,7 @@ if __name__ == "__main__":
 ### **可组合技能（Combinable）**
 - [[Skill-Identity-Fragmentation-Debiasing]] — 组合场景：ID 对齐后，识别并去除碎片化用户（如多账户同一人），提升用户识别准确率 +8%
 - [[Skill-CDA-Cookieless-Attribution]] — 组合场景：在无 Cookie 环境下，使用隐私安全 ID 解析替代第三方 Cookie，实现跨域归因
-- [[Skill-Multi-Touch-Attribution-with-Privacy]] — 组合场景：基于隐私合规的统一 ID，计算多触点归因模型，支持 GDPR 合规的营销效果评估
+- [[Skill-CDA-Privacy-Causal-Attribution]] — 组合场景：基于隐私合规的统一 ID，计算多触点归因模型，支持 GDPR 合规的营销效果评估
 
 ---
 

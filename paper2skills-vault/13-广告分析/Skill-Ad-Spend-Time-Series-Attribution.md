@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: GRU 编码时序投放信号，Adstock 几何衰减 λ^t 建模 carryover effect，Hill 饱和曲线捕捉边际递减，DAG 因果约束学习渠道间依赖，自动输出最优预算分配方案
 problem_solved: 母婴跨境团队黑五大促后不知道广告效果是当周还是之前 6 周积累的，导致次日关停广告实为最高 ROI 时段——Adstock 时序衰减模型识别各渠道 carryover 窗口，ROAS 计算准确率提升 40%，年化避免错误关停损失 20-80 万元
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Ad Spend Time Series Attribution

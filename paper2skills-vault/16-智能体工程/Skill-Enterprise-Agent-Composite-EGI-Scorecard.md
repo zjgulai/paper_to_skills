@@ -81,7 +81,7 @@ print("[✓] 企业Agent复合EGI计分卡测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-CRM-Stateful-Execution-Contract-Bench](Skill-CRM-Stateful-Execution-Contract-Bench.md)：CRM维度是EGI计分卡的关键子项。
-- **前置/可组合**：[Skill-Agent-Autonomy-Completion-Eligibility-Bench](Skill-Agent-Autonomy-Completion-Eligibility-Bench.md)：承接资格可作为总分之外的硬门。
+- **前置/可组合**：[Skill-Agent-Autonomy-Completion-Eligibility-Bench](../10-MAS/Skill-Agent-Autonomy-Completion-Eligibility-Bench.md)：承接资格可作为总分之外的硬门。
 - **延伸技能**：可作为 Round 31 缺口席承接资格、执行门禁与效果审计组合的一部分，与同批库存、制造、CRM、财务终局卡联动。
 
 ## ⑤ 商业价值评估

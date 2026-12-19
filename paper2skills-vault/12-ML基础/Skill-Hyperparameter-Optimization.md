@@ -533,11 +533,11 @@ if __name__ == '__main__':
 - [[Skill-AutoML-Pipeline-Design]]：需先选定基础模型（XGBoost / LightGBM / RF），再调优其超参
 
 ### 延伸技能
-- [[Skill-Ensemble-Learning]]：多模型集成的权重调优（如 XGBoost + LightGBM 的 w1、w2）
-- [[Skill-AutoML]]：超参调优是 AutoML 的核心模块，可进一步自动化特征选择和模型选择
+- [[Skill-Ensemble-Methods]]：多模型集成的权重调优（如 XGBoost + LightGBM 的 w1、w2）
+- [[Skill-AutoML-Pipeline-Design]]：超参调优是 AutoML 的核心模块，可进一步自动化特征选择和模型选择
 
 ### 可组合技能
-- **组合场景**：[[Skill-Hyperparameter-Optimization]] + [[Skill-Cross-Validation]] + [[Skill-Business-Metric-Design]]
+- **组合场景**：[[Skill-Hyperparameter-Optimization]] + [[Skill-Cross-Validation-Strategies]] + [[Skill-Model-Evaluation-Metrics]]
   - 在母婴电商中，需要自定义交叉验证策略（按时间分割以避免数据泄露）和业务指标（加权 RMSE 考虑库存成本），再进行超参调优
   - 例：销量预测中按"淡季-旺季"分层 CV，转化率预测中按"新用户-老用户"分层 CV
 

@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2604.23197 (2025)
 roadmap_phase: phase1
+expert_seats:
+  - AGT-046
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: TRACE Delayed CVR — 轨迹条件延迟转化率预测

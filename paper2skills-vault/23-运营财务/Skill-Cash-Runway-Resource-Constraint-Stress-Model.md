@@ -85,8 +85,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **治理节拍运行**：[Skill-Governance-Cadence-Constraint-Boundary-Engine](Skill-Governance-Cadence-Constraint-Boundary-Engine.md)
-- **全局预算重分配**：[Skill-Global-Portfolio-Ranking-Resource-Reallocation](Skill-Global-Portfolio-Ranking-Resource-Reallocation.md)
+- **治理节拍运行**：[Skill-Governance-Cadence-Constraint-Boundary-Engine](../21-合规决策/Skill-Governance-Cadence-Constraint-Boundary-Engine.md)
+- **全局预算重分配**：[Skill-Global-Portfolio-Ranking-Resource-Reallocation](../06-增长模型/Skill-Global-Portfolio-Ranking-Resource-Reallocation.md)
 
 ## ⑤ 商业价值评估
 

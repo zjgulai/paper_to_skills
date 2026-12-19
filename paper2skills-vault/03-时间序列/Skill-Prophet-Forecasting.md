@@ -8,6 +8,9 @@ created: 2026-05-15
 updated: 2026-05-15
 roadmap_phase: phase1
 source: arxiv:1703.07793
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Prophet Forecasting
@@ -247,14 +250,14 @@ print("[✓] Prophet Forecasting 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Feature-Engineering](../12-ML基础/[[Skill-Feature-Engineering]].md) — Prophet 输入需要节假日/季节特征
+- [Skill-Feature-Engineering](../12-ML基础/Skill-Feature-Engineering.md) — Prophet 输入需要节假日/季节特征
 
 ### 延伸技能
-- [Skill-Time-Series-Forecasting](../03-时间序列/[[Skill-Time-Series-Forecasting]].md) — Prophet 是时间序列预测的入门方法
-- [Skill-Temporal-Fusion-Transformer](../03-时间序列/[[Skill-Temporal-Fusion-Transformer]].md) — TFT 是 Prophet 的深度学习升级
+- [Skill-Time-Series-Forecasting](../03-时间序列/Skill-Time-Series-Forecasting.md) — Prophet 是时间序列预测的入门方法
+- [Skill-Temporal-Fusion-Transformer](../03-时间序列/Skill-Temporal-Fusion-Transformer.md) — TFT 是 Prophet 的深度学习升级
 
 ### 可组合
-- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/[[Skill-Demand-Forecasting-Supply-Chain]].md) — Prophet 预测结果直接驱动备货
+- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/Skill-Demand-Forecasting-Supply-Chain.md) — Prophet 预测结果直接驱动备货
 
 ## ⑤ 商业价值评估
 

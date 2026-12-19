@@ -574,7 +574,7 @@ if __name__ == '__main__':
 
 ### 前置（Prerequisite）
 - [[Skill-Function-Signature-Parsing]] — 必须掌握 AST 解析函数签名，才能自动生成 Pydantic Schema
-- [[Skill-Sandbox-Code-Execution]] — 沙箱执行是 API Serving 的核心安全机制
+- [[Skill-Sandlock-Agent-Execution-Sandbox]] — 沙箱执行是 API Serving 的核心安全机制
 
 ### 延伸（Extends）
 - [[Skill-OpenAPI-Documentation-Generation]] — 从 Skill endpoint 自动生成 Swagger/OpenAPI 文档

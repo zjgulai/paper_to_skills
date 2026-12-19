@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 单次 LLM 调用提取每条评论≤5个 aspect-sentiment JSON 对，语义聚类将百万级独立方面压缩到千级概念，11.8M 真实评论数据集已公开，Wayfair 生产 A/B 验证
 problem_solved: 母婴卖家每季度数万条评论需要人工总结产品痛点，2-3 人周的工作量——LLM JSON 批量提取将评论结构化时间压缩至 2 小时，自动识别 Top10 差评维度输入产品迭代决策
+expert_seats:
+  - AGT-006
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: LLM Review Structured Extraction

@@ -396,11 +396,11 @@ if __name__ == "__main__":
 ### 延伸（Extends）
 - [[Skill-Imbalanced-Data-Handling]]（不平衡数据处理）— 当正负类比例严重失衡时的评估策略
 - [[Skill-Model-Calibration]]（模型校准）— 评估概率预测的可靠性
-- [[Skill-Production-Model-Monitoring]]（生产模型监控）— 持续跟踪 AUC-ROC 漂移
+- [[Skill-Model-Performance-Monitor]]（生产模型监控）— 持续跟踪 AUC-ROC 漂移
 
 ### 可组合（Combinable）
 - **组合场景 1**：[[Skill-Hyperparameter-Optimization]] + [[Skill-Model-Evaluation-Metrics]] → 通过交叉验证选择最优超参数
-- **组合场景 2**：[[Skill-AB-Testing-Design]] + [[Skill-Model-Evaluation-Metrics]] → 用统计检验判断 A/B 实验结果显著性
+- **组合场景 2**：[[Skill-AB-Experimental-Design]] + [[Skill-Model-Evaluation-Metrics]] → 用统计检验判断 A/B 实验结果显著性
 - **组合场景 3**：[[Skill-Feature-Engineering]] + [[Skill-Model-Evaluation-Metrics]] + [[Skill-AutoML-Pipeline-Design]] → 特征工程 → 模型训练 → 多维度评估 → 选型上线的完整流程
 
 ---

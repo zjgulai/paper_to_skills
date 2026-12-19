@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2408.07678 沃顿商学院/伦敦商学院 2024
 roadmap_phase: phase2
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: Identified Bayesian MMM — 基于高斯过程的无混淆贝叶斯营销归因
@@ -472,10 +475,10 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **前置技能**：
-  - [Skill-Marketing-Mix-Modeling]([[Skill-Marketing-Mix-Modeling]].md) — 理解传统 Hill 曲线 MMM 的原理与局限
-  - [Skill-Promotion-Effectiveness]([[Skill-Promotion-Effectiveness]].md) — 促销效果评估的基础方法
+  - [Skill-Marketing-Mix-Modeling](Skill-Marketing-Mix-Modeling.md) — 理解传统 Hill 曲线 MMM 的原理与局限
+  - [Skill-Promotion-Effectiveness](Skill-Promotion-Effectiveness.md) — 促销效果评估的基础方法
 - **延伸技能**：
-  - [Skill-DARA-Agentic-MMM-Optimizer]([[Skill-DARA-Agentic-MMM]].md) — 在识别出真实 ROAS 后，用 LLM+RL Agent 做动态预算分配
+  - [Skill-DARA-Agentic-MMM-Optimizer](Skill-DARA-Agentic-MMM.md) — 在识别出真实 ROAS 后，用 LLM+RL Agent 做动态预算分配
 - **可组合**：
   - **Switchback 实验设计**（`02-A_B实验/`）：设计预算冲击实验的地区×时段矩阵，保证实验数据统计有效性
   - **ROAS Budget**（`13-广告分析/`）：将 GP 饱和曲线输出接入实时预算分配引擎

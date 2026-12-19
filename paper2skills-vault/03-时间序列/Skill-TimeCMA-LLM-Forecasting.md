@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: TimeCMA - LLM-Empowered Multivariate Time Series Forecasting via Cross-Modality Alignment
@@ -211,8 +214,8 @@ print('[✓] TimeCMA LLM Forecasting 测试通过')
 ## ④ 技能关联
 
 **前置技能**：
-- [Skill-Temporal-Fusion-Transformer]([[Skill-Temporal-Fusion-Transformer]].md)：理解时序 Transformer 基础；TimeCMA 的数值分支是其轻量变种。
-- [Skill-Time-Series-Forecasting]([[Skill-Time-Series-Forecasting]].md)：掌握时序预测的基础评估指标（MAPE、RMSE、sMAPE）和数据预处理。
+- [Skill-Temporal-Fusion-Transformer](Skill-Temporal-Fusion-Transformer.md)：理解时序 Transformer 基础；TimeCMA 的数值分支是其轻量变种。
+- [Skill-Time-Series-Forecasting](Skill-Time-Series-Forecasting.md)：掌握时序预测的基础评估指标（MAPE、RMSE、sMAPE）和数据预处理。
 
 **延伸技能**：
 - Skill-Dial-In-LLM（`09-DataAgent-LLM/`）：TimeCMA 掌握后，可深入研究如何用 LLM 做时序根因分析（RCA）。

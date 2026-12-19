@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 两阶段协同优化：LSTM 预测广告驱动需求→MCMKP 最小成本流分配广告预算，库存作为硬约束防止超卖，广告投放-补货决策联动，真实跨境电商验证订单增长14.48%
 problem_solved: 母婴品牌黑五大促前加大广告投放，但库存只够 3 天，广告打出去后缺货导致差评和退款——广告-库存联动优化在投放计划中嵌入库存约束，避免广告拉来的流量因缺货损失，年化减少缺货损失 20-60 万元
+expert_seats:
+  - AGT-032
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Ad Spend Inventory Sync

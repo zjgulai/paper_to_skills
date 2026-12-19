@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想：仅用聚合级别的每日广告曝光量与总订单数，无需任何 User ID 或 Cookie 追踪数据，通过时序因果图谱量化各渠道对转化的真实贡献比例。
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: CDA（Causal-Driven Attribution）— 无用户级数据的因果驱动归因
@@ -379,11 +382,11 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 **前置技能**：
-- [Skill-Ad-Attribution-Modeling](./[[Skill-Ad-Attribution-Modeling]].md)（了解基础归因模型：Last-Click / 线性 / 时间衰减）
-- [Skill-PVM-Attribution-Window-Harmonization](./[[Skill-PVM-Attribution-Window-Harmonization]].md)（归因窗口校准）
+- [Skill-Ad-Attribution-Modeling](./Skill-Ad-Attribution-Modeling.md)（了解基础归因模型：Last-Click / 线性 / 时间衰减）
+- [Skill-PVM-Attribution-Window-Harmonization](./Skill-PVM-Attribution-Window-Harmonization.md)（归因窗口校准）
 
 **延伸技能**：
-- [Skill-ROAS-Budget-Optimization](./[[Skill-ROAS-Budget-Optimization]].md)（将 CDA 权重输入预算优化模型）
+- [Skill-ROAS-Budget-Optimization](./Skill-ROAS-Budget-Optimization.md)（将 CDA 权重输入预算优化模型）
 - `01-因果推断/Skill-DML-Causal-Effect` → 使用双重机器学习估计更精确的因果效应
 
 **可组合**：

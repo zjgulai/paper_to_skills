@@ -7,6 +7,9 @@ name: alphafold-bin-packing
 description: 物流经理陷入FBA头程装箱率瓶颈的同质化困境——引入蛋白质折叠算法的三维异形装箱优化，反直觉将40尺柜装载率从78%暴力提升至94%，单柜头程成本骤降16%。
 roadmap_phase: phase3
 source: arxiv:2107.01404
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 蛋白质折叠启发的异形 SKU 极限装箱 (AlphaFold Bin-Packing)

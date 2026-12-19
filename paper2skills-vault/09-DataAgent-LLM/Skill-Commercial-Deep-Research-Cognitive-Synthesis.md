@@ -97,7 +97,7 @@ print("[✓] 商业深度研究认知合成流水线测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Enterprise-Analytics-Asset-Flywheel](Skill-Enterprise-Analytics-Asset-Flywheel.md)：研究记忆与证据蒸馏是资产飞轮在研究场景的实例化。
-- **前置/可组合**：[Skill-Expert-Review-Knowledge-Expansion-RoA-Gate](../09-DataAgent-LLM/Skill-Expert-Review-Knowledge-Expansion-RoA-Gate.md)：关键证据的专家复核注意力分配。
+- **前置/可组合**：[Skill-Expert-Review-Knowledge-Expansion-RoA-Gate](../08-知识图谱/Skill-Expert-Review-Knowledge-Expansion-RoA-Gate.md)：关键证据的专家复核注意力分配。
 - **延伸技能**：意图探测矩阵方法可迁移到 VOC 研究、品类规划任何开放商业问题。
 
 ## ⑤ 商业价值评估

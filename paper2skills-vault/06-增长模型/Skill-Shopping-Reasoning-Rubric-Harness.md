@@ -83,7 +83,7 @@ print("[✓] 导购推理专家细则评估线束测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Session-Control-Shopping-Agent-State-Track](Skill-Session-Control-Shopping-Agent-State-Track.md)：多轮衰减的治理手段。
-- **前置/可组合**：[Skill-LLM-Judge-Semantic-Faithfulness-Probe](Skill-LLM-Judge-Semantic-Faithfulness-Probe.md)：rubric 评分裁判本身的可靠性审计。
+- **前置/可组合**：[Skill-LLM-Judge-Semantic-Faithfulness-Probe](../09-DataAgent-LLM/Skill-LLM-Judge-Semantic-Faithfulness-Probe.md)：rubric 评分裁判本身的可靠性审计。
 - **延伸技能**：售前席纵深，与会话控制卡组成评估-治理对。
 
 ## ⑤ 商业价值评估

@@ -8,6 +8,7 @@ created: 2026-07-17
 updated: 2026-10-04
 owner: self
 source: human+ai
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill Card: 数据 Agent 执行失败自修复 — 失败先分类，再谈重试，最后才是降级

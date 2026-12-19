@@ -106,9 +106,9 @@ print("[✓] 证据证书式 Agent 验证器流水线测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](Skill-Hash-Chained-Source-Document-Audit-Trail.md)：提供证据链哈希完整性。
-- **前置/可组合**：[Skill-Decision-Audit-Trail-Ontology](Skill-Decision-Audit-Trail-Ontology.md)：提供决策审计本体。
-- **前置/可组合**：[Skill-Financial-Evidence-Graph-Reconciliation-Trace](Skill-Financial-Evidence-Graph-Reconciliation-Trace.md)：承接结算证据图核对。
+- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](../22-数据采集工程/Skill-Hash-Chained-Source-Document-Audit-Trail.md)：提供证据链哈希完整性。
+- **前置/可组合**：[Skill-Decision-Audit-Trail-Ontology](../24-标签工程/Skill-Decision-Audit-Trail-Ontology.md)：提供决策审计本体。
+- **前置/可组合**：[Skill-Financial-Evidence-Graph-Reconciliation-Trace](../23-运营财务/Skill-Financial-Evidence-Graph-Reconciliation-Trace.md)：承接结算证据图核对。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

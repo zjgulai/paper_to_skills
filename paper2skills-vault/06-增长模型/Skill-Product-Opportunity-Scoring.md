@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 多维度加权评分卡，综合评估新品机会：
 problem_solved: 节省/提升 年化节省选品试错成本约 45 万元
+expert_seats:
+  - AGT-008
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Product Opportunity Scoring（新品机会评分卡）

@@ -92,8 +92,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **BOM 与可制造性**：[Skill-DFM-BOM-Material-Reliability-Analysis](Skill-DFM-BOM-Material-Reliability-Analysis.md)
-- **阶段安规门禁**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)
+- **BOM 与可制造性**：[Skill-DFM-BOM-Material-Reliability-Analysis](../04-供应链/Skill-DFM-BOM-Material-Reliability-Analysis.md)
+- **阶段安规门禁**：[Skill-EVT-DVT-PVT-Stage-Gate-Verification](../16-智能体工程/Skill-EVT-DVT-PVT-Stage-Gate-Verification.md)
 
 ## ⑤ 商业价值评估
 

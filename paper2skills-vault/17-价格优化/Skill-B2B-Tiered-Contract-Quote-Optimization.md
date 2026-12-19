@@ -9,6 +9,9 @@ updated: 2026-12-01
 owner: self
 source: arxiv:2410.14839
 roadmap_phase: phase4
+expert_seats:
+  - AGT-025
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: B2B Tiered Contract Quote Optimization — B2B 阶梯合同报价优化

@@ -220,3 +220,62 @@ DESIGN.md:580 搜索触发器的「hover 描边转 `--accent`」一致。合同�
 ③ §4.5 补 ≤680px 触发器收成 44×44 纯图标的规格与「`min-height` 走视口而非 `(pointer: coarse)`」的理由；
 ④ §4.8 补代码面「滚动必须自我公告」与措辞口径，同时记下 D3 那个被推翻的前提
 （620px 是 74ch 正文可读宽度，右侧 340px 是 ROI/雷达面板，不是空白）。
+
+### 6.8 发布悬停补丁 + main 重新覆盖线上标签（2026-12-13 第四批，用户裁定「1. 需要；2. 需要」）
+
+**推送**：`053222e..3e88200` → `origin/fix/merge-readiness`（推送后 0/0 同步）。
+
+**① 悬停补丁已发布**：标签 **`3e88200aada6`**，`built=2026-12-13T05:59:45`，回滚标签 `pre-20261213-055944`。
+- `live-gate` 七项全过、exit 0；`make deploy` 容器 `p2s-api` healthy / `p2s-web` started，脚本自检
+  `live == local : 1660 Skills / 25 Domains / 11879 Edges`、`/healthz` 首跳 200、未知路径 404。
+- 按 §四.4 的规矩**看发布产物不看 HEAD 祖先**：线上 `provenance.commit=3e88200aada6` /
+  `branch=fix/merge-readiness` / `dirty=false`。
+- 计数与上一批全等是本批预期（只改一条 CSS 悬停声明，不动语料），**不构成「发布没生效」的证据**。
+- 可见面核验取最强口径：不只 grep 规则，而是把线上 `assets/style.css` 与本地构建做 **sha256 全等比对**
+  （`a0bf5c1aa7f2…` 两侧相同），线上实读 `.tag:hover { … border-color: var(--accent); … }`。
+- 13 条路径状态位在新标签上复测：5 个存活面 **200**，5 个已删面 + 未知路径 **404**，
+  `/domains/07-NLP-VOC.html` **404** / 小写 **200**（上一批修复未被带回）。
+
+**② main 已重新覆盖线上标签**：`a421edb..4069ec6`，`--no-ff` 合并，**零文件变更**——
+`main^{tree}` 与分支树全等（`18d09b1c6eab`），且取证 `a421edb` 本身的树也等于其第二父树（`b50f15b84936`），
+说明上次那次合并同样没带内容。`d8be2d0826d8` / `053222e0e8d0` / `3e88200aada6` 三个线上标签现均从 main 可达。
+- 合并前预演：`origin/main` 只比分支多两个 merge 提交（`a421edb`、`ecca758`），`git merge-tree` 冲突标记 **0**。
+
+**⚠ 一个结构性问题登记，留给后续裁定**：发布取标签用的是 `git rev-parse --short=12 HEAD`，
+而实际发布一直从 `fix/merge-readiness` 出（本次 `provenance.branch` 即为此值）。
+所以「main 覆盖线上标签」这个性质**每从分支发一次就失效一次**——`a421edb` 就是这么过期的。
+两种收口方式：以后从 main 发，或把「发布后立即同步 main」写成流程里的固定步骤。本轮只按裁定补了这一次，
+没有擅自改发布流程。
+
+**③ 删除动作未执行**：用户回「不入库，删除」，但核对后发现——`不入库` 这半已成立（`.preview/` 被
+`.gitignore:26` 忽略，从没进过 git），而全仓 **零未跟踪文件**，`artifacts/taxonomy-baseline-2026-12-09*.json`、
+`artifacts/p17-dup-adjudication-draft.json`、`artifacts/local-paper-titles.json` 均**早已入库**，
+其中前两者是门禁 `sorted(glob("taxonomy-baseline-*.json"))[-1]` 的基线选取对象、后者是 `page_shell`
+的构建期输入，删了 `make check` 直接红。可删的实际只剩本轮截图，且散在三处（仓库 976K / `~/.qoder/` 根目录
+一张 / `.playwright-mcp/` 6.8M 且混有其他会话 12-07 起的产物）。范围不明而删除不可逆，已列清单待点名，未动任何文件。
+
+### 6.9 「发布后同步 main」写成固定步骤（2026-12-13 第五批，用户裁定选项二）
+
+上面登记的那个结构性问题按裁定收口为**固定步骤**（不是改成「从 main 发布」）：
+
+- 新增 `deploy/sync_main.sh`，接进 `Makefile` 作为 `make deploy` 的 **第 8 步**（原 7 步编号改为 `[N/8]`），
+  并单列 `make sync-main` 供补账重跑；`help` 与 `.PHONY` 同步。
+- **为什么这一步必须免切分支**：它跑在发布尾巴上，此时 `playbook/` 是刚构建的发布产物，
+  `git checkout main` 会让后续核验对着错的东西。所以整段只用
+  `merge-tree --write-tree` 预演 + `commit-tree` 造补账合并 + 非 force 推 ref，**只动 ref**。
+- **五道拒绝，宁可留待办也不硬推**：① HEAD 不在 `origin/<branch>` 上（否则 main 会收到远端从未有过的代码）；
+  ② 合并树 ≠ HEAD 树 → 说明 main 上有本分支没有的文件改动，那是**真实分叉**不是补账，须人工裁定；
+  ③ 预演有冲突；④ detached HEAD 或工作树脏（脏树发布 `P2S_ALLOW_DIRTY=1` 时必定走到这条）；
+  ⑤ push 被拒（远端 main 期间前进）→ 不 `--force`，改用 `make sync-main`。
+  已覆盖 `origin/main` 时幂等退出 0，不重复造合并。
+- **第 8 步失败不等于发布失败**：产物已上线，它只说明 main 仍落后，补账跑 `make sync-main` 即可。
+  脚本末尾用 `git fetch` + `merge-base --is-ancestor` **回读远端**判定，不看本地缓存。
+- 合同测试 `WorkbenchReleaseSafetyTests` 增 3 条断言（`test_syncing_main_is_the_eighth_fixed_step_of_deploy` /
+  `test_sync_main_moves_only_refs` / `test_sync_main_refuses_to_invent_history_or_carry_content`），
+  按禁改注释行的代码行判定，避开脚本注释里对 `git checkout` 的**反面引用**。
+- **沙箱验证**（`/tmp/p2s-syncmain-sandbox`，一次性 `git init --bare -b main origin.git`，未碰生产远端）7 项：
+  快进成功（树全等 + HEAD 可达）/ 幂等 / 脏树拒 / 未推 HEAD 拒 / 已在 main 上空操作 / detached 拒 /
+  main 带真实内容时拒且 `origin/main` 未变动。
+  反向验红：删掉第 8 步、把 push 改成 `checkout . && push --force`、去掉树比对与 ① 号守卫后，
+  对应 3 条断言各自 **FAIL**，恢复后 470 passed + 202 subtests 全绿（`make check`，2026-12-13）。
+

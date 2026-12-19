@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: DR-Learner 估计异质性处理效应 CATE 识别可说服用户，DiD 三重交互项分解多因素流失归因，Shapley 值量化价格/产品/竞品各因子净贡献，Qini 曲线评估 uplift 模型质量
 problem_solved: 母婴订阅用户流失后团队给全部流失用户发 9 折券，但只有 30% 属于"可说服用户"（真正因价格流失），其余 70% 是自然流失——DR-Learner uplift 模型精准识别可说服用户，挽留 ROI 从 1.2x 提升至 4.8x，年化节省无效促销成本 30-100 万元
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Causal Churn Retention Attribution

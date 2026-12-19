@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: FinLFQA 迭代精化框架三层归因（证据层/领域知识层/计算层），Python 代码验证数值一致性防止幻觉，动态 N-Shot 提示适配财务查询，GPT-4o/Llama 多模型验证，EMNLP 2025 发表
 problem_solved: 跨境母婴卖家每月账单（FBA费/广告费/头程/退款）分散在 Amazon/TikTok/银行三个平台，CFO 需 3 天手工汇总 P&L——LLM 财务报告 Agent 30 分钟完成多平台数据整合与异常归因，误差率 <2%，年化节省财务人力成本 10-30 万元
+expert_seats:
+  - AGT-003
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: LLM Financial Report Analyst

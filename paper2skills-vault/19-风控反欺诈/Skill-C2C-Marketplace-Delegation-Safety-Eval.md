@@ -84,7 +84,7 @@ print("[✓] 市场委托安全六类失败评估测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Merchant-Listing-Honesty-Reputation-Penalty](Skill-Merchant-Listing-Honesty-Reputation-Penalty.md)：平台侧声誉惩罚机制设计。
-- **前置/可组合**：[Skill-Agent-Error-Recovery-Checkpoint-Harness](Skill-Agent-Error-Recovery-Checkpoint-Harness.md)：超卖事故发生后的恢复能力验收。
+- **前置/可组合**：[Skill-Agent-Error-Recovery-Checkpoint-Harness](../16-智能体工程/Skill-Agent-Error-Recovery-Checkpoint-Harness.md)：超卖事故发生后的恢复能力验收。
 - **延伸技能**：店铺健康席纵深，与 listing 诚实卡组成卖家-平台双侧治理。
 
 ## ⑤ 商业价值评估

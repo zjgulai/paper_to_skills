@@ -303,7 +303,7 @@ if __name__ == "__main__":
 
 **前置技能**：
 - [[Skill-LLM-Review-Manipulation-Detection]] — LLM 刷评检测基础方法，本 Skill 在其基础上增加可解释证据层
-- [[Skill-BM25-Text-Retrieval]] — 稀疏检索原理，本 Skill 的底层检索组件
+- [[Skill-Hybrid-Search-BM25-Vector]] — 稀疏检索原理，本 Skill 的底层检索组件
 
 **延伸技能**：
 - [[Skill-VOC-Aspect-Sentiment-Extraction]] — 真实评论挖掘之后，用 VOC 分析提炼产品改进信号

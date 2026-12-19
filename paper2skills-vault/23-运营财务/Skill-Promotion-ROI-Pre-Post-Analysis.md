@@ -9,6 +9,9 @@ updated: 2026-10-04
 owner: self
 source: human+ai
 roadmap_phase: phase3
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 促销 ROI 前后对比（DiD）— 大促后看到的涨幅不是净增量

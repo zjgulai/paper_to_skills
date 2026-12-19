@@ -89,8 +89,8 @@ print("[✓] LLM 裁判语义忠实度量尺反转探针测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-LLM-as-Judge-Evaluator](Skill-LLM-as-Judge-Evaluator.md)：被审计的基线裁判用法。
-- **前置/可组合**：[Skill-Model-Evaluation-Metrics](Skill-Model-Evaluation-Metrics.md)：提供一致性指标口径。
-- **前置/可组合**：[Skill-Expert-Review-Knowledge-Expansion-RoA-Gate](Skill-Expert-Review-Knowledge-Expansion-RoA-Gate.md)：承接裁判违例时的专家复核。
+- **前置/可组合**：[Skill-Model-Evaluation-Metrics](../12-ML基础/Skill-Model-Evaluation-Metrics.md)：提供一致性指标口径。
+- **前置/可组合**：[Skill-Expert-Review-Knowledge-Expansion-RoA-Gate](../08-知识图谱/Skill-Expert-Review-Knowledge-Expansion-RoA-Gate.md)：承接裁判违例时的专家复核。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

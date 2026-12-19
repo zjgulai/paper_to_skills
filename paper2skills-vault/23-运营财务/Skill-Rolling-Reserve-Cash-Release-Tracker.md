@@ -9,6 +9,9 @@ updated: 2026-12-01
 owner: self
 source: arxiv-search:cash-constrained-rolling-reserve
 roadmap_phase: phase4
+expert_seats:
+  - AGT-040
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Rolling Reserve Cash Release Tracker — 支付通道滚动保证金释放追踪
@@ -33,6 +36,8 @@ roadmap_phase: phase4
     若 Today > 约定释放日 + Grace_Days 且 Actual_Released < 扣留本金
     → 标记 RESERVE_RELEASE_OVERDUE，进入通道对账追讨清单
 ```
+
+实测锚点：Stripe / Adyen / 独立站收单行扣留的滚动保证金比例为 5%–15%，通常锁定 90–180 天。
 
 ---
 

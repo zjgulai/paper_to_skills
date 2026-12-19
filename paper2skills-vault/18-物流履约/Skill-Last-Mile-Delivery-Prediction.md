@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想：通过生存分析（Survival Analysis）建立"包裹到达目的国仓库→用户签收"的时长预测模型，在右删失数据（未签收包裹）场景下，量化承运商、地理位置、季节因素对配送时效的影响，支持动态承运商选择和时效承诺。
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Last-Mile Delivery Prediction（最后一公里配送时效预测）
@@ -303,7 +306,7 @@ if __name__ == "__main__":
 
 **可组合（Combinable）**：
 - [[Skill-Customer-Churn-Prediction]]：生存分析方法论互通。配送超期是客户流失的重要触发因素，可将配送时效预测与客户留存模型联合优化，形成"时效-留存"联合决策（场景：若预测某订单超期风险 >40%，自动触发主动赔付或升级承运商）
-- [[Skill-Inventory-Positioning-Optimization]]：配送时效预测支持海外仓库位置选择，时效快的地区可减少库存备货量
+- [[Skill-Inventory-Positioning-Multi-DC]]：配送时效预测支持海外仓库位置选择，时效快的地区可减少库存备货量
 
 ---
 

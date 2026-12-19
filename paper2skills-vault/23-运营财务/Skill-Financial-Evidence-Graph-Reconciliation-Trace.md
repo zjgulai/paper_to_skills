@@ -108,7 +108,7 @@ print("[✓] 财务证据图对账追溯测试通过")
 ## ④ 技能关联
 
 - **前置技能**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)：提供结算规则落点审计，本卡补跨系统证据检索。
-- **可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](Skill-Hash-Chained-Source-Document-Audit-Trail.md)：证据图节点可绑定原始文件哈希链。
+- **可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](../22-数据采集工程/Skill-Hash-Chained-Source-Document-Audit-Trail.md)：证据图节点可绑定原始文件哈希链。
 - **延伸技能**：可接 ERP/银行流水导入器，形成每周追索证据包。
 
 ## ⑤ 商业价值评估

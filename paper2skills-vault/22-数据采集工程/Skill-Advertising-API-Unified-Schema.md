@@ -434,7 +434,7 @@ if __name__ == "__main__":
 - **前置（prerequisite）**：[[Skill-Amazon-SP-API-Data-Pipeline]]（Amazon 端数据采集标准化）
 - **延伸（extends）**：[[Skill-Marketing-Data-Pipeline]]（基于统一 Schema 构建完整营销数据仓库）
 - **可组合（combinable）**：[[Skill-Data-Quality-Monitor-Alert]]（对跨平台数据做一致性监控，检测归因重复计算）
-- **可组合（combinable）**：[[Skill-Advertising-Attribution-Model]]（统一 Schema 是跨平台 MMM 建模的数据基础）
+- **可组合（combinable）**：[[Skill-Ad-Attribution-Modeling]]（统一 Schema 是跨平台 MMM 建模的数据基础）
 
 ---
 

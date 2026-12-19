@@ -107,7 +107,7 @@ print("[✓] 原始文档哈希链审计轨迹测试通过")
 ## ④ 技能关联
 
 - **前置技能**：[Skill-Data-Provenance-Lineage](Skill-Data-Provenance-Lineage.md)：提供血缘概念，本卡补原始文档级完整性与顺序证据。
-- **可组合**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)：结算差异可沿哈希链回到原始凭证。
+- **可组合**：[Skill-Settlement-Reconciliation-Rule-Sink-Audit](../23-运营财务/Skill-Settlement-Reconciliation-Rule-Sink-Audit.md)：结算差异可沿哈希链回到原始凭证。
 - **延伸技能**：可接对象存储版本管理与 WORM 保留策略，形成更强审计证据。
 
 ## ⑤ 商业价值评估

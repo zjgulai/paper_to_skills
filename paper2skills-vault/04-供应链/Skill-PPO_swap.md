@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想
 problem_solved: 节省/提升 年化节省约 **45 万元
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 以下是改进后的 Skill 卡片（第 1 轮，针对维度 D2_frontmatter）：

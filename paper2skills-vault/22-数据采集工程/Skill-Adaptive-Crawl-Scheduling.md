@@ -410,7 +410,7 @@ if __name__ == "__main__":
 ### 延伸技能（Extends）
 - **[[Skill-Web-Page-Change-Detection]]**  
   自适应爬取的下游应用：检测页面变化时，可用 Bandit 的优先级分配优先监控高价值页面
-- **[[Skill-Real-Time-Inventory-Sync]]**  
+- **[[Skill-Omnichannel-Inventory-Sync]]**
   库存同步场景中，用自适应调度替代固定轮询，降低延迟和成本
 
 ### 可组合技能（Combinable）

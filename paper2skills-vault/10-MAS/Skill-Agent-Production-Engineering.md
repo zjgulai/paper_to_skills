@@ -517,17 +517,17 @@ if __name__ == '__main__':
 
 **前置技能（Prerequisite）**：
 - [[Skill-MAS-Orchestrator]] (10) — 多Agent编排的基础，提供协调机制
-- [[Skill-MCP-Protocol-Stack]] (16) — MCP协议实现，暴露Agent工具接口
+- [[Skill-MCP-A2A-Protocol-Stack]] (16) — MCP协议实现，暴露Agent工具接口
 
 **延伸技能（Extends）**：
 - [[Skill-Context-Compression]] (16) — 上下文压缩算法，将token成本降低70%
 - [[Skill-Agentic-Memory-Management]] (16) — Agent记忆管理，支持Reflexion反馈机制
-- [[Skill-Agent-Observability-Monitoring]] (16) — 生产系统可观测性，实时监控Agent性能
+- [[Skill-Agent-Observability-Tracing]] (16) — 生产系统可观测性，实时监控Agent性能
 
 **可组合技能（Combinable）**：
 - [[Skill-Dynamic-Pricing]] (15) — 与库存优化Agent组合，实现库存-价格联动决策
   - **组合场景**：大促期间，库存优化Agent决定补货量，定价Agent根据库存水位动态调整价格，实现收益最大化
-- [[Skill-Supply-Chain-Risk-Agent]] (14) — 与风险评估Agent组合，构建供应链韧性系统
+- [[Skill-Agentic-SCKG-Risk]] (14) — 与风险评估Agent组合，构建供应链韧性系统
   - **组合场景**：风险评估Agent识别物流延迟风险，供应链Agent自动触发备用供应商采购
 
 ---

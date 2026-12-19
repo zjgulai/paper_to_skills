@@ -92,7 +92,7 @@ print("[✓] 自然语言合同谈判与履约理性评估测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Supplier-Negotiation-Equilibrium-Guardrail](Skill-Supplier-Negotiation-Equilibrium-Guardrail.md)：谈判阶段利润核验的上游门。
-- **前置/可组合**：[Skill-Financial-Evidence-Graph-Reconciliation-Trace](Skill-Financial-Evidence-Graph-Reconciliation-Trace.md)：履约扣款与结算的证据链追踪。
+- **前置/可组合**：[Skill-Financial-Evidence-Graph-Reconciliation-Trace](../23-运营财务/Skill-Financial-Evidence-Graph-Reconciliation-Trace.md)：履约扣款与结算的证据链追踪。
 - **延伸技能**：采购席谈判-签约-履约纵深链的履约段。
 
 ## ⑤ 商业价值评估

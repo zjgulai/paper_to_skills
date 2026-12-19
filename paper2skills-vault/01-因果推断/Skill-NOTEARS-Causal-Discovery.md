@@ -3,14 +3,17 @@ title: NOTEARS/DAGMA — 连续优化因果图结构学习
 doc_type: knowledge
 module: 01-因果推断
 topic: notears-causal-discovery
-status: stable
+status: deprecated
 created: 2026-07-17
 updated: 2026-07-17
 owner: self
 source: prod-sync
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill-NOTEARS-Causal-Discovery
+
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Automated-Causal-Discovery]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 
 ## ① 算法原理
 
@@ -30,6 +33,8 @@ print("[✓] Skill-NOTEARS-Causal-Discovery 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-Causal-Discovery-PC-Algorithm]] — PC 的离散搜索是被连续化替代的基线
+- **延伸（extends）**：[[Skill-LLM-Causal-Graph-Prior]] — LLM 先验可作 NOTEARS 的边约束与初始化
 
 ## ⑤ 商业价值评估
 

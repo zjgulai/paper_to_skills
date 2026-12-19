@@ -3,14 +3,20 @@ title: 首公里取货路径优化 — 国内工厂到货代的调度算法
 doc_type: knowledge
 module: 18-物流履约
 topic: first-mile-pickup-optimization
-status: stable
+status: deprecated
 created: 2026-07-17
 updated: 2026-07-17
 owner: self
 source: prod-sync
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
+roadmap_phase: phase4
 ---
 
 # Skill-First-Mile-Pickup-Optimization
+
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-First-Mile-Pickup-Route-Optimization]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 
 ## ① 算法原理
 
@@ -29,6 +35,9 @@ print("[✓] Skill-First-Mile-Pickup-Optimization 已从生产站点同步")
 ```
 
 ## ④ 技能关联
+
+- [[Skill-First-Mile-Pickup-Route-Optimization]] — 同为首公里取货路径问题，侧重路线求解可互为对照
+- [[Skill-Real-Time-Fleet-Dynamic-Routing]] — 动态车队调度，把静态 VRPTW 扩展到实时派单
 
 
 ## ⑤ 商业价值评估

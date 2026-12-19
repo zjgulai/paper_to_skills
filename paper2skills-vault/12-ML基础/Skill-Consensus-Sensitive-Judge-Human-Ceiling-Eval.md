@@ -93,9 +93,9 @@ print("[✓] 共识敏感的裁判评估与人类天花板基线测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-LLM-as-Judge-Evaluator](Skill-LLM-as-Judge-Evaluator.md)：被重新评估的基线裁判。
+- **前置/可组合**：[Skill-LLM-as-Judge-Evaluator](../09-DataAgent-LLM/Skill-LLM-as-Judge-Evaluator.md)：被重新评估的基线裁判。
 - **前置/可组合**：[Skill-Model-Evaluation-Metrics](Skill-Model-Evaluation-Metrics.md)：提供一致性与相关指标口径。
-- **前置/可组合**：[Skill-Human-AI-Calibrated-Trust](Skill-Human-AI-Calibrated-Trust.md)：承接人机信任校准。
+- **前置/可组合**：[Skill-Human-AI-Calibrated-Trust](../11-AI人文/Skill-Human-AI-Calibrated-Trust.md)：承接人机信任校准。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

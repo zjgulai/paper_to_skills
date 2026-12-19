@@ -97,9 +97,9 @@ print("[✓] Agent 端到端自治完成资格基准测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Agent-Capability-Evaluation](Skill-Agent-Capability-Evaluation.md)：提供单点能力评估基线。
+- **前置/可组合**：[Skill-Agent-Capability-Evaluation](../09-DataAgent-LLM/Skill-Agent-Capability-Evaluation.md)：提供单点能力评估基线。
 - **前置/可组合**：[Skill-Agent-Human-Handoff-Competency-Eligibility-Gate](Skill-Agent-Human-Handoff-Competency-Eligibility-Gate.md)：承接人机交接资格门控。
-- **前置/可组合**：[Skill-Stage-Gate-Requirement-Traceability-Completeness](Skill-Stage-Gate-Requirement-Traceability-Completeness.md)：提供阶段门证据完整性校验。
+- **前置/可组合**：[Skill-Stage-Gate-Requirement-Traceability-Completeness](../04-供应链/Skill-Stage-Gate-Requirement-Traceability-Completeness.md)：提供阶段门证据完整性校验。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

@@ -1271,8 +1271,8 @@ Skill-Parcel-Damage-Prediction: 物流运营面临「破损预警按默认阈值
 Skill-Warehouse-Slotting-AI-Optimization: 物流运营面临"跨境物流时效预测偏差导致客诉激增"——婴儿产品拣货效率最大化将时效预测准确率提升25%客诉率降低30%
 Skill-Warehouse-Slotting-Optimization: 物流运营面临"跨境物流时效预测偏差导致客诉激增"——仓库货位智能分配（拣货路径最短化）将时效预测准确率提升25%客诉率降低30%
 Skill-AI-Video-AB-Test-Creative: 内容运营面临「素材测一天就全量推，选错版本」——实测第 1 天冠军与跑满 60 天的最优不一致，小样本「90% 置信」被判 UNDERPOWERED，多版本比较不校正假阳率 8.0% 而 Bonferroni 后 2.5%；年化省约 12.48 万元（口径：每轮 6 条候选、每周一轮 × 3.0 人日 × 800 元）
-Skill-KOL-Video-ROI-Attribution: 内容运营面临"视频内容制作周期长成本高竞争力弱"——KOL视频ROI归因（网红营销效果因将内容制作成本降低60%发布频率提升3倍
-Skill-Live-Stream-Conversion-Predictor: 内容运营面临"视频内容制作周期长成本高竞争力弱"——直播转化率实时预测（GMV预警+切品将内容制作成本降低60%发布频率提升3倍
+Skill-KOL-Video-ROI-Attribution: 达人合作运营面临「只看后台 GMV 与投放前后对比，把品类自然趋势算成网红带货」——SCM 合成控制用其他 SKU×站点日销拟合反事实基准拆净增量，供体不足/前拟合差/placebo 不显著一律只出拒判不出 ROAS；实测表观 148.1 件纠到净增 114.5 件（表观虚增 29%），年避免无效支出与谈价收益 $25,200、首年投入产出 6.0x（口径：避免支出非新增 GMV）
+Skill-Live-Stream-Conversion-Predictor: 直播运营面临「转化率什么时候掉、该切品还是发券全凭主播经验」——实时读弹幕情绪/在线人数/点击加购率，每 30 秒出当前时段 GMV 预测与转化率预警，低于阈值给切品/发券/调讲解节奏建议（口径：预警与建议，不承诺制作成本或发布频率改善）
 Skill-Product-Demo-Video-Auto-Edit: 内容运营面临「缺场景就用生成补，产出与实拍不一致」——按「可生成／必须实拍」分流，实测缺 3.0 秒产品细节判 MUST_SHOOT（居家氛围同缺口才可 GENERATIVE_FILL）；两平台安全区分别查出 TikTok 3 项与 Amazon A+ 1 项；需 18.0 秒细节而可用只 17.0 秒判 INSUFFICIENT_FOOTAGE 不硬剪；一次性投入约 0.5 万元
 Skill-Short-Video-Thumbnail-CTR-Predictor: 内容运营面临「同一张封面在不同类目排名不同，按预测CTR绝对值跨类目选封面会选错」——类目残差排序把真实提升从0.89pp纠到1.33pp（每10万次曝光少丢434次点击），且98.0%的候选对区间重叠、只给排序不给点值
 Skill-Video-Compliance-Pre-Screen: 内容运营面临"视频上线后被平台判违规才整片返工"——三通道预审把违规定位到秒级时间戳并强制逐刀重筛，单条返工从整片重做压到 4 个定点修改，年化减少下架与重制成本 ¥10~20 万
@@ -1641,3 +1641,78 @@ Skill-CRM-Stateful-Execution-Contract-Bench: 客服与CRM负责人面临「Agent
 Skill-Agent-Goal-Shift-Recovery-Bench: 客服负责人面临「用户中途改目标而Agent沿旧计划继续执行」——测量恢复时间与冗余工具率，达标前禁止自动动作
 Skill-Payment-Finality-Effect-Oracle-Gate: 支付运营负责人面临「四系统短时互相矛盾而Agent提前发货退款造成不可逆损失」——终局未定默认等待，按金钱效果评分
 Skill-Enterprise-Agent-Composite-EGI-Scorecard: 企业Agent治理负责人面临「供应商用总分掩盖关键维度短板」——复合计分卡加最低门槛，低维一票否决
+
+Skill-Falsification-Gate-Refutation-Ensemble: ② 母婴出海应用案例 ⧸ 场景1：促销/优惠券增量结论的放量门禁
+Skill-Return-Refund-Idempotent-Budget-Gate: 售后负责人面临「退款接口超时后分不清已退与未退，盲重试即重复扣款、不重试则客户问题挂着」——首次写即带业务键，未知态无记录无基线一律 ESCALATE 不按成功结案，补发过额度预占才放行
+Skill-Medical-Claim-Redline-Detector: 母婴健康品类合规审核员面临「同一句宣称不同审核员结论不同、越线要等平台下架或 FDA warning letter 才暴露」——从监管原文自动归纳两层宣称分级分类、用反转意图最小对生成判定样本，8B 级模型逐条输出 BLOCK/REWRITE/PASS（论文 F1 90.23 vs 通用 397B 78.68、专用护栏仅 52.46），把宣称违规拦在上架前，年避免下架整改与流量损失 ¥8~25 万
+Skill-Contribution-Profit-Dual-Verify-Gate: Q4 把广告加投、Coupon、清货揉成一个行动包按 GMV 序放行，最热的清仓包 GMV 12 万美元却净贡献 −1.6 万美元——GMV 序×贡献利润序双排序核验门定出利润可行域前缀 B*（30 组实验中 pointwise 仅 7/30 最优、listwise 20/30 胜过 pointwise，MSE 不预测决策质量），夹具实测拦下 1/6 越界包，预计年化挽回被冲淡毛利约 8 万–20 万美元（业务假设，非生产事实）
+Skill-New-Product-Experiment-Portfolio-Orchestration: 业务问题：母婴新品季当季 100 个实验点预算对 6 条候选线（奶瓶、学饮杯、吸奶器、辅食机、婴儿监视器、待产包），按单实验贪心先跑信息最大的贵实验，剩余预算被位移约束卡在邻近区域，两条线整季拿不到结论；新市场上架前认证送检、尺码实测、Listing 本地化三类实验成本差数倍且互相占用窗口。产出：一张带成本与剩余预算的有序实验队列，每步标继续/转向/停止。
+Skill-Bundle-Combo-Joint-Constraint-Validator: 大促叠券只逐个组合查折扣不查整张菜单——组合×库存×利润底线联合可行性校验一次性输出折后可行价带与触线告警，演示菜单6个组合中3个叠券后无可行价，规避1-2个百分点折让泄漏与倒挂退款年化约10-20万元
+Skill-Demand-Side-Incrementality-Portfolio: 投放负责人面临「各渠道 attributed ROAS 相加报总回报，种草渠道被系统性抽血」——改用各受众 channel-complete ITT×规模加权组合账，κ=1−τ(1−φ) 作显式折价项
+Skill-Contact-vs-Commitment-Authority-Split: 客服 Agent 把工单文本当承诺授权，同一越权退款在默认 dispatch 下即执行；ScopeGate 实测 48/48 静态绕过、10/10 越权出款被拦且标准回复 0 误拒，沟通权/承诺权分离后越权承诺零落地、授权补偿照常放行。
+
+Skill-Creator-Seeding-Sample-ROI-Gate: €8K/月寄样预算按粉丝量级拍脑袋撒给头部母婴达人，样品库存被高曝光低增量的 Macro 吃光、IG+TikTok 还同人重复计功；改用 Frank-Wolfe 在货币预算+样品库存双约束下排参与率并外挂因果增量门，同预算销量比经验法则多约 33%（论文真实 trace 口径），且寄样事务原子提交不再出现"扣库存货未发"。
+Skill-Parallel-Entry-Point-Detection: 母婴出海客服/补货 Agent 经连接器直调第一方接口，绕过网关的未声明写入口（退款/改地址）无人盘点，一次越权改单即资金合规双损——用被动路由图 ⊖ 网关声明清单差分出「已发现且已验证」的未受控写入口证据并封顶 L1，把「未发现≠不存在」显式化，避免把盲区当放行
+
+Skill-External-Lab-Report-Physical-Receipt-Reconciliation: 合规复核岗面对第三方检测报告"能读出来≠能独立复核"，需以两段式必测项矩阵与 responder 验证门把没读到的必测项记为 WITHHELD 而非默认通过
+Skill-Supplier-Capacity-Onsite-Verification: 供应链负责人面临「供应商自报月产能和铭牌工时直接写进补货计划，旺季才发现产线跑不出那个数」——标准工时不接受铭牌值、改由最优工况录像实测，设备台账×排产记录×工时三路互证且任一路覆盖不足即判通道失效，自报与实测偏差套误差带给区间不给点值，等效 OEE 越界的窗口整段作废，旺季弹性只认实测值
+Skill-Brand-Ideal-Positioning-Asset-Versioning: 业务问题：品牌改名换标后只知声量上涨，涨的是定位词还是价格词没人答得上，人工周报基线一换分词或换语料就与历史值不可比 - 方法：词共现网（5 词窗口）上取品牌节点 Prevalence/Diversity/Connectivity 三维 z 标准化等权求和得 SBS，与共现情感分两列同报，语料+window+主张版本哈希成快照指纹，跨指纹一律 not_comparable - 预期产出：季度定位基线快照与四态标签 on_position/off_position/visible_negative/invisible，供定位基线与叙事、素材对齐消费 - 数据要求：评论/论坛语料快照、定位陈述必现词版本表、共现情感词典版本
+Skill-Brand-Equity-GMV-Dual-Layer-KPI-Reconciliation: DE 站周会上品牌侧拿 BSV 与自然流量、增长侧拿归因 GMV，两套数各自自洽却「谁都不知道该信哪一层」——用增量实验锚定渠道级蚕食率做双层对账，同 correlation_id 的重复记功先归并再按聚合一致/可行性/局部性三约束下发，反向渠道一律交实验锚裁决。
+Skill-Market-Entry-Five-Question-Closure-Validator: CEO/国际业务负责人凭市场规模加一条准入合规通过就想宣布进入某国母婴市场——七门合取缺任一（尤其首单对账T与接续I）即降级为 validate online 而非上线，只出未闭合门清单不出总分。
+Skill-Tax-Nexus-Filing-Authority-Gate: 税务岗面临「三国店铺注册号还没下发就用同一主体提交 VAT/sales tax 申报、外部代账拿上一版规则口径签字，事后靠滞纳金才发现」——资格台账+版本化规则表把主体、法域申报面与有权签署人做成合取硬门，缺资格记录的申报在动作端直接拒绝并返回可审计原因码
+Skill-IP-Enforcement-Claim-Basis-Pack: 品牌法务与知产岗面临「监控只答像不像、拿不到能不能索赔与下架的证据结构」——按论文四要件建包（成立案件 88.49% 靠服务类似、仅 10.07% 靠商品类似），逐渠道核对 DMCA/平台投诉/海关 recordation 成文要件缺项，机器召回命中与自生成轨迹（correctness 42.5%）一律过人核门禁，同一证据包在 CN 成文法与 US 判例法分别给主张强度
+Skill-Market-Certification-Dossier-Verifier: 厂商 zip 里的 CE 证书、EN 71 测试报告与 DoC 散落无归一库，平台后台"已上传证书"勾选不是证据——按条目→判据→字段做三态规则核验并只在定判时非破坏性接管，未抽到值一律回退 INSUFFICIENT_DATA 而非放行或判 FAIL。
+Skill-Dual-Track-Delegation-Boundary-Audit: Agent 与平台治理负责人面临「补货 Agent 把能力票据转手给广告 Agent，事后没人说得清谁被授权到哪、撤权有没有传到服务侧」——同一条 append-only HMAC caveat 链读两遍，permit 交集还原授权范围、query 与 agent_id 链还原声称意图，差集即越权证据，rid 失效即撤权。
+Skill-Usage-Aware-Data-Sufficiency-Scoring: 增长数据岗面临「同一批 review 文本既要做周度舆情监控、又要撑停供应商的高风险决策，手上只有一句『这批数据质量还行』」——QuAD 把充分性拆成 GMR/DDR/DP/DC 四指标联读，用途即 lens、换用途就重算 profile（论文 §4.2 p.8 同一批 122 条回复换 lens 后 DDR 0.02→0.52、DP 0.43→0.75），再按监控/实验/高风险决策三档各设阈值分别给够用与不够用，读数落进重跑 SD=0.050 带内一律不结案
+Skill-RoleReleaseBundle-Seven-State-Gate: 客服/补货/选品 Agent 角色改版时面临「新版跑分更高却把原本答对的工单改坏、按平均分放行后投诉回升」——放行证据换成同一回归集上的例级翻转（P2F/F2P、ρ_P2F ≤ θ、修复须落在 change intent 声明的症状类），Accept=0 即丢弃 RC 且版本线不动，七态 Draft→Evaluated→Shadow→Limited→Production→Quarantined→Retired 逐跳留可审计门禁记录
+Skill-Agent-Takeover-Recovery-Workflow: Release 与运行保障岗面临「Agent 版本升级后聚合成功率没掉，却越权改价、延迟膨胀失控」——四维兼容 gate 分流处置、shadow 同输入零控制冻结边界、回退到 known-good 注册表条目、restore-and-verify 通过才算恢复完成
+
+Skill-Global-Portfolio-Governance-Decision-Framework: 首席执行官面临「跨域取舍、优先级排序和资源再分配只写在会议纪要里，谁被允许挪多少、哪条线锁死、上轮挪过没有全无版本」——五件套输入先过五道全有或全无硬门禁（质量守恒、再分配上限、单元上下限、锁定单元，任一越界即方案作废无部分分），再按 0.25 等权四维聚合排序并打非互斥失败标签，配额包版本与已发布包不一致一律 blocked_stale_quota_version 不给审批位
+Skill-Strategic-Stop-Evidence-Evaluation-Gate: 止损会议每次都被「模具已付、检测在途、目标已对外承诺」推着继续投，判不出何时该停——需要把「再买一期证据值不值」算成只读前瞻现金流的门（EVSI 严格大于成本加继续才发生的义务，EVSI=0 即硬停），再用 EVSI 非负、两路线差值恰等一次测试成本、已付额加倍判定不变三项外部检查与五元证据链缺一不签兜住静默规格错误。
+Skill-Related-Party-Interest-Declaration-Registry: MGT-001/MGT-003 面对「关联方台账建得全不等于能用——同名厂商错并会抹掉真实回避关系，同一厂商的法定名与缩写拆成多节点又造出不存在的独立第三方」——机制：作用域身份键 κ=⟨类型,作用域,规范名⟩＋precision-first 默认不并（错并不如漏并）＋冲突申报并存为可复核记录＋schema 与 provenance 双硬门禁一票否决
+Skill-Constraint-Registry-Boundary-Governance-Engine: 首席治理官面临「法规清单换版后仍复用旧版审批绿灯上架」——约束台账以 r.version=H(G) 版本绑定判定，head 一变旧收据与旧证据即作废、证据不齐即停
+Skill-Capability-Supply-Registration-Audit: 岗位面临「注册表写着只挂三条 skill，运行时却经两层复用挂上一个从未点名的 GitHub 类 MCP 服务」——依赖隐式散落在 metadata、指令、脚本三处，登记面与实装面天然不一致，只能从工件重建实装图与登记面取差值、把缺 repo/path 佐证的条目降级 annotation 且不进 finding 计数，才能把"没登记"变成可追溯的审计取证。
+Skill-Management-Cadence-Governance-Registry: 管理节拍席位面临「会开完不等于决定过——纪要里查不出谁在几时批准了什么，口径一换季两周读数被连成一条假趋势，超期只在日历标红没有升级去向」——用论文 §3 决策包成立门（≥1 议题跨度 + ≥1 决策动作跨度）、§4 的 exact/relaxed 双口径与 Cohen κ=0.91 权威锚、§5 留一单元漂移门（同一编码器 in-domain 90.4 掉到 M06 只剩 17.5，同格 LLM 45.4）与 §6/§8 虚假抽取（601 例中 243 例＝40%）、同段多票不逐票链接、角色指代不共解这三类不得自动清结，把节拍台账从逾期扫描改造成批准—责任人时限—升级—清结的可审计闭环。
+Skill-Quality-Account-Event-Governance-Ledger: 业务问题：店铺因平台判定「异常操作」被限流或封号、某批次奶粉触发质量信号需召回并向平台/保险索赔，而操作日志由被质疑的一方持有，商家与平台都不认 → 产出哈希链+epoch 锚台账、verified／tampered／incomplete 三态判决与可独立复核的 Merkle 证明
+Skill-Anomaly-Queue-Governance-Registry: 先将波动分派至断货/差评/素材疲劳队列，再在净毛利红线上优选促销与内容组合。
+Skill-Rule-Sinking-Governance-Decision-Gate: 首席增长官（MGT-002）面临「大促打法跑赢基线后被聚合 ROI 直接配成自动改价规则、悄悄抬权限且退不回去」——规则下沉前按 simulation/strict/human-shared 三档做四维兼容与签核门禁，同一规则三档三结论，激活后仍按档 ceiling 触发 restrict/escalate/rollback
+Skill-Assurance-Independence-Same-Source-Exposure-Gate: 治理/审计岗面临「多跑几个评委=独立、换个模型=外部」的错觉——用 I=(P,S,E) 三元组最弱链 g=min、同源 ρ→n_eff≤2 换算与血缘/scope 截断门，把"独立性"从二值判据改成可复算的同源敞口与残余敞口声明。
+Skill-K0-K8-Knowledge-Admission-Dual-Review-Pack: 知识供给岗面临「候选经验没门就进正式层」——把 K0–K8 准入按出处→哈希→边界→敏感→冲突→去重→双人包排序，取代判定必须排在去重合并之前，双人包要求两名不同来源审核人且禁作者自审，任一位不过即 reject/hold。
+
+Skill-Cross-Source-Market-Corroboration-Regime-Shift-Watch: AGT-007 望野的反证包只有单源爬虫，把同源改写的多条结果当成独立佐证（8 条 echo 即可推翻 58–66% 已对答案）——需按 claim→source 消解做副本数/独立源集中度分层，用 λ/(1+λ) 定「不报」阈值，对 Rewrite/Delete 两世界做规则突变弃权。
+Skill-Staged-Tranche-Gate-Portfolio-Investment: 商品经营决策者面临「立项结论写得再好，落到追单、扩张时仍被拆成独立批款，组合取舍变不成可执行的投资节拍」——把每级 tranche 建成美式嵌套期权，逐年用回归出的延续价值 Φ 与 payoff 加后续期权价值联立比门，只放行过门的年份并输出执行概率分布，拆开拍板的价值低估单列，负 payoff 路径自动放弃，预算上限内按级联放行
+Skill-Supplier-Audit-Pack-Deliverable-Template: 采购岗对同一家 A/B 类供应商被新法规、客诉、变更反复要求复核、每次都重读上百份现场原始记录——审厂只跑一次把现场事实固化为与检查项无关的交付包（七段事实+动作证据承重段+主体标注+大块证据指针、判定语留到复核层另出），后续每条新规则只读包判定，复核成本随检查项摊薄（单次 34.0K 对 30.1K 建包更贵、k*≥2 才回本、八项省约 5×、C 类一次性核验不建包）
+Skill-Cross-Domain-Approval-Authority-Workflow: 供应链与履约审批岗面临「销毁和供应商准入由 Agent 自动下发，审批只看有没有签名、不核对发约层级，超时静默还被当放行」——L1–L4 多链合取门加风险配额会签把权限收紧做成即时生效、放松做成 k-of-n 限时单次硬门，无合取判定即拒绝且每次决策进哈希链，事后可重放追责
+Skill-Production-Defect-Rate-SPC-Alert: 并行产线不良率的小幅持续漂移靠 memoryless p-chart 要几十批才反应、误报预算还各线各设——CSB-EWMA 把各流按 in-control 中位数二值化后用统计量的精确时变方差推出首件起收窄的自适应控制限，让 δ≈0.2 的漂移 3–6 批就触发停线预警，把质量事故从客诉后追溯前移为上线数批内主动预警。
+Skill-Quality-Isolation-Decision-Engine: 质量放行岗位面临外部来源包装成良性报告即可蒙混过审的问题——用来源信任、语义风险、攻击半径与访问风险合成确定性三态判据，来源未验证不看内容直接隔离锁定，可信内部人强制人工复核。
+Skill-Unsellable-Loss-Writeback-Joint-Acceptance: 仓储、补货与财务清账席位面临「账面虚高的不可售损耗从未回账、库存减值少提且 SKU 贡献毛利失真」——按论文 IRI=counted−system 只回账账面虚高部分，仓储/补货/财务三方签认齐才过账，并按 Table 3 风险系数（STOCK 0.521>PER 0.064>REPLEN 0.056>PROMO −0.012）定向选盘点
+Skill-Return-QC-Inspection-Record-Ticket: 退货质检岗位面临「备注有信息但全检产能不够」的问题：把退货备注拆成成色因子与信号质量分，按分数 decides 免检/快检/全检，并在检后按边际/分钟给出唯一处置与可追溯工单；高分免检必须绑定抽检与人工签核兜底。
+Skill-Idempotent-Outbox-Connector-Receipt-Adapter: 连接器负责人面临「平台网关超时后 Agent 重发同一条改预算指令，授权账本只有一条 outbox 记录、外部却可能已落地两次，而账本自己看不出少了谁」——把 effect identity 预留与 outbox 命令写进同一原子事务、同键重试返回既有判定不再派发，再用独立外部台账做双向差集（journal−outbox 是旁路、outbox−journal 是未落地），未知态一律进对账清单而不按成功结案。
+Skill-Appeal-Material-Auto-Generator: 守店与律衡岗位面临账号停用或拒付申诉材料中无据断言混入、证据缺口不可见的问题——用政策义务图逐项锚定带来源证据、在写入路径上硬门拦截无引用断言、缺口清单交人审并绑定提交回执状态的机制收口。
+Skill-Retailer-Onboarding-Automation: 零售商入驻慢的根因是四方串行交接而非审核本身，把流程并为 Gathering/Approval 两方、政策写成可查询库、六段隔离流水线并按置信驱动例外人审，才能在保留审计链的同时压缩多周周期。
+
+Skill-B2B-Fulfillment-Settlement-Reconciliation: AGT-025 联商与 AGT-040 清账席位面临「分销商 EDB 发票行写 FLANGE 24M M、我方发货行写 BREASTPUMP FLANGE 24MM，实际错发的 21mm 因词面近似被判成匹配，应收按开票全额入账而真实差异无人认领」——按论文机制把业务员的改选转成在线排序反馈（被动-攻击回写 τ=min(C,ℓ/‖U‖²)，invoice 数据集 SLFR 0.77 对 cosine 0.73、Siamese 0.13），命中行先按父类目归并再过数量与金额双硬门，只把 AUTO_MATCHED 计入核销、VETO_HOLD 阻断付款。
+Skill-Entity-Invoicing-Place-of-Supply-Check: 税务合规负责人面临「欧洲多法人下发票 seller、货物拥有法人、供应地法域、转让定价收款方四者对不上，首单金额怎么核都不平」——机制：把四元组当合取门，法域自报不可解析一律记 N/A 并硬阻断开票，供应地沿有向使用者侧判定，跨境要求转让定价收款方=开票法人，错配只输出原因码并转人工签署，绝不默认放行
+Skill-Contract-Obligation-Conflict-Signing-Authority: 法务/商务/运营面对一个母婴 SKU 压着采购、代工、仓储、经销多份合同、独家义务与管辖法互相打架且签署人不在台账的情况——用 CUAD 41 类条款 taxonomy 抽出义务-主体-时限三元组做跨合同冲突检测与签署权校验，因 DeBERTa-xlarge 在 90% 召回档精度仅 17.8%，候选集一律走人工复核门。
+Skill-Brand-Enforcement-Takedown-Closed-Loop: 品牌维权岗位面临「监控发现仿品却止不了损、按告警直接投诉又有近一半是错告」的问题——先按 test-buy 实物实锤、同卖家跨簇共证、孤证退回三级做证据分级，只有可核验子集才生成投诉材料包并登记追踪编号，再按投诉超时逐级升级到平台复议、法律函与海关备案口岸拦截（未备案则分流诉讼），下架后同卖家复现自动回到重新取证而非结案。
+Skill-Evidence-Bound-Creative-Brief-Compiler: 内容策划面临「brief 里每条卖点都指不回评论、质检或投放数据，宣称只能事后补证」——先按 persona×冲突骨架装配叙事行，再走宣称级三闸（banned → 无证据锚 → 调性不足）成稿，交付的每条叙事行都带证据ID与可测 KPI 锚，无锚句在写入阶段即丢弃。
+Skill-Insight-to-Testable-Creative-Hypothesis-Compiler: 创意洞察以文案灵感形式直接进 A/B 排期，试真岗拿到的是没有特征口径、对照和窗口的形容词——先把洞察因子化为过四要件的可检验假设，经 Bonferroni 精炼门（p<α_sig/T）、族级 FDR 与功效可行性门编译成实验立项单，控制混淆后系数反转的一律判废。
+Skill-Brand-Channel-Spec-Asset-Acceptance-Gate: 内容岗向投放岗交接素材时面临「只有一句看过了、品牌和规格都没有机读结论，拒审回来才分清是 logo 越界还是儿童人脸裁判失准」——把品牌符合度拆成 21 个可机读属性并按属性分路由 child 与裁判（总分中位最高的 GPT-4.1 在 Face 维仅 44.57、当裁判 κ=0.1303 近乎抛硬币），门限取 11 种扰动的最差值（Gaussian 把 LogoPos 91.0 拉到 84.0，Grayscale 又让 OCR 反超基线），再叠加元素越界率≤1.5%、text-free 重生成≤5 次、存在可超配宽高比三项渠道断言，合取成 pass/reject/human_review 三态验收单。
+Skill-Metric-Definition-Freeze-Workflow: 业务口径与主数据负责人面临「三线渠道各算一套 GMV、月度复盘三个部门三个数且没人能指认版本」——9 维绑定快照加换版门禁把口径从文档声明变成每条查询必须复现的签名，未冻结口径不得进看板与 Agent 应答，年省约 2–36 万元争议返工（业务假设）
+Skill-Skill-Blind-Test-Oracle: 岗位面临「Skill 在开发方自带的可见题集上几乎全绿就被授予退款、改价等写权限，却没人复核判分器本身有多松」——把判分器当被测件：隐藏答案集（题目＋约束＋逐记录判决）＋可离线重放的运行快照＋带 (class, scenario, step) 稳定 key（仅值变更类 M4／M4-full／M5 追加 param）的失败样例版本化，新增检查必须同时给出候选被拒与参考解仍通过的反向证据，版本比较分开报 F2P 与 P2F 而非净通过率。
+Skill-Industry-Version-Adoption-Assessment: 知识供给岗面临「上游类目属性 schema、渠道 API 与标准口径一换版就全量改 Listing，接不接、接到哪、谁复验、断在哪全靠人脑判断」——用维护者声明边（同 release 同时点名双方才进正式采用图）、按粒度的差异分级、同层竞争者的归一化排名位移（N≥10 且位移 ≥0.10 判关键版本）与 D/S/F 三时点接续，把行业版本采用变成可复算的分批判据：位置参数新增一律判破坏，多表示趋势不一致或候选集显著变化即触发指定责任位复验，未复验不得晋级，批次截止按调用失效日 F 而非上游发布日或定义移除日 S。
+
+Skill-Quote-Grounded-Demand-Evidence-Pack: 数据采集与 VOC 工程席位面临「需求断言都挂着引用，但引用在不在原文里、在不在存储位置、支不支持断言三件事全无机检，立项评审逐条追溯就断链」——把 grounding 拆成 G0 留存/G1 包含/G2 定位/G3 字段/G4 断言五级谓词，在与模型无关的声明策略 π 下确定性判 G1+G2 并逐条出证书（verdict/tier/码点偏移/策略标识/源 sha256），numeric 与 polarity 守卫只拒收降级、不做源文替换，导出侧把无 evidence 列与 N/A 占位符一律计为缺失。
+Skill-Target-Cost-Teardown-Modeling: 产品定义与商业立项岗面临「立项包的目标成本只能按统一倍率倒推，OEM 报每一项加价都无从质证」——先用公开可观测规格在聚类档位内回归终端售价，再以 Shapley 归因把总额拆成逐部件份额，同型两配置差分出部件底牌、二阶交互拆出捆绑折让，超档位价格界或品类残差超容差的档位直接判无锚
+Skill-ID-UX-Review-Acceptance-Pack-Formulation: ID/UX 与设计交付负责人面临「原型评审只留下一份主观评语 PDF，改了什么、谁判过、怎么复验全落不到字段上」——Nielsen 启发式逐条编译成带控件锚点、指标与方向的验收条款，cosine≥0.7 归并加四维相对排序后只放行 Top-3，无锚点或异常路径未录的条目一律退回人工而不判通过
+Skill-ECO-Verification-Closeout: 硬件结构与材料工程席位面临「模具修型、泵壳换料这类工程变更已经实施，但哪些图纸版本、在产批次和已上架 Listing 受影响没人能一次答出，评审只剩会议纪要」——把变更影响做成一条沿 BOM 与跨系统 owl:sameAs 身份桥可复算的查询，缺 sameAs 桥或缺 BOM 行一律记为断链阻断而不是"无影响"（拦掉 24 个跨系统工具后 recall 从 1.000 塌到 0.312、69% 信号单源不可见），再用变更前后 NCR 差跑 Fisher 精确检验并按并发检验数套 Bonferroni 阈值（N≤31 时 α/N≈0.0056 形同虚设，估算 N>200 才真正咬人），显著劣化且 ChangeNotice↔NCR 证据未双向绑定的变更停在待评审、具名签核后才允许关单。
+Skill-OTA-Canary-Device-KPI-Acceptance-Gate: 软件算法与应用生态岗面临「智能监护仪与温奶器的固件/算法要持续 OTA，但线上发布禁自主放行、验收条款一绑『这版固件哈希』每次灰度就得重签重认证（Uptane 式 rotation-on-update，车队约 10^6 agent×每周 1 次、单次重认证数小时到数天），放行退化成人工 checklist」——把验收对象从版本换成身份：能力名集合 N 构造期冻结、字典序哈希进 h_registry，版本映射 V 与 V′ 留在哈希外，八态流水线单次最多七条转移且写集永不含 manifest 六字段，越阈即回滚（soak 未满可短路）、metrics threshold met 才原子翻转放行，认证一次覆盖版本包络内的持续演进；验收条款由端侧三类 KPI 计数（失控指令／异常重启升级／超契约回传）承担，pending-review 事件须从漂移计算剔除、tz-naive 时间戳读取时归一，但身份不变不等于行为不变。
+Skill-Delivery-Breach-Claim-Evidence-Pack: 采购/交付岗面临「供应商交期违约想索赔却拿不出可核查的条款证据」——把每个索赔要件当合同假设逐条判支持/反驳/未提及并回填条款 span，缺任一要件证据就不计入索赔，且"未约定"(NOTMENTIONED)绝不等于"被免责条款反驳"(CONTRADICTION)。
+Skill-Platform-Fee-Commission-Tier-Audit: 结算对账负责人面临「平台佣金月中上调、月累计销量越档、坑位承诺闲置和合同外扣费全混在同一笔差额里」——把费率表建成版本化价格簿、归因行写入即锁版，期终用 Δ=Billed−Σĉ 把差额四分为费率漂移/账期时点/承诺池闲置/未计量，未计量项按费用类型自动点名成索赔清单
+Skill-Tax-Three-Source-Variance-Attribution: 申报—账载—结算三源门控，结算源缺明细或版本不对齐时整树判 NEED_EVIDENCE，只放行可重放的两源差异分解。
+Skill-DSAR-Child-Data-Request-Workflow: 合规与客服岗面临「DSAR 邮件一进收件箱就算办完、30 天法定窗口无人倒计时、儿童请求还走姓名弱认证」的问题——把取数流程拆成提交段 DRP 与取回段 DCP 两段状态机，用一份声明式规格显式声明每条通道的 available 与认证手段、提交即锁定 timeRange/dataFormat 并留档，回执只认 started execution / success / interaction required 三态且把被重定向到登录页判为未履行，儿童请求按主体年龄强制升到证件档，逾期按 Art.12(3) 的 30/60 天分段自动升级。
+Skill-Multilingual-Product-Spec-KG-QA: 售前服务与购买指导岗位面临「同一母婴 SKU 的容量、耐温、月龄与材质只在主语言主档齐全，低资源语问句经统一翻译后错落属性且无法判断何时拒答」——把归一后的每条规格图边做成独立候选，以 P(fully answering) 分语言标定 answer/handoff/refuse 门，检索段运行时翻译、生成段离线或多语，阈值未标定一律转人工并按主语言基线差安排兜底。
+
+Skill-Sensitivity-Analysis-Rosenbaum: 经营分析面临「因果复盘只写一句 p 值显著，未测量混淆被读成已验证」——Γ* 与 Γ_rev 读数必须连同业务可辩护上限、替代解释、填写席位写进同一张底稿，字段不齐一律落 `未知` 并由渲染层抛错拦截数值出口，「不显著」不再被当成「无效应」
+
+Skill-Query-Intent-Classification-Routing: 站内搜索/客服检索入口面临「query 意图只能打一个标签，低置信就转人工，且越陌生的问法 softmax 越自信」——按父类/叶类两层各训本地分类器，置信度在决策层量，两层证据矛盾即 CLARIFY、词表外低覆盖即 FALLBACK，实测 4 夹具 4 态路由

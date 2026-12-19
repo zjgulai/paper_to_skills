@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 核心思想
+expert_seats:
+  - AGT-008
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: New Product Opportunity Mining (新品机会挖掘模型)
@@ -671,6 +674,7 @@ print("[✓] New Product Opportunity M 测试通过")
 ---
 
 - **可组合（combinable）**：[[Skill-BERT-SRL-Event-Frame-Extraction]]（VOC事件框架可直接喂给新品机会挖掘）
+- [[Skill-Product-Opportunity-Scoring]] — 同为新品机会多维打分，成功概率可作其输入维度
 ## ⑤ 业务价值评估
 
 | 维度 | 评估 |
@@ -705,13 +709,13 @@ print("[✓] New Product Opportunity M 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-RFM-Customer-Segmentation](../06-增长模型/[[Skill-RFM-Customer-Segmentation]].md) — 新品机会挖掘需要先识别目标客群
+- [Skill-RFM-Customer-Segmentation](../06-增长模型/Skill-RFM-Customer-Segmentation.md) — 新品机会挖掘需要先识别目标客群
 
 ### 延伸技能
-- [Skill-Cold-Start-Product-Recommendation](../05-推荐系统/[[Skill-Cold-Start-Product-Recommendation]].md) — 新品上线后接冷启动推荐
+- [Skill-Cold-Start-Product-Recommendation](Skill-Cold-Start-Product-Recommendation.md) — 新品上线后接冷启动推荐
 
 ### 可组合
-- [Skill-Knowledge-Graph-for-Skills-Management](../08-知识图谱/[[Skill-Knowledge-Graph-for-Skills-Management]].md) — 用 KG 在已有品类上发现机会缺口
+- [Skill-Knowledge-Graph-for-Skills-Management](../08-知识图谱/Skill-Knowledge-Graph-for-Skills-Management.md) — 用 KG 在已有品类上发现机会缺口
 
 
 ## 🧪 调用案例（智能体广场验证）

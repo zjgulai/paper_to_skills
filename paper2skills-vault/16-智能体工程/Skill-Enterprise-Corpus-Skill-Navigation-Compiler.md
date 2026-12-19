@@ -95,9 +95,9 @@ print("[✓] 企业语料可导航 Skill 编译器测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-PIKE-RAG-Specialized-Knowledge](Skill-PIKE-RAG-Specialized-Knowledge.md)：提供分层专业知识检索基线。
-- **前置/可组合**：[Skill-Knowledge-Graph-for-Skills-Management](Skill-Knowledge-Graph-for-Skills-Management.md)：可把 skill directory 纳入技能图谱管理。
-- **前置/可组合**：[Skill-Experience-Candidate-Isolation-Quarantine-Workflow](Skill-Experience-Candidate-Isolation-Quarantine-Workflow.md)：对编译产生的新经验候选先隔离。
+- **前置/可组合**：[Skill-PIKE-RAG-Specialized-Knowledge](../08-知识图谱/Skill-PIKE-RAG-Specialized-Knowledge.md)：提供分层专业知识检索基线。
+- **前置/可组合**：[Skill-Knowledge-Graph-for-Skills-Management](../08-知识图谱/Skill-Knowledge-Graph-for-Skills-Management.md)：可把 skill directory 纳入技能图谱管理。
+- **前置/可组合**：[Skill-Experience-Candidate-Isolation-Quarantine-Workflow](../08-知识图谱/Skill-Experience-Candidate-Isolation-Quarantine-Workflow.md)：对编译产生的新经验候选先隔离。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 
 ## ⑤ 商业价值评估

@@ -3,14 +3,20 @@ title: Causal VOC Sentiment Attribution — DiD+情感分析识别评论情绪�
 doc_type: knowledge
 module: 01-因果推断
 topic: causal-voc-sentiment-attribution
-status: stable
+status: deprecated
 created: 2026-07-17
 updated: 2026-07-17
 owner: self
 source: prod-sync
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
+roadmap_phase: phase4
 ---
 
 # Skill-Causal-VOC-Sentiment-Attribution
+
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Causal-Sentiment-Attribution]] 实测覆盖（同域，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 
 ## ① 算法原理
 
@@ -30,6 +36,8 @@ print("[✓] Skill-Causal-VOC-Sentiment-Attribution 已从生产站点同步")
 
 ## ④ 技能关联
 
+- **前置（prerequisite）**：[[Skill-DiD-Difference-in-Differences]] — DiD 是本卡差分内核，需先满足平行趋势假设
+- **可组合（combinable）**：[[Skill-VOC-Aspect-Sentiment-Extraction]] — ABSA 输出的方面级情绪正是本卡的结果变量
 
 ## ⑤ 商业价值评估
 

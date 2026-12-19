@@ -8,6 +8,9 @@ created: 2026-05-15
 updated: 2026-05-15
 roadmap_phase: phase2
 source: arxiv:2004.00530
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Marketing Mix Modeling (MMM)
@@ -537,10 +540,10 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Feature-Engineering](../12-ML基础/[[Skill-Feature-Engineering]].md) — MMM 输入需要 adstock/saturation 特征转换
+- [Skill-Feature-Engineering](../12-ML基础/Skill-Feature-Engineering.md) — MMM 输入需要 adstock/saturation 特征转换
 
 ### 延伸技能
-- [Skill-Promotion-Effectiveness](../15-营销投放分析/[[Skill-Promotion-Effectiveness]].md) — MMM 渠道层结果驱动促销因果验证
+- [Skill-Promotion-Effectiveness](../15-营销投放分析/Skill-Promotion-Effectiveness.md) — MMM 渠道层结果驱动促销因果验证
 - [Skill-ROAS-Budget-Optimization](../13
 - **延伸（extends）**：[[Skill-Marketing-Data-Pipeline]]
 

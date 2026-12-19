@@ -81,11 +81,36 @@ def _has_tests(project_root: Path, relative_code_path: Path | None) -> bool:
     return any(code_dir.glob("test_*.py")) or any(code_dir.glob("*_test.py"))
 
 
+_RELATIONS_HEADING = re.compile(
+    r"^#{1,3}\s*[①-⑩]?\s*(技能关联|关联技能|技能关系|Skill Relations)", re.M | re.I
+)
+
+
+def _relations_section(content: str) -> str | None:
+    """Union of all Skill Relations section bodies, or None when none exists.
+
+    Old English-headed cards ("## ⑥ Skill Relations") were misclassified as
+    missing because the check only matched the literal 技能关联 anywhere in the file.
+    Some cards carry two relation sections (技能关系 at ④ + a 技能关联 block appended
+    after 参考论文); counting only the first under-reported their links.
+    """
+    bodies: list[str] = []
+    pos = 0
+    while (m := _RELATIONS_HEADING.search(content, pos)):
+        level = len(m.group(0)) - len(m.group(0).lstrip("#"))
+        nxt = re.search(rf"^#{{1,{level}}}\s", content[m.end():], re.M)
+        end = m.end() + (nxt.start() if nxt else len(content[m.end():]))
+        bodies.append(content[m.end():end])
+        pos = end
+    return "\n".join(bodies) if bodies else None
+
+
 def _relations_status(skill_file: Path) -> str:
     content = skill_file.read_text(encoding="utf-8")
-    if "技能关联" not in content:
+    section = _relations_section(content)
+    if section is None:
         return "missing"
-    if "[[Skill-" in content:
+    if "[[Skill-" in section:
         return "wikilinked"
     return "present_without_wikilinks"
 

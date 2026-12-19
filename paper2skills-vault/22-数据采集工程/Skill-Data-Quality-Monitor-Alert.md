@@ -5,10 +5,12 @@ module: 22-数据采集工程
 topic: data-quality-monitor-alert
 status: stable
 created: 2026-06-19
-updated: 2026-06-19
+updated: 2026-12-18
 owner: self
 source: human+ai
 roadmap_phase: phase1
+expert_seats:
+  - AGT-046
 ---
 
 # Skill Card: Data Quality Monitor Alert
@@ -49,6 +51,26 @@ $$\text{UCL} = \mu + 3\sigma, \quad \text{LCL} = \mu - 3\sigma$$
 - 指标分布近似稳定（季节性需单独处理）
 - 告警触发后人工介入或 Agent 自动降级
 
+### 质量等级标记随数据下发（L0 降级，禁止静默补齐）
+
+三条假设里最容易被工程实现悄悄丢掉的是第三条「告警触发后降级」，典型形态是：**告警只落在监控台，数据本身却以「干净」的样子流向下游**。监控台会过期、会被忽略，下游 Skill 拿到的仍然是一份看不出问题的载荷。所以检测结论必须变成**数据里的一个字段**，而不是日志里的一行。
+
+**四格等级**（只降不升）：
+
+| 等级 | 含义 | 下游动作 |
+|------|------|---------|
+| L3 | 完整可信 | 正常进决策 |
+| L2 | 批次有警告级问题（延迟/空值超阈但未失效） | 可决策，结论需复核 |
+| L1 | 值可疑：分布漂移（任意级别）或 SPC 越限达严重级 | 只看趋势，不看绝对值（不整批隔离） |
+| **L0** | **源失效（延迟或整批缺失达严重级）或该行关键字段缺失** | **禁止进决策，隔离回补** |
+
+**两条硬规则**：
+
+1. **标记随数据下发**：每条记录携带自己的 `_dq = {grade, reasons}` 字段。等级由监控告警在出口处折算写入，之后**只降不升**——下游任何节点无权把 L0 改回 L3；抬级请求改不动等级，但会作为一条原因留在 `reasons` 里可审。批次等级写入每一行，但每行是独立副本：单行因缺字段降到 L0 既不连坐同批其他行，也不回写批次母本。
+2. **禁止静默补齐**：缺数据时不得填 0、不得填均值、不得沿用上一期值。下游唯一的取值入口 `read_field(record, key)` **签名里没有 default 参数**——想静默补齐在调用点就拿不到值，只能显式处理 MISSING。填默认值不是「保守处理」，而是**造出一条不存在的记录**：0 销量会被补货算法读成「卖得差、别补」，沿用上一期库存会被读成「没动过」，其错误方向与数据本身相反，且事后无从分辨。缺失的正确去向是 L0 + 隔离 + 回补重发。
+
+> 反面判断：本机制的代价是可用率数字变难看（L0 被隔离的记录会出现在「未决策」堆里）。若为了让看板显示 100% 覆盖而回填默认值，等于用监控台的美观换决策输入的真实性，与本卡的存在理由直接冲突。
+
 ---
 
 ## ② 母婴出海应用案例
@@ -66,6 +88,13 @@ $$\text{UCL} = \mu + 3\sigma, \quad \text{LCL} = \mu - 3\sigma$$
 - **数据要求**：过去 30 天的 ROAS 日度分布（历史基准）
 - **预期产出**：KL 散度 > 0.3 时触发告警，暂停自动出价调整，等待人工确认
 - **业务价值**：避免基于错误数据做广告扩量决策，防止单次事故损失约 **10-20 万元**
+
+**场景 C：质量等级随载荷下发，缺价 SKU 不许按 0 元补货**
+
+- **业务问题**：SP-API 拉回的 1,200 行在售 SKU 快照里，137 行的 `price` 因字段映射改动为空。管道为了「不让下游报错」统一填 0，补货 Skill 按 0 售价算毛利 → 全批判为亏损 → 直接停补，其中 61 个是月销 Top 的奶粉/纸尿裤主力 SKU，断货一周
+- **数据要求**：批次告警汇总 + 每行原始字段（保留空值，不预处理）
+- **预期产出**：出口处折算质量读数，137 行 price 缺失 → 该行 `_dq.grade = L0` 随载荷下发，补货 Skill 只消费非 L0 的 1,063 行；L0 堆进回补队列，重发后等级由新批次出口重新判定（下游不得自改）
+- **业务价值**：避免「缺数据被填成合法值」造成的整批反向决策，按 61 个主力 SKU × 断货 7 天 × 日均毛利 380 元估，单次事故避免损失约 **16 万元**（频次与是否与场景 A 重复计入的口径见 ⑤ 场景4）
 
 ---
 
@@ -368,7 +397,188 @@ class DataQualityMonitor:
         }
 
 
+# ─── 质量等级标记：随数据下发 + 禁止静默补齐 ──────────────────────────────────
+
+class QualityGrade(Enum):
+    L3 = "L3"   # 完整可信
+    L2 = "L2"   # 批次有警告级问题，结论需复核
+    L1 = "L1"   # 值可疑（漂移任意级别 / SPC 严重越限），只看趋势不取绝对值
+    L0 = "L0"   # 源失效或关键字段缺失，禁止进决策
+
+
+_GRADE_RANK = {"L3": 3, "L2": 2, "L1": 1, "L0": 0}
+
+MISSING = "‹MISSING›"   # 缺失哨兵：下游一眼看出这里没有数，而不是一个合法的 0
+
+
+def new_mark() -> dict[str, Any]:
+    """质量读数就是一个普通数据字段，不是日志行"""
+    return {"grade": "L3", "reasons": []}
+
+
+def demote(mark: dict[str, Any], grade: QualityGrade, reason: str) -> dict[str, Any]:
+    """只降不升：抬级请求改不动等级，但会留在 reasons 里当篡改痕迹"""
+    if _GRADE_RANK[grade.value] < _GRADE_RANK[mark["grade"]]:
+        mark["grade"] = grade.value
+    if reason not in mark["reasons"]:
+        mark["reasons"].append(reason)
+    return mark
+
+
+def mark_from_alerts(monitor: DataQualityMonitor) -> dict[str, Any]:
+    """出口处把告警汇总折算成批次质量读数（源失效 L0 / 值可疑 L1 / 警告 L2）"""
+    mark = new_mark()
+    for a in monitor.get_alerts():
+        if a.level is AlertLevel.CRITICAL and a.check_type in ("latency", "missing"):
+            demote(mark, QualityGrade.L0, f"{a.check_type}:{a.metric_name}")
+        elif a.level is AlertLevel.CRITICAL or a.check_type == "distribution_drift":
+            demote(mark, QualityGrade.L1, f"{a.check_type}:{a.metric_name}")
+        else:
+            demote(mark, QualityGrade.L2, f"{a.check_type}:{a.metric_name}")
+    return mark
+
+
+def stamp(records: list[dict[str, Any]], mark: dict[str, Any]) -> list[dict[str, Any]]:
+    """标记逐条副本下发：单行后续降级不影响其他行，也不回写批次母本"""
+    for r in records:
+        r["_dq"] = dict(mark, reasons=list(mark["reasons"]))
+    return records
+
+
+def read_field(record: dict[str, Any], key: str) -> Any:
+    """下游取值唯一入口。
+
+    签名里没有 default 参数 —— 想静默补齐就拿不到值，这是 API 层面的门禁。
+    缺数据 → 返回 MISSING 并把该条降到 L0（隔离回补，而不是填 0 / 均值 / 上期值）。
+    """
+    value = record.get(key)
+    if value is None or value == "":
+        demote(record["_dq"], QualityGrade.L0, f"missing:{key}")
+        return MISSING
+    return value
+
+
+class SilentFillError(RuntimeError):
+    """用默认值填缺失字段时抛出——异常本身就是门禁，不是可选告警"""
+
+
+def impute_price(record: dict[str, Any], default: float) -> Any:
+    """「顺手兜个底」的常见写法，在这里是错的：0 是一个合法价格，填进去等于造数据。
+    一律拒绝并把原因写进该条记录，供回补队列定位到字段。"""
+    value = record.get("price")
+    if value is None or value == "":
+        demote(record["_dq"], QualityGrade.L0, f"silent_fill_refused:price={default}")
+        raise SilentFillError(f"price 缺失，禁止用默认值 {default} 补齐；该条已标 L0，走回补队列")
+    return value
+
+
+def split_usable(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """L0 不进决策：拆成 (可用, 隔离)；隔离堆回补后重发，等级由出口重判"""
+    usable, quarantined = [], []
+    for r in records:
+        (quarantined if r["_dq"]["grade"] == "L0" else usable).append(r)
+    return usable, quarantined
+
+
 # ─── 测试用例 ──────────────────────────────────────────────────────────────────
+
+def test_quality_marker_propagation():
+    """fixture（最小样例，输入 → 期望输出）：
+
+    输入  4 行订单，B002 的 price 为 None、B004 为空串；该批次只有 1 条 WARNING 级延迟告警（SP-API 迟到 95 分钟）。
+    期望  批次等级 L2（可决策需复核，未失效）；
+          读 B002/B004.price → '‹MISSING›'（不是 0），两条各自降为 L0，B001/B003 仍是 L2；
+          split_usable → 可用 [B001, B003]、隔离 [B002, B004]，隔离原因随 _dq 下发；
+          取值入口无 default 形参，显式补齐助手 impute_price 抛 SilentFillError。
+    """
+    import inspect
+
+    # 门禁本身：取值入口没有 default 参数，"顺手填个 0" 在这套 API 里写不出来
+    assert "default" not in inspect.signature(read_field).parameters
+
+    batch = mark_from_alerts(_fixture_monitor_with_warning())
+    assert batch["grade"] == "L2"
+
+    rows = [{"asin": "B001", "price": 29.9},
+            {"asin": "B002", "price": None},
+            {"asin": "B003", "price": 19.9},
+            {"asin": "B004", "price": ""}]          # 空串与 None 同为缺失（与 MissingnessChecker 同一口径）
+    stamp(rows, batch)
+    assert rows[0]["_dq"]["grade"] == "L2" and rows[0]["_dq"]["reasons"] == ["latency:sp_api_orders"]
+
+    got = read_field(rows[1], "price")
+    assert got == MISSING, "缺数据必须返回 MISSING，不得返回 0 / 均值 / 上期值"
+    assert rows[1]["_dq"]["grade"] == "L0"
+    assert rows[1]["_dq"]["reasons"] == ["latency:sp_api_orders", "missing:price"]
+    assert rows[2]["_dq"]["grade"] == "L2", "单条缺失不得连坐同批其他行"
+    assert batch["grade"] == "L2", "行级降级不得回写批次母本"
+    assert read_field(rows[3], "price") == MISSING and rows[3]["_dq"]["grade"] == "L0"
+    assert read_field(rows[2], "price") == 19.9, "有值时原样返回，不做任何加工"
+
+    usable, quarantined = split_usable(rows)
+    assert [r["asin"] for r in usable] == ["B001", "B003"]
+    assert [r["asin"] for r in quarantined] == ["B002", "B004"]
+    assert all(r["_dq"]["grade"] != "L0" for r in usable)
+
+    # 只降不升：下游想把手里的 L0 抬回 L3，抬不动，但这次尝试会被留痕
+    demote(rows[1]["_dq"], QualityGrade.L3, "downstream_self_upgrade")
+    assert rows[1]["_dq"]["grade"] == "L0", "抬级请求不得改等级"
+    assert "downstream_self_upgrade" in rows[1]["_dq"]["reasons"], "抬级尝试必须留痕可审"
+
+    # 补齐的两条路都要被拦：① 取值入口不接受 default；② 显式补齐助手直接抛错
+    try:
+        read_field(rows[1], "price", default=0)
+        raise AssertionError("read_field 不应接受 default 参数")
+    except TypeError:
+        pass
+    try:
+        impute_price(rows[1], 0)
+        raise AssertionError("补齐助手必须抛 SilentFillError")
+    except SilentFillError as exc:
+        assert "price" in str(exc) and rows[1]["_dq"]["grade"] == "L0"
+        assert any(r.startswith("silent_fill_refused:price") for r in rows[1]["_dq"]["reasons"]), \
+            "拒绝补齐要留可定位的原因"
+    try:
+        impute_price(rows[3], 0)          # 空串同样不许补
+        raise AssertionError("空串 price 也必须被拒")
+    except SilentFillError:
+        assert rows[3]["_dq"]["grade"] == "L0"
+
+    # 三档折算各自咬住（否则 L0/L1 会互相顶掉而无人发现）
+    assert mark_from_alerts(_monitor_of("latency", AlertLevel.CRITICAL))["grade"] == "L0"
+    assert mark_from_alerts(_monitor_of("missing", AlertLevel.CRITICAL))["grade"] == "L0"
+    assert mark_from_alerts(_monitor_of("distribution_drift", AlertLevel.CRITICAL))["grade"] == "L1"
+    assert mark_from_alerts(_monitor_of("spc_outlier", AlertLevel.CRITICAL))["grade"] == "L1"
+    assert mark_from_alerts(_monitor_of("distribution_drift", AlertLevel.WARNING))["grade"] == "L1"
+    assert mark_from_alerts(_monitor_of("latency", AlertLevel.WARNING))["grade"] == "L2"
+    assert mark_from_alerts(_monitor_of("missing", AlertLevel.WARNING))["grade"] == "L2"
+    assert mark_from_alerts(_monitor_of("spc_outlier", AlertLevel.WARNING))["grade"] == "L2"
+    assert mark_from_alerts(DataQualityMonitor())["grade"] == "L3"
+    trend_only, blocked = split_usable(stamp([{"asin": "B005"}],
+                                             mark_from_alerts(_monitor_of("spc_outlier", AlertLevel.CRITICAL))))
+    assert [r["asin"] for r in trend_only] == ["B005"] and blocked == [], "L1 只限当趋势看，不整批隔离"
+
+    print("[✓] fixture 禁静默补齐: read_field 无 default 形参 | "
+          f"price 读数={got}（非 0）| B002 _dq={rows[1]['_dq']['grade']}")
+    print(f"[✓] fixture 标记随数据下发: 批次={batch['grade']} 可用={[r['asin'] for r in usable]} "
+          f"隔离={[r['asin'] for r in quarantined]}")
+
+
+def _monitor_of(check_type: str, level: AlertLevel, metric: str = "sp_api_orders") -> DataQualityMonitor:
+    """fixture 用的最小告警源：固定时间戳，保证 stdout 可逐字节比对"""
+    m = DataQualityMonitor()
+    m.add_alert(DataQualityAlert(
+        metric_name=metric, check_type=check_type, level=level,
+        value=95.0, threshold=60.0, message=f"{metric} {check_type} {level.value}",
+        timestamp="2026-12-18T00:00:00+00:00",
+    ))
+    return m
+
+
+def _fixture_monitor_with_warning() -> DataQualityMonitor:
+    """批次侧 fixture 告警：只有一条 WARNING 级延迟（源没失效，批次只到 L2）"""
+    return _monitor_of("latency", AlertLevel.WARNING)
+
 
 def test_data_quality_monitor_alert():
     import random
@@ -403,7 +613,8 @@ def test_data_quality_monitor_alert():
     # 正常分布：无漂移
     normal_current = [random.gauss(100, 15) for _ in range(50)]
     ok_kl = kl_detector.check(normal_current)
-    print(f"[✓] KL 正常分布: alert={ok_kl}")
+    # 只打 message：alert 的 repr 含 timestamp（墙钟），会让 stdout 逐次不同，无法做逐字节复跑比对
+    print(f"[✓] KL 正常分布: alert={ok_kl.message if ok_kl else 'None'}")
 
     # 漂移分布：均值从 100 → 160（异常拉升）
     drifted_current = [random.gauss(160, 15) for _ in range(50)]
@@ -450,7 +661,18 @@ def test_data_quality_monitor_alert():
     monitor.add_alerts(row_drop)
     print(f"[✓] 行数骤降: {row_drop[0].message}")
 
-    # 5. 综合汇总
+    # 5. 质量读数随数据下发（本批含 CRITICAL 缺失 → 整批 L0，不得进决策）
+    batch_mark = mark_from_alerts(monitor)
+    assert batch_mark["grade"] == "L0"
+    payload = stamp([{"asin": "B001", "qty": 12, "price": 29.9},
+                     {"asin": "B002", "qty": 7, "price": 19.9}], batch_mark)
+    usable, quarantined = split_usable(payload)
+    assert len(usable) == 0 and len(quarantined) == 2
+    print(f"[✓] 标记随批次下发: grade={batch_mark['grade']} "
+          f"reasons={','.join(batch_mark['reasons'])}")
+    print(f"[✓] L0 批次不进决策: usable={len(usable)} quarantined={len(quarantined)}")
+
+    # 6. 综合汇总
     summary = monitor.summary()
     assert summary["total"] > 0
     print(f"\n[汇总] 总告警={summary['total']}, "
@@ -458,12 +680,19 @@ def test_data_quality_monitor_alert():
     for msg in summary["latest"]:
         print(f"  - {msg}")
 
+    # 7. fixture：标记随数据下发 + 禁止静默补齐
+    test_quality_marker_propagation()
+
     print("\n[✓] Data Quality Monitor Alert 测试通过")
 
 
 if __name__ == "__main__":
     test_data_quality_monitor_alert()
 ```
+
+复现记录：卡内 ③ 代码原文抽出存 `tmp/scratch/r38-u6/card-code-Data-Quality-Monitor-Alert-U6.py`，`python3 -I -W error` 三跑退出码均 0、stderr 0 字节、stdout 逐字节一致（md5 `2d98ebd469c280fe0c012efbe7acf8e4`；`-I` 已含 `-E`，即同时忽略 `PYTHON*` 环境变量；只用标准库，无文件与网络访问）。原写的 `-X hashseed=1/7/42` 钉不住盐：本机 CPython 3.12.13 不识别 `-X hashseed=`，`-X hash_seed=` 同样只静默落进 `sys._xoptions`，字符串哈希仍每进程随机，故这三跑实际是随机盐下的独立进程。真定盐复核去掉 `-I`、改用 `-S`（跳 site 但保留环境变量）：`PYTHONHASHSEED=1/7/42 python3 -S -W error` 各跑一次，stdout 同为该 md5、与随机盐三跑逐字节一致——口径是输出与哈希盐无关，不是三颗种子一致。本卡 ③ 全程不调内建 `hash()`、不遍历 `set`（`random.seed(42)` 是显式播种，与哈希盐无关），唯一的墙钟来源是 `DataQualityAlert.timestamp`，它只出现在 repr 里，故复跑要求「不打印 alert 对象、只打印 `.message`」。
+
+R38 补强复跑（U-6 · 席位 AGT-046）：首轮纳管时第 3 条 print 打的是 `alert=DataQualityAlert(...)` 整对象 repr，含 `datetime.now()` 的 timestamp，三跑 md5 互不相同（`1ffc30a0` / `b8738185` / `b61e49ab`，仅该行时间戳不同，KL 值 0.0691 三跑稳定），改为只打 `ok_kl.message` 后才收敛——这是取数口径修正，未动算法与阈值。分支咬住实测见 `tmp/scratch/r38-u6/mutants-U6.py`：**19 个变异体全部杀死、0 存活**；覆盖 demote 的升降三向与同级去重、L0 判据（类型集合增删 + CRITICAL 门错用 WARNING）、L1 判据（`or`→`and`、整条失效）、`stamp` 逐条副本退化成共享 dict、`read_field` 缺失判据（漏空串 / 永不判缺失 / 缺失回 0 / 降到 L2 而非 L0）、原因串换名、`impute_price` 放行补齐与空串漏判、`split_usable` 分堆方向、告警遍历置空。首轮曾有 6 个存活体（L0 与 L1 档位互顶无人发现、空串分支未覆盖、补齐原因串换名），补上 L0/L1/L2 分档逐条断言与 B004 空串样例后收敛到 0；断言全为外部期望值比对（显式等级、显式 asin 序列、显式 reasons 列表），无自指测试。`B001`–`B005` 订单与 `_fixture_monitor_with_warning` 是教学 fixture，非论文或生产测量值；95 分钟延迟、L0 停补等场景数字是业务假设。
 
 ---
 
@@ -474,7 +703,9 @@ if __name__ == "__main__":
 - **延伸（extends）**：[[Skill-Amazon-SP-API-Data-Pipeline]]（对 SP-API 采集结果做质量监控）
 - **可组合（combinable）**：[[Skill-Advertising-API-Unified-Schema]]（对跨平台广告数据做一致性和漂移监控）
 - **可组合（combinable）**：[[Skill-Real-Time-Inventory-Event-Stream]]（对库存事件流做完整性和延迟监控）
-- **可组合（combinable）**：[[Skill-Agent-Skill-Runtime-Orchestrator]]（数据质量告警触发 Orchestrator 切换降级 Skill）
+- **可组合（combinable）**：[[Skill-Agent-Skill-Runtime-Orchestrator]]（数据质量告警触发 Orchestrator 切换降级 Skill；本卡的 `_dq.grade` 就是它判断切换的依据，告警只发在监控台则它无从降载）
+- **对照（contrast）**：[[Skill-Sparse-Matrix-Completion]]：该卡做的是**显式补全并带不确定度**，本卡管的是**不许用默认值冒充原值**。边界=补全必须留下「这是补的」的痕迹并可回溯到缺失位置；一旦补全写成 `fillna(0)`，本卡的 L0 判据就失效
+- **可验证（verifiable via）**：[[Skill-ArrivalBench-Pipeline-Replay-Silent-Failure]]：用重放审计检查质量等级是否真的随载荷下发到下游，而不是只停在出口——本卡的机制若在中途被丢掉，只有重放能测出来
 
 ---
 
@@ -484,7 +715,8 @@ if __name__ == "__main__":
   - 场景1：防止 SP-API 数据空洞触发错误补货，每次错误成本约 2 万元，每年 4-6 次 → 节省 **8-12 万元**
   - 场景2：防止广告数据 bug 导致错误扩量，每次损失约 10-20 万元 → 节省 **10-20 万元/年**
   - 场景3：及时发现缺失数据（如某 ASIN 漏采），避免决策盲区，年化减损约 **5 万元**
-  - 总计年化 ROI：**约 23-37 万元**
-- **实施难度**：⭐⭐☆☆☆（SPC 和 KL 散度算法标准，实现难度低，配置阈值需要业务校准）
+  - 场景4（R38 补强：质量等级随载荷下发 + 禁止静默补齐）：单次事故避免约 **16 万元**（61 主力 SKU × 断货 7 天 × 日均毛利 380 元，业务假设）。它与场景1 同属一条失效链——场景1 管「空洞有没有告警」，本项管「告警之后不许拿默认值把洞填平」，**故不重复计入总计**；若场景1 的告警闭环已在，本项的单独增量按 1 次/年 × 避免损失估 **8-16 万元**
+  - 总计年化 ROI：**约 23-37 万元**（含场景 1-3，不含场景4 与场景1 的重叠部分）
+- **实施难度**：⭐⭐☆☆☆（SPC 和 KL 散度算法标准，实现难度低，配置阈值需要业务校准）；补强项的难点不在算法而在**改造面**——所有下游取值点要改走 `read_field` 并放弃 `fillna(0)` 类兜底，属跨模块契约变更，需与消费方逐点对齐（估 3 人日 + 一轮回归）
 - **优先级评分**：⭐⭐⭐⭐⭐（「垃圾进 → 垃圾出」，数据质量是所有 Skill 可信度的底线保障）
 - **评估依据**：当前所有 Skill 直接信任输入数据，一旦数据管道故障会导致 Agent 做出完全错误的决策；引入数据质量监控后，Skill 系统具备自我保护能力

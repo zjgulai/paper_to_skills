@@ -8,6 +8,10 @@ created: 2026-07-17
 updated: 2026-10-04
 owner: self
 source: human+ai
+expert_seats:
+  - AGT-006
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
+roadmap_phase: phase4
 ---
 
 # Skill Card: LLM 从非结构化数据抽取需求信号 — "提到的人多"不等于"需求大"

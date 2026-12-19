@@ -82,7 +82,7 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **文化语境前置审查**：[Skill-Cultural-Taboo-Regulatory-Context-Screening](Skill-Cultural-Taboo-Regulatory-Context-Screening.md)
+- **文化语境前置审查**：[Skill-Cultural-Taboo-Regulatory-Context-Screening](../11-AI人文/Skill-Cultural-Taboo-Regulatory-Context-Screening.md)
 - **视频分镜合规验收**：[Skill-Video-Production-Collaboration-Shot-Compliance](Skill-Video-Production-Collaboration-Shot-Compliance.md)
 
 ## ⑤ 商业价值评估

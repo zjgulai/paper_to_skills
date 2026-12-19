@@ -94,8 +94,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **经验复盘沉淀**：[Skill-Experience-Candidate-Evidence-Promotion](Skill-Experience-Candidate-Evidence-Promotion.md)
-- **异常冻结协同**：[Skill-Dynamic-Workflow-Triage-Freeze-Recovery](Skill-Dynamic-Workflow-Triage-Freeze-Recovery.md)
+- **经验复盘沉淀**：[Skill-Experience-Candidate-Evidence-Promotion](../08-知识图谱/Skill-Experience-Candidate-Evidence-Promotion.md)
+- **异常冻结协同**：[Skill-Dynamic-Workflow-Triage-Freeze-Recovery](../10-MAS/Skill-Dynamic-Workflow-Triage-Freeze-Recovery.md)
 
 ## ⑤ 商业价值评估
 

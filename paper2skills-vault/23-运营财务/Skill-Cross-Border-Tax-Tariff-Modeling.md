@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 基于 LLM 分层推理的 HTS 关税编码分类，通过 GRI 规则链和 CBP 裁定库将商品描述映射到精确 10 位编码，支持多司法管辖区节税优化
 problem_solved: 母婴跨境卖家吸奶器被默认归类为液体泵（关税 3%）而非呼吸治疗器具（0%），每年多付 15 万元关税——ATLAS LLM 分层分类识别正确 HTS 编码，配合 CBP Binding Ruling 申请实现合规节税 20-200 万元/年
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: HTS Tariff Intelligence

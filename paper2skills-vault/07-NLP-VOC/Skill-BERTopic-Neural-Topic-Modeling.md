@@ -9,6 +9,9 @@ created: 2026-06-25
 updated: 2026-06-25
 owner: self
 source: arxiv:2203.05794
+expert_seats:
+  - AGT-006
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: BERTopic — 神经主题模型与动态知识分类

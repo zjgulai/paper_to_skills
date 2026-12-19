@@ -9,6 +9,9 @@ roadmap_phase: phase1
 status: stable
 updated: 2024-01-15
 source: arxiv:1805.06318, arxiv:1811.03146
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Cross-Border Logistics Routing（跨境物流路径优化）

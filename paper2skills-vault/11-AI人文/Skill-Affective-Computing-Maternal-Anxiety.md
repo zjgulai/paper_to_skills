@@ -434,9 +434,9 @@ if __name__ == '__main__':
 - **前置（prerequisite）**：[[Skill-Aspect-Sentiment-Analysis]] — 需先掌握基础情感分析（正负向分类）
 - **延伸（extends）**：[[Skill-Emotional-AI-Customer-Care]] — 情感识别结果驱动客服策略优化
 - **可组合（combinable）**：
-  - [[Skill-User-Segmentation-RFM]] — 组合场景：焦虑用户单独分群，制定差异化留存策略
-  - [[Skill-Real-time-Recommendation-Engine]] — 组合场景：焦虑用户推荐"安心好物"而非"爆款"
-  - [[Skill-Churn-Prediction-Maternal]] — 组合场景：焦虑信号作为流失预警特征
+  - [[Skill-RFM-Customer-Segmentation]] — 组合场景：焦虑用户单独分群，制定差异化留存策略
+  - [[Skill-Real-Time-Streaming-Recommendation]] — 组合场景：焦虑用户推荐"安心好物"而非"爆款"
+  - [[Skill-Customer-Churn-Prediction]] — 组合场景：焦虑信号作为流失预警特征
 
 - 组合：与 [[Skill-VOC-Aspect-Sentiment-Extraction]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-Feature-Engineering]] 结合可增强跨域决策能力

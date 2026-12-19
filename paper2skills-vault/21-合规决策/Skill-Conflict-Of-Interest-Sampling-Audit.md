@@ -96,8 +96,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **承接资格**：[Skill-Role-Competency-Agent-Qualification-Audit](Skill-Role-Competency-Agent-Qualification-Audit.md)
-- **经验防伪晋升**：[Skill-Experience-Candidate-Evidence-Promotion](Skill-Experience-Candidate-Evidence-Promotion.md)
+- **承接资格**：[Skill-Role-Competency-Agent-Qualification-Audit](../11-AI人文/Skill-Role-Competency-Agent-Qualification-Audit.md)
+- **经验防伪晋升**：[Skill-Experience-Candidate-Evidence-Promotion](../08-知识图谱/Skill-Experience-Candidate-Evidence-Promotion.md)
 
 ## ⑤ 商业价值评估
 

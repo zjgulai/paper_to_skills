@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: '论文: Markdown Optimization in Retail: A Dynamic Programming Approach (KDD 2019) | arXiv: 1906.XXXXX'
 problem_solved: 节省/提升 年化 **20-50 万元
+expert_seats:
+  - AGT-026
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 doc_type: knowledge

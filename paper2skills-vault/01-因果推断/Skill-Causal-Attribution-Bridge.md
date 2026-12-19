@@ -5,12 +5,15 @@ module: 01-因果推断
 topic: causal-attribution-bridge
 status: stable
 created: '2026-07-15'
-updated: '2026-07-15'
+updated: '2026-12-19'
 owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 传统广告归因是相关性的（"点了广告→买了"），因果归因是反事实的（"如果没有这个广告→还会买吗"）。核心：用增量因果效应替代 naive 归因比例。
 problem_solved: 节省/提升 年化节省广告浪费：$120K（约 85 万元
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Causal Attribution Bridge（因果归因桥梁）
@@ -52,21 +55,90 @@ $$\text{Causal Attribution}_i = \frac{ITE_i}{\sum_j ITE_j}, \quad ITE_i = E[Y(1)
 ## ③ 代码模板
 
 ```python
-import numpy as np
+"""Causal Attribution Bridge（相关性归因 → 因果增量归因）— Python 标准库实现。
 
-def causal_vs_correlation_attribution(naive_shares, causal_ite):
-    """naive_shares: 相关性归因, causal_ite: 因果增量效应"""
-    total_ite = sum(causal_ite)
-    causal_shares = [ite/total_ite for ite in causal_ite]
-    bias = [c - n for c, n in zip(causal_shares, naive_shares)]
-    return {'causal_shares': causal_shares, 'bias': bias}
+naive 按最后点击份额分预算（相关），因果按各渠道 ITE 份额分（反事实）。
+geo holdout 估每渠道 ITE → 因果份额 → 被高估份额 × 月度预算 = 年化浪费；
+再按每美元因果增量排序，验证 TikTok → Google_Search 的挪预算方向。
+"""
+import random
 
-# test
-naive = [0.45, 0.35, 0.20]  # TikTok, Google, FB
-ite = [320, 480, 200]        # 因果效应
-r = causal_vs_correlation_attribution(naive, ite)
-print(f"TikTok bias: {r['bias'][0]:+.0%} (因果纠正)")
-print("[✓] Causal Attribution Bridge 测试通过")
+BUDGET_USD = {"TikTok": 40000.0, "Google_Search": 20000.0, "Meta": 15000.0}
+NAIVE_SHARE = {"TikTok": 0.45, "Google_Search": 0.20, "Meta": 0.35}
+MOVE_USD = 10000.0          # ② 中实际挪动额度：TikTok → Google_Search
+PRICE_USD = 39.9            # 婴儿暖奶器客单价
+FX_USD_CNY = 7.1
+TRUE_LIFT = {"TikTok": 0.0238, "Google_Search": 0.0225, "Meta": 0.0288}   # holdout 真值
+
+
+def make_holdout(seed=19):
+    """每渠道 12 个 matched geo 的 (曝光人数, 处理转化数, 对照转化数)。"""
+    rng = random.Random(seed)
+    rows = {}
+    for ch in sorted(TRUE_LIFT):
+        lift = TRUE_LIFT[ch]
+        per_geo = []
+        for _ in range(12):
+            exposed = rng.randint(2600, 4200)
+            base = rng.uniform(0.038, 0.052)
+            treated = sum(1 for _ in range(exposed) if rng.random() < base + lift)
+            control = sum(1 for _ in range(exposed) if rng.random() < base)
+            per_geo.append((exposed, treated, control))
+        rows[ch] = per_geo
+    return rows
+
+
+def channel_ite(per_geo, price=PRICE_USD):
+    """ITE = 处理组转化率 - 对照组转化率；折算人均增量 GMV 与该渠道增量 GMV 总量。"""
+    exposed = sum(g[0] for g in per_geo)
+    treated = sum(g[1] for g in per_geo)
+    control = sum(g[2] for g in per_geo)
+    lift = treated / exposed - control / exposed
+    return {"exposed": exposed, "cvr_lift": lift, "ite_usd_per_user": lift * price,
+            "ite_gmv": lift * exposed * price}
+
+
+def causal_shares(rows):
+    ites = {ch: channel_ite(geo)["ite_gmv"] for ch, geo in rows.items()}
+    total = sum(ites.values())
+    return {ch: v / total for ch, v in ites.items()}, ites
+
+
+def value_per_dollar(rows):
+    """每美元预算的因果增量 GMV —— 挪预算的依据（不是名义 ROAS）。"""
+    return {ch: channel_ite(geo)["ite_gmv"] / BUDGET_USD[ch] for ch, geo in rows.items()}
+
+
+def main() -> None:
+    rows = make_holdout()
+    shares, ites = causal_shares(rows)
+    vpd = value_per_dollar(rows)
+    bias = {ch: shares[ch] - NAIVE_SHARE[ch] for ch in sorted(shares)}
+
+    over_claim = -bias["TikTok"]                        # naive 高估 TikTok 的百分点
+    annual_waste_usd = over_claim * sum(BUDGET_USD.values()) * 12
+    monthly_gain_usd = MOVE_USD * (vpd["Google_Search"] - vpd["TikTok"])
+
+    assert abs(sum(shares.values()) - 1.0) < 1e-9
+    assert bias["TikTok"] < 0 < bias["Google_Search"], "TikTok 应被 naive 高估、Google 被低估"
+    assert 0.10 < over_claim < 0.17, f"高估幅度异常: {over_claim * 100:.1f}pp"
+    assert 90000 < annual_waste_usd < 150000, f"年化浪费量级异常: {annual_waste_usd:,.0f}"
+    assert vpd["Google_Search"] > vpd["TikTok"] and monthly_gain_usd > 0, "挪预算方向应为正收益"
+
+    print({"causal_share": {ch: round(shares[ch], 3) for ch in sorted(shares)},
+           "naive_share": {ch: NAIVE_SHARE[ch] for ch in sorted(NAIVE_SHARE)},
+           "bias_pp": {ch: round(bias[ch] * 100, 1) for ch in sorted(bias)},
+           "ite_usd_per_user": {ch: round(channel_ite(g)["ite_usd_per_user"], 2)
+                                for ch, g in sorted(rows.items())},
+           "causal_value_per_usd": {ch: round(v, 3) for ch, v in sorted(vpd.items())}})
+    print(f"TikTok 被 naive 高估 {over_claim * 100:.1f}pp → 年化错配预算 ${annual_waste_usd:,.0f}"
+          f"（约 {annual_waste_usd * FX_USD_CNY / 10000:.0f} 万元）；"
+          f"挪 ${MOVE_USD:,.0f}/月 至 Google_Search，年化增量 GMV ${monthly_gain_usd * 12:,.0f}")
+    print("[✓] Skill-Causal-Attribution-Bridge 测试通过")
+
+
+if __name__ == "__main__":
+    main()
 ```
 
 ---

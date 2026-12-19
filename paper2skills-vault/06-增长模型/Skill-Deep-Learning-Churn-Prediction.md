@@ -395,8 +395,8 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 **前置技能**：
-- [[Skill-RFM-Segmentation-for-Maternity-Ecommerce]] - 提供用户RFM特征工程基础
-- [[Skill-Feature-Engineering-for-Behavioral-Data]] - 行为特征提取与转换
+- [[Skill-RFM-Customer-Segmentation]] - 提供用户RFM特征工程基础
+- [[Skill-Feature-Engineering]] - 行为特征提取与转换
 
 **延伸技能**：
 - [[Skill-Personalized-Retention-Campaign-Optimization]] - 基于流失预测的个性化干预策略

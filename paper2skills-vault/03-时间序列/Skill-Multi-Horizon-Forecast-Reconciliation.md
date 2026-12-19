@@ -9,6 +9,9 @@ updated: 2026-10-02
 owner: self
 source: human+ai
 roadmap_phase: phase3
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 多周期预测调和 — 先让各层预测进同一套系统，别先去抠协方差

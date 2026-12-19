@@ -517,11 +517,11 @@ if __name__ == '__main__':
 
 ### 前置（Prerequisite）
 - [[Skill-Supervised-Learning-Fundamentals]]：理解分类/回归基础，掌握单一模型训练流程
-- [[Skill-Cross-Validation-Techniques]]：K-Fold CV 是 Stacking 防过拟合的核心
+- [[Skill-Cross-Validation-Strategies]]：K-Fold CV 是 Stacking 防过拟合的核心
 
 ### 延伸（Extends）
 - [[Skill-Hyperparameter-Optimization]]：集成模型中每个基模型的超参优化
-- [[Skill-Feature-Engineering-for-Ecommerce]]：母婴电商特征工程（季节性、用户生命周期）为集成学习提供高质量输入
+- [[Skill-Feature-Engineering]]：母婴电商特征工程（季节性、用户生命周期）为集成学习提供高质量输入
 
 ### 可组合（Combinable）
 - **[[Skill-Time-Series-Forecasting]] + Ensemble Methods**：母婴产品销量预测中，用 Stacking 组合 ARIMA（捕捉趋势）+ XGBoost（捕捉外生变量）+ Prophet（捕捉假期效应），RMSE 降低 25-30%

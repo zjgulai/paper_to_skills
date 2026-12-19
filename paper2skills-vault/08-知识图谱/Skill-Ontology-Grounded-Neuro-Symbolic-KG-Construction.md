@@ -104,7 +104,7 @@ print("[✓] 本体锚定神经符号知识图谱构建测试通过")
 
 - **前置/可组合**：[Skill-DocRE-Document-Level-Relation-Extraction](Skill-DocRE-Document-Level-Relation-Extraction.md)：提供跨句关系抽取前处理能力。
 - **前置/可组合**：[Skill-Ontology-Schema-Design](Skill-Ontology-Schema-Design.md)：提供 domain/range 与受控谓词。
-- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](Skill-Hash-Chained-Source-Document-Audit-Trail.md)：补足候选事实的源文档证据链。
+- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](../22-数据采集工程/Skill-Hash-Chained-Source-Document-Audit-Trail.md)：补足候选事实的源文档证据链。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 
 ## ⑤ 商业价值评估

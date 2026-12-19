@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 多归因视角聚合（MAL：首点/末点/线性/数据驱动四视角 + Cartesian 监督），TOFU/MOFU/BOFU 三层漏斗 CVR 分解，Alibaba Taobao 生产验证 GMV +2.7%，LinkedIn Transformer MTA+MMM 统一，全链路从曝光到复购
 problem_solved: 母婴品牌 TikTok 投了 30 万广告，但不知道是"种草曝光"还是"搜索收割"贡献了转化，每个平台数据孤立——全漏斗归因看板统一跨平台归因视角，准确识别每个触点的真实贡献，ROAS 评估准确率提升 35%
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Full Funnel Growth Dashboard

@@ -88,9 +88,9 @@ print("[✓] 本体学习基准评估线束测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Ontology-LLM-AutoBuild-SC](Skill-Ontology-LLM-AutoBuild-SC.md)：提供 LLM 自动建本体的既有实现。
+- **前置/可组合**：[Skill-Ontology-LLM-AutoBuild-SC](../24-标签工程/Skill-Ontology-LLM-AutoBuild-SC.md)：提供 LLM 自动建本体的既有实现。
 - **前置/可组合**：[Skill-Ontology-Schema-Design](Skill-Ontology-Schema-Design.md)：提供人工设计本体 schema 基线。
-- **前置/可组合**：[Skill-Model-Evaluation-Metrics](Skill-Model-Evaluation-Metrics.md)：提供分类/抽取指标解释口径。
+- **前置/可组合**：[Skill-Model-Evaluation-Metrics](../12-ML基础/Skill-Model-Evaluation-Metrics.md)：提供分类/抽取指标解释口径。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 
 ## ⑤ 商业价值评估

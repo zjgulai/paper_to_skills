@@ -76,8 +76,8 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **渠道组合执行**：[Skill-Amazon-Channel-Action-Portfolio-Review](Skill-Amazon-Channel-Action-Portfolio-Review.md)
-- **经验沉淀闭环**：[Skill-Experience-Candidate-Evidence-Promotion](Skill-Experience-Candidate-Evidence-Promotion.md)
+- **渠道组合执行**：[Skill-Amazon-Channel-Action-Portfolio-Review](../25-搜索流量工程/Skill-Amazon-Channel-Action-Portfolio-Review.md)
+- **经验沉淀闭环**：[Skill-Experience-Candidate-Evidence-Promotion](../08-知识图谱/Skill-Experience-Candidate-Evidence-Promotion.md)
 
 ## ⑤ 商业价值评估
 

@@ -298,9 +298,9 @@ python neural_ndcg.py
 
 ### 关联技能
 - [Skill-REVISION-无点击意图挖掘](paper2skills-vault/07-NLP-VOC/Skill-REVISION-无点击意图挖掘.md) — REVISION 识别搜索意图，NeuralNDCG 将意图转化为排序决策，两者结合形成"意图识别→排序优化"完整搜索链路
-- [Skill-Deep-Learning-Recommendation](paper2skills-vault/05-推荐系统/Skill-Deep-Learning-Recommendation.md) — DLR 提供召回/粗排能力，NeuralNDCG 提供精排优化，形成推荐系统两级架构
-- [Skill-Matrix-Factorization](paper2skills-vault/05-推荐系统/Skill-Matrix-Factorization.md) — MF 提供基础打分，NeuralNDCG 在此基础上优化排序
-- [Skill-Argos-Agentic-Anomaly-Detection](paper2skills-vault/09-DataAgent-LLM/Skill-Argos-Agentic-Anomaly-Detection.md) — Argos 监控排序质量异常，触发模型重训练
+- [Skill-Deep-Learning-Recommendation](Skill-Deep-Learning-Recommendation-HI.md) — DLR 提供召回/粗排能力，NeuralNDCG 提供精排优化，形成推荐系统两级架构
+- [Skill-Matrix-Factorization](Skill-Matrix-Factorization.md) — MF 提供基础打分，NeuralNDCG 在此基础上优化排序
+- [Skill-Argos-Agentic-Anomaly-Detection](../09-DataAgent-LLM/Skill-Argos-Agentic-Anomaly-Detection.md) — Argos 监控排序质量异常，触发模型重训练
 
 ### 扩展方向
 - **+ Transformer Ranker** → Context-Aware Ranker（论文使用的评分模型）
@@ -312,13 +312,13 @@ python neural_ndcg.py
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Matrix-Factorization](../05-推荐系统/[[Skill-Matrix-Factorization]].md) — L2R 的输入特征通常包含 MF 隐因子
+- [Skill-Matrix-Factorization](Skill-Matrix-Factorization.md) — L2R 的输入特征通常包含 MF 隐因子
 
 ### 延伸技能
-- [Skill-Diversity-Reranking-SMMR](../05-推荐系统/[[Skill-Diversity-Reranking-SMMR]].md) — NDCG 排序后做多样性重排
+- [Skill-Diversity-Reranking-SMMR](Skill-Diversity-Reranking-SMMR.md) — NDCG 排序后做多样性重排
 
 ### 可组合
-- [Skill-Session-Based-Recommendation-SR-GNN](../05-推荐系统/[[Skill-Session-Based-Recommendation-SR-GNN]].md) — Session-based 召回 + L2R 精排
+- [Skill-Session-Based-Recommendation-SR-GNN](Skill-Session-Based-Recommendation-SR-GNN.md) — Session-based 召回 + L2R 精排
 
 - 组合：与 [[Skill-RFM-Customer-Segmentation]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-ROAS-Budget-Optimization]] 结合可增强跨域决策能力

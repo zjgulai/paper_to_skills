@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2605.08881 (2025)
 roadmap_phase: phase1
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: ALM-MTA 前门因果多触点归因（虚假 ROI 水分剔除）
@@ -324,8 +327,8 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **前置技能**：
-  - [Skill-Ad-Attribution-Modeling]([[Skill-Ad-Attribution-Modeling]].md) — MTA 基础（Shapley/Markov 归因）
-  - [Skill-PVM-Attribution-Window-Harmonization]([[Skill-PVM-Attribution-Window-Harmonization]].md) — 跨平台窗口统一（先做窗口对齐再做因果估计）
+  - [Skill-Ad-Attribution-Modeling](Skill-Ad-Attribution-Modeling.md) — MTA 基础（Shapley/Markov 归因）
+  - [Skill-PVM-Attribution-Window-Harmonization](Skill-PVM-Attribution-Window-Harmonization.md) — 跨平台窗口统一（先做窗口对齐再做因果估计）
 - **延伸技能**：
   - `01-因果推断/Skill-Causal-Uplift-Modeling` — 广告渠道 Uplift 分层运营
   - `01-因果推断/Skill-DML-Cohort-Analysis` — 双重机器学习处理连续处理变量

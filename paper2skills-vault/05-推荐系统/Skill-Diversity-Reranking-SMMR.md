@@ -191,13 +191,13 @@ print("[✓] Diversity Reranking SMMR 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-NeuralNDCG-Learning-to-Rank](../05-推荐系统/[[Skill-NeuralNDCG-Learning-to-Rank]].md) — 重排建立在已有排序结果之上
+- [Skill-NeuralNDCG-Learning-to-Rank](Skill-NeuralNDCG-Learning-to-Rank.md) — 重排建立在已有排序结果之上
 
 ### 延伸技能
-- [Skill-Explainable-Recommendation](../05-推荐系统/[[Skill-Explainable-Recommendation]].md) — 解释为何选取多样性最大化的子集
+- [Skill-Explainable-Recommendation](Skill-Explainable-Recommendation.md) — 解释为何选取多样性最大化的子集
 
 ### 可组合
-- [Skill-Semantic-ID-Retrieval-RPG](../05-推荐系统/[[Skill-Semantic-ID-Retrieval-RPG]].md) — 语义 ID 召回 + SMMR 多样性重排
+- [Skill-Semantic-ID-Retrieval-RPG](Skill-Semantic-ID-Retrieval-RPG.md) — 语义 ID 召回 + SMMR 多样性重排
 
 - 组合：与 [[Skill-RFM-Customer-Segmentation]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-ROAS-Budget-Optimization]] 结合可增强跨域决策能力

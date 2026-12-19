@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想：用户在多设备间切换（手机看广告、电脑下单）导致底层 Cookie/IDFA 无法跨端串联，同一真实用户被拆分为多个"碎片化身份"。这使得广告平台看到的 ROAS 严重失真——有的记录"只有曝光没有购买"，有的记录"只有购买没有广告"。算法通过 Stratified Aggregation（
+expert_seats:
+  - AGT-046
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Identity Fragmentation Debiasing（身份碎片化纠偏）
@@ -434,11 +437,11 @@ print("[✓] Identity Fragmentation Debiasing 测试通过")
 ## ④ 技能关联
 
 **前置技能**：
-- [Skill-Ad-Attribution-Modeling](./[[Skill-Ad-Attribution-Modeling]].md)（了解基础归因模型的局限）
-- [Skill-CDA-Cookieless-Attribution](./[[Skill-CDA-Cookieless-Attribution]].md)（聚合级别的无 Cookie 归因）
+- [Skill-Ad-Attribution-Modeling](./Skill-Ad-Attribution-Modeling.md)（了解基础归因模型的局限）
+- [Skill-CDA-Cookieless-Attribution](./Skill-CDA-Cookieless-Attribution.md)（聚合级别的无 Cookie 归因）
 
 **延伸技能**：
-- [Skill-ROAS-Budget-Optimization](./[[Skill-ROAS-Budget-Optimization]].md)（将纠偏后的真实 ROI 输入预算优化）
+- [Skill-ROAS-Budget-Optimization](./Skill-ROAS-Budget-Optimization.md)（将纠偏后的真实 ROI 输入预算优化）
 - `01-因果推断/Skill-DML-Causal-Effect`（双重机器学习，处理更复杂的混淆变量）
 - `02-A_B实验/Skill-Switchback-Experiment`（当无法完全消除碎片化时，用 Switchback 设计替代）
 

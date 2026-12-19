@@ -89,7 +89,7 @@ print("[✓] 会话状态控制导购 Agent 测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Shopping-Reasoning-Rubric-Harness](Skill-Shopping-Reasoning-Rubric-Harness.md)：会话级 rubric 评估的治理对象。
-- **前置/可组合**：[Skill-Risk-Aware-Abstention-Evidence-Freshness-Gate](Skill-Risk-Aware-Abstention-Evidence-Freshness-Gate.md)：无证据时的弃权决策。
+- **前置/可组合**：[Skill-Risk-Aware-Abstention-Evidence-Freshness-Gate](../19-风控反欺诈/Skill-Risk-Aware-Abstention-Evidence-Freshness-Gate.md)：无证据时的弃权决策。
 - **延伸技能**：售前席纵深治理层，与 rubric 评估卡组成评估-治理对。
 
 ## ⑤ 商业价值评估

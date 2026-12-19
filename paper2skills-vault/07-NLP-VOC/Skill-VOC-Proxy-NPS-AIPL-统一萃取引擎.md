@@ -606,7 +606,7 @@ if __name__ == "__main__":
 
 ### 可组合技能
 - **组合场景1**：[[Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎]] + [[Skill-多渠道营销ROI归因模型]] = 按AIPL阶段和平台精准投放，实现营销预算最优分配
-- **组合场景2**：[[Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎]] + [[Skill-产品迭代优先级排序算法]] = 根据问题标签频率和Proxy NPS影响度，指导R&D优化方向
+- **组合场景2**：[[Skill-VOC-Proxy-NPS-AIPL-统一萃取引擎]] + [[Skill-VOC-Product-Iteration-Signal-Extractor]] = 根据问题标签频率和Proxy NPS影响度，指导R&D优化方向
 
 ---
 

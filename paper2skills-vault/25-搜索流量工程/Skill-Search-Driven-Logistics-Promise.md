@@ -9,6 +9,9 @@ updated: 2026-10-04
 owner: self
 source: human+ai
 roadmap_phase: phase3
+expert_seats:
+  - AGT-019
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: 搜索词意图驱动的履约承诺匹配 — 同一份交付数据，时效词要收紧、比价词要放宽

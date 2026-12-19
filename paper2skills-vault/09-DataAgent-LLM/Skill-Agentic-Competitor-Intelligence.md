@@ -8,6 +8,7 @@ created: 2026-07-17
 updated: 2026-10-04
 owner: self
 source: human+ai
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill Card: Agent 自动化竞品情报采集与分析 — 会采集不难，难在"什么该报警"

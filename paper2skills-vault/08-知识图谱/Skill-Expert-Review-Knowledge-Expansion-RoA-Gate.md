@@ -95,8 +95,8 @@ print("[✓] 专家审阅知识扩边回报门测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-Experience-Candidate-Isolation-Quarantine-Workflow](Skill-Experience-Candidate-Isolation-Quarantine-Workflow.md)：承接 boundary claim 的隔离与晋升。
-- **前置/可组合**：[Skill-Stage-Gate-Requirement-Traceability-Completeness](Skill-Stage-Gate-Requirement-Traceability-Completeness.md)：提供阶段验证完整性口径。
-- **前置/可组合**：[Skill-Regulatory-Change-Impact-Propagation](Skill-Regulatory-Change-Impact-Propagation.md)：适合承接法规变化后的 prior 更新。
+- **前置/可组合**：[Skill-Stage-Gate-Requirement-Traceability-Completeness](../04-供应链/Skill-Stage-Gate-Requirement-Traceability-Completeness.md)：提供阶段验证完整性口径。
+- **前置/可组合**：[Skill-Regulatory-Change-Impact-Propagation](../24-标签工程/Skill-Regulatory-Change-Impact-Propagation.md)：适合承接法规变化后的 prior 更新。
 - **延伸技能**：可作为 Round 12 知识库构建闭环的一环，与本轮其他构建、验证、演化卡组合使用。
 
 ## ⑤ 商业价值评估

@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase2
 algorithm_summary: 分层 CoT 三阶段规划（素材选择→叙事弧→分镜配音），结合购买意图关联框架，在 11K+ 淘宝电商视频数据集上验证，SFT+GRPO 强化学习优化执行能力
 problem_solved: TikTok/Reels 母婴产品广告脚本靠运营手写，每条需要 2-3 小时，且创意枯竭——AI 分层 CoT 脚本引擎将脚本生成时间压缩到 3 分钟，A/B 测试点击率平均提升 15-25%
+expert_seats:
+  - AGT-030
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: AI Video Script Generation

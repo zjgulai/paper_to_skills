@@ -100,3 +100,22 @@ occurrence 2 是 `skill.problem_solved` 在 `<h2 id="s-problem">1. 解决的问�
   全部是 `stub_prod_sync` 空壳卡 ③ 代码块里硬编码的同步打印地址。该域名已于 2026-12-08 退役。属内容层，本批不动。
 - **截图位置更正**：playwright MCP 的 workspace root 是 `/Users/pray/.qoder/` 而非仓库根；
   本批改后截图落在仓库内 gitignored 的 `.preview/2026-12-13-after/`（`detail-390-light.png` / `detail-390-papersources.png`）。
+## 六、截图证据的处置（2026-12-13 裁定「不入库，删除」，追加不改写）
+
+本文 §一 抬头与 §5.4 曾按文件名登记 9 张截图作为视觉证据。裁定结果与执行如下：
+
+- **仓库内 5 张已删除**：`.preview/2026-12-13-after/`（`detail-1440-dark-chips.png`、
+  `detail-1440-light-chips.png`、`detail-390-light.png`、`detail-390-papersources.png`、
+  `tag-hover-1440-light.png`，共 976K）。删除前逐个 `git check-ignore` 确认全部被
+  `.gitignore:26 .preview/` 忽略，**从未进过 git**，因此这次删除不产生任何仓库内容变更，
+  也不影响 `3e88200aada6` 等线上标签的可达性（复测仍从 main 可达）。
+- **§一 抬头那 4 张 `skill-*.png` 不在仓库内**：它们一直落在 playwright MCP 的工作区
+  `/Users/pray/.qoder/.playwright-mcp/`（该目录 MCP 解析相对路径的根，非仓库），本轮未删；
+  同目录还有 12-07 起其他会话的产物，不在本次授权范围内。仓库内另有一份
+  `/Users/pray/.qoder/tag-hover-1440-light.png` 同样未删。
+- **对证据链的影响要说清**：删的是二进制快照，**不是测量本身**。本文所有判定都带页内
+  `getComputedStyle` 数值、`scrollWidth/clientWidth` 读数与 WCAG 实算对比度，可复现路径是
+  「按 §对象页 重建同版本产物 → 同视口同主题重跑量尺」，不依赖截图存在。
+  因此**引用本文时以数值为准，不要再去找这些图片文件**。
+- 若将来需要把视觉证据固化进仓库，那是新的内容决定（二进制入仓），须另裁——
+  本轮的裁定是明确不做这件事。

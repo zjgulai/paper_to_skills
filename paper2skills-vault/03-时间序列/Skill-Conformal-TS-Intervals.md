@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 论文：Predictive Inference with the Jackknife+ | arXiv：1905.03754
 problem_solved: 节省/提升 年化节省：€1,850 × 12 × 35% = €7,770（约 6.2 万元
+expert_seats:
+  - AGT-017
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Conformal TS Intervals（时序 Conformal 预测区间）

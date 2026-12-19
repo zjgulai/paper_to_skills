@@ -80,8 +80,8 @@ print("[✓] B2B报价置信门控委派测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-B2B-Tiered-Contract-Quote-Optimization](Skill-B2B-Tiered-Contract-Quote-Optimization.md)：提供阶梯报价与账期经济测算上游。
-- **前置/可组合**：[Skill-Sales-Rule-to-Action-Compliance-Gap-Gate](Skill-Sales-Rule-to-Action-Compliance-Gap-Gate.md)：补销售话术到动作之间的合规断层。
+- **前置/可组合**：[Skill-B2B-Tiered-Contract-Quote-Optimization](../17-价格优化/Skill-B2B-Tiered-Contract-Quote-Optimization.md)：提供阶梯报价与账期经济测算上游。
+- **前置/可组合**：[Skill-Sales-Rule-to-Action-Compliance-Gap-Gate](../19-风控反欺诈/Skill-Sales-Rule-to-Action-Compliance-Gap-Gate.md)：补销售话术到动作之间的合规断层。
 - **延伸技能**：可作为 Round 31 缺口席承接资格、执行门禁与效果审计组合的一部分，与同批库存、制造、CRM、财务终局卡联动。
 
 ## ⑤ 商业价值评估

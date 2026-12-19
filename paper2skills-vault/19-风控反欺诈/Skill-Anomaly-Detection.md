@@ -209,7 +209,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 - **前置**：[[Skill-Time-Series-Forecasting]]（残差来自预测/去周期，本卡用同相位中位数做简化）
-- **可组合**：[[Skill-Metric-Definition-Governance]]（规则是指标级资产，口径漂移会让规则集体失效）
+- **可组合**：[[Skill-Metric-Definition-Freeze-Workflow]]（规则是指标级资产，口径漂移会让规则集体失效）
 - **延伸**：[[Skill-Root-Cause-Analysis-Agent]]（报警之后的归因，ProRCA 类方法承接）
 - **延伸**：[[Skill-Alert-Triage-Prioritization]]（多规则同时命中时的排序）
 

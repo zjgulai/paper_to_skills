@@ -10,6 +10,9 @@ owner: self
 source: human+ai
 paper: arXiv:2412.14718 (Walmart, BigData 2024)
 roadmap_phase: phase1
+expert_seats:
+  - AGT-016
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: HiFoReAd — 多层时序预测调和(Walmart 实战层级一致性)
@@ -229,17 +232,17 @@ print("[✓] Hierarchical Demand Forec 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-Time-Series-Forecasting](./[[Skill-Time-Series-Forecasting]].md) — 各层独立 base forecasts 基础
-- [Skill-Prophet-Forecasting](./[[Skill-Prophet-Forecasting]].md) — Stage 1 三模型集成成员
-- [Skill-Temporal-Fusion-Transformer](./[[Skill-Temporal-Fusion-Transformer]].md) — 高精度 base forecasts 备选
+- [Skill-Time-Series-Forecasting](./Skill-Time-Series-Forecasting.md) — 各层独立 base forecasts 基础
+- [Skill-Prophet-Forecasting](./Skill-Prophet-Forecasting.md) — Stage 1 三模型集成成员
+- [Skill-Temporal-Fusion-Transformer](./Skill-Temporal-Fusion-Transformer.md) — 高精度 base forecasts 备选
 
 ### 延伸技能
-- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/[[Skill-Demand-Forecasting-Supply-Chain]].md) — HiFoReAd 输出直接驱动 SKU 级补货
-- [Skill-Safety-Stock-Replenishment](../04-供应链/[[Skill-Safety-Stock-Replenishment]].md) — 调和后的预测用于安全库存计算
+- [Skill-Demand-Forecasting-Supply-Chain](../04-供应链/Skill-Demand-Forecasting-Supply-Chain.md) — HiFoReAd 输出直接驱动 SKU 级补货
+- [Skill-Safety-Stock-Replenishment](../04-供应链/Skill-Safety-Stock-Replenishment.md) — 调和后的预测用于安全库存计算
 
 ### 可组合
-- [Skill-Causal-Time-Series-Forecasting-GCF](./[[Skill-Causal-Time-Series-Forecasting-GCF]].md) — GCF 反事实需求 + HiFoReAd 层级调和的组合
-- [Skill-Multi-Echelon-Inventory](../04-供应链/[[Skill-Multi-Echelon-Inventory]].md) — 多阶库存调拨 + 多层预测调和形成完整补货闭环
+- [Skill-Causal-Time-Series-Forecasting-GCF](./Skill-Causal-Time-Series-Forecasting-GCF.md) — GCF 反事实需求 + HiFoReAd 层级调和的组合
+- [Skill-Multi-Echelon-Inventory](../04-供应链/Skill-Multi-Echelon-Inventory.md) — 多阶库存调拨 + 多层预测调和形成完整补货闭环
 
 ---
 

@@ -97,9 +97,9 @@ print("[✓] 风险感知弃权与证据新鲜度决策门测试通过")
 
 ## ④ 技能关联
 
-- **前置/可组合**：[Skill-Agent-Human-Handoff-Competency-Eligibility-Gate](Skill-Agent-Human-Handoff-Competency-Eligibility-Gate.md)：承接弃权后的人工移交资格。
-- **前置/可组合**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：提供工具权限前置门控。
-- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](Skill-Hash-Chained-Source-Document-Audit-Trail.md)：提供证据链完整性校验。
+- **前置/可组合**：[Skill-Agent-Human-Handoff-Competency-Eligibility-Gate](../10-MAS/Skill-Agent-Human-Handoff-Competency-Eligibility-Gate.md)：承接弃权后的人工移交资格。
+- **前置/可组合**：[Skill-Agent-Tool-Scope-Policy-Decision-Gate](../16-智能体工程/Skill-Agent-Tool-Scope-Policy-Decision-Gate.md)：提供工具权限前置门控。
+- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](../22-数据采集工程/Skill-Hash-Chained-Source-Document-Audit-Trail.md)：提供证据链完整性校验。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

@@ -7,6 +7,9 @@ name: navier-stokes-warehouse
 description: 仓储主管面临旺季拣货效率塌方的同质化困境——引入计算流体力学(CFD)Navier-Stokes方程建模仓储人流，将拣货员视为高粘性流体粒子，反直觉找到最短的避撞路径，黑五吞吐量暴力提升22%。
 roadmap_phase: phase3
 source: unverified-citation
+expert_seats:
+  - AGT-020
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Navier-Stokes 流体力学驱动的旺季仓储人流最优化 (CFD Warehouse Picking)
@@ -269,3 +272,10 @@ print("\n[✓] Skill-Navier-Stokes-Warehouse测试通过")
 ## ④ 技能关联
 - 组合：与 [[Skill-Transaction-Anomaly-Detection]] 结合可增强跨域决策能力
 - 组合：与 [[Skill-ROAS-Budget-Optimization]] 结合可增强跨域决策能力
+
+## ⑤ 商业价值评估
+
+- ROI预估：以 ③ 实测口径计——拥堵改善率 `(1 - mean(congestion_field))` 在示例夹具下可直接读出；② 给出黑五 22% 吞吐量提升目标（场景假设，非客户实测），按日处理单量 5× 基准推算，避免爆仓延迟导致差评/账户健康扣分。零硬件投入，主要成本为 30 天热力图梳理与波次排程调整（人天量级）。
+- 实施难度：⭐⭐⭐⭐（需 CFD 简化模型调参 + 仓库动线实地验证；③ 使用 numpy/pandas/scipy/sklearn，运行前须装依赖并固定随机种子）
+- 优先级评分：中——黑五/Prime Day 前若已出现拥堵趋势则上调；无热力图数据则不可落地
+- 评估依据：③ 打印的流场均匀性 / 最高拥堵度 / 平均拥堵度 / 拥堵改善率四项指标 + [✓] 自检行；② 的 22% 为场景目标而非已验证收益

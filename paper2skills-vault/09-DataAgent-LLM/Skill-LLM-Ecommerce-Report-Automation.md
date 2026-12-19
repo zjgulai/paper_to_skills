@@ -8,6 +8,7 @@ created: 2026-07-17
 updated: 2026-10-04
 owner: self
 source: human+ai
+roadmap_phase: phase1  # 2026-07/08/11 老卡无同族先例，按最保守 phase1 登记（R43）
 ---
 
 # Skill Card: LLM 驱动电商经营报表自动生成 — 报表的可信度来自"数字对得回源"

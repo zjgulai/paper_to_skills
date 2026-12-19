@@ -97,8 +97,8 @@ print("[✓] 验证器判断跨抽象传输与溯源修复门测试通过")
 ## ④ 技能关联
 
 - **前置/可组合**：[Skill-LLM-as-Judge-Evaluator](Skill-LLM-as-Judge-Evaluator.md)：提供 LLM 裁判的基线用法。
-- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](Skill-Hash-Chained-Source-Document-Audit-Trail.md)：提供执行溯源的哈希链完整性。
-- **前置/可组合**：[Skill-Expert-Review-Knowledge-Expansion-RoA-Gate](Skill-Expert-Review-Knowledge-Expansion-RoA-Gate.md)：承接验证器弃权时的专家复核分流。
+- **前置/可组合**：[Skill-Hash-Chained-Source-Document-Audit-Trail](../22-数据采集工程/Skill-Hash-Chained-Source-Document-Audit-Trail.md)：提供执行溯源的哈希链完整性。
+- **前置/可组合**：[Skill-Expert-Review-Knowledge-Expansion-RoA-Gate](../08-知识图谱/Skill-Expert-Review-Knowledge-Expansion-RoA-Gate.md)：承接验证器弃权时的专家复核分流。
 - **延伸技能**：可作为 Round 13 评估验收与人机监督闭环的一环，与本轮其他评估、验证、监督卡组合使用。
 
 ## ⑤ 商业价值评估

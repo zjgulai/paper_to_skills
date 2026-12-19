@@ -9,6 +9,9 @@ updated: 2026-05-17
 owner: self
 source: human+ai
 paper: arXiv:2601.12024
+expert_seats:
+  - AGT-006
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill: MAA — 多 Agent 评论到行动建议(规范性决策链路)
@@ -255,16 +258,16 @@ print("[✓] MAA Review to Action Deci 测试通过")
 ## ④ 技能关联
 
 ### 前置技能
-- [Skill-AGRS-Aspect-Guided-Review-Summarization](./[[Skill-AGRS-Aspect-Guided-Review-Summarization]].md) — AGRS 摘要为 MAA Clustering Agent 提供高质量输入
-- [Skill-MAS-Orchestrator](../10-MAS/[[Skill-MAS-Orchestrator]].md) — 5 Agent 调度依赖 MAS 编排框架
+- [Skill-AGRS-Aspect-Guided-Review-Summarization](./Skill-AGRS-Aspect-Guided-Review-Summarization.md) — AGRS 摘要为 MAA Clustering Agent 提供高质量输入
+- [Skill-MAS-Orchestrator](../10-MAS/Skill-MAS-Orchestrator.md) — 5 Agent 调度依赖 MAS 编排框架
 
 ### 延伸技能
-- [Skill-Root-Cause-Analysis-Agent](../09-DataAgent-LLM/[[Skill-Root-Cause-Analysis-Agent]].md) — MAA Top 改进建议进入 RCA Agent 验证根因
-- [Skill-Customer-Journey-Decision-Tree](../09-DataAgent-LLM/[[Skill-Customer-Journey-Decision-Tree]].md) — MAA 建议 → 客服 FAQ 模板更新
+- [Skill-Root-Cause-Analysis-Agent](../09-DataAgent-LLM/Skill-Root-Cause-Analysis-Agent.md) — MAA Top 改进建议进入 RCA Agent 验证根因
+- [Skill-Customer-Journey-Decision-Tree](../09-DataAgent-LLM/Skill-Customer-Journey-Decision-Tree.md) — MAA 建议 → 客服 FAQ 模板更新
 
 ### 可组合
-- [Skill-RFM-Customer-Segmentation](../06-增长模型/[[Skill-RFM-Customer-Segmentation]].md) — 按 RFM 高价值用户 Review 加权聚类
-- [Skill-DML-Cohort-Causal-Effect](../01-因果推断/[[Skill-DML-Cohort-Causal-Effect]].md) — 改进上线后用 DML 验证用户分群因果效应
+- [Skill-RFM-Customer-Segmentation](../06-增长模型/Skill-RFM-Customer-Segmentation.md) — 按 RFM 高价值用户 Review 加权聚类
+- [Skill-DML-Cohort-Causal-Effect](../01-因果推断/Skill-DML-Cohort-Causal-Effect.md) — 改进上线后用 DML 验证用户分群因果效应
 
 ---
 

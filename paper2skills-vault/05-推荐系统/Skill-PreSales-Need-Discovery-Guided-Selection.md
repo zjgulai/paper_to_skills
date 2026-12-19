@@ -90,8 +90,9 @@ if __name__ == "__main__":
 
 ## ④ 技能关联
 
-- **上游 VOC 洞察**：[Skill-Industrial-Design-Ergonomic-Usability-Validation](Skill-Industrial-Design-Ergonomic-Usability-Validation.md)
+- **上游 VOC 洞察**：[Skill-Industrial-Design-Ergonomic-Usability-Validation](../07-NLP-VOC/Skill-Industrial-Design-Ergonomic-Usability-Validation.md)
 - **合规红线约束**：产品宣称审查与隐私合规（`21-合规决策`）
+- **同族协同（combinable）**：[[Skill-Baby-Age-Aware-Recommendation]] — 月龄阶段正是澄清提问的首选属性
 
 ## ⑤ 商业价值评估
 

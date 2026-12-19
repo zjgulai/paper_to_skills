@@ -3,14 +3,20 @@ title: Warehouse Slotting Optimization — 仓库货位智能分配（拣货路�
 doc_type: knowledge
 module: 18-物流履约
 topic: warehouse-slotting-optimization
-status: stable
+status: deprecated
 created: 2026-07-17
 updated: 2026-07-17
 owner: self
 source: prod-sync
+expert_seats:
+  - AGT-020
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
+roadmap_phase: phase4
 ---
 
 # Skill-Warehouse-Slotting-Optimization
+
+> **R42 存根处置**：本卡为 prod-sync 空壳，主题已由同题正式卡 [[Skill-Warehouse-Slotting-Optimization-Tag]] 实测覆盖（→24-标签工程，卡名相似度/①节实质双重核验）；覆盖判定与站点引用一律以正式卡为准，本卡仅留档不单独计入领域能力（2026-12-19）。
 
 ## ① 算法原理
 
@@ -29,6 +35,9 @@ print("[✓] Skill-Warehouse-Slotting-Optimization 已从生产站点同步")
 ```
 
 ## ④ 技能关联
+
+- [[Skill-Warehouse-Location-Optimization]] — 同为 P-median 选址建模，求解器可直接复用
+- [[Skill-JointPicking-OrderBatching-Picking-Heuristics]] — 下游拣货批次，货位收益靠拣货距离验证
 
 
 ## ⑤ 商业价值评估

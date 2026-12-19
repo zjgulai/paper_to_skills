@@ -11,6 +11,9 @@ source: human+ai
 roadmap_phase: phase1
 algorithm_summary: 核心思想：传统A/B实验假设用户独立（SUTVA），但社交电商中用户行为相互影响，导致实验偏差。通过Cluster Randomization（簇随机化）将相关用户分组到同一treatment，消除跨组干扰。
 problem_solved: 节省/提升 年化产出：$1920 × 52 = **99.8万元
+expert_seats:
+  - AGT-035
+expert_seats_source: "biz_map.role_fallback_agt（Round 39 派生：role_basis=confirmed 且 role_node 非 UNMAPPED；显式 expert_seats 优先，本批不覆盖）"
 ---
 
 # Skill Card: Network Effect Experiments（网络效应实验）
@@ -312,8 +315,8 @@ print("=" * 70)
 - [[Skill-Causal-Decision-Graph-SC-Inference]]（因果推断基础）
 
 **延伸（Extends）**：
-- [[Skill-Interference-Robust-Estimation]]（干扰鲁棒估计）
-- [[Skill-Heterogeneous-Treatment-Effects]]（异质性处理效应分析）
+- [[Skill-Interference-Spillover-Correction]]（干扰鲁棒估计）
+- [[Skill-Heterogeneous-Treatment-Effect-XLearner]]（异质性处理效应分析）
 
 **可组合（Combinable）**：
 - [[Skill-Multi-Armed-Bandit]] + Network Effect：在社交电商中实现动态臂选择，同时控制网络干扰（场景：推荐算法A/B/C多臂对比）

@@ -283,11 +283,11 @@ if __name__ == "__main__":
 - [[Skill-GNN-Foundations]] — GCN图卷积原理与消息传播机制
 
 **延伸技能**:
-- [[Skill-SC-Resilience-Robustness]] — 供应链韧性建模（碳风险后的恢复路径规划）
+- [[Skill-Supply-Chain-Resilience-Modeling]] — 供应链韧性建模（碳风险后的恢复路径规划）
 
 **可组合技能**:
-- [[Skill-Supplier-Qualification-Multi-Criteria]] — 多准则供应商资质评估（碳风险分作为其中一维输入）
-- [[Skill-Supply-Chain-Visibility-Digital-Twin]] — 数字孪生实时监控（将GCN风险评分接入实时预警）
+- [[Skill-Supplier-Evaluation-Model]] — 多准则供应商资质评估（碳风险分作为其中一维输入）
+- [[Skill-SC-Digital-Twin-Sync-Architecture]] — 数字孪生实时监控（将GCN风险评分接入实时预警）
 
 ---
 
