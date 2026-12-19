@@ -601,7 +601,7 @@ python agent.py
 ### 关联技能
 - [Skill-AutoTag-SelfEvolving-Label-System](paper2skills-vault/07-NLP-VOC/Skill-AutoTag-SelfEvolving-Label-System.md) — Agent分析后可自动生成标签
 - [Skill-Aspect-Based-Sentiment-Analysis](paper2skills-vault/07-NLP-VOC/Skill-Aspect-Based-Sentiment-Analysis.md) — 为Agent提供结构化情感分析数据源
-- [Skill-OpenWorld-Class-Incremental-Learning](paper2skills-vault/07-NLP-VOC/Skill-OpenWorld-Class-Incremental-Learning.md) — 支持Agent处理新出现的业务类别
+- [Skill-Online-Incremental-Learning](../12-ML基础/Skill-Online-Incremental-Learning.md) — 支持Agent处理新出现的业务类别
 - [[Skill-ReAct-Agent-Data-Analysis]] — 同为数据分析 Agent，ReAct 是固定流程版对照
 - [[Skill-Data-Agent-Error-Recovery]] — Execute 报错的分类重试支撑自主闭环
 

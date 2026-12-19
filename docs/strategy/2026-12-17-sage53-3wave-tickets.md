@@ -168,7 +168,16 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - **全棘轮归零**：card_structure（缺模块 0 / roadmap 0 / stub 0 / hash 0）、relations（0）、wikilink（160→仍 160，X3 口径：missing 72/ambiguous 20 留人工，不重冻）、card_integrity 刷新后一致。validate 只剩 MAP-EVID-PS-ONLY 与 MAP-PROGRESS 两条既有登记类 WARN。
 - 门禁：build 1724/25/12687；validate PASS；lint 四项 OK；contract-tests 470+202；doctor 零错；`git diff --check` 干净。
 - 部署：`make deploy`（live-gate 先行）收口 R40-R43 本地修复上线。
+## R44 执行记录（2026-12-19 · 补账 + 人工裁决批）
+
+- **R44-1 部署守卫修正**：sync_main.sh 脏树判据排除未跟踪文件（`--untracked-files=no`），补 R43 live-gate 同型修正的漏改点；`e.txt`（0 字节根目录残留）删除。
+- **人工裁决（用户全批推荐项）**：A 组 7 条坏 .md 链修 2——`Skill-UCB-LDP-Dynamic-Pricing` LTV→`Skill-Customer-Lifetime-Value-Prediction`（同目录）、`Skill-DeepAnalyze` OpenWorld→`../12-ML基础/Skill-Online-Incremental-Learning`；余 5 条全部指向已迁出的 `07-NLP-VOC` 卡，维持人工队列。B 组 20 ambiguous 裁决 9——3 条改写（知识蒸馏→Graph-Knowledge-Distillation-Recommendation、Marketing-Attribution→DataAgent-Marketing-Attribution、Sparse-Matrix-Optimization→Sparse-Matrix-Completion），6 条（Churn-Prediction、Competitive-Price-Intelligence、Time-Series-Decomposition、时间序列预测、Data-Collection-Pipeline、Real-Time-Inventory-Sync）实扫旧拼写全库零残留（含 alias 形式），判前轮已消解；余 11 条按 ADR 红线 4 维持冻结。
+- **棘轮重冻**：wikilink 160→**157**（closed 3 / new 0），基线已重冻；坏 .md 链 7→5。
+- 门禁：build 1724/25/**12692**（+5 可解析边）；validate PASS；lint 四项 OK；contract-tests 470+202；doctor 零错；`git diff --check` 干净。
+- **R44-1 push + sync-main**：本地 `fix/merge-readiness` 推送 origin，`make sync-main` 将 origin/main 对齐到已部署镜像 `deb0c2535c8e` 对应的提交树。
+
 ## 待办（跨轮）
 
 - ~~X2/X3/X4~~ 已随 R40 收口（见 R40 执行记录）。
-- 人工裁决队列已并表：`drafts/analysis/r41-wikilink-human-queue-stable.md`（7 条缺卡 .md 链 / 20 个 ambiguous 目标含候选 / 72 missing 核对清单）。missing 目标按 ADR 红线 4 多数不立题。
+- 人工裁决队列已并表：`drafts/analysis/r41-wikilink-human-queue-stable.md`（R44 后余量：**5 条**缺卡 .md 链（全指向已迁出 07-NLP-VOC）/ **11 个** ambiguous 目标维持冻结 / 72 missing 核对清单）。missing 目标按 ADR 红线 4 多数不立题。
+- nmem 免费额度 50 条已满（`memory_quota_exceeded`），新裁决暂记工单文档；需用户清理空间或升级后补录。

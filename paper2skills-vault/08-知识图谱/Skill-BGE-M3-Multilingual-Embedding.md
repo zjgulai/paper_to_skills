@@ -213,7 +213,7 @@ print("=" * 60)
 
 ## ④ 技能关联
 
-- **上游依赖**：[[Skill-Transformer-Encoder]]、[[Skill-Contrastive-Learning-Ecommerce]]、[[Skill-知识蒸馏]]
+- **上游依赖**：[[Skill-Transformer-Encoder]]、[[Skill-Contrastive-Learning-Ecommerce]]、[[Skill-Graph-Knowledge-Distillation-Recommendation]]
 - **下游应用**：[[Skill-向量数据库检索]]、[[Skill-Multilingual-NLP-Pipeline]]、[[Skill-跨境电商推荐系统]]
 - **平行技能**：[[Skill-ColBERTv2-Multi-Vector-Late-Interaction]]、[[Skill-E5-通用嵌入]]、[[Skill-LLaMA-多语言适配]]
 - **领域知识图谱**：[[知识图谱-母婴产品本体]]、[[知识图谱-跨境电商用户画像]]、[[知识图谱-多语言商品映射]]

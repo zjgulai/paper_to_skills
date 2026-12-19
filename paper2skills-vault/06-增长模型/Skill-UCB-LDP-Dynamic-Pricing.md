@@ -463,7 +463,7 @@ print("[✓] UCB LDP Dynamic Pricing 测试通过")
 - [Skill-Customer-Churn-Prediction](Skill-Customer-Churn-Prediction.md)：理解转化率预测模型（即本算法的"回归预言机"）
 
 **延伸技能**：
-- [Skill-Customer-LTV-Prediction](Skill-Customer-LTV-Prediction.md)：定价策略优化后，结合 LTV 评估长期价值
+- [Skill-Customer-LTV-Prediction](Skill-Customer-Lifetime-Value-Prediction.md)：定价策略优化后，结合 LTV 评估长期价值
 - [Skill-Bass-Diffusion-New-Product-Forecasting](Skill-Bass-Diffusion-New-Product-Forecasting.md)：新品上线期用 Bass 预测需求曲线，为初始候选价格集合提供锚点
 
 **可组合**：
