@@ -308,7 +308,7 @@ print("\n[✓] Skill-Supply-Chain-Resilience-Stress-Test测试通过")
 
 ## ④ 技能关联
 
-- **前置（prerequisite）**：[[Skill-Customs-Clearance-Risk-Scoring]] | [[Skill-Supplier-Credit-Assessment]]
+- **前置（prerequisite）**：[[Skill-Customs-Clearance-Risk-Scoring]] | [[Skill-Supplier-Risk-XGBoost]]
 - **延伸（extends）**：[[Skill-Zone-GNN-Last-Mile-Routing]] | [[Skill-Dynamic-Pricing-Demand-Shock]]
 - **可组合（combinable）**：[[Skill-Inventory-Optimization-Safety-Stock]]（组合场景：压力测试结果→安全库存调整）| [[Skill-Geopolitical-Risk-Tag-Supply-Impact]]（组合场景：实时风险指数更新→自动触发压力测试）
 

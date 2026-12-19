@@ -445,7 +445,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 **前置技能**：
-- [[Skill-Promo-Demand-Forecast-Accuracy]] — 大促时间段销售预测是流量协同的基准线，预测偏差直接触发重新决策
+- [[Skill-Adaptive-Forecast-Accuracy-Optimization]] — 经滚动误差修正的大促销售预测是流量协同的基准线，检测到预测系统性偏差即触发重新决策
 
 **延伸技能**：
 - [[Skill-Cross-Border-FBA-Stockout-Rate-Optimization]] — 库存售罄率优化是本Skill的下游应用，通过流量协同降低FBA缺货率

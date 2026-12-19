@@ -425,7 +425,7 @@ if __name__ == "__main__":
 ## ④ 技能关联
 
 ### 前置技能（Prerequisite）
-- **[[Skill-Review-Data-Standardization]]**：评论数据需先进行字段标准化（reviewer_id、product_id、timestamp 等），确保数据质量 >95%，否则图构建会失败
+- **[[Skill-Review-Dedup-Quality-Filter]]**：评论入图前先做跨平台去重与质量过滤，剔除重复水评与极短噪声，确保有效评论数据质量 >95%，否则图构建会失败
 
 ### 延伸技能（Extends）
 - **[[Skill-VOC-Analysis-Pipeline]]**：过滤虚假评论后的清洁数据可直接输入 VOC 分析流程，提升痛点挖掘精度 15-20%
