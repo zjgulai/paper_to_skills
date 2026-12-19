@@ -41,11 +41,13 @@ GIT_DIRTY  := $(shell git status --porcelain --untracked-files=no 2>/dev/null | 
 REL_TAG    ?= $(GIT_SHA)$(if $(GIT_DIRTY),-dirty)
 SSH         = ssh -i "$(P2S_SSH_KEY)" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new $(SSH_HOST)
 
-.PHONY: build lint lint-tokens lint-wikilinks lint-relations lint-tests contract-tests check live-gate deploy sync-main clean help
+.PHONY: build lint lint-tokens lint-wikilinks lint-relations lint-tests pack outbound-check contract-tests check live-gate deploy sync-main clean help
 
 help:
 	@echo "paper2skills 常用命令:"
 	@echo "  make build   — 构建静态网站到 playbook/"
+	@echo "  make pack    — 生成隔离的只读参考目录到 outbound/，不代表 Sage 接入通过"
+	@echo "  make outbound-check — 检查当前出口的规则版本、摘要与脱敏结果"
 	@echo "  make lint    — 设计 token 一致性 + 内链完整性检查（均先 build）"
 	@echo "  make contract-tests — 运行 MAS、服务与生成器合同测试"
 	@echo "  make check   — build + lint 完整校验"
@@ -63,6 +65,14 @@ build:
 	@echo ">>> Building playbook..."
 	$(PYTHON) $(BUILD) --root $(ROOT) --vault $(VAULT) --out $(OUT)
 	@$(PYTHON) -c "import json;r=json.load(open('$(OUT)/build-report.json'));print('>>> Build complete: %s Skills / %s Domains / %s Edges' % (r['skill_pages'],r['domains'],r['edges']))"
+
+pack:
+	@echo ">>> Packing seller-facing outbound artifacts..."
+	$(PYTHON) paper2skills-skills/paper-封装/scripts/pack.py --root $(ROOT) --playbook $(OUT) --out $(ROOT)/outbound
+	$(PYTHON) paper2skills-skills/paper-封装/scripts/scan_sanitization.py --root $(ROOT)
+
+outbound-check:
+	$(PYTHON) paper2skills-skills/paper-封装/scripts/scan_sanitization.py --root $(ROOT)
 
 lint: build lint-tokens lint-wikilinks lint-relations lint-tests
 	@echo ">>> Checking internal links..."
