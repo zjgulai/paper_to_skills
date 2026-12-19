@@ -256,7 +256,7 @@ Skill 数列为 2026-12-19 实测（`paper2skills-vault/<域目录>/Skill-*.md` 
 | `supply_chain` | `04-供应链` | 供应计划全链路（需求预测→促销拆解→预算分配→MOQ批量→产能排产→新品冷启动→健康诊断）+ 库存优化 + 设施选址 | 176 | ✅ |
 | `recommendation` | `05-推荐系统` | Recommendation systems, cold start, diversity reranking | 49 | ✅ |
 | `growth_model` | `06-增长模型` | Churn, LTV, RFM, market size estimation, PLC stage | 88 | ✅ |
-| `nlp_voc` | `07-NLP-VOC`（档案） | 已迁至 `../ai_nlp_voc/`,本仓库保留代码模板+论文档案，不再产新卡 | 57 | 📦 |
+| `nlp_voc` | `07-NLP-VOC` | 已迁至 `../ai_nlp_voc/`,本仓库保留代码模板+论文档案，不再产新卡 | 57 | 📦 |
 | `knowledge_graph` | `08-知识图谱` | Heterogeneous graphs, GNN, KG construction, KGQA | 127 | ✅ |
 | `data_agent_llm` | `09-DataAgent-LLM` | DataAgent, LLM-powered data analysis, NL2Dashboard | 53 | ✅ |
 | `mas` | `10-MAS` | Multi-agent systems, planning, orchestration | 83 | ✅ |
