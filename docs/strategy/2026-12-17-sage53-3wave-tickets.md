@@ -195,6 +195,7 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - **补测 62 模块**（workflow wf_c5e62b5e-b47，8 片）：`with_tests` 17→**79**（79 个 model.py 模块全有 test_model.py）。纯 stdlib 模块写真断言(正常+边界)，重依赖模块顶部 `pytest.importorskip`（本机 .venv 无 numpy/scipy/sklearn/torch，测试体在装依赖环境即可执行）；切片自检中 4 个显式路径 pytest 的 collection ERROR 根因是父级 `__init__.py` 早于 importorskip 加载 numpy——全树收集与 contract-tests 绿,不越界改 __init__。
 - **新棘轮**：`check_tests_ratchet.py`（模块含 model.py 但无 test_*.py 即欠测，基线 20→**0** 重冻）挂 `make lint`（lint-tests）。**新增 code 模块必须同目录带测试**,防资产层再退化。
 - 门禁：build 1726/25/12718；validate PASS；lint 五项 OK；pytest 全树绿；contract-tests 470+202；doctor AST 零错 / alignment with_tests=79；`git diff --check` 干净。
+- **提交**：`2afd333` R46-1 biz_map → `9fb78e3` R46-2 收口+棘轮 → `6cfb947` R46-3 62 测试文件（已推 origin）。
 - **未入批**：MAP-EVID-PS-ONLY 38（证据锚短路，按存量基线冻结）、P2 悬空 30（ADR 红线 4）、test 插件层（让显式路径 pytest 也跳过重依赖缺包的 __init__ 预加载）留 R47。
 
 ## 待办（跨轮）
