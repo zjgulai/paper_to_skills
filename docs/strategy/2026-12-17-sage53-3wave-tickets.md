@@ -174,7 +174,7 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - **人工裁决（用户全批推荐项）**：A 组 7 条坏 .md 链修 2——`Skill-UCB-LDP-Dynamic-Pricing` LTV→`Skill-Customer-Lifetime-Value-Prediction`（同目录）、`Skill-DeepAnalyze` OpenWorld→`../12-ML基础/Skill-Online-Incremental-Learning`；余 5 条全部指向已迁出的 `07-NLP-VOC` 卡，维持人工队列。B 组 20 ambiguous 裁决 9——3 条改写（知识蒸馏→Graph-Knowledge-Distillation-Recommendation、Marketing-Attribution→DataAgent-Marketing-Attribution、Sparse-Matrix-Optimization→Sparse-Matrix-Completion），6 条（Churn-Prediction、Competitive-Price-Intelligence、Time-Series-Decomposition、时间序列预测、Data-Collection-Pipeline、Real-Time-Inventory-Sync）实扫旧拼写全库零残留（含 alias 形式），判前轮已消解；余 11 条按 ADR 红线 4 维持冻结。
 - **棘轮重冻**：wikilink 160→**157**（closed 3 / new 0），基线已重冻；坏 .md 链 7→5。
 - 门禁：build 1724/25/**12692**（+5 可解析边）；validate PASS；lint 四项 OK；contract-tests 470+202；doctor 零错；`git diff --check` 干净。
-- **R44-1 push + sync-main**：本地 `fix/merge-readiness` 推送 origin，`make sync-main` 将 origin/main 对齐到已部署镜像 `deb0c2535c8e` 对应的提交树。
+- **R44-1 push + main 补账**：`fix/merge-readiness` 已推 origin（tip `f5c493d`）。origin/main 未跑 `make sync-main`——该脚本按「HEAD=刚发布」前提对齐 HEAD，而 HEAD 现含未发布的 R44-2 内容改动，直接跑会把未发布内容先带上 main。改为按脚本同型五道守卫（远端祖先/幂等/零内容合并/非 force 推送/回读验证）对**线上标签 `deb0c2535c8e`** 补账：origin/main `4069ec6→6bb956b`，合并树与 deb0c25 逐位相同，本地 main 同步。瑕疵：补账合并信息里标签写作 `deb0c250`（笔误，实为 `deb0c2535c8e`），零内容合并、不回改已推提交，留此记录即可。R44-2 的卡内容改动（edges 12687→12692）待下次发布上线。
 
 ## 待办（跨轮）
 
