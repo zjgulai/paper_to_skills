@@ -4,7 +4,7 @@ doc_type: roadmap
 module: project-management
 status: active
 created: 2026-05-17
-updated: 2026-05-17
+updated: 2026-12-20
 owner: self
 source: human+ai
 ---
@@ -81,7 +81,11 @@ source: human+ai
 | P0 | Contextual Bandit | LTV-Prediction-ZILN | 上下文 Bandit 应用 |
 | P0 | Skill-VOC-Aspect-Extraction | NLP-VOC 系列（已迁出，仅引用） | 在 ai_nlp_voc 仓库落地 |
 
-> 💡 多个"缺失"实际是命名漂移：图谱分析使用的引用名与现存 Skill 的实际文件名不一致。建议在 P3 后续工作中,做一次"Skill 别名映射表"修复，让图谱能识别现存 Skill 的等价命名。
+> ✅ **R48 实扫结论（2026-12-20，覆盖 53/53 路线图条目）**：上表 8 条"必须填补的基础前置"实扫结果——6 条已被现有卡实质覆盖（①核心算法 + ②母婴出海场景齐备），1 条已迁出至 `ai_nlp_voc`（VOC-Aspect-Extraction），**0 条真缺口**；其中 "动态 LTV 预测" 曾被首轮 agent 误判为缺口，但它从未出现在 53 条路线图清单里，已按白名单剔除。全表 53 条：52 covered + 1 migrated，candidate queue `pending=0`。
+>
+> 逐条承接卡（按"$引用名 → 实际卡"）：Skill-Recommendation-System→Skill-Matrix-Factorization；A-B-Test-Design→Skill-AB-Experimental-Design；Doubly-Robust-Estimation→Skill-Intelligent-Prediction-Doubly-Robust；Reinforcement-Learning→Skill-DQN-Purchase-Prediction；CausalRAG→Skill-CausalRAG-Causal-Graph-Retrieval；Contextual Bandit→Skill-Contextual-Bandit-Dynamic-Pricing-Experiment + Skill-Contextual-Bandits-Rec；VOC-Aspect-Extraction→`ai_nlp_voc`（本库镜像 `07-NLP-VOC/Skill-VOC-Aspect-Sentiment-Extraction.md`）。
+>
+> 命名漂移仍需别名映射修复（不是建新卡）：让图谱把上表引用名解析到上述实际卡。`next-papers-roadmap.md` 自 2026-05-17 起未更新，本次同步 updated 日期，后续新选题必须来自 candidate queue 的新增缺口，不得再从本表的历史快照派生。
 
 ### 跨领域桥梁机会
 
