@@ -7,9 +7,9 @@
 # ============================================================================
 schema_version: p2.skill_biz_map.v2
 taxonomy_version: "v1-draft"
-adjudicated_total: 1714
-lane_bvs: 1199
-lane_capability: 515
+adjudicated_total: 1726
+lane_bvs: 1207
+lane_capability: 519
 
 skills:
   Skill-3D-Bin-Packing-Optimization:
@@ -1803,6 +1803,22 @@ skills:
     evidence_refs: ["把未知费率当 0 会系统性高估利润，且无法被下游发现。"]
     adjudicated_by: "会话内裁决（阶段 2 第 23 批）"
     adjudicated_at: "2026-10-01"
+  Skill-Agentic-RAG-2025-Framework:
+    method_domain: "08-知识图谱"
+    lane: "bvs"
+    biz_domain: "OL"
+    biz_primary: "OL-04"
+    biz_secondary: ["IO-08"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-037"
+    deliverable: "检索订单与政策，执行授权服务并跟踪解决"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.88
+    evidence_refs: ["每条咨询先定档，再按档决定迭代轮数、以及答错时是否直接转人工"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Agentic-RAG-Active-Retrieval:
     method_domain: "09-DataAgent-LLM"
     lane: "bvs"
@@ -5020,6 +5036,20 @@ skills:
     evidence_refs: ["广告主价值提升 14.02%、单次转化成本（CPA）下降 7.07%"]
     adjudicated_by: "会话内裁决（3+50 Round 16）"
     adjudicated_at: "2026-12-05"
+  Skill-Cognitive-Architecture-Agent-Memory:
+    method_domain: "16-智能体工程"
+    lane: "cvs"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-047"
+    value_stream: ["CVS-03"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.86
+    evidence_refs: ["只有 **importance ≥ 0.9 的条目硬 pin 不参与驱逐**才做到 **3/3**"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Cognitive-Load-UX-Optimizer:
     method_domain: "11-AI人文"
     lane: "bvs"
@@ -9627,6 +9657,21 @@ skills:
     evidence_refs: ["多任务端到端学习联合优化选品与库存分配，本地履约率从 65% 提升到 80%+、配送时效从 5 天压缩到 2 天"]
     adjudicated_by: "会话内裁决（阶段 2 第 3 批）"
     adjudicated_at: "2026-10-01"
+  Skill-FRAMES-RAG-Factuality-Multihop:
+    method_domain: "08-知识图谱"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-08"
+    biz_secondary: ["OL-04"]
+    role_node: "C-028"
+    role_basis: "confirmed"
+    deliverable: "有适用范围和依据的准入判断"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.82
+    evidence_refs: ["决策动作：知识库每次批量变更后跑这套回归，**通过率 < 0.75 或过期引用 > 0 一律阻断发布**"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-FSDA-DRL:
     method_domain: "04-供应链"
     lane: "bvs"
@@ -12235,6 +12280,21 @@ skills:
     evidence_refs: ["校验是否落在独立交易原则（Arm's Length）合理加成区间内，并生成合并报表内部抵消分录与未实现毛利（URP）调整额"]
     adjudicated_by: "会话内裁决（3+50 Round 2）"
     adjudicated_at: "2026-12-01"
+  Skill-Interference-Networks-Causal:
+    method_domain: "01-因果推断"
+    lane: "bvs"
+    biz_domain: "AD"
+    biz_primary: "AD-07"
+    biz_secondary: ["AD-06", "CO-05"]
+    role_node: "C-038"
+    role_basis: "confirmed"
+    deliverable: "适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.9
+    evidence_refs: ["9.33 是**直接效应**，不是**全量铺开的效应**"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Interference-Spillover-Correction:
     method_domain: "02-A_B实验"
     lane: "bvs"
@@ -12781,6 +12841,21 @@ skills:
     evidence_refs: ["若每次变更都触发全量 KG 重建，计算成本极高（百万节点 KG 重建需 4-8 小时）"]
     adjudicated_by: "会话内裁决（阶段 2 第 4 批）"
     adjudicated_at: "2026-10-01"
+  Skill-KG-Incremental-Update-Pipeline:
+    method_domain: "22-数据采集工程"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-07"
+    biz_secondary: ["CO-02"]
+    role_node: "C-031"
+    role_basis: "confirmed"
+    deliverable: "可追溯、带版本的商品资料包"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["母婴类目（吸奶器/储奶袋/消毒器）listing 页面每天被抓取解析，同一 SKU 的「材质 / 适用月龄 / 版本」进实体变更事件流。"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-KG-Logistics-Intelligence:
     method_domain: "08-知识图谱"
     lane: "bvs"
@@ -16323,6 +16398,21 @@ skills:
     evidence_refs: ["两边由不同模型产出，同一 SKU 月总量比日度加总高 12%，到货节奏与舱位计划同时错。"]
     adjudicated_by: "会话内裁决"
     adjudicated_at: "2026-10-02"
+  Skill-Multi-KB-Federated-Reasoning:
+    method_domain: "08-知识图谱"
+    lane: "bvs"
+    biz_domain: "IO"
+    biz_primary: "IO-07"
+    biz_secondary: ["CO-02", "IO-08"]
+    role_node: "C-031"
+    role_basis: "confirmed"
+    deliverable: "可追溯、带版本的商品资料包"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.92
+    evidence_refs: ["三库主数据对齐与 BPA free 宣称门控"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Multi-Market-Ad-Copy-Compliance:
     method_domain: "21-合规决策"
     lane: "bvs"
@@ -19180,6 +19270,20 @@ skills:
     evidence_refs: ["核心原则：Privacy by Design（隐私内建）"]
     adjudicated_by: "会话内裁决（阶段 2 第 15 批）"
     adjudicated_at: "2026-10-01"
+  Skill-Privacy-GDPR-CCPA-Collection:
+    method_domain: "22-数据采集工程"
+    lane: "cvs"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-048"
+    value_stream: ["CVS-02"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "stub_prod_sync"
+    label_source: "llm"
+    confidence: 0.8
+    evidence_refs: ["本卡为 prod-sync 存根（card_integrity=stub_prod_sync）"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Privacy-Preserving-Ad-Measurement:
     method_domain: "13-广告分析"
     lane: "bvs"
@@ -21674,6 +21778,21 @@ skills:
     evidence_refs: ["**竞品的差评就是新品的机会**——从竞品评论中自动提取「用户不满意什么」，这些未被满足的需求点就是你新品应该攻克的方向"]
     adjudicated_by: "会话内裁决（阶段 2 第 10 批·金标准纠正）"
     adjudicated_at: "2026-10-01"
+  Skill-Review-QA-Extraction:
+    method_domain: "07-NLP-VOC"
+    lane: "bvs"
+    biz_domain: "CO"
+    biz_primary: "CO-06"
+    biz_secondary: ["IO-02", "OL-04"]
+    role_node: "C-038"
+    role_basis: "derived"
+    deliverable: "适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.86
+    evidence_refs: ["构建产品FAQ，提升Listing问答区质量和买家转化"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Review-Sentiment-Growth-Trigger:
     method_domain: "07-NLP-VOC"
     lane: "bvs"
@@ -24778,6 +24897,21 @@ skills:
     evidence_refs: ["在传统 A/B 难以适用的**双边市场**(物流仓配、动态定价、平台撮合)场景下,Switchback 实验通过对单一聚合单元随时间反复切换处理/控制状态来估计因果效应"]
     adjudicated_by: "会话内裁决（阶段 2 第 27 批·实验法族口径纠正）"
     adjudicated_at: "2026-10-01"
+  Skill-Synthetic-Control-ML-Enhanced:
+    method_domain: "01-因果推断"
+    lane: "bvs"
+    biz_domain: "AD"
+    biz_primary: "AD-07"
+    biz_secondary: ["SP-04"]
+    role_node: "C-038"
+    role_basis: "confirmed"
+    deliverable: "适配经营问题的实验或观察方案，以及带证据和适用边界的效果判断"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.92
+    evidence_refs: ["Amazon 欧洲站「以旧换新」独享活动的增量复核"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Synthetic-Data-Ecommerce:
     method_domain: "22-数据采集工程"
     lane: "cross_cutting"
@@ -26037,6 +26171,20 @@ skills:
     evidence_refs: ["新品上市前 4-8 周**零历史销售记录**，传统时序模型无法训练"]
     adjudicated_by: "会话内裁决（阶段 2 第 8 批）"
     adjudicated_at: "2026-10-01"
+  Skill-Transformer-Encoder:
+    method_domain: "12-ML基础"
+    lane: "cross_cutting"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-048"
+    value_stream: ["CVS-02"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.86
+    evidence_refs: ["每层结构是「子层 + 残差 + LayerNorm」，残差是梯度能穿透深度的前提；全互连使计算与显存随序列长度按 O(n²) 增长。"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Tree-of-Thoughts-Planning:
     method_domain: "10-MAS"
     lane: "bvs"
@@ -26297,6 +26445,22 @@ skills:
     evidence_refs: ["- 用户收藏了某款婴儿车但未购买（5天内购买概率35%）"]
     adjudicated_by: "会话内裁决（阶段 2 第 10 批·金标准纠正）"
     adjudicated_at: "2026-10-01"
+  Skill-User-Engagement-Prediction:
+    method_domain: "14-用户分析"
+    lane: "bvs"
+    biz_domain: "AD"
+    biz_primary: "AD-06"
+    biz_secondary: ["OL-08"]
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-034"
+    deliverable: "配置授权范围内的邮件、社区与生命周期触达"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.86
+    evidence_refs: ["0-12 月龄妈妈群体的发送时刻从统一 10:00 EST 改为个人化 21:00-22:30"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-User-Funnel-Analysis:
     method_domain: "14-用户分析"
     lane: "bvs"
@@ -26833,6 +26997,20 @@ skills:
     evidence_refs: ["若 $X$ 与 $Y$ 的相关系数为 $\\rho$，则方差被压缩为原来的 $1-\\rho^2$，等价于**样本量需求降低 $\\rho^2$ 倍**。"]
     adjudicated_by: "会话内裁决（阶段 2 第 27 批·实验法族口径纠正）"
     adjudicated_at: "2026-10-01"
+  Skill-VectorDB-Production-Engineering:
+    method_domain: "08-知识图谱"
+    lane: "cvs"
+    role_node: "UNMAPPED"
+    role_basis: "none"
+    role_fallback_agt: "AGT-047"
+    value_stream: ["CVS-03"]
+    deliverable: "该方法的参数口径、适用条件与失效边界说明（能力供给件，供业务节点与手册复用）"
+    card_integrity: "ok"
+    label_source: "llm"
+    confidence: 0.85
+    evidence_refs: ["08-知识图谱 ↔ CVS-03 检索与上下文供给"]
+    adjudicated_by: "会话内裁决"
+    adjudicated_at: "2026-12-19"
   Skill-Vendor-Duplicate-Invoice-Anomaly-Guard:
     method_domain: "23-运营财务"
     lane: "bvs"
