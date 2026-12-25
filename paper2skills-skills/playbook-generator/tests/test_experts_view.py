@@ -35,7 +35,8 @@ class ExtractExpertSeatsTests(unittest.TestCase):
             extracted = experts_view._extract_expert_seats_from_md(vault)
 
         self.assertEqual(extracted["AGT-045"], ["Skill-Inline"])
-        self.assertEqual(extracted["AGT-048"], ["Skill-Inline", "Skill-Block"])
+        # 顺序按卡片路径排序固定：rglob 原始顺序随文件系统变化，Linux runner 与 macOS 相反
+        self.assertEqual(extracted["AGT-048"], ["Skill-Block", "Skill-Inline"])
         self.assertEqual(extracted["AGT-049"], ["Skill-Block"])
 
 
