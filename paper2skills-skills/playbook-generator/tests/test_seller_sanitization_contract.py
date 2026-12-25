@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -70,11 +71,17 @@ def make_build(tmp_path: Path) -> Path:
 def test_sage_contract_positive_and_negative_fixtures() -> None:
     path = ROOT / CONTRACT_RELATIVE_PATH
     if not path.is_file():
-        pytest.skip("Sage rules checkout unavailable; self-contained fixtures still run")
+        # 真源缺失默认 fail-fast：CI 里跑不到这条就等于没有跨仓漂移门禁，
+        # 只有显式声明且非 CI 才允许降级为 skip（本地无 Sage checkout 调试用）。
+        if os.environ.get("CI") or os.environ.get("P2S_ALLOW_MISSING_SAGE_CONTRACT") != "1":
+            pytest.fail(f"Sage sanitization contract unavailable: {path}")
+        pytest.skip("P2S_ALLOW_MISSING_SAGE_CONTRACT=1 outside CI")
     rules, metadata = load_rules(path)
-    assert metadata["sage_rule_count"] == 18
-    assert metadata["fixture_count"] == 23
-    assert not violations(clean_text("DUTY-AGT-005-01 K0–K8 Momcozy", rules), rules)
+    assert metadata["sage_rule_count"] == 24
+    assert metadata["fixture_count"] == 39
+    sample = ("DUTY-AGT-005-01 K0–K8 Momcozy ORV-20261224-A1 FLOW-SELLER-REPLENISH "
+              "SKILL-MGT-01-X SRC-042 cost_micros MCP")
+    assert not violations(clean_text(sample, rules), rules)
 
 
 def test_export_preserves_sources_and_emits_clean_reference_only_catalog(tmp_path: Path) -> None:

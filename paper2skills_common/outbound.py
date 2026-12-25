@@ -36,6 +36,14 @@ REPLACEMENTS = {
     "RULE-INTERNAL-SOURCE-REPO": "能力知识库",
     "RULE-CLEANROOM-RED-SOURCE": "受限来源",
     "RULE-REAL-ASIN-LITERAL": "SKU-DEMO-01",
+    "RULE-OFFICIAL-REVIEW-ID": "评审事项",
+    "RULE-INTERNAL-FLOW-ID": "业务工作流",
+    "RULE-MGT-SKILL-SLOT-ID": "管理补证",
+    "RULE-SOURCE-CATALOG-ID": "来源目录",
+    "RULE-INTERNAL-COST-MICROS": "计费口径",
+    # 上游对 PROTOCOL-JARGON 标 ui_warning，本出口按 hard_block 处理：
+    # 公开面只出 reference_only 参考文本，宁可少出也不留协议缩写。
+    "RULE-INTERNAL-PROTOCOL-JARGON": "工具服务",
 }
 LOCAL_RULES = (
     ("PRIVATE-BRAND", re.compile("Momcozy", re.I), "某头部母婴品牌"),
