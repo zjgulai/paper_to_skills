@@ -9,7 +9,9 @@ from typing import Dict, List, Set
 def _extract_expert_seats_from_md(vault_dir: pathlib.Path) -> Dict[str, List[str]]:
     """从卡片 frontmatter 的 expert_seats 字段读取显式席位绑定."""
     seat_to_skills: Dict[str, List[str]] = {}
-    for md in vault_dir.rglob("Skill-*.md"):
+    # rglob 顺序随文件系统而变（Linux ext4 与 macOS APFS 不同），会让席位->卡片
+    # 列表顺序不确定，进而改变 playbook 字节与 release 摘要
+    for md in sorted(vault_dir.rglob("Skill-*.md")):
         if md.parent.name == "00-知识库-Skill卡片":
             continue
         try:

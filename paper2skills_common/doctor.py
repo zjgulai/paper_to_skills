@@ -151,9 +151,16 @@ def main() -> int:
         help="Run only selected checks. May be passed multiple times.",
     )
     parser.add_argument("--json", action="store_true", help="Print JSON output")
+    parser.add_argument("--outbound", action="store_true", help="Verify the isolated supply catalog")
+    parser.add_argument("--outbound-contract", type=Path, default=None)
     args = parser.parse_args()
 
     result = run_checks(args.root, args.check)
+    if args.outbound:
+        from paper2skills_common.outbound import CONTRACT_RELATIVE_PATH, check_outbound
+
+        root = project_root_from(args.root)
+        result["outbound"] = check_outbound(root, args.outbound_contract or root / CONTRACT_RELATIVE_PATH)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
@@ -165,6 +172,7 @@ def main() -> int:
         hard_failures.extend(result.get(key, []))
     memory = result.get("memory") or {}
     hard_failures.extend(memory.get("missing") or [])
+    hard_failures.extend((result.get("outbound") or {}).get("errors") or [])
     return 1 if hard_failures else 0
 
 

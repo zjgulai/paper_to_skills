@@ -66,7 +66,13 @@ def load_ps_map():
     for line in raw.splitlines():
         mm = re.match(r"^(Skill-[^:]+):\s*(.+)$", line.strip())
         if mm:
-            line_map[mm.group(1)] = mm.group(2)
+            value = mm.group(2)
+            # 单/双引号包裹的标量：YAML 解析会剥掉外层引号，逐行对照也必须剥，
+            # 否则这 12 条只是「写法带引号」被误报成两种口径分叉。剥完仍不一致
+            # 的才是真分叉（转义、折叠等），保留 WARN。
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+                value = value[1:-1]
+            line_map[mm.group(1)] = value
     keys = set(yaml_map) | set(line_map)
     diverge = [k for k in sorted(keys) if str(yaml_map.get(k)) != str(line_map.get(k))]
     return yaml_map, diverge

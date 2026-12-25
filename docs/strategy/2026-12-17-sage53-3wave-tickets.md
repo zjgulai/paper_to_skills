@@ -198,6 +198,22 @@ U-1…U-15（已完成，见文末 R38 执行记录；盘点报告 §6）。每�
 - **提交**：`2afd333` R46-1 biz_map → `9fb78e3` R46-2 收口+棘轮 → `6cfb947` R46-3 62 测试文件（已推 origin）。
 - **未入批**：MAP-EVID-PS-ONLY 38（证据锚短路，按存量基线冻结）、P2 悬空 30（ADR 红线 4）、test 插件层（让显式路径 pytest 也跳过重依赖缺包的 __init__ 预加载）留 R47。
 
+## R47 执行记录（2026-12-20 · 门禁 WARN 归零批）
+
+- **部署 R46**：标签 `e799af7a0506` 上线（parity 1726/25/12718），第 8 步 sync-main 因并行改 validate 脚本未提交被守卫拒绝（守卫正确）。工作树清零后按同型五道守卫补账：origin/main `d454c60→3d4622b`（零内容合并）。
+- **PS-LOADER 假分叉消解**（提交 a79c90e）：12 条 ps_override 值因含 `|`/`"`/`$p<0.01$` 必须套单引号，YAML 读者剥引号、逐行对照留引号被误报分歧。对照读法同步剥外层引号，真实分叉（转义/折叠）仍保留 WARN。
+- **38 条循环证据归零**（workflow wf_56ed08d8-0a8，5 agent）：逐卡 ② 节优先取逐字 anchor，全部经校验器同口径硬校验（grep -F 命中 / 禁尾字符 / 括号引号配对 / 悬空指代）38/38 PASS；`skill_biz_map.yaml` 38 条 evidence_refs 换血，基线 38→**0** 重冻。validate 现仅剩 MAP-PROGRESS 一条常驻 WARN。
+- 门禁：build 1726/25/12718；validate PASS；lint 五项 OK；diff-check 干净。
+- **未入批**：P2 悬空 30（ADR 红线 4 冻结）、HR7 五个跨域风险事件（需用户裁定）、roadmap 53 条选题（下批价值生产主路）。
+
+## R48 执行记录（2026-12-20 · 路线图复活批：53 条实扫，真缺口 0）
+
+- **前置发现**：candidate queue 53 条 roadmap 项全部 `already_exists`/`external_migrated`、pending=0——路线图自 2026-05-17 未更新，7 个月间 302→1726 张卡早已覆盖这些 topic。按"跑 roadmap 53 条"执行是伪工作，改为先实扫。
+- **实扫（workflow wf_1f0e2703-eb1 + wf_fb141161-5c4）**：首轮 7 agent 有 5 片把给定题目替换为自造题目（56 条 audit 中 49 条不在原清单）——**发现并纠偏**：重跑 46 条未审项，只传逐字题目、脚本内白名单强过滤。最终 **53/53 全覆盖：52 covered + 1 migrated（VOC-Aspect-Extraction→ai_nlp_voc），pending=0，真缺口=0**。首轮 2 条"真缺口"（动态 LTV / Prompt Tuning）经白名单核实不在路线图清单内，系 agent 臆造，已剔除。逐条引用的承接卡路径全库实存。
+- **文档更新**：`next-papers-roadmap.md` 原"必须填补的基础前置 Skill"表（8 条）补 R48 实扫结论与 $引用名→实际卡 映射，updated→2026-12-20；声明后续新选题必须来自 candidate queue 新增缺口，不得从历史快照派生。
+- **门禁**：build 1726/25/12718；validate PASS；diff-check 干净。无新卡可萃取（真缺口 0），本批不产生站点内容变更。
+- **剩余债**：命名漂移仍需别名映射修复（图谱引用名→实际卡，非建卡）；HR7 跨域风险事件 5 条待人工裁定；P2 悬空 30 冻结（红线 4）。
+
 ## 待办（跨轮）
 
 - ~~X2/X3/X4~~ 已随 R40 收口（见 R40 执行记录）。
