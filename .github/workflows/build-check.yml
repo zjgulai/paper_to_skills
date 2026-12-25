@@ -29,13 +29,22 @@ jobs:
         run: |
           python -m pip install \
             -r paper2skills-services/requirements-test.txt \
-            -r paper2skills-skills/playbook-generator/requirements.txt
+            -r paper2skills-skills/playbook-generator/requirements.txt \
+            -r mas/requirements-test.txt
       - name: Build playbook
         run: |
           python paper2skills-skills/playbook-generator/scripts/build_playbook.py \
             --root . --vault paper2skills-vault --out playbook
         env:
           PYTHONPATH: paper2skills-skills/playbook-generator/scripts
+      # 契约真源只在兄弟仓：CI 按固定 URL 取回而不复制内容进本仓，
+      # 上游增删规则会在这一步之后的契约测试里直接暴露（无 ${{ }} 注入面）
+      - name: Fetch Sage sanitization contract
+        run: |
+          dir="$GITHUB_WORKSPACE/../Sage_hub/Sage-Native-soul/docs/contracts"
+          mkdir -p "$dir"
+          curl -fsSL --retry 3 -o "$dir/sage-d04-05-seller-sanitization-v1.json" \
+            https://raw.githubusercontent.com/zjgulai/Sage-Native-soul/main/docs/contracts/sage-d04-05-seller-sanitization-v1.json
       - name: Run contract tests
         run: |
           python -m pytest -o addopts='' -q \
